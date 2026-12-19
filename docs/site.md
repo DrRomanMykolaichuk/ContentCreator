@@ -1,12 +1,12 @@
-# ContentCreator · Decision Lab 0.5.0
+# ContentCreator · Decision Lab 0.6.0
 
-[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [31 скіл / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [37 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
 
 ## Як провести заняття
 
 Магістри ІТ та викладачі обирають модель за якістю і часом відповіді. Мета — обґрунтувати вибір, пояснити вилучення альтернатив і переглянути рішення після зміни обмеження. Дані синтетичні. Бали якості не є виміряною точністю реальних систем.
 
-Для короткого маршруту відведіть орієнтовно 21 хвилину. Проведіть лекцію (5), тренажер (5), симуляцію (6) та окремий тест Q2 (5). Можна додати самопояснення й обговорення ціни C. Орієнтовний час для 31 прикладу — 130 хвилин. Фактичний час не вимірювався.
+Для короткого маршруту відведіть орієнтовно 21 хвилину. Проведіть лекцію (5), тренажер (5), симуляцію (6) та окремий тест Q2 (5). Можна додати самопояснення й обговорення ціни C. Орієнтовний час для 37 прикладів — 153 хвилини. Фактичний час не вимірювався.
 
 | Тип | Дія та умова завершення |
 | --- | --- |
@@ -42,6 +42,12 @@
 | [V2 · Структурна схема](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#pipeline) | Визначити, на якому з чотирьох етапів діє змінене обмеження |
 | [R1 · Одиничний вибір](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#single) | Подати один варіант і отримати розбір типу помилки; завершення без оцінки |
 | [D1 · Ситуаційна задача](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#scenario) | Рекомендувати допустиму модель та обґрунтувати вибір; перевірити обидва компоненти |
+| [B4 · Покрокова інструкція](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#procedure) | Пройти від критеріїв через відбір до рекомендації; можна повертатися. Записка не оцінюється. |
+| [B5 · Електронний посібник](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#handbook) | Знайти критерії, правило й записку за змістом у довільному порядку; повторне відкриття не збільшує прогрес. |
+| [V1 · Статична інфографіка](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#staticgraphic) | Прочитати послідовність «ліміт → відбір → вибір» як SVG або рівноцінний текст. |
+| [V3 · Порівняльна таблиця](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#comparison) | Зіставити максимум якості, мінімум ціни та найкращу допустиму модель без фільтрації і сортування. |
+| [V4 · Шкала часу](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#timeline) | Простежити три послідовні зміни вибору після зміни ліміту, за сталої якості. |
+| [P1 · Інтерактивний лонгрид](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#longread) | Зафіксувати прогноз до появи пояснення і скоригувати вибір за нової межі. |
 
 Верхній лічильник відповідає завершеним вправам. Два результати подано окремо. Сайт зберігає спробу в пам’яті вкладки до перезавантаження. Перемикання UK/EN не скидає відповіді. Попередні й нові SCORM мають різні ідентифікатори та формат стану. Нові пакети слід імпортувати як окремі активності. У LMS стан K1 і K4 містить введені чернетки. Не вводьте персональні дані.
 
@@ -50,7 +56,7 @@
 ## Як створити власну вправу
 
 1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Окремо вкажіть обмеження предметної задачі та одиниці вимірювання. Конструктор формує текст завдання. Експорти містять вихідні приклади.
-2. Завантажте один двомовний скіл або комплект усіх 31. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
+2. Завантажте один двомовний скіл або комплект усіх 37. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
 3. У копії заповніть `draft.json`. Поля `learningMinutes`, `domainLimits` та `units` мають різні призначення. Додайте запитання, два ключі, пояснення, дію для виправлення помилки, нову задачу з відповіддю та два поля механіки з `references/content.json`.
 4. Окремо обчисліть правильні відповіді. Створіть файл `key.json` з полями `key1`, `key2` і `newKey`. Виконайте `python scripts/check_content.py draft.json key.json`. Перевірка виявляє незаповнені поля, розбіжності ключів, копіювання задачі та деякі службові й небезпечні фрази. Перевірте вручну правильність пояснення та самостійність нової вправи. Якщо дисципліна стосується HTML чи SCORM, перегляньте правила попереджень у скрипті.
 5. Після змістової перевірки вручну реалізуйте чернетку в шаблоні за `references/build.md`. Зміна `draft.json` не оновлює приклад автоматично. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
@@ -63,7 +69,7 @@ node scripts/build.cjs
 
 ## English
 
-Choose any of 31 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other twenty-nine activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+Choose any of 37 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other thirty-five activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
 
 Fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
 
@@ -85,6 +91,8 @@ python tools/check_site.py
 python tools/redteam.py
 python tools/check_extension.py
 python tools/check_studio.py
+python tools/check_starter.py
+python tools/check_batch2.py
 ```
 
 The authoring and browser suites require Node.js 18+ and Python 3.9+. Set CHROMIUM_PATH to use an existing Chromium. To retest an exact public copy, set CC_URL to a trusted local file URI matching the commit. The packaged schemas originate from [SCORM-Files](https://github.com/danielpoley/SCORM-Files) with a legacy default XML namespace declaration removed in ims_xml.xsd for parser compatibility.
@@ -115,3 +123,8 @@ The new tests cover all subsets, each gap, all initial branches and all resource
 ## Перевірка форматів 28–31 / Testing formats 28–31
 
 `python tools/check_starter.py` перевіряє незалежні ключі, хибні маршрути, обидві мови, клавіатуру та поділ рішення й аргументу. Спільний `tools/check_site.py` також перевіряє автономні експорти й симульований SCORM, але це не заміна перевірки в цільовій LMS.
+
+
+## Перевірка форматів 32–37 / Testing formats 32–37
+
+`python tools/check_batch2.py` перевіряє дві мови, автономний HTML, пакет скілу і SCORM із симульованим API. Для B4/B5 перевіряються послідовність і нелінійна навігація, для V1/V3/V4 — числа, підписи й відсутність бала за читання, для P1 — фіксація хибного першого прогнозу і виправлення рішення в новому сценарії. Загальна перевірка також тестує відновлення і повторне складання. Реальну LMS та навчальний ефект не перевірено.

@@ -1,12 +1,12 @@
 # ContentCreator
 
-**[Спробувати 31 формат](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [Try 31 learning formats](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [Документація / Guide](docs/site.md)**
+**[Спробувати 37 форматів](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [Try 37 learning formats](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [Документація / Guide](docs/site.md)**
 
-Двомовна лабораторія багатокритеріального вибору використовує одну тему для 31 інтерактивного матеріалу. Кожен має автономну версію, експорт SCORM 1.2 і скіл із шаблоном. Для запуску без мережі збережіть [index.html](index.html) і відкрийте у браузері.
+Двомовна лабораторія багатокритеріального вибору використовує одну тему для 37 навчальних матеріалів. Кожен має автономну версію, експорт SCORM 1.2 і скіл із шаблоном. Для запуску без мережі збережіть [index.html](index.html) і відкрийте у браузері.
 
-A bilingual decision lab with 31 examples, standalone HTML, SCORM 1.2 and reusable authoring skills. Download [index.html](index.html) for offline use.
+A bilingual decision lab with 37 examples, standalone HTML, SCORM 1.2 and reusable authoring skills. Download [index.html](index.html) for offline use.
 
-**[Комплект із 31 двомовного скілу / Authoring bundle](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Самостійна перевірка / Assessment](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#transfer) · [Перевірки / Tests](docs/site.md#development)**
+**[Комплект із 37 двомовних скілів / Authoring bundle](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Самостійна перевірка / Assessment](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#transfer) · [Перевірки / Tests](docs/site.md#development)**
 
 Короткий маршрут для магістрів ІТ займає орієнтовно 21 хвилину. Лекція → тренажер → симуляція → самостійна перевірка. Q1 і Q2 мають окремі критерії заліку. Завершення інших вправ означає участь. Для перевірки результатів дивіться [протокол](docs/retest.md).
 
@@ -14,9 +14,9 @@ A bilingual decision lab with 31 examples, standalone HTML, SCORM 1.2 and reusab
 
 **Який навчальний матеріал створити у HTML, CSS і JavaScript та як обліковувати результат у SCORM?** Цей репозиторій допомагає вибрати тип матеріалу, визначити вхідні дані й підготувати завдання на розроблення.
 
-[Каталог із прикладами](docs/catalog.md) · [Правила вибору й SCORM](docs/design.md) · [Наукове обґрунтування](docs/research.md) · [Реєстр JSON](catalog/content-types.json)
+[Каталог із прикладами](docs/catalog.md) · [Правила вибору й SCORM](docs/design.md) · [Наукове обґрунтування](docs/research.md) · [Реєстр JSON](catalog/content-types.json) · [План 60 типів](docs/roadmap-60.md)
 
-> Версія 0.1.0 містить проєктну класифікацію з 5 класів, 14 груп і 60 типів. Лабораторія 0.5.0 демонструє 31 тип. Інші записи містять специфікації для майбутньої розробки. Для кожного типу наведено приклад на умовних даних.
+> Версія 0.1.0 містить проєктну класифікацію з 5 класів, 14 груп і 60 типів. Лабораторія 0.6.0 демонструє 37 типів. Інші записи містять специфікації для майбутньої розробки. Для кожного типу наведено приклад на умовних даних.
 
 ## Дерево типів
 

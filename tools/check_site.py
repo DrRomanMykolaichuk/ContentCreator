@@ -16,7 +16,7 @@ from build_site import build
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("CC_URL", (ROOT / "index.html").as_uri())
-IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection article pipeline single scenario".split()
+IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection article pipeline single scenario procedure handbook staticgraphic comparison timeline longread".split()
 MOCK = """
 window.db=Object.assign({'cmi.core.entry':'ab-initio','cmi.core.lesson_status':'not attempted',
  'cmi.core.lesson_mode':'normal'},STATE);
@@ -26,6 +26,12 @@ window.API={LMSInitialize:()=>{calls.push('init');return 'true'},LMSGetValue:k=>
  LMSCommit:()=>{calls.push('commit');return 'true'},LMSFinish:()=>{calls.push('end');return 'true'}};
 """
 PATHS = {
+ 'procedure':'procedure-next procedure-next procedure-finish',
+ 'handbook':'chapter2 chapter1 handbook-finish',
+ 'staticgraphic':'graphic-finish',
+ 'comparison':'comparison-finish',
+ 'timeline':'timeline-finish',
+ 'longread':'predictionD long-reveal transferB long-check',
  'article':'read applyA',
  'pipeline':'stage1 inspect',
  'single':'choiceD submit',
@@ -131,7 +137,7 @@ def run_test(tmp, browser):
         assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])
         assert pg.inner_text('.livebadge').startswith('E')
-        for n,count in [(1,7),(2,11),(3,7),(4,6),(0,len(IDS))]:
+        for n,count in [(1,13),(2,11),(3,7),(4,6),(0,len(IDS))]:
             pg.locator(f'[data-track="{n}"]').click()
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
@@ -190,7 +196,9 @@ def run_test(tmp, browser):
                     target.goto(uri)
                     assert target.evaluate("db['cmi.core.lesson_status']")=='incomplete'
                 acts=exam_actions(target) if key=='transfer' else PATHS[key].split()
-                apply(target,acts[:1])
+                # Static references may have only a completion action; suspend before it.
+                checkpoint = min(1, len(acts)-1)
+                apply(target,acts[:checkpoint])
                 if mode=='scorm':
                     target.click('#exit')
                     state=target.evaluate('db')
@@ -201,7 +209,7 @@ def run_test(tmp, browser):
                     target=page(875,state)
                     target.goto(uri)
                     assert target.evaluate("db['cmi.suspend_data']")==state['cmi.suspend_data'],key
-                apply(target,acts[1:])
+                apply(target,acts[checkpoint:])
                 verify(target,key)
                 if mode=='html':
                     apply(target,['reset'])

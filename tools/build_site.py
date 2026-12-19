@@ -29,11 +29,13 @@ def build():
     schemas = {f.name:read(f) for f in sorted((src/'schemas').glob('*.xsd'))}
     script = 'const schemas=' + js(schemas) + '\nconst families=' + js(families) + '\n'
     script += 'const spec=' + js(json.loads(read(src / 'spec.json'))) + '\n'
-    script += 'const authorProfiles=' + js(json.loads(read(src/'author.json'))) + '\n'
+    profiles = json.loads(read(src/'author.json'))
+    profiles.update(json.loads(read(src/'content-batch2-author.json')))
+    script += 'const authorProfiles=' + js(profiles) + '\n'
     script += 'const authorCheck=' + js(read(src/'author.py')) + '\n'
     script += 'const verifySource=' + js(read(src / 'verify.py')) + '\n'
     script += 'const buildSource=' + js(read(src / 'rebuild.cjs')) + '\n'
-    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'starter', 'metadata', 'export', 'shell'])
+    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'starter', 'content-batch2', 'content-batch2-meta', 'metadata', 'export', 'shell'])
     if '</script' in script.lower():
         raise ValueError('Unescaped script end tag')
     return """<!doctype html>

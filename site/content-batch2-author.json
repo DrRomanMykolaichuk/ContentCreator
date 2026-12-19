@@ -1,0 +1,8 @@
+{
+ "procedure": ["Розроби пронумеровану процедуру з результатом кожного кроку, поверненням та фінальною перевіркою без бала за читання.", "Design numbered procedures with observable checkpoints, backtracking and a final review with no reading grade.", "actions", "checkpoints"],
+ "handbook": ["Підготуй незалежні розділи, зміст та зразок, який можна знайти без лінійного проходження.", "Write independent chapters, a table of contents and a model example that need not be accessed in a fixed order.", "chapters", "navigation"],
+ "staticgraphic": ["Спроєктуй статичну ілюстрацію з коротким текстовим еквівалентом і спільними перевіреними числами.", "Design one static illustration with a concise text equivalent using the same verified values.", "visualClaims", "textEquivalent"],
+ "comparison": ["Опиши спільні одиниці й сталі рядки, та розрізни категорії переможців без сортування.", "Use shared units and fixed rows, distinguishing conditional winners without sorting.", "columnDefinitions", "comparisonClaims"],
+ "timeline": ["Зв’яжи датовану зміну обмеження з наслідком. Залиш критерії сталими, а джерело подій познач.", "Link a timestamped change in constraints to its result. Keep criteria fixed and label the origin of the events.", "events", "decisionTrace"],
+ "longread": ["Додай до зв’язної оповіді паузу із прогнозом та новою перевірною ситуацією після пояснення.", "Insert a committed prediction in a coherent narrative and a checkable transfer case after the explanation.", "readingBlocks", "pausePoints"]
+}
