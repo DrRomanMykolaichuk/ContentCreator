@@ -43,7 +43,7 @@ function blanks({t,s,d,head,table,get,pick,submit,note,unit,draw,complete,check}
  return head(t('Заповніть три пропуски','Fill the three gaps'))+table([get('A'),a,c,b])+'<p class="math">'+sentence+'</p>'+
  fields.map(([name,values],i)=>'<fieldset><legend>'+name+'</legend>'+
  pick('fill'+i,[...new Set(values)].sort((x,y)=>String(x).localeCompare(String(y))).map(v=>[v,v]),s.filled[i],k=>{s.filled[i]=k;s.wrong=null;draw(false)})+'</fieldset>').join('')+
- (s.wrong!=null?note([t('Потрібні одночасно швидкість і якість.','Improve both time and quality.'),t('Від повільнішого часу відніміть швидший.','Subtract the faster time from the slower one.'),t('Від якості B відніміть якість C.','Subtract C quality from B quality.')][s.wrong],true):'')+
+ (s.wrong!=null?note([t('Домінування: не гірше за обома показниками й краще хоча б за одним. У цій парі B краща за обома.','Dominance means no worse on either measure and better on at least one. In this pair, B improves both.'),t('Від повільнішого часу відніміть швидший.','Subtract the faster time from the slower one.'),t('Від якості B відніміть якість C.','Subtract C quality from B quality.')][s.wrong],true):'')+
  submit('check',check,()=>{s.first??={...s.filled};s.wrong=fields.findIndex((f,i)=>s.filled[i]!==f[2]);if(s.wrong<0)complete();else draw()},fields.every((_,i)=>s.filled[i]))
 }
 

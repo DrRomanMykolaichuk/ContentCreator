@@ -232,7 +232,7 @@ def rebuild_trial(pg,tmp):
                 apply(pg,acts)
                 assert pg.locator('.finish').count() and 'undefined' not in pg.inner_text('#run'),key
                 if key=='game':assert '347' in pg.inner_text('.metrics')
-    print("27 stale keys blocked, 27 corrected builds, 108 adapted HTML/SCO routes completed")
+    print(f"{len(IDS)} stale keys blocked, {len(IDS)} corrected builds, {len(IDS)*4} adapted HTML/SCO routes completed")
 
 
 if __name__=='__main__':
