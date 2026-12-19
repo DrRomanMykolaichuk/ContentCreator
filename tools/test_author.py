@@ -6,6 +6,8 @@ import json,runpy
 ROOT=Path(__file__).resolve().parents[1]
 site=ROOT/'site'
 profiles=json.loads((site/'author.json').read_text(encoding='utf8'))
+for wave in ('content-batch2-author.json','content-batch3-author.json'):
+    profiles.update(json.loads((site/wave).read_text(encoding='utf8')))
 check=runpy.run_path(str(site/'author.py'))['check']
 
 class TestAuthor(unittest.TestCase):

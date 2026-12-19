@@ -118,7 +118,19 @@ function definition(i){
 const theme=()=>document.getElementById('theme').textContent
 const commonRules=()=>[model,validate].map(String).join('\n')
 const moduleCode=i=>[runModule,modules[i]].map(String).join('\n')
-const runtimeFor=i=>commonRules()+'\n'+moduleCode(i)
+const embeddedMedia=i=>codes[i]==='M2'?{audio:clipAssets.audio}:
+ ['M3','P4'].includes(codes[i])?{video:clipAssets.video}:null
+function mediaRuntime(data){
+ if(data===null)return ''
+ const keys=Object.keys(data)
+ const types={audio:'audio/ogg',video:'video/webm'}
+ if(keys.length!==1||!Object.hasOwn(types,keys[0]))throw Error('Invalid media asset type')
+ const name=keys[0],files=data[name],prefix='data:'+types[name]+';base64,'
+ if(!Array.isArray(files)||files.length!==2||!files.every(v=>typeof v==='string'&&v.startsWith(prefix)&&
+   v.length<=2000000&&/^[A-Za-z0-9+/]+=*$/.test(v.slice(prefix.length))))throw Error('Invalid embedded media; provide UK and EN data URLs')
+ return 'const clipAssets='+JSON.stringify(data)+'\n'
+}
+const runtimeFor=i=>commonRules()+'\n'+mediaRuntime(embeddedMedia(i))+moduleCode(i)
 function exported(i,lang,sco=false){
  validate(spec)
  return renderDoc(definition(i),lang,spec,runtimeFor(i),theme(),sco)
@@ -163,6 +175,10 @@ function skillFiles(i){
   'expected.extension · пари D/A/E/B, корисність B і D у сотих бала, резерв, ризики запізнення B і D у % / matches for D/A/E/B caps, B/D utility in hundredths, fallback, B/D late risks in percent.',
   'format.json — id, entry, code, names, desc, outcomes, minutes. Порядок текстів [UK, EN]. Не перейменовуйте entry без зміни функції. / Keep entry aligned with the function name.',
   'module.js — runModule and the selected activity. rules.cjs — pure solver, constraints and export checks. examples/ contains reference HTML and SCORM for both languages. Only edit sources.',
+  ...(embeddedMedia(i)?[
+    'assets/media.json · UK, EN · base64. Для нового кейсу заміни запис, субтитри, транскрипт і часові мітки разом. / Replace the recording, captions, transcript and chapter times together for a new case.',
+    'Зберігай медіа локально: Ogg Opus для аудіо, WebM для відео. Перевір прямий експорт і повторну збірку без мережі. / Keep assets local: Ogg Opus audio or WebM video. Test exports and rebuilt files offline.'
+   ]:[]),
   'Для реального курсу перевіряйте зміст із фахівцем. / Have a subject specialist review meaning and feedback.',
   'Source · https://github.com/DrRomanMykolaichuk/ContentCreator · '+sourceLinks[i].join(' ')
  ].join('\n'))
@@ -176,11 +192,12 @@ function skillFiles(i){
  add('assets/spec.json',JSON.stringify(spec,null,2))
  add('assets/format.json',JSON.stringify(definition(i),null,2))
  add('assets/module.js',moduleCode(i))
+ if(embeddedMedia(i))add('assets/media.json',JSON.stringify(embeddedMedia(i)))
  add('assets/rules.cjs',commonRules()+'\n// exports\nmodule.exports={validate,model}\n')
  add('assets/style.css',theme())
  for(const [n,src] of Object.entries(schemas))add('assets/schemas/'+n,src)
  add('scripts/verify.py',verifySource)
- add('scripts/build.cjs',[archive,scoPlayer,renderDoc,makePackage].map(String).join('\n')+'\n'+buildSource)
+ add('scripts/build.cjs',[archive,scoPlayer,renderDoc,makePackage,mediaRuntime].map(String).join('\n')+'\n'+buildSource)
  for(const lang of ['uk','en']){
     add('examples/'+lang+'/index.html',exported(i,lang))
     for(const [k,v] of Object.entries(pack(i,lang)))add('examples/'+lang+'/scorm/'+k,v)

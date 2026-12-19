@@ -54,7 +54,7 @@ function runModule(root, lang, activity, previous, notify, locked=false){
  const toggle=(a,k)=>a.includes(k)?a.filter(v=>v!==k):a.concat(k)
  const check=t('Перевірити','Check')
  const next=t('Далі','Continue')
- const api={d,math,key,get,front,witnesses,esc,pick,submit,opts,toggle,check,next,t,s,rows,root,delay,quality,unit,dom,best,plot,table,range,head,btn,steps,note,choices,
+ const api={media:typeof clipAssets==='undefined'?null:clipAssets,d,math,key,get,front,witnesses,esc,pick,submit,opts,toggle,check,next,t,s,rows,root,delay,quality,unit,dom,best,plot,table,range,head,btn,steps,note,choices,
     action:(id,fn)=>{actions[id]=fn},input:fn=>{slide=fn},draw,save:()=>notify(s),
     complete:(score=null,passed=null)=>{s.done=true;s.score=score;s.passed=passed;draw()}}
  function draw(focus=true){

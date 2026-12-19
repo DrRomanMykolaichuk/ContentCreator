@@ -1,0 +1,44 @@
+{
+  "slidedeck": [
+    "Підготуй чотири слайди: проблема, шкали, відбір і рішення. Додай попередній і наступний слайд, але не виставляй бал за читання.",
+    "Write four slides: brief, scales, screen and choice. Support previous and next navigation; do not grade reading.",
+    "slideOutline",
+    "workedDecision"
+  ],
+  "explaineranimation": [
+    "Дай послідовні кадри, керування рухом і текстовий опис на тих самих перевірених числах.",
+    "Use ordered frames, motion controls and a transcript with the same independently checked values.",
+    "frameSequence",
+    "motionAlternative"
+  ],
+  "interactiveslides": [
+    "Дай два слайди із прогнозами перед поясненням і фінальним розбором їхніх перших відповідей.",
+    "Build two prediction slides that gate explanations and a final review of the initial responses.",
+    "predictionSlides",
+    "revealRules"
+  ],
+  "interactivebook": [
+    "Дай нелінійний зміст, закладку, довідковий розділ та вбудовану вправу з корекцією.",
+    "Provide non-linear contents, a bookmark, a reference chapter and an embedded exercise with correction.",
+    "chapters",
+    "embeddedExercise"
+  ],
+  "audiolecture": [
+    "Напиши й запиши короткий розбір; додай точну стенограму, часові глави та рівноцінний шлях без звуку. Якщо змінюються цифри, онови запис, стенограму й незалежний ключ разом. Не оцінюй прослуховування.",
+    "Write and record a worked example; provide an exact transcript, timed chapters and an equivalent path without sound. If values change, update the recording, transcript and independent key together. Do not grade listening.",
+    "narration",
+    "audioChapters"
+  ],
+  "videolecture": [
+    "Покажи один лінійний розбір із синхронними субтитрами. У тексті відтвори всі істотні числа, зміни в кадрі й висновки. Новий ролик вимагає нових субтитрів і перевірених часових меж.",
+    "Show one linear worked example with synchronised captions. In text, reproduce every essential value, visual change and inference. A replacement video needs replacement captions and verified cue timings.",
+    "videoSequence",
+    "captionCues"
+  ],
+  "interactivevideo": [
+    "Зупини відео до появи відповіді. Збережи перший прогноз; потім відкрий розбір і перевір перенесення. Текстовий шлях має той самий момент ухвалення рішення. Нові медіа й субтитри повинні зберегти межу розкриття.",
+    "Pause the video before the answer. Preserve the first prediction, then reveal the explanation and check transfer. The transcript has the same commitment point. Validate the reveal boundary after replacing the media or captions.",
+    "predictionGate",
+    "accessibleTranscript"
+  ]
+}

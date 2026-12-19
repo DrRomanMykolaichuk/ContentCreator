@@ -1,0 +1,12 @@
+{
+  "en": [
+    "We need quality of at least eighty-four. At either deadline, first exclude models that take too long.",
+    "At two hundred ninety-nine milliseconds, model B wins. D takes three hundred milliseconds, so it is not eligible.",
+    "At three hundred milliseconds, D becomes eligible and wins with ninety-two points. Only the time cap changed."
+  ],
+  "uk": [
+    "Потрібна якість не нижче вісімдесяти чотирьох балів. Спочатку відкиньмо моделі, які перевищують ліміт часу.",
+    "За ліміту двісті дев’яносто дев’ять мілісекунд перемагає модель B. Модель D потребує триста мілісекунд, тож вона недопустима.",
+    "За ліміту триста мілісекунд модель D стає допустимою і перемагає з дев’яноста двома балами. Змінився лише ліміт часу."
+  ]
+}

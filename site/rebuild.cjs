@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 process.chdir(path.resolve(__dirname,'..'))
 const read=name=>fs.readFileSync('assets/'+name,'utf8')
 const raw=read('spec.json'),spec=JSON.parse(raw),config=JSON.parse(read('format.json'))
-const runtime=read('rules.cjs').split('\n// exports')[0]+'\n'+read('module.js').trimEnd()
+const runtime=read('rules.cjs').split('\n// exports')[0]+'\n'+mediaRuntime(['M2','M3','P4'].includes(config.code) ? JSON.parse(read('media.json')) : null)+read('module.js').trimEnd()
 const {validate}=require('../assets/rules.cjs')
 const css=read('style.css')
 const schemas=Object.fromEntries(fs.readdirSync('assets/schemas').sort().map(name=>[name,read('schemas/'+name)]))

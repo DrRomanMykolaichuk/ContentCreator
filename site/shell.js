@@ -60,6 +60,22 @@ function art(i){
      rect(117,17,137,121,'white')+line('M134 37h88 M134 52h99 M134 111h84')+rect(136,67,95,31,lime)
    ][topicCard]
  }
+ const medium=codes[i]
+ if(['M1','M2','M3','M4','P3','P4','P5'].includes(medium)){
+   const bars=[18,43,69,27,56,40,20].map((h,j)=>rect(109+22*j,76-h/2,12,h,j%2?blue:lime,5)).join('')
+   const screen=rect(107,20,155,108,'white')+line('M122 111H246',ink,3)
+   const play='<path d="M173 52l33 20-33 20Z" fill="'+blue+'"/>'
+   const stream=medium==='P4'?line('M186 107v13',ink,4)+circle(186,112,10,lime):circle(163,111,6,blue)
+   s=({
+     M1:screen+rect(124,40,114,15,blue,3)+line('M125 69h99 M125 83h70 M125 96h41'),
+     M2:bars,
+     M3:screen+play+stream,
+     M4:rect(120,59,56,44,'white')+rect(197,37,54,44,lime)+line('M143 110Q163 121 196 88m-10 2 10-2-2 10'),
+     P3:screen+rect(124,48,48,41,blue)+rect(189,48,52,41,lime)+line('m204 70 6 6 15-15'),
+     P4:screen+play+stream,
+     P5:rect(100,35,170,86,'white')+line('M185 37v82 M119 59h47 M119 73h44 M202 59h42 M202 73h39')+rect(216,28,20,31,lime,3)
+   })[medium]
+ }
  return '<svg viewBox="0 0 370 152" aria-hidden="true"><g stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round">'+s+'</g></svg>'
 }
 function navigation(){
@@ -76,7 +92,9 @@ function dataPreview({plot,range,input,root,best,rows,quality,unit}){
 }
 const serial=i=>String(i+1).padStart(2,'0')
 const paths=[[0,1,6,13,20,27,28],[3,7,8,9,2,14,15,21,22,23,29],[4,5,10,17,18,24,25],[11,12,16,19,26,30]]
-paths[0].push(...topicCardCodes.map(code=>codes.indexOf(code)))
+paths[0].push(...[...topicCardCodes,'M1','M2','M3','P5'].map(code=>codes.indexOf(code)))
+paths[1].push(...['P3','P4'].map(code=>codes.indexOf(code)))
+paths[2].push(codes.indexOf('M4'))
 const tracks=()=>[t('Розібратися','Explore'),t('Практикувати','Practise'),t('Експериментувати','Experiment'),t('Обґрунтувати','Justify')]
 const showScore=k=>session[k]?.done?session[k].score+'/100 · '+(session[k].passed?t('залік','passed'):t('повторити','retry')):'—'
 function cards(){

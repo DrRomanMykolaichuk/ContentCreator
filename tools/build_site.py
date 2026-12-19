@@ -1,6 +1,7 @@
 """Build a standalone, bilingual GitHub Pages entry point using only Python 3.9+."""
 from pathlib import Path
 import json
+from base64 import b64encode
 
 root = Path(__file__).resolve().parents[1]
 src = root / 'site'
@@ -28,14 +29,21 @@ def build():
             families.append({'code': key, 'names': [f['name'], titles[0]], 'items': items})
     schemas = {f.name:read(f) for f in sorted((src/'schemas').glob('*.xsd'))}
     script = 'const schemas=' + js(schemas) + '\nconst families=' + js(families) + '\n'
+    media = {
+        kind: [f'data:{mime};base64,' + b64encode((src / 'media' / (lang + suffix)).read_bytes()).decode('ascii')
+               for lang in ('uk', 'en')]
+        for kind, suffix, mime in [('audio', '.opus', 'audio/ogg'), ('video', '.webm', 'video/webm')]
+    }
+    script += 'const clipAssets=' + js(media) + '\n'
     script += 'const spec=' + js(json.loads(read(src / 'spec.json'))) + '\n'
     profiles = json.loads(read(src/'author.json'))
     profiles.update(json.loads(read(src/'content-batch2-author.json')))
+    profiles.update(json.loads(read(src/'content-batch3-author.json')))
     script += 'const authorProfiles=' + js(profiles) + '\n'
     script += 'const authorCheck=' + js(read(src/'author.py')) + '\n'
     script += 'const verifySource=' + js(read(src / 'verify.py')) + '\n'
     script += 'const buildSource=' + js(read(src / 'rebuild.cjs')) + '\n'
-    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'starter', 'content-batch2', 'content-batch2-meta', 'metadata', 'export', 'shell'])
+    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'starter', 'content-batch2', 'content-batch2-meta', 'content-batch3-media', 'content-batch3-reading', 'content-batch3-meta', 'metadata', 'export', 'shell'])
     if '</script' in script.lower():
         raise ValueError('Unescaped script end tag')
     return """<!doctype html>
