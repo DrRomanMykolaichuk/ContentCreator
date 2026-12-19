@@ -1,0 +1,55 @@
+"""Build a standalone, bilingual GitHub Pages entry point using only Python 3.9+."""
+from pathlib import Path
+import json
+
+root = Path(__file__).resolve().parents[1]
+src = root / 'site'
+
+
+def read(path):
+    return path.read_text(encoding='utf-8')
+
+
+def js(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+
+def build():
+    registry = json.loads(read(root / 'catalog/content-types.json'))
+    en = json.loads(read(src / 'catalog-en.json'))
+    families = []
+    for cl in registry['classes']:
+        for f in cl['families']:
+            key = f['id']
+            titles = en[key]
+            if len(titles) != len(f['types']) + 1:
+                raise ValueError(key)
+            items = [{'id': t['id'], 'names': [t['name'], titles[int(t['id'][len(key):])]]} for t in f['types']]
+            families.append({'code': key, 'names': [f['name'], titles[0]], 'items': items})
+    schemas = {f.name:read(f) for f in sorted((src/'schemas').glob('*.xsd'))}
+    script = 'const schemas=' + js(schemas) + '\nconst families=' + js(families) + '\n'
+    script += '\n'.join(read(src / (name+'.js')) for name in ['engine', 'metadata', 'export', 'shell'])
+    if '</script' in script.lower():
+        raise ValueError('Unescaped script end tag')
+    return """<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ContentCreator — шість навчальних форматів багатокритеріального вибору. Six interactive learning formats for multi-criteria decisions.">
+<title>ContentCreator · Decision Lab</title>
+<style id="theme">""" + read(src/'style.css') + """</style>
+</head><body>
+<a class="skip" id="skip" href="#main">До змісту</a>
+<header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 23 18 15 35 23 18 32Z" fill="#172249"/><path d="M1 17 18 9 35 17 18 26Z" fill="#a7baff"/><path d="M1 11 18 3 35 11 18 20Z" fill="#304be0"/></svg>ContentCreator</a><nav id="nav"></nav><div class="langs"><button data-lang="uk" lang="uk" aria-label="Українська">UK</button><button data-lang="en" lang="en" aria-label="English">EN</button></div></div></header>
+<div class="wrap"><main id="main" tabindex="-1"></main><footer id="footer"></footer></div>
+<noscript>Для демонстрацій увімкніть JavaScript. Enable JavaScript for the demonstrations.</noscript>
+<script>
+""" + script + """
+</script></body></html>
+"""
+
+
+if __name__ == '__main__':
+    target = root / 'index.html'
+    target.write_text(build(), encoding='utf-8')
+    print('Built', target.name, target.stat().st_size, 'bytes')
+

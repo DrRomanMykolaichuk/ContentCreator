@@ -1,0 +1,104 @@
+{
+  "B": [
+    "Texts & references",
+    "Learning article",
+    "Glossary",
+    "Quick reference",
+    "Step-by-step guide",
+    "Digital handbook"
+  ],
+  "V": [
+    "Static visuals",
+    "Infographic",
+    "Structural diagram",
+    "Comparison table",
+    "Timeline"
+  ],
+  "M": [
+    "Linear media",
+    "Slide deck",
+    "Audio lecture or podcast",
+    "Video lecture or screencast",
+    "Explanatory animation"
+  ],
+  "P": [
+    "Interactive publications",
+    "Interactive article",
+    "Worked example",
+    "Interactive slides",
+    "Interactive video",
+    "Interactive book"
+  ],
+  "A": [
+    "Interactive visualisations",
+    "Image hotspots",
+    "Interactive table",
+    "Interactive chart",
+    "Interactive network",
+    "Interactive map",
+    "360° virtual tour"
+  ],
+  "R": [
+    "Individual questions",
+    "Single choice",
+    "Numeric answer",
+    "Multiple selection",
+    "Short text response"
+  ],
+  "W": [
+    "Manipulation tasks",
+    "Ordering fragments",
+    "Matching pairs",
+    "Fill the gaps",
+    "Spot the error"
+  ],
+  "Q": [
+    "Quizzes and surveys",
+    "Self-check quiz",
+    "Summative test",
+    "Survey",
+    "Branching test"
+  ],
+  "T": [
+    "Procedural trainers",
+    "Guided practice",
+    "Calculation trainer",
+    "Interface simulator",
+    "Code builder"
+  ],
+  "D": [
+    "Decision cases",
+    "Situational task",
+    "Branching case",
+    "Resource allocation",
+    "Dialogue scenario"
+  ],
+  "E": [
+    "Models and virtual labs",
+    "Parameter model",
+    "Virtual lab",
+    "Dynamic system simulator",
+    "Stochastic simulation"
+  ],
+  "F": [
+    "Learning games",
+    "Memory pairs",
+    "Learning quest",
+    "Logic puzzle",
+    "Turn-based strategy game"
+  ],
+  "K": [
+    "Individual assignments",
+    "Self-explanation worksheet",
+    "Concept map builder",
+    "Project template",
+    "Reflection journal"
+  ],
+  "G": [
+    "Collaborative activities",
+    "Discussion and voting",
+    "Peer review form",
+    "Team case",
+    "Collaborative knowledge map"
+  ]
+}

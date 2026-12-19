@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ContentCreator — шість навчальних форматів багатокритеріального вибору. Six interactive learning formats for multi-criteria decisions.">
+<title>ContentCreator · Decision Lab</title>
+<style id="theme">*{box-sizing:border-box} :root{--ink:#161b30;--muted:#526079;--blue:#304be0;--line:#d8deea;--surface:white;--lime:#ddff77;background:#f6f7fb;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+body,h1,h2,h3,p{margin:0}button,select,input,textarea{font:inherit;color:inherit}a{text-decoration:none;color:inherit}button,a{touch-action:manipulation}button,summary,select{cursor:pointer}button{border:none;background:none;padding:0}button:disabled{cursor:default;opacity:.48}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ce6b08;outline-offset:4px}h2:focus,h1:focus{outline:none}a:hover,summary:hover{color:var(--blue)}.bar,.wrap{width:min(1170px,91%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}.bar,.logo,nav,.langs,.row,.picks,.finish,.labels,.cardfoot,.assetbar,footer,.spread{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.bar,.row,.finish,.cardfoot,.spread,footer{justify-content:space-between}.bar{min-height:76px;padding:13px 0}.logo{font-size:22px;letter-spacing:-.95px;font-weight:750;gap:10px}.logo svg{width:34px;height:34px}nav{gap:32px;font-size:15px;font-weight:550}nav a[aria-current]{color:var(--blue)}.langs{border-radius:9px;border:1px solid var(--line);padding:3px;gap:3px}.langs button{font-size:13px;font-weight:650;padding:5px 10px;border-radius:6px;color:#4c5a75}.langs [aria-pressed=true]{color:#fff;background:var(--ink)}.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:43px 0 40px}.eyebrow,.tag,.num,.label{font:600 12px/1.4 "Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:var(--blue)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";display:inline-block;width:23px;height:3px;background:currentColor}.hero h1{font-size:clamp(46px,5.3vw,77px);letter-spacing:-.058em;line-height:1.04;margin:17px 0 20px}.hero h1 span{color:var(--blue)}.intro{font-size:clamp(16px,1.3vw,19px);color:var(--muted);max-width:510px;line-height:1.55}.picks{margin:18px 0;gap:9px}.hero .picks{margin:26px 0 0}.primary,.secondary,.chip,.asset{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 19px;border:1px solid transparent;border-radius:10px;font-weight:600;font-size:15px;min-height:46px}.primary{background:var(--blue);color:white}.primary:hover:not(:disabled){background:#2133ad;color:white}.secondary,.chip,.asset{background:white;border-color:#cbd3e4}.secondary:hover:not(:disabled),.chip:hover:not(:disabled),.asset:hover{border-color:var(--blue);color:var(--blue)}.hero .secondary{background:transparent}.showcase{background:#233dc2;border-radius:22px;padding:23px 27px 20px;box-shadow:inset 0 0 0 1px #142a9c;color:white;--surface:#233dc2}.showcase .activity{padding:0;border:0;background:transparent}.showcase .plot{color:#dfff7b;max-height:231px}.showcase .plot text{fill:#fff}.showcase .plot .scale{fill:#e7edff}.showcase .gridline{stroke:#f2f4ff;opacity:.19}.showcase .rangelabel{font-size:14px;margin:4px 0 0;gap:7px;color:#e4eafe}.showcase .rangelabel output{color:#e0ff72}.showcase .rangelabel input{accent-color:var(--lime)}.showcase .row{margin-bottom:13px}.showcase strong{font-size:16px;letter-spacing:-.3px}.showcase .livebadge{color:#1b2d62;background:var(--lime);font-size:14px;padding:5px 11px;border-radius:6px;font-weight:650}.showcase small{color:#cdd7ff}.showcase .mini{font-size:13px;margin:7px 0 0;color:white}.section{border-top:1px solid var(--line);padding:30px 0 10px}.section h2,.big{font-size:clamp(27px,2.5vw,38px);line-height:1.15;letter-spacing:-1.1px}.section .row{margin-bottom:23px}.section p,.muted,small{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border-radius:16px;overflow:hidden;border:1px solid #dce1eb;display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s}.card:hover{transform:translateY(-3px);box-shadow:0 9px 25px #12215a13;color:inherit}.card .visual{position:relative;background:var(--tone)}.visual svg{display:block;width:100%;height:152px}.num{position:absolute;top:15px;left:18px;color:var(--ink);font-family:monospace}.cardbody{padding:20px 22px 17px;flex:1;display:flex;flex-direction:column}.card h3{font-size:22px;line-height:1.14;letter-spacing:-.6px}.card p{font-size:15px;margin:11px 0 19px}.cardfoot{font-size:14px;font-weight:600;margin-top:auto}.cardfoot span:last-child{color:var(--blue)}.done{color:#146653}.link{font-weight:600;color:var(--blue);font-size:15px}.link:hover{text-decoration:underline}.panel{background:#e7ebff;padding:30px;border-radius:17px;margin:22px 0}.panel p{max-width:690px;margin:9px 0 0}.wrap{min-height:62vh}footer{margin:35px auto 0;padding:23px 0 33px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.pagehead{padding:32px 0 23px}.pagehead h1,.standalone h1{font-size:clamp(31px,3.7vw,48px);line-height:1.12;letter-spacing:-1.45px;margin:13px 0 10px}.pagehead p{max-width:760px;color:var(--muted)}.back{display:inline-block;margin-bottom:16px;color:var(--muted);font-size:15px}.lab{display:grid;grid-template-columns:minmax(0,1fr) 315px;align-items:start;gap:22px}.activity,.sheet,.catalogitem{background:white;padding:clamp(18px,2.3vw,32px);border:1px solid var(--line);border-radius:16px}.activity h2,.sheet h2{font-size:clamp(22px,2.3vw,29px);line-height:1.2;letter-spacing:-.65px;margin-bottom:12px}.activity h3{margin:18px 0 7px}.activity p{margin:8px 0 16px;color:#43506a}.activity small{display:block;margin-bottom:6px}.activity li{margin:10px 0}.activity .primary{margin-top:7px}.activity .picks .primary{margin-top:0}.activity button{overflow-wrap:anywhere}.sheet{padding:22px;font-size:15px}.sheet p{color:var(--muted);margin:8px 0 14px}.sheet .primary,.sheet .asset{width:100%;margin:5px 0;justify-content:space-between;padding:10px 14px}.sheet .asset span{font-size:12px;color:var(--muted);font-weight:500}.sheet h2{font-size:20px}.sheet .link{font-size:14px}.sheet hr{border:0;border-top:1px solid var(--line);margin:17px 0}.label{letter-spacing:.6px;color:var(--muted);font-size:11px}.under{margin-top:17px}.under details{padding:13px 0}.under p{margin-top:10px}summary{color:var(--blue);font-weight:600;cursor:pointer}details{margin:12px 0}details[open] summary{margin-bottom:10px}.standalone{width:min(850px,92%);margin:30px auto}.standalone #session{font-size:14px;margin:10px 0}.standalone footer{margin-top:15px}.standalone .activity{padding:clamp(16px,3vw,34px)}
+/* Interactive modules */
+.plot{width:100%;height:auto;display:block;color:var(--blue);font-family:Arial,sans-serif}.plot text{fill:var(--ink)}.plot .scale{fill:#4b5972;font-size:14px;font-weight:500}.gridline{stroke:#dce2ee;stroke-width:1}.split{display:grid;grid-template-columns:1.35fr 1fr;gap:19px;align-items:center}.rangelabel{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;font-weight:600;font-size:15px;color:var(--ink);margin:16px 0}.rangelabel input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--blue);height:26px;cursor:pointer}.rangelabel output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue)}.notice{font-size:15px;color:#104d46;background:#e5f6ef;border-radius:10px;padding:15px;margin:13px 0}.notice.warn{background:#fff1d7;color:#784004}.chip{padding:8px 14px;min-height:42px}.choices{display:grid;gap:8px;margin:17px 0}.opt{display:flex;align-items:center;text-align:left;gap:12px;padding:10px 14px;border-radius:10px;border:1px solid #d4dbea}.opt:hover:enabled{border-color:var(--blue)}.opt b{display:inline-grid;place-items:center;min-width:28px;min-height:28px;border-radius:7px;background:#eef1fa;color:var(--blue)}.opt:disabled{opacity:.8}.opt.selected,.chip.selected{background:#e8edff;color:#142eaa;border-color:var(--blue);opacity:1}.chip.selected:hover:enabled{background:#dbe1ff}.steps,.rounds,.metrics{display:flex;gap:7px;margin:0 0 20px}.steps i{height:5px;border-radius:3px;background:#e5eaf5;flex:1}.steps .filled{background:var(--blue)}.metrics>div,.rounds>div{flex:1;text-align:center;display:flex;flex-direction:column;gap:4px;border:1px solid #dce0ed;border-radius:12px;padding:11px 3px;font-size:13px}.metrics strong,.rounds b{font-size:21px}.metrics>div{background:#edf0ff;color:#263688;border:none}.rounds .now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.rounds .played{background:#172144;color:white}.finish{font-size:16px;margin-top:22px;padding:16px 0 0;border-top:1px solid var(--line);color:#146653}.finish .secondary{color:var(--ink)}table{border-collapse:collapse;width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums;margin:9px 0 15px}th:first-child{text-align:left}td,th{padding:8px 11px;border-bottom:1px solid #dee3ec}thead th{font-size:14px;color:var(--muted);background:#f5f7fb}tr.marked{background:#e3eaff;color:#203da5}tr.dim{color:#738097;background:#f8f9fb}.catalogitem{padding:19px}.catalogitem h3{font-size:19px;line-height:1.25;margin:7px 0}.catalogitem p{font-size:14px;color:var(--muted);margin:9px 0}.catalogitem a{display:inline-block;margin-top:7px}.catalogitem details{font-size:14px}.catalogitem li{margin:6px 0}.catalogitem ul{padding-left:18px}.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:23px}.filterbar>*{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:9px;background:white}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}.formrow label{font-size:14px;color:var(--muted);font-weight:600}input[type=text],select,textarea{min-width:0;display:block;width:100%;background:#f8f9fc;border:1px solid #cbd3e4;border-radius:8px;padding:11px 12px;margin:6px 0;font-weight:400;color:var(--ink)}textarea{resize:vertical;line-height:1.5}.tag{font-size:11px}.break{overflow-wrap:anywhere}#feedback{color:#11634e;font-size:14px;min-height:21px}.skip{position:absolute;left:-1000px}.skip:focus{top:4px;left:4px;background:white;padding:12px;z-index:10}
+@media(max-width:980px){nav{gap:16px}.cards{grid-template-columns:repeat(2,1fr)}.hero{gap:3%;grid-template-columns:1fr 1fr}.hero h1{font-size:clamp(38px,5vw,51px)}.hero .picks a{font-size:14px;padding:10px 13px}.showcase{padding:19px}.lab{grid-template-columns:minmax(0,1fr) 265px;gap:16px}.split{grid-template-columns:1fr;gap:0}.split .plot{max-height:270px}.logo{font-size:20px}.bar{gap:11px}nav a{font-size:14px}.sheet{padding:17px}.lab .chip{padding:8px 12px}}
+@media(max-width:790px){.hero,.lab,.formrow{grid-template-columns:1fr}.hero{gap:25px;padding:31px 0}.hero h1{font-size:clamp(40px,8vw,65px)}.hero h1 br{display:none}.bar nav{order:3;width:100%;justify-content:space-between;gap:13px;overflow:auto;flex-wrap:nowrap}.bar nav a{white-space:nowrap}.bar .logo{font-size:20px}.bar{padding:11px 0}.showcase .plot{max-height:236px}.sheet{padding:21px}.formrow{gap:8px}.section{padding-top:24px}.pagehead{padding-top:22px}.panel{padding:21px}.lab .row{align-items:start}.picks{gap:7px}.back{margin-bottom:10px}.hero .picks{margin-top:18px}.formrow select{max-width:100%}.sheet select{width:100%}.filterbar select{min-width:150px}.filterbar{display:grid;grid-template-columns:1fr}.showcase strong{font-size:15px}}
+@media(max-width:590px){.cards{grid-template-columns:1fr;gap:14px}.hero h1{letter-spacing:-1.95px;line-height:1.1}.hero h1 br{display:block}.hero .picks a{padding:10px}.hero .picks{gap:8px}.visual svg{height:135px}.showcase{padding:17px;border-radius:15px}.showcase .row{gap:7px}.showcase strong{font-size:14px}.showcase .livebadge{font-size:13px}.chip,.lab .chip{padding:8px 11px;min-width:37px}.activity{padding:16px}.notice{font-size:14px;padding:12px}th,td{padding:7px 4px;font-size:14px}thead th{font-size:12px}.metrics>div,.rounds>div{font-size:12px}.metrics strong{font-size:18px}.opt{padding:10px;gap:10px}.picks .primary,.picks .secondary{padding:10px 12px}.row{gap:10px}nav a{font-size:13px}.bar nav{gap:15px}.langs button{padding:5px 8px}.plot .scale{font-size:17px}.pagehead h1{font-size:32px}.visual .num{font-size:11px}footer{font-size:13px}.filterbar{gap:6px}.catalogitem{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pagehead h1,.sheet,.lab>div,.activity,.hero>div{min-width:0;overflow-wrap:anywhere}.formrow label{min-width:0}.showcase .rangelabel input{accent-color:#e0ff72}.hero h1{overflow-wrap:normal}.hero sup{font-size:.5em}
+@media(max-width:370px){.hero h1{font-size:35px}.bar nav{gap:9px}.showcase strong{font-size:13px}.hero .picks a{font-size:13px}.showcase .livebadge{font-size:12px;padding:5px 8px}.logo{gap:6px}.pagehead h1{font-size:28px}}
+</style>
+</head><body>
+<a class="skip" id="skip" href="#main">До змісту</a>
+<header><div class="bar"><a class="logo" href="#home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 23 18 15 35 23 18 32Z" fill="#172249"/><path d="M1 17 18 9 35 17 18 26Z" fill="#a7baff"/><path d="M1 11 18 3 35 11 18 20Z" fill="#304be0"/></svg>ContentCreator</a><nav id="nav"></nav><div class="langs"><button data-lang="uk" lang="uk" aria-label="Українська">UK</button><button data-lang="en" lang="en" aria-label="English">EN</button></div></div></header>
+<div class="wrap"><main id="main" tabindex="-1"></main><footer id="footer"></footer></div>
+<noscript>Для демонстрацій увімкніть JavaScript. Enable JavaScript for the demonstrations.</noscript>
+<script>
+const schemas={"adlcp_rootv1p2.xsd":"<?xml version=\"1.0\"?>\n<!-- filename=adlcp_rootv1p2.xsd -->\n<!-- Conforms to w3c http://www.w3.org/TR/xmlschema-1/ 2000-10-24-->\n\n<xsd:schema xmlns=\"http://www.adlnet.org/xsd/adlcp_rootv1p2\"\n            targetNamespace=\"http://www.adlnet.org/xsd/adlcp_rootv1p2\"\n            xmlns:xml=\"http://www.w3.org/XML/1998/namespace\"\n            xmlns:imscp=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2\"\n            xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n            elementFormDefault=\"unqualified\"\n            version=\"ADL Version 1.2\">\n\n        <xsd:import namespace=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2\"\n         schemaLocation=\"imscp_rootv1p1p2.xsd\"/>\n\n        <xsd:element name=\"location\" type=\"locationType\"/>\n        <xsd:element name=\"prerequisites\" type=\"prerequisitesType\"/>\n        <xsd:element name=\"maxtimeallowed\" type=\"maxtimeallowedType\"/>\n        <xsd:element name=\"timelimitaction\" type=\"timelimitactionType\"/>\n        <xsd:element name=\"datafromlms\" type=\"datafromlmsType\"/>\n        <xsd:element name=\"masteryscore\" type=\"masteryscoreType\"/>\n\n\n        <xsd:element name=\"schema\" type=\"newSchemaType\"/>\n        <xsd:simpleType name=\"newSchemaType\">\n                <xsd:restriction base=\"imscp:schemaType\">\n                        <xsd:enumeration value=\"ADL SCORM\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n        <xsd:element name=\"schemaversion\" type=\"newSchemaversionType\"/>\n        <xsd:simpleType name=\"newSchemaversionType\">\n                <xsd:restriction base=\"imscp:schemaversionType\">\n                        <xsd:enumeration value=\"1.2\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n\n        <xsd:attribute name=\"scormtype\">\n            <xsd:simpleType>\n                <xsd:restriction base=\"xsd:string\">\n                   <xsd:enumeration value=\"asset\"/>\n                   <xsd:enumeration value=\"sco\"/>\n                <\/xsd:restriction>\n            <\/xsd:simpleType>\n        <\/xsd:attribute>\n\n        <xsd:simpleType name=\"locationType\">\n                <xsd:restriction base=\"xsd:string\">\n                        <xsd:maxLength value=\"2000\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n\n        <xsd:complexType name=\"prerequisitesType\">\n           <xsd:simpleContent>\n              <xsd:extension base=\"prerequisiteStringType\">\n                  <xsd:attributeGroup ref=\"attr.prerequisitetype\"/>\n              <\/xsd:extension>\n           <\/xsd:simpleContent>\n        <\/xsd:complexType>\n\n        <xsd:attributeGroup name=\"attr.prerequisitetype\">\n                <xsd:attribute name=\"type\" use=\"required\">\n                        <xsd:simpleType>\n                                <xsd:restriction base=\"xsd:string\">\n                                   <xsd:enumeration value=\"aicc_script\"/>\n                                <\/xsd:restriction>\n                        <\/xsd:simpleType>\n                <\/xsd:attribute>\n        <\/xsd:attributeGroup>\n\n        <xsd:simpleType name=\"maxtimeallowedType\">\n                <xsd:restriction base=\"xsd:string\">\n                        <xsd:maxLength value=\"13\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n        <xsd:simpleType name=\"timelimitactionType\">\n                <xsd:restriction base=\"stringType\">\n                        <xsd:enumeration value=\"exit,no message\"/>\n                        <xsd:enumeration value=\"exit,message\"/>\n                        <xsd:enumeration value=\"continue,no message\"/>\n                        <xsd:enumeration value=\"continue,message\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n        <xsd:simpleType name=\"datafromlmsType\">\n                <xsd:restriction base=\"xsd:string\">\n                        <xsd:maxLength value=\"255\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n        <xsd:simpleType name=\"masteryscoreType\">\n                <xsd:restriction base=\"xsd:string\">\n                        <xsd:maxLength value=\"200\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n        <xsd:simpleType name=\"stringType\">\n                <xsd:restriction base=\"xsd:string\"/>\n        <\/xsd:simpleType>\n        \n        <xsd:simpleType name=\"prerequisiteStringType\">\n                <xsd:restriction base=\"xsd:string\">\n                   <xsd:maxLength value=\"200\"/>\n                <\/xsd:restriction>\n        <\/xsd:simpleType>\n\n<\/xsd:schema>\n\n","ims_xml.xsd":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><!-- filename=ims_xml.xsd --><xsd:schema              targetNamespace=\"http://www.w3.org/XML/1998/namespace\"             xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"             elementFormDefault=\"qualified\">\t<!-- 2001-02-22 edited by Thomas Wason IMS Global Learning Consortium, Inc. -->\t<xsd:annotation>\t\t<xsd:documentation>In namespace-aware XML processors, the &quot;xml&quot; prefix is bound to the namespace name http://www.w3.org/XML/1998/namespace.<\/xsd:documentation>\t\t<xsd:documentation>Do not reference this file in XML instances<\/xsd:documentation>                <xsd:documentation>Schawn Thropp: Changed the uriReference type to string type<\/xsd:documentation>\t<\/xsd:annotation>\t<xsd:attribute name=\"lang\" type=\"xsd:language\">\t\t<xsd:annotation>\t\t\t<xsd:documentation>Refers to universal  XML 1.0 lang attribute<\/xsd:documentation>\t\t<\/xsd:annotation>\t<\/xsd:attribute>\t<xsd:attribute name=\"base\" type=\"xsd:string\">\t\t<xsd:annotation>\t\t\t<xsd:documentation>Refers to XML Base: http://www.w3.org/TR/xmlbase<\/xsd:documentation>\t\t<\/xsd:annotation>\t<\/xsd:attribute>\t<xsd:attribute name=\"link\" type=\"xsd:string\"/><\/xsd:schema>\n","imscp_rootv1p1p2.xsd":"<?xml version=\"1.0\"?>\n\n<!-- edited with XML Spy v3.5 (http://www.xmlspy.com) by Thomas Wason (private) -->\n<!-- filename=ims_cp_rootv1p1p2.xsd -->\n<!-- Copyright (2) 2001 IMS Global Learning Consortium, Inc. -->\n<!-- edited by Thomas Wason  -->\n<!-- Conforms to w3c http://www.w3.org/TR/xmlschema-1/ 2000-10-24-->\n\n<xsd:schema xmlns=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2\" \n            targetNamespace=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2\" \n            xmlns:xml=\"http://www.w3.org/XML/1998/namespace\" \n            xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \n            elementFormDefault=\"unqualified\" version=\"IMS CP 1.1.2\">\n\n   <!-- ******************** -->\n   <!-- ** Change History ** -->\n   <!-- ******************** -->\n   <xsd:annotation>\n      <xsd:documentation xml:lang=\"en\">DRAFT XSD for IMS Content Packaging version 1.1 DRAFT<\/xsd:documentation>\n      <xsd:documentation> Copyright (c) 2001 IMS GLC, Inc. <\/xsd:documentation>\n      <xsd:documentation>2000-04-21, Adjustments by T.D. Wason from CP 1.0.<\/xsd:documentation>\n      <xsd:documentation>2001-02-22, T.D.Wason: Modify for 2000-10-24 XML-Schema version.  Modified to support extension.<\/xsd:documentation>\n      <xsd:documentation>2001-03-12, T.D.Wason: Change filename, target and meta-data namespaces and meta-data fielname.  Add meta-data to itemType, fileType and organizationType.<\/xsd:documentation>\n      <xsd:documentation>Do not define namespaces for xml in XML instances generated from this xsd.<\/xsd:documentation>\n      <xsd:documentation>Imports IMS meta-data xsd, lower case element names.         <\/xsd:documentation>\n      <xsd:documentation>This XSD provides a reference to the IMS meta-data root element as imsmd:record<\/xsd:documentation>\n      <xsd:documentation>If the IMS meta-data is to be used in the XML instance then the instance must define an IMS meta-data prefix with a namespace.  The meta-data targetNamespace should be used.  <\/xsd:documentation>\n      <xsd:documentation>2001-03-20, Thor Anderson: Remove manifestref, change resourceref back to identifierref, change manifest back to contained by manifest. --Tom Wason: manifest may contain _none_ or more manifests.<\/xsd:documentation>\n      <xsd:documentation>2001-04-13 Tom Wason: corrected attirbute name structure.  Was misnamed type.  <\/xsd:documentation>\n      <xsd:documentation>2001-05-14 Schawn Thropp: Made all complexType extensible with the group.any<\/xsd:documentation>\n      <xsd:documentation>Added the anyAttribute to all complexTypes. Changed the href attribute on the fileType and resourceType to xsd:string<\/xsd:documentation>\n      <xsd:documentation>Changed the maxLength of the href, identifierref, parameters, structure attributes to match the Information model.<\/xsd:documentation>\n      <xsd:documentation>2001-07-25 Schawn Thropp: Changed the namespace for the Schema of Schemas to the 5/2/2001 W3C XML Schema<\/xsd:documentation> \n      <xsd:documentation>Recommendation. attributeGroup attr.imsmd deleted, was not used anywhere.  Any attribute declarations that have<\/xsd:documentation>\n      <xsd:documentation>use = \"default\" changed to use=\"optional\" - attr.structure.req.<\/xsd:documentation>\n      <xsd:documentation>Any attribute declarations that have value=\"somevalue\" changed to default=\"somevalue\",<\/xsd:documentation>\n      <xsd:documentation>attr.structure.req (hierarchical).  Removed references to IMS MD Version 1.1.<\/xsd:documentation>\n      <xsd:documentation>Modified attribute group \"attr.resourcetype.req\" to change use from optional<\/xsd:documentation>\n      <xsd:documentation>to required to match the information model.  As a result the default value also needed to be removed<\/xsd:documentation> \n      <xsd:documentation>Name change for XSD.  Changed to match version of CP Spec                                           <\/xsd:documentation> \n   <\/xsd:annotation>\n\n   <xsd:annotation>\n      <xsd:documentation>Inclusions and Imports<\/xsd:documentation>\n   <\/xsd:annotation>\n\n   <xsd:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"ims_xml.xsd\"/>\n\n   <xsd:annotation>\n      <xsd:documentation>Attribute Declarations<\/xsd:documentation>\n   <\/xsd:annotation>\n\n   <!-- **************************** -->\n   <!-- ** Attribute Declarations ** -->\n   <!-- **************************** -->\n   <xsd:attributeGroup name=\"attr.base\">\n      <xsd:attribute ref=\"xml:base\" use=\"optional\"/>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.default\">\n      <xsd:attribute name=\"default\" type=\"xsd:IDREF\" use=\"optional\"/>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.href\">\n      <xsd:attribute name=\"href\" use=\"optional\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:anyURI\">\n               <xsd:maxLength value=\"2000\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.href.req\">\n      <xsd:attribute name=\"href\" use=\"required\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:anyURI\">\n               <xsd:maxLength value=\"2000\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup> \n\n   <xsd:attributeGroup name=\"attr.identifier.req\">\n      <xsd:attribute name=\"identifier\" type=\"xsd:ID\" use=\"required\"/>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.identifier\">\n      <xsd:attribute name=\"identifier\" type=\"xsd:ID\" use=\"optional\"/>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.isvisible\">\n      <xsd:attribute name=\"isvisible\" type=\"xsd:boolean\" use=\"optional\"/>\n   <\/xsd:attributeGroup>\n   \n   <xsd:attributeGroup name=\"attr.parameters\">\n      <xsd:attribute name=\"parameters\" use=\"optional\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:string\">\n               <xsd:maxLength value=\"1000\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n   \n   <xsd:attributeGroup name=\"attr.identifierref\">\n      <xsd:attribute name=\"identifierref\" use=\"optional\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:string\">\n               <xsd:maxLength value=\"2000\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n   \n   <xsd:attributeGroup name=\"attr.identifierref.req\">\n      <xsd:attribute name=\"identifierref\" use=\"required\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:string\">\n               <xsd:maxLength value=\"2000\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n                \n   <xsd:attributeGroup name=\"attr.resourcetype.req\">\n      <xsd:attribute name=\"type\" use=\"required\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:string\">\n               <xsd:maxLength value=\"1000\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.structure.req\">\n      <xsd:attribute name=\"structure\" use=\"optional\" default=\"hierarchical\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:string\">\n               <xsd:maxLength value=\"200\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n\n   <xsd:attributeGroup name=\"attr.version\">\n      <xsd:attribute name=\"version\" use=\"optional\">\n         <xsd:simpleType>\n            <xsd:restriction base=\"xsd:string\">\n               <xsd:maxLength value=\"20\"/>\n            <\/xsd:restriction>\n         <\/xsd:simpleType>\n      <\/xsd:attribute>\n   <\/xsd:attributeGroup>\n\n   <xsd:annotation>\n       <xsd:documentation>element groups<\/xsd:documentation>\n   <\/xsd:annotation>\n\n   <xsd:group name=\"grp.any\">\n      <xsd:annotation>\n         <xsd:documentation>Any namespaced element from any namespace may be included within an &quot;any&quot; element.  The namespace for the imported element must be defined in the instance, and the schema must be imported.  <\/xsd:documentation>\n      <\/xsd:annotation>\n      <xsd:sequence>\n         <xsd:any namespace=\"##other\" processContents=\"strict\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n      <\/xsd:sequence>\n   <\/xsd:group>\n\n   <!-- ************************** -->\n   <!-- ** Element Declarations ** -->\n   <!-- ************************** -->\n\n   <xsd:element name=\"dependency\" type=\"dependencyType\"/>\n   <xsd:element name=\"file\" type=\"fileType\"/>\n   <xsd:element name=\"item\" type=\"itemType\"/>\n   <xsd:element name=\"manifest\" type=\"manifestType\"/>\n   <xsd:element name=\"metadata\" type=\"metadataType\"/>\n   <xsd:element name=\"organization\" type=\"organizationType\"/>\n   <xsd:element name=\"organizations\" type=\"organizationsType\"/>\n   <xsd:element name=\"resource\" type=\"resourceType\"/>\n   <xsd:element name=\"resources\" type=\"resourcesType\"/>\n   <xsd:element name=\"schema\" type=\"schemaType\"/>\n   <xsd:element name=\"schemaversion\" type=\"schemaversionType\"/>\n   <xsd:element name=\"title\" type=\"titleType\"/>\n\n   <!-- ******************* -->\n   <!-- ** Complex Types ** -->\n   <!-- ******************* -->\n\n   <!-- **************** -->\n   <!-- ** dependency ** -->\n   <!-- **************** -->\n   <xsd:complexType name=\"dependencyType\">\n      <xsd:sequence>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.identifierref.req\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- ********** -->\n   <!-- ** file ** -->\n   <!-- ********** -->\n   <xsd:complexType name=\"fileType\">\n      <xsd:sequence>\n         <xsd:element ref=\"metadata\" minOccurs=\"0\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.href.req\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- ********** -->\n   <!-- ** item ** -->\n   <!-- ********** -->\n   <xsd:complexType name=\"itemType\">\n      <xsd:sequence>\n         <xsd:element ref=\"title\" minOccurs=\"0\"/>\n         <xsd:element ref=\"item\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n         <xsd:element ref=\"metadata\" minOccurs=\"0\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.identifier.req\"/>\n      <xsd:attributeGroup ref=\"attr.identifierref\"/>\n      <xsd:attributeGroup ref=\"attr.isvisible\"/>\n      <xsd:attributeGroup ref=\"attr.parameters\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- ************** -->\n   <!-- ** manifest ** -->\n   <!-- ************** -->\n   <xsd:complexType name=\"manifestType\">\n      <xsd:sequence>\n         <xsd:element ref=\"metadata\" minOccurs=\"0\"/>\n         <xsd:element ref=\"organizations\"/>\n         <xsd:element ref=\"resources\"/>\n         <xsd:element ref=\"manifest\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.identifier.req\"/>\n      <xsd:attributeGroup ref=\"attr.version\"/>\n      <xsd:attribute ref=\"xml:base\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- ************** -->\n   <!-- ** metadata ** -->\n   <!-- ************** -->\n   <xsd:complexType name=\"metadataType\">\n      <xsd:sequence>\n         <xsd:element ref=\"schema\" minOccurs=\"0\"/>\n         <xsd:element ref=\"schemaversion\" minOccurs=\"0\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n   <\/xsd:complexType>\n   \n   <!-- ******************* -->\n   <!-- ** organizations ** -->\n   <!-- ******************* -->\n   <xsd:complexType name=\"organizationsType\">\n      <xsd:sequence>\n         <xsd:element ref=\"organization\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.default\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- ****************** -->\n   <!-- ** organization ** -->\n   <!-- ****************** -->\n   <xsd:complexType name=\"organizationType\">\n      <xsd:sequence>\n         <xsd:element ref=\"title\" minOccurs=\"0\"/>\n         <xsd:element ref=\"item\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n         <xsd:element ref=\"metadata\" minOccurs=\"0\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.identifier.req\"/>\n      <xsd:attributeGroup ref=\"attr.structure.req\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- *************** -->\n   <!-- ** resources ** -->\n   <!-- *************** -->\n   <xsd:complexType name=\"resourcesType\">\n      <xsd:sequence>\n          <xsd:element ref=\"resource\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n          <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.base\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n   \n   <!-- ************** -->\n   <!-- ** resource ** -->\n   <!-- ************** -->\n   <xsd:complexType name=\"resourceType\">\n      <xsd:sequence>\n         <xsd:element ref=\"metadata\" minOccurs=\"0\"/>\n         <xsd:element ref=\"file\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n         <xsd:element ref=\"dependency\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n         <xsd:group ref=\"grp.any\"/>\n      <\/xsd:sequence>\n      <xsd:attributeGroup ref=\"attr.identifier.req\"/>\n      <xsd:attributeGroup ref=\"attr.resourcetype.req\"/>\n      <xsd:attributeGroup ref=\"attr.base\"/>\n      <xsd:attributeGroup ref=\"attr.href\"/>\n      <xsd:anyAttribute namespace=\"##other\" processContents=\"strict\"/>\n   <\/xsd:complexType>\n\n   <!-- ****************** -->\n   <!-- ** Simple Types ** -->\n   <!-- ****************** -->\n\n   <!-- ************ -->\n   <!-- ** schema ** -->\n   <!-- ************ -->\n   <xsd:simpleType name=\"schemaType\">\n      <xsd:restriction base=\"xsd:string\">\n         <xsd:maxLength value=\"100\"/>\n      <\/xsd:restriction>\n   <\/xsd:simpleType>\n   \n   <!-- ******************* -->\n   <!-- ** schemaversion ** -->\n   <!-- ******************* -->\n   <xsd:simpleType name=\"schemaversionType\">\n      <xsd:restriction base=\"xsd:string\">\n         <xsd:maxLength value=\"20\"/>\n      <\/xsd:restriction>\n   <\/xsd:simpleType>\n   \n   <!-- *********** -->\n   <!-- ** title ** -->\n   <!-- *********** -->\n   <xsd:simpleType name=\"titleType\">\n      <xsd:restriction base=\"xsd:string\">\n         <xsd:maxLength value=\"200\"/>\n      <\/xsd:restriction>\n   <\/xsd:simpleType>\n\n<\/xsd:schema>\n\n"}
+const families=[{"code":"B","names":["Тексти й довідники","Texts & references"],"items":[{"id":"B1","names":["Навчальна стаття","Learning article"]},{"id":"B2","names":["Глосарій","Glossary"]},{"id":"B3","names":["Пам’ятка","Quick reference"]},{"id":"B4","names":["Покрокова інструкція","Step-by-step guide"]},{"id":"B5","names":["Електронний посібник","Digital handbook"]}]},{"code":"V","names":["Статичні візуальні матеріали","Static visuals"],"items":[{"id":"V1","names":["Інфографіка","Infographic"]},{"id":"V2","names":["Структурна схема","Structural diagram"]},{"id":"V3","names":["Порівняльна таблиця","Comparison table"]},{"id":"V4","names":["Шкала часу","Timeline"]}]},{"code":"M","names":["Лінійні мультимедіа","Linear media"],"items":[{"id":"M1","names":["Слайдова презентація","Slide deck"]},{"id":"M2","names":["Аудіолекція або подкаст","Audio lecture or podcast"]},{"id":"M3","names":["Відеолекція або скринкаст","Video lecture or screencast"]},{"id":"M4","names":["Пояснювальна анімація","Explanatory animation"]}]},{"code":"P","names":["Інтерактивні видання й демонстрації","Interactive publications"],"items":[{"id":"P1","names":["Інтерактивний лонгрид","Interactive article"]},{"id":"P2","names":["Покроковий розбір прикладу","Worked example"]},{"id":"P3","names":["Інтерактивна презентація","Interactive slides"]},{"id":"P4","names":["Інтерактивне відео","Interactive video"]},{"id":"P5","names":["Інтерактивна книга","Interactive book"]}]},{"code":"A","names":["Інтерактивні візуалізації","Interactive visualisations"],"items":[{"id":"A1","names":["Зображення з активними зонами","Image hotspots"]},{"id":"A2","names":["Інтерактивна таблиця","Interactive table"]},{"id":"A3","names":["Інтерактивний графік","Interactive chart"]},{"id":"A4","names":["Інтерактивний граф","Interactive network"]},{"id":"A5","names":["Інтерактивна карта","Interactive map"]},{"id":"A6","names":["Віртуальна екскурсія 360°","360° virtual tour"]}]},{"code":"R","names":["Окремі тестові запитання","Individual questions"],"items":[{"id":"R1","names":["Одиничний вибір","Single choice"]},{"id":"R2","names":["Числова відповідь","Numeric answer"]},{"id":"R3","names":["Множинний вибір","Multiple selection"]},{"id":"R4","names":["Коротка текстова відповідь","Short text response"]}]},{"code":"W","names":["Вправи з елементами","Manipulation tasks"],"items":[{"id":"W1","names":["Впорядкування фрагментів","Ordering fragments"]},{"id":"W2","names":["Встановлення відповідностей","Matching pairs"]},{"id":"W3","names":["Заповнення пропусків","Fill the gaps"]},{"id":"W4","names":["Виявлення помилки","Spot the error"]}]},{"code":"Q","names":["Тести та анкети","Quizzes and surveys"],"items":[{"id":"Q1","names":["Тест для самоперевірки","Self-check quiz"]},{"id":"Q2","names":["Підсумковий тест","Summative test"]},{"id":"Q3","names":["Анкета","Survey"]},{"id":"Q4","names":["Тест із розгалуженням","Branching test"]}]},{"code":"T","names":["Процедурні тренажери","Procedural trainers"],"items":[{"id":"T1","names":["Тренажер із підказками","Guided practice"]},{"id":"T2","names":["Тренажер обчислення","Calculation trainer"]},{"id":"T3","names":["Імітатор інтерфейсу","Interface simulator"]},{"id":"T4","names":["Конструктор коду","Code builder"]}]},{"code":"D","names":["Ситуаційні завдання й кейси","Decision cases"],"items":[{"id":"D1","names":["Ситуаційна задача","Situational task"]},{"id":"D2","names":["Розгалужений кейс","Branching case"]},{"id":"D3","names":["Кейс із розподілу ресурсів","Resource allocation"]},{"id":"D4","names":["Діалоговий сценарій","Dialogue scenario"]}]},{"code":"E","names":["Моделі та віртуальні лабораторії","Models and virtual labs"],"items":[{"id":"E1","names":["Параметрична модель","Parameter model"]},{"id":"E2","names":["Віртуальна лабораторія","Virtual lab"]},{"id":"E3","names":["Симулятор динамічної системи","Dynamic system simulator"]},{"id":"E4","names":["Стохастична симуляція","Stochastic simulation"]}]},{"code":"F","names":["Навчальні ігри","Learning games"],"items":[{"id":"F1","names":["Гра на пошук пар","Memory pairs"]},{"id":"F2","names":["Навчальний квест","Learning quest"]},{"id":"F3","names":["Логічна головоломка","Logic puzzle"]},{"id":"F4","names":["Стратегічна гра за раундами","Turn-based strategy game"]}]},{"code":"K","names":["Індивідуальні роботи","Individual assignments"],"items":[{"id":"K1","names":["Робочий аркуш із самопоясненням","Self-explanation worksheet"]},{"id":"K2","names":["Конструктор карти понять","Concept map builder"]},{"id":"K3","names":["Шаблон проєктної роботи","Project template"]},{"id":"K4","names":["Журнал рефлексії","Reflection journal"]}]},{"code":"G","names":["Спільні роботи","Collaborative activities"],"items":[{"id":"G1","names":["Дискусія з голосуванням","Discussion and voting"]},{"id":"G2","names":["Форма взаємного рецензування","Peer review form"]},{"id":"G3","names":["Командний кейс","Team case"]},{"id":"G4","names":["Колективна карта знань","Collaborative knowledge map"]}]}]
+// Shared UI and deterministic rules. This function is embedded in each offline export.
+function runModule(root, lang, activity, previous, notify, locked=false){
+ const t=(uk,en)=>lang==='uk'?uk:en
+ const rows=[['A',120,75,1],['B',180,84,2],['C',240,80,2],['D',300,92,4],['E',420,96,6]]
+ const unit=t('мс','ms'), quality=t('Якість','Quality'), delay=t('Затримка','Latency')
+ const best=(r,limit,low=0)=>r.filter(a=>a[1]<=limit&&a[2]>=low).sort((a,b)=>b[2]-a[2]||a[1]-b[1])[0]
+ const dom=(a,b)=>a[1]<=b[1]&&a[2]>=b[2]&&(a[1]<b[1]||a[2]>b[2])
+ const s=previous||{n:0,done:false,score:null}
+ const btn=(id,label,cls='primary',extra='')=>'<button type="button" class="'+cls+'" data-do="'+id+'" '+extra+'>'+label+'</button>'
+ const note=(msg,bad=false)=>'<div class="notice '+(bad?'warn':'')+'">'+msg+'</div>'
+ const head=(title,desc='')=>'<h2>'+title+'</h2>'+(desc?'<p>'+desc+'</p>':'')
+ const steps=(n,count)=>'<div class="steps" aria-label="'+(n+1)+' / '+count+'">'+Array.from({length:count},(_,i)=>'<i class="'+(i<=n?'filled':'')+'"></i>').join('')+'</div>'
+ function table(data=rows,marks=[],limit=999,cost=false){
+   return '<table><thead><tr><th>'+t('Модель','Model')+'</th><th>'+delay+' ('+unit+') ↓</th><th>'+quality+' ↑</th>'+(cost?'<th>'+t('Ціна','Cost')+'</th>':'')+'</tr></thead><tbody>'+data.map(([k,x,y,c])=>'<tr class="'+(marks.includes(k)?'marked':x>limit?'dim':'')+'"><th scope="row">'+k+(marks.includes(k)?' ✓':'')+'</th><td>'+x+'</td><td>'+y+'</td>'+(cost?'<td>'+c+'</td>':'')+'</tr>').join('')+'</tbody></table>'
+ }
+ function plot(ms=260,q=70,highlight='',active=false){
+   const x=v=>48+(v-90)*1.12,y=v=>190-5.5*(v-70)
+   const id=best(rows,ms,q)?.[0]
+   let svg='<svg class="plot" viewBox="0 0 492 246" role="img" aria-label="'+t('Якість залежно від затримки','Quality against latency')+'">'
+   svg+='<rect x="48" y="25" width="'+(x(ms)-48)+'" height="'+(y(q)-25)+'" fill="currentColor" opacity=".08"/>'
+   for(const v of [70,80,90,100])svg+='<path class="gridline" d="M48 '+y(v)+'H451"/><text class="scale" x="37" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>'
+   for(const v of [120,180,240,300,360,420])svg+='<path class="gridline" d="M'+x(v)+' 25V190"/><text class="scale" x="'+x(v)+'" y="211" text-anchor="middle">'+v+'</text>'
+   svg+='<text x="48" y="15" class="scale">'+quality+' ↑</text><text x="451" y="239" class="scale" text-anchor="end">'+delay+', '+unit+' →</text>'
+   svg+='<path d="M'+x(ms)+' 25V190" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.7"/>'
+   if(q>70)svg+='<path d="M48 '+y(q)+'H451" stroke="currentColor" stroke-dasharray="5 4"/>'
+   svg+='<polyline fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" points="'+rows.filter(a=>!rows.some(b=>dom(b,a))).map(a=>x(a[1])+','+y(a[2])).join(' ')+'"/>'
+   for(const [k,u,v] of rows){
+     const current=k===(highlight||id)
+     svg+='<g transform="translate('+x(u)+' '+y(v)+')" '+(active?'data-do="point'+k+'" style="cursor:pointer"':'')+'><title>'+k+' · '+u+' '+unit+' · '+v+'</title>'+(current?'<circle fill="currentColor" opacity=".18" r="19"/>':'')+'<circle r="'+(current?9:6)+'" stroke="currentColor" stroke-width="2.5" fill="'+(current?'#e3ff62':'var(--surface)')+'"/><text x="'+(k==='A'?'-18':'12')+'" y="-9" font-weight="700" font-size="16">'+k+'</text></g>'
+   }
+   return svg+'</svg>'
+ }
+ function range(id,label,min,max,step,val,suffix=''){
+  return '<label class="rangelabel"><span>'+label+'</span><output id="'+id+'-out">'+val+suffix+'</output><input aria-label="'+label+'" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>'
+ }
+ function choices(items,selected='',blocked=false){
+   return '<div class="choices">'+items.map(([k,label])=>btn('pick'+k,'<b>'+k+'</b> '+label,'opt '+(k===selected?'selected':''),'aria-pressed="'+(k===selected)+'" '+(blocked?'disabled':''))).join('')+'</div>'
+ }
+ let actions={},slide=null
+ const api={t,s,rows,root,delay,quality,unit,dom,best,plot,table,range,head,btn,steps,note,choices,
+    action:(id,fn)=>{actions[id]=fn},input:fn=>{slide=fn},draw,save:()=>notify(s),
+    complete:(score=null)=>{s.done=true;s.score=score;draw()}}
+ function draw(focus=true){
+   actions={};slide=null
+   const body=activity(api)
+   root.innerHTML='<div class="activity">'+body+(s.done?'<div class="finish"><b>'+t('Завершено','Completed')+(s.score!==null?' · '+s.score+'/100':'')+'</b>'+(locked?t('Нова спроба через LMS','Start a new attempt in the LMS'):btn('reset',t('Спробувати ще раз','Try again'),'secondary'))+'</div>':'')+'</div>'
+   notify(s)
+   if(focus){const h=root.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+      const rect=root.getBoundingClientRect();if(rect.top<0||rect.top>innerHeight-200)root.scrollIntoView({block:'start'})}
+ }
+ root.onclick=e=>{
+   const b=e.target.closest('[data-do]');if(!b)return
+   const id=b.dataset.do
+   if(id==='reset'&&!locked){for(const k of Object.keys(s))delete s[k];Object.assign(s,{n:0,done:false,score:null});draw()}
+   else if(actions[id])actions[id]()
+ }
+ root.oninput=e=>{if(slide)slide(e.target)}
+ draw(false)
+}
+function lecture({t,s,rows,head,steps,btn,choices,note,table,action,draw,complete,unit}){
+ const pages=[
+ [t('Який показник важливіший?','Which metric matters more?'),t('Ви обираєте ШІ для перевірки навчальних відповідей. Якість оцінюємо від 0 до 100. Затримка показує, скільки часу доводиться чекати. Що краще за однакової якості?','You are choosing AI to check student answers. Quality ranges from 0 to 100. Latency is the wait for an answer. With equal quality, which is better?'),[t('Менша затримка','Lower latency'),t('Більша затримка','Higher latency')],0,t('Якість максимізуємо, час мінімізуємо. У таблиці кращі значення можуть бути в різних рядках.','Maximise quality and minimise time. The best values may occur in different rows.')],
+ [t('Коли можна відкинути модель?','When can we rule out a model?'),t('Порівняйте B і C. Яка з них краща за обома критеріями?','Compare B and C. Which is better on both criteria?'),['B','C',t('Вони рівноцінні','They are tied')],0,t('B швидша на 60 мс та краща на 4 бали. Модель x домінує над y, якщо tₓ ≤ tᵧ та qₓ ≥ qᵧ і хоча б одна нерівність строга.','B is 60 ms faster and scores 4 points higher. Model x dominates y if tₓ ≤ tᵧ and qₓ ≥ qᵧ with at least one strict inequality.')],
+ [t('Як обрати з фронту Парето?','How do we choose on the Pareto front?'),t('Залишаємо моделі, над якими ніхто не домінує. Для сервісу допустима затримка до 300 мс включно. Яка модель дає найвищу допустиму якість?','Keep the models that no other model dominates. For this service latency must be at most 300 ms. Which model gives the highest feasible quality?'),['B','D','E'],1,t('Задача має вигляд max qᵢ за умови tᵢ ≤ 300. D відповідає за 300 мс і дає 92 бали. E має 96 балів, але перевищує ліміт.','Maximise qᵢ subject to tᵢ ≤ 300. D takes 300 ms and scores 92. E scores 96 but misses the time limit.')]
+ ]
+ if(s.done)return head(t('Алгоритм вибору','Decision rule'))+'<ol><li>'+t('Визначте кращий напрям для кожного критерію.','Specify which direction is better for each criterion.')+'</li><li>'+t('Відкиньте доміновані варіанти.','Remove dominated alternatives.')+'</li><li>'+t('Застосуйте обмеження та оптимізуйте ціль.','Apply constraints and optimise the objective.')+'</li></ol>'+note(t('Перенесення. Якщо ліміт зріс до 420 мс, тепер можна обрати E. Перелік недомінованих моделей повної множини не змінився.','Transfer. At 420 ms you can now choose E. The nondominated set of the original data has not changed.'))
+ const [title,desc,opts,correct,why]=pages[s.n]
+ opts.forEach((v,i)=>action('pick'+(i+1),()=>{s.answer=i;draw()}))
+ action('next',()=>{delete s.answer;if(s.n===2)complete();else{s.n++;draw()}})
+ return steps(s.n,3)+head(title,desc)+table(s.n===1?rows.slice(1,3):rows)+choices(opts.map((x,i)=>[String(i+1),x]),String(s.answer+1),s.answer!=null)+(s.answer!=null?note((s.answer===correct?t('Правильно. ','Correct. '):t('Перевірте міркування. ','Check your reasoning. '))+why,s.answer!==correct)+btn('next',s.n===2?t('Підсумок','Recap'):t('Далі','Next')):'')
+}
+function infographic({t,s,head,plot,rows,table,btn,note,unit,action,dom,draw,complete}){
+ s.visited??=['A'];s.k??='A'
+ const curr=rows.find(a=>a[0]===s.k), other=rows.find(a=>dom(a,curr))
+ rows.forEach(([k])=>action('point'+k,()=>{s.k=k;if(!s.visited.includes(k))s.visited.push(k);draw(false)}))
+ action('end',()=>complete())
+ const detail=other?t('B домінує над C. За меншої затримки вона забезпечує вищу якість.','B dominates C. It gives higher quality with less delay.'):({A:t('Найшвидша відповідь. Жодна інша модель не вкладається у 120 мс.','The fastest response. No other model fits 120 ms.'),B:t('Порівняно з A ви отримуєте ще 9 балів за додаткові 60 мс.','Compared with A, gain 9 points for an extra 60 ms.'),D:t('Порівняно з B якість зростає на 8 балів, час — на 120 мс.','Compared with B, gain 8 points at a cost of 120 ms.'),E:t('Найкраща якість. Останні 4 бали після D коштують ще 120 мс.','Highest quality. The last 4 points beyond D cost another 120 ms.')})[s.k]
+ return head(t('Карта компромісів','Trade-off map'),t('Угорі ліворуч — кращі значення. Лінія з’єднує недоміновані моделі. Виберіть кожну точку або літеру.','Higher and further left is better. The line connects nondominated models. Explore each point or letter.'))+'<div class="split"><div>'+plot(450,70,s.k,true)+'</div><div><div class="picks">'+rows.map(([k])=>btn('point'+k,k,'chip '+(k===s.k?'selected':''),'aria-pressed="'+(k===s.k)+'"')).join('')+'</div>'+note('<b>'+s.k+' · '+curr[1]+' '+unit+' · '+curr[2]+'/100</b><br>'+detail)+'<small>'+t('Переглянуто','Explored')+' '+s.visited.length+'/5</small></div></div><details><summary>'+t('Показати таблицю','Show data table')+'</summary>'+table()+'</details>'+(s.visited.length===5&&!s.done?btn('end',t('Підсумувати','Summarise')):'')+(s.done?note(t('Фронт Парето — A, B, D, E. Точки між моделями не означають, що доступні проміжні варіанти.','Pareto front — A, B, D, E. Connecting lines do not imply intermediate models are available.')):'')
+}
+function quiz({t,s,head,btn,steps,note,choices,table,action,draw,complete}){
+ const qs=[
+ [t('Яка модель домінована?','Which model is dominated?'),['B','C','D'],1,t('B має 84 бали за 180 мс, C лише 80 за 240 мс.','B scores 84 at 180 ms, C only 80 at 240 ms.'),t('Домінування','Dominance'),t('За однакового часу 150 мс хто домінує?','With both times at 150 ms, which dominates?'),['X · 85','Y · 80'],0],
+ [t('Яка найякісніша модель відповість за час ≤ 299 мс?','Which model has the highest quality at ≤ 299 ms?'),['D','C','B'],2,t('D запізниться на 1 мс. B має вищу якість за решту допустимих.','D misses by 1 ms. B has the highest quality among eligible models.'),t('Обмеження','Constraints'),t('Яка відповідь укладається у ліміт ≤ 90 мс?','Which response fits the limit of ≤ 90 ms?'),['91','90'],1],
+ [t('Як зміниться вибір, коли ліміт зросте з 300 до 410 мс?','What changes if the limit rises from 300 to 410 ms?'),[t('Залишиться D','Still D'),t('Переможе E','E wins'),t('Переможе B','B wins')],0,t('E потребує 420 мс. До цієї межі D залишається найякіснішою допустимою.','E needs 420 ms. Until then, D remains the best feasible option.'),t('Чутливість','Sensitivity'),t('Чи доступна E за ліміту 420 мс включно?','Is E feasible at an inclusive 420 ms?'),[t('Так','Yes'),t('Ні','No')],0],
+ [t('U і V мають однакову якість і затримку. Яка модель домінує?','U and V have equal quality and latency. Which dominates?'),['U','V',t('Жодна','Neither')],2,t('Для домінування потрібна хоча б одна строга перевага.','Dominance requires at least one strict improvement.'),t('Рівність','Ties'),t('За однакової якості хто домінує?','At equal quality, which model dominates?'),['U · 140 ms','V · 120 ms'],1],
+ [t('Нові дані. X (160 мс, 88), Y (140 мс, 85), Z (200 мс, 87). Який фронт до обмеження?','New data. X (160 ms, 88), Y (140 ms, 85), Z (200 ms, 87). What is the unconstrained front?'),['X, Y','X, Z','Y, Z'],0,t('X краща за Z за обома критеріями. Y швидша за X, але має нижчу якість.','X beats Z on both metrics. Y is faster than X but scores lower.'),t('Перенесення','Transfer'),t('Якщо для X та Y знизити ліміт до 150 мс, хто залишиться?','With the limit lowered to 150 ms, which of X and Y remains?'),['X','Y'],1]
+ ]
+ s.answers??=[];s.fixes??=[]
+ const hits=qs.filter((a,i)=>s.answers[i]===a[2]).length
+ if(s.done)return head(t('Ваші результати','Your results'),(hits>=4?t("Зараховано","Passed"):t("Не зараховано","Not passed"))+" · "+hits+' / 5 · '+t('Поріг — 4 правильні відповіді. Додаткові запитання не змінюють бал.','Pass mark is 4 correct. Follow-ups do not change the score.'))+qs.map((a,i)=>'<details><summary>'+(s.answers[i]===a[2]?'✓ ':'× ')+a[4]+'</summary>'+a[3]+'</details>').join('')+note(hits===5?t('Усі п’ять рішень правильні. Перевірте стратегію в грі.','All five are correct. Try your strategy in the game.'):t('Повторіть теми, позначені ×, і застосуйте правило на нових даних.','Revisit topics marked × and practise on new data.'),hits<4)
+ const [q,a,k,why,topic,again,fix,fk]=qs[s.n],ans=s.answers[s.n],retry=s.fixes[s.n]
+ a.forEach((_,i)=>action('pick'+(i+1),()=>{if(ans==null){s.answers[s.n]=i;draw()}}))
+ fix.forEach((_,i)=>action('fix'+i,()=>{s.fixes[s.n]=i;draw(false)}))
+ action('next',()=>{if(s.n===4)complete(20*hits);else{s.n++;draw()}})
+ return steps(s.n,5)+'<small>'+t('Завдання','Question')+' '+(s.n+1)+'/5 · '+topic+'</small>'+head(q)+(s.n<3?table():'')+choices(a.map((x,i)=>[String(i+1),x]),String(ans+1),ans!=null)+(ans==null?'':note((ans===k?t('Правильно. ','Correct. '):t('Правильна відповідь — ','Correct answer — ')+a[k]+'. ')+why,ans!==k))+(ans!=null&&ans!==k?'<h3>'+t('Спробуйте на іншому прикладі','Try a related example')+'</h3><p>'+again+'</p><div class="picks">'+fix.map((x,i)=>btn('fix'+i,x,'chip '+(i===retry?'selected':''),retry!=null?'disabled':'')).join('')+'</div>'+(retry!=null?note(retry===fk?t('Саме так.','Exactly right.'):t('Перевірте ще раз. Правильно — ','Check again. Correct answer — ')+fix[fk]+'.',retry!==fk):''):'')+(ans===k||retry!=null?btn('next',s.n===4?t('Результати','Results'):t('Далі','Next')):'')
+}
+function trainer({t,s,head,steps,btn,note,table,action,draw,complete,rows,dom,best}){
+ const data=[['K',290,92],['L',130,80],['M',210,89],['N',250,86],['P',180,80]]
+ const front=data.filter(a=>!data.some(b=>dom(b,a))), eligible=front.filter(a=>a[1]<=260)
+ const expected=[front,eligible,[best(data,260)]].map(list=>list.map(r=>r[0]).join(''))
+ const labels=[t('Залиште недоміновані моделі','Keep all nondominated models'),t('Застосуйте ліміт 260 мс','Apply the 260 ms limit'),t('Оберіть найкращу якість','Maximise quality')]
+ const desc=[t('На нових даних позначте весь фронт до застосування ліміту.','Using fresh data, mark the entire front before applying a limit.'),t('Позначте всі моделі з фронту, які відповідають вчасно.','Mark all front members meeting the deadline.'),t('Із допустимих моделей оберіть одну з найбільшою якістю.','Select one eligible model with the highest quality.')]
+ s.ids??=[];s.misses??=0
+ if(s.done)return head(t('Рішення знайдено','Decision reached'),t('Фронт K, L, M → допустимі L, M → вибір M.','Front K, L, M → eligible L, M → winner M.'))+table(data,['M'])+note(t('M дає 89 балів за 210 мс. За ліміту 300 мс виграла б K. Кількість виправлень — ','M scores 89 at 210 ms. With 300 ms, K would win. Corrections — ')+s.misses)
+ const subset=[data,front,eligible][s.n]
+ for(const [k] of subset)action('sel'+k,()=>{s.ids=s.n===2?[k]:s.ids.includes(k)?s.ids.filter(a=>a!==k):s.ids.concat(k);s.wrong=false;draw(false);rootFocus(k)})
+ function rootFocus(k){document.querySelector('[data-do=sel'+k+']')?.focus({preventScroll:true})}
+ action('check',()=>{if(s.ids.slice().sort().join('')===expected[s.n]){s.ids=[];s.wrong=false;if(s.n===2)complete();else{s.n++;draw()}}else{s.wrong=true;s.misses++;draw(false)}})
+ let tip=t('Порівняйте найшвидший варіант і варіант з найвищою якістю. Перевірте й проміжні компроміси.','Start with the fastest and highest quality options. Check intermediate trade-offs too.')
+ if(s.ids.includes('N'))tip=t('Порівняйте N з M за обома стовпцями.','Compare N and M in both columns.')
+ else if(s.ids.includes('P'))tip=t('У P та L однакова якість. Яка модель швидша?','P and L tie on quality. Which is faster?')
+ else if(s.n===1)tip=t('Відкиньте лише рядки з часом понад 260 мс.','Remove only rows taking more than 260 ms.')
+ else if(s.n===2)tip=t('Порівняйте 80 і 89. Обидві моделі вкладаються в ліміт.','Compare 80 with 89. Both meet the limit.')
+ return steps(s.n,3)+head(labels[s.n],desc[s.n])+table(subset,s.ids)+'<div class="picks">'+subset.map(([k])=>btn('sel'+k,k,'chip '+(s.ids.includes(k)?'selected':''),'aria-pressed="'+s.ids.includes(k)+'"')).join('')+'</div>'+(s.wrong?note(tip,true):'')+btn('check',t('Перевірити','Check'),'primary',s.ids.length?'':'disabled')
+}
+function simulation({t,s,rows,head,btn,note,plot,table,range,unit,root,action,input,save,best,draw,complete}){
+ s.ms??=220;s.floor??=80;s.log??=[]
+ function summary(){
+   const pick=best(rows,s.ms,s.floor)
+   return plot(s.ms,s.floor)+note(pick?t('Вибір — ','Best option — ')+pick[0]+' · '+pick[2]+'/100 · '+pick[1]+' '+unit:t('Немає допустимої моделі.','No model is feasible.'),!pick)
+ }
+ input(el=>{s[el.id]=Number(el.value);root.querySelector('#'+el.id+'-out').textContent=el.value+(el.id==='ms'?' '+unit:'');root.querySelector('.live').innerHTML=summary();save()})
+ action('log',()=>{if(!s.log.some(a=>a[0]===s.ms&&a[1]===s.floor)){s.log.push([s.ms,s.floor,best(rows,s.ms,s.floor)?.[0]||'–']);s.log=s.log.slice(-24);s.dup=false}else s.dup=true;draw(false)})
+ action('clear',()=>{s.log=[];s.dup=false;draw(false)})
+ action('end',()=>complete())
+ const success=s.log.some(([m,q])=>m===290&&q===92)&&s.log.some(([m,q])=>m===300&&q===92)
+ return head(t('Знайдіть межу допустимості','Find the feasibility threshold'),t('Спрогнозуйте, чи досяжні 92 бали за 290 мс. Задайте мінімум 92, зафіксуйте дослід для 290 мс і повторіть для 300 мс.','Predict whether 92 points are possible in 290 ms. Set the minimum to 92, record a run at 290 ms, then repeat at 300 ms.'))+'<div class="split"><div class="live" aria-live="polite">'+summary()+'</div><div>'+range('ms',t('Ліміт затримки','Latency cap'),120,450,10,s.ms,' '+unit)+range('floor',t('Мінімум якості','Minimum quality'),70,100,1,s.floor)+'<div class="picks">'+(s.done?'':btn('log',t('Записати дослід','Record run'))+(s.log.length?btn('clear',t('Очистити','Clear'),'secondary'):''))+'</div></div></div><details><summary>'+t('Вихідні дані','Input data')+'</summary>'+table()+'</details>'+(s.log.length?'<h3>'+t('Журнал дослідів','Experiment log')+'</h3><table><thead><tr><th>'+t('Ліміт','Limit')+'</th><th>'+t('Мінімум','Minimum')+'</th><th>'+t('Вибір','Choice')+'</th></tr></thead><tbody>'+s.log.map(a=>'<tr><td>'+a[0]+' '+unit+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td></tr>').join('')+'</tbody></table>':'')+(s.dup?note(t('Цей дослід уже є в журналі.','Run already recorded.')):'')+(s.done?note(t('Поріг — 300 мс. D першою задовольняє вимогу. Наступний стрибок якості відбудеться за 420 мс.','The threshold is 300 ms. D is the first option to qualify. The next quality increase occurs at 420 ms.')):success?btn('end',t('Пояснити результат','Explain result')):'')
+}
+function game({t,s,rows,head,btn,note,steps,table,action,draw,complete,unit}){
+ const limits=[420,180,300,420],budget=11
+ const names=[t('Пробний запуск','Trial run'),t('Пікове навантаження','Peak load'),t('Перевірка робіт','Assignment review'),t('Фінальна сесія','Final session')]
+ s.picks??=[]
+ const used=s.picks.reduce((z,k)=>z+rows.find(a=>a[0]===k)[3],0),left=budget-used
+ const points=s.picks.reduce((z,k)=>z+rows.find(a=>a[0]===k)[2],0)
+ const available=(i,b)=>rows.filter(r=>r[1]<=limits[i]&&r[3]<=b-(limits.length-i-1))
+ function optimum(i,b){
+    if(i===limits.length)return [0,[]]
+    return available(i,b).map(r=>{const [p,path]=optimum(i+1,b-r[3]);return [p+r[2],[r[0],...path]]}).sort((a,b)=>b[0]-a[0])[0]
+ }
+ const [max,ref]=optimum(0,budget)
+ const stats='<div class="metrics"><div>'+t('Кредити','Credits')+'<strong>'+left+' / '+budget+'</strong></div><div>'+t('Якість разом','Total quality')+'<strong>'+points+'</strong></div><div>'+t('Ціль','Goal')+'<strong>'+max+'</strong></div></div>'
+ const track='<div class="rounds">'+limits.map((l,i)=>'<div class="'+(s.picks[i]?'played':i===s.n?'now':'')+'"><b>'+(s.picks[i]||'·')+'</b>'+l+' '+unit+'</div>').join('')+'</div>'
+ if(s.done)return head(points===max?t('Оптимальна стратегія!','Optimal strategy!'):t('Чотири раунди завершено','Four rounds complete'),t('Ваша стратегія','Your strategy')+' · '+s.picks.join(' → '))+stats+track+note(t('Один оптимальний маршрут — ','One optimal route is ')+ref.join(' → ')+'. '+t('Розрив із максимумом — ','Gap to optimum — ')+(max-points)+'. '+t('Порівняйте приріст якості від переходу A → B із дорожчим D → E. Максимум обчислено перебором допустимих послідовностей.','Compare the gain from A → B with the more expensive D → E. The maximum is computed by enumerating feasible sequences.'))+table(rows,[],999,true)
+ const valid=available(s.n,left).map(a=>a[0])
+ valid.forEach(k=>action('select'+k,()=>{s.choice=k;draw(false);document.querySelector('[data-do=select'+k+']')?.focus({preventScroll:true})}))
+ action('play',()=>{if(!valid.includes(s.choice))return;s.picks.push(s.choice);s.choice=null;s.n++;if(s.n===4)complete();else draw()})
+ const cand=rows.find(a=>a[0]===s.choice)
+ return head((s.n+1)+'/4 · '+names[s.n],t('Максимізуйте суму якості за 4 раунди. Кожна модель обслуговує один раунд. Повтори дозволені. Залишайте по кредиту на кожен наступний раунд.','Maximise total quality over 4 rounds. Choose one model per round. Repeats are allowed. Keep one credit for each remaining round.'))+stats+track+'<p>'+t('Поточний ліміт — ','Current cap — ')+limits[s.n]+' '+unit+'. '+t('Недоступні моделі перевищують ліміт або бюджет із резервом.','Unavailable choices exceed the cap or the budget after reserves.')+'</p>'+table(rows,s.choice?[s.choice]:[],limits[s.n],true)+'<div class="picks">'+rows.map(([k])=>btn('select'+k,k,'chip '+(s.choice===k?'selected':''),'aria-pressed="'+(s.choice===k)+'" '+(valid.includes(k)?'':'disabled'))).join('')+'</div>'+(cand?note(t('Після ходу залишиться кредитів — ','Credits after this move — ')+(left-cand[3])+'. '+t('Приріст якості — ','Quality gain — ')+cand[2]+'.'):'')+btn('play',t('Підтвердити хід','Confirm move'),'primary',cand?'':'disabled')
+}
+
+const modules=[lecture,infographic,quiz,trainer,simulation,game]
+const ids=['lecture','infographic','quiz','trainer','simulation','game']
+const codes=['P2','A3','Q1','T1','E1','F4']
+const minutes=[5,3,6,5,5,7]
+const names=[
+ ['Інтерактивна лекція','Interactive lecture'],
+ ['Інтерактивна інфографіка','Interactive infographic'],
+ ['Тест із поясненнями','Adaptive quiz'],
+ ['Процедурний тренажер','Step-by-step trainer'],
+ ['Параметрична симуляція','Parameter simulation'],
+ ['Стратегічна гра','Strategy game']
+]
+const desc=[
+ ['Пройдіть шлях від двох критеріїв до вибору моделі. Дайте прогноз перед кожним поясненням.','Go from two criteria to a decision. Make a prediction before each explanation.'],
+ ['Дослідіть п’ять точок і з’ясуйте, чому одна з них не належить фронту Парето.','Explore five points and find out why one lies outside the Pareto front.'],
+ ['Розв’яжіть п’ять завдань. Після помилки перевірте те саме правило на новому прикладі.','Answer five questions. After a mistake, try the same rule on a fresh example.'],
+ ['На нових даних відкиньте доміновані варіанти, застосуйте ліміт і зробіть вибір.','On new data, remove dominated options, apply a limit and select a model.'],
+ ['Змінюйте дві умови та перевірте, де виникає перше допустиме рішення.','Vary two constraints to find the first feasible solution.'],
+ ['Розподіліть 11 кредитів на чотири раунди й спробуйте досягти максимальної якості.','Allocate 11 credits across four rounds and try to maximise total quality.']
+]
+const outcomes=[
+ ['Розрізнити напрям критерію, домінування й обмеження. Завершення трьох кроків фіксує участь. Для перевірки навички дайте тренажер.','Distinguish criterion direction, dominance and constraints. Completing three steps records participation. Use the trainer to test transfer.'],
+ ['Визначити компроміс між двома характеристиками. Попросіть пояснити, чому повільніша модель може бути недомінованою. Облік за переглядом усіх точок.','Identify a trade-off. Ask why a slower model can be nondominated. Exploring all points records completion.'],
+ ['Розпізнати хибну аргументацію. За кожну правильну першу відповідь нараховується 20 балів. Поріг — 80 зі 100. Коригувальні вправи не оцінюються.','Identify faulty reasoning. Each correct first answer earns 20 points. The pass mark is 80/100. Remedial items are ungraded.'],
+ ['Застосувати три кроки на нових даних. Потрібно правильно завершити кожний крок. Виправлення дозволені, результат фіксує виконання з підтримкою.','Apply three steps to fresh data. Each step must be completed correctly. Retries are allowed, so completion reflects guided practice.'],
+ ['Визначити граничне значення. Зафіксувати два контрольні досліди й пояснити, чому додаткові 10 мс змінюють результат. LMS фіксує виконання дослідів.','Identify a threshold. Record two specified trials and explain why an extra 10 ms changes the outcome. The LMS tracks trial completion.'],
+ ['Планувати витрати на кілька раундів. Порівняти рішення з обчисленим оптимумом. Завершення гри та ігрові очки не визначають академічної оцінки.','Plan expenditure across rounds. Compare the outcome with the computed optimum. Completion and in-game points carry no academic grade.']
+]
+const rules=[
+ ['Створи три короткі етапи. На кожному попроси зробити прогноз, зафіксуй відповідь, поясни принцип на конкретних даних і запропонуй нову ситуацію.','Use three short stages. At each one collect a prediction before revealing the reasoning, explain it with concrete data and give a transfer scenario.'],
+ ['Створи масштабовану SVG-візуалізацію з доступними клавіатурою кнопками, одиницями вимірювання, підписами й альтернативною таблицею. Прив’яжи пояснення до вибраного об’єкта.','Create a scalable SVG visualisation with keyboard controls, units, labels and a table alternative. Explain the selected object in context.'],
+ ['Дай п’ять завдань із правдоподібними помилками. Для кожної помилки додай пояснення та нове неоцінюване питання. Рахуй лише перші відповіді, перевір граничний бал.','Create five items with plausible distractors. After errors provide reasoning and a fresh ungraded item. Score first answers only and test the pass boundary.'],
+ ['Розбий процедуру на перевірювані кроки. При помилці дай конкретну підказку й повторну спробу. Перевір усі допустимі розв’язки та підсумуй виправлення.','Split the procedure into verifiable steps. For each error offer a targeted hint and a retry. Accept all valid solutions and summarise corrections.'],
+ ['Опиши модель, одиниці, обмеження та допустимі значення. Дай прогноз, два контрольовані досліди, журнал і розбір межі. Оброби випадок без розв’язку.','Specify the model, units, constraints and valid values. Include a prediction, two controlled trials, a log and a threshold explanation. Handle infeasibility.'],
+ ['Задай правила раундів, бюджет і ціль. Завжди залишай щонайменше один допустимий хід. Обчисли справжній оптимум, покажи відставання й дозволь переграти.','Define rounds, budget and objective. Preserve at least one legal move. Compute the actual optimum, show the gap and support replay.']
+]
+const titlePair=['Вибір ШІ-моделі за якістю та затримкою','Choosing an AI model by quality and latency']
+const audiencePair=['Магістри ІТ','IT master’s students']
+const sourceLinks=[
+ ['Biggs · 1996','https://doi.org/10.1007/BF00138871'],['Noetel et al. · 2022','https://doi.org/10.3102/00346543211052329'],
+ ['Van der Kleij et al. · 2015','https://doi.org/10.3102/0034654314564881'],['Yang et al. · 2021','https://doi.org/10.1037/bul0000309'],
+ ['Chernikova et al. · 2020','https://doi.org/10.3102/0034654320933544'],['Wouters et al. · 2013','https://doi.org/10.1037/a0031311']
+]
+const research=[
+ ['Перед поясненням слухач приймає рішення, яке відповідає цілі заняття.','Learners make a decision aligned with the learning objective before an explanation.'],
+ ['Пояснення вибраної точки розміщено поряд із графіком, а активний елемент виділено.','Explanations appear next to the chart and the selected point is highlighted.'],
+ ['Після помилки слухач отримує пояснення й додаткову спробу на змінених даних. Адаптація працює за правилами.','Errors trigger an explanation and a new item using different data. Adaptation is rule-based.'],
+ ['Кожен крок вимагає відтворення правила на іншому наборі даних.','Each step calls for retrieval of a rule using a different dataset.'],
+ ['Контрольовані досліди допомагають перевірити прогноз за заданої умови.','Controlled trials let learners test a prediction under a specified constraint.'],
+ ['Після гри доцільно дати незалежне завдання на перенесення стратегії.','Follow the game with an independent transfer task.']
+]
+function promptFor(i,lang,topic,who,time,goal){
+ const tr=x=>x[lang==='uk'?0:1]
+ return [lang==='uk'?'Створи навчальний матеріал українською. Формат — '+tr(names[i])+'. Тема — '+topic+'. Аудиторія — '+who+'. Тривалість — '+time+' хв. Результат — '+goal:'Create an English learning activity. Format — '+tr(names[i])+'. Topic — '+topic+'. Audience — '+who+'. Duration — '+time+' min. Outcome — '+goal,tr(rules[i]),lang==='uk'?'Використай марковані синтетичні дані. Дай автономний адаптивний HTML з CSS і JS та окремий ZIP SCORM 1.2. Перевір ключі, керування клавіатурою, збереження і відновлення. Вкажи, які перевірки реально виконано.':'Use labelled synthetic data. Deliver a self-contained, responsive HTML file with CSS and JS and a separate SCORM 1.2 ZIP. Check answer keys, keyboard use, saving and resuming. State which checks you actually ran.'].join('\n\n')
+}
+
+// ZIP with stored entries. CRC-32, UTF-8 names, one local header per file.
+function archive(files){
+ const encode=s=>new TextEncoder().encode(s)
+ const header=(...entries)=>{
+    const b=new Uint8Array(entries.reduce((n,[v,w])=>n+w,0))
+    let offset=0
+    for(let [v,w] of entries)for(let j=0;j<w;j++)b[offset++]=(v>>>(8*j))&255
+    return b
+ }
+ const short=v=>[v,2],long=v=>[v,4],local=[],directory=[]
+ let offset=0,size=0
+ for(const [path,body] of Object.entries(files)){
+   const name=encode(path),payload=encode(body)
+   let crc=-1
+   for(const b of payload){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+   const shared=[short(20),short(2048),short(0),short(0),short(0x5c21),long(~crc),long(payload.length),long(payload.length),short(name.length),short(0)]
+   const start=header(long(0x04034b50),...shared)
+   const listing=header(long(0x02014b50),short(20),...shared,short(0),short(0),short(0),long(0),long(offset))
+   local.push(start,name,payload);directory.push(listing,name)
+   offset+=start.length+name.length+payload.length;size+=listing.length+name.length
+ }
+ const count=Object.keys(files).length
+ const end=header(long(0x06054b50),short(0),short(0),short(count),short(count),long(size),long(offset),short(0))
+ return new Blob([...local,...directory,end],{type:'application/zip'})
+}
+function scoPlayer(root,lang,fn,id){
+ const text=(uk,en)=>lang==='uk'?uk:en
+ const log=document.getElementById('session'),exit=document.getElementById('exit')
+ const say=(a,b)=>{log.textContent=text(a,b)}
+ function locate(w){
+  for(let n=0;w&&n<32;n++)try{
+    if(w.API&&typeof w.API.LMSInitialize==='function')return w.API
+    if(w===w.parent)break
+    w=w.parent
+  }catch{break}
+ }
+ let api=locate(window),initialized=false,readOnly=false,finished=false,state=null,attempt=null
+ if(!api)try{api=locate(window.opener)||locate(window.top.opener)}catch{}
+ const start=Date.now()
+ function check(method,...args){
+   const value=api[method](...args)
+   if(method==='LMSGetValue'){
+     const code=String(api.LMSGetLastError())
+     if(code==='403')return ''
+     if(code!=='0')throw Error(code)
+     return String(value||'')
+   }
+   if(String(value)!=='true')throw Error(method)
+ }
+ const get=k=>check('LMSGetValue',k),set=(k,v)=>check('LMSSetValue',k,String(v))
+ const fail=()=>say('LMS не підтвердила операцію. Перевірте збереження.','LMS operation failed. Check whether your work was saved.')
+ if(api)try{
+   check('LMSInitialize','');initialized=true
+   const previous=get('cmi.core.lesson_status'),mode=get('cmi.core.lesson_mode')
+   readOnly=['review','browse'].includes(mode)||['passed','failed','completed'].includes(previous)
+   if(readOnly||get('cmi.core.entry')==='resume'){
+     const saved=get('cmi.suspend_data')
+     if(saved){
+       const data=JSON.parse(saved)
+       if(data.v!==1||data.id!==id||!data.s||!Number.isInteger(data.s.n))throw Error('state')
+       state=data.s
+     }
+   }
+   if(readOnly)say('Режим перегляду без змін','Read-only review')
+ }catch{readOnly=true;fail()}
+ else say('Автономний перегляд без запису в LMS','Offline preview without LMS tracking')
+ function commit(s,closing=false){
+   attempt=s
+   if(!initialized||finished||readOnly)return true
+   try{
+     const data=JSON.stringify({v:1,id,s})
+     if(data.length>4096)throw Error('state')
+     set('cmi.suspend_data',data)
+     set('cmi.core.lesson_location',id+'-'+s.n)
+     let status=s.done?'completed':'incomplete'
+     if(s.done&&s.score!==null){
+       set('cmi.core.score.min',0);set('cmi.core.score.max',100);set('cmi.core.score.raw',s.score)
+       status=s.score>=80?'passed':'failed'
+     }
+     set('cmi.core.lesson_status',status);set('cmi.core.exit',s.done?'':'suspend')
+     if(closing){
+        const ticks=Math.max(0,Math.floor((Date.now()-start)/10)),pad=(x,n=2)=>String(Math.floor(x)).padStart(n,'0')
+        set('cmi.core.session_time',pad(Math.min(9999,ticks/360000),4)+':'+pad(ticks/6000%60)+':'+pad(ticks/100%60)+'.'+pad(ticks%100))
+     }
+     check('LMSCommit','');say('SCORM 1.2 · Збережено','SCORM 1.2 · Saved');return true
+   }catch{fail();return false}
+ }
+ function finish(force){
+   if(!initialized||finished)return
+   if(!commit(attempt,true)&&!force)return
+   try{check('LMSFinish','');finished=true;exit.hidden=true;root.hidden=true;say('Сеанс завершено. Поверніться до LMS.','Session ended. Return to the LMS.')}catch{fail()}
+ }
+ if(initialized){
+   exit.hidden=false;exit.textContent=readOnly?text('Завершити перегляд','Exit review'):text('Зберегти й вийти','Save and exit')
+   exit.onclick=()=>finish(false);window.addEventListener('pagehide',()=>finish(true))
+ }
+ runModule(root,lang,fn,state,commit,!!api)
+}
+function exported(i,lang,isSCORM=false){
+ const langIdx=lang==='uk'?0:1,uk=langIdx===0,title=names[i][langIdx],brief=desc[i][langIdx]
+ const css=document.getElementById('theme').textContent
+ const fn=modules[i]
+ const code=runModule.toString()+'\n'+fn.toString()+'\n'+(isSCORM?scoPlayer.toString():'')+'\n'+
+   (isSCORM?'scoPlayer':'runModule')+'(document.getElementById("run"),"'+lang+'",'+fn.name+','+(isSCORM?'"'+ids[i]+'"':'null,()=>{}')+');'
+ return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · ContentCreator</title><style>'+css+'[hidden]{display:none!important}</style></head><body><main class="standalone"><div class="eyebrow">ContentCreator · '+codes[i]+'</div><h1>'+title+'</h1><p>'+brief+'</p><div id="session" role="status"></div><div id="run"></div><footer><small>'+(uk?'Вибір моделі ШІ · Синтетичні дані':'AI model selection · Synthetic data')+'</small><button hidden id="exit" class="secondary"></button></footer></main><script>'+code+'<\/script></body></html>'
+}
+function pack(i,lang){
+ const title=names[i][lang==='uk'?0:1]
+ const key='CC_'+ids[i]+'_'+lang
+ const manifest='<?xml version="1.0" encoding="UTF-8"?>\n<manifest identifier="'+key+'" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">\n<metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>\n<organizations default="ORG"><organization identifier="ORG" structure="hierarchical"><title>'+title+'</title><item identifier="ITEM" identifierref="RES"><title>'+title+'</title></item></organization></organizations>\n<resources><resource identifier="RES" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/></resource></resources></manifest>'
+ return {'imsmanifest.xml':manifest,'index.html':exported(i,lang,true),...schemas}
+}
+function skillFiles(i,lang){
+ const folder='create-'+ids[i],uk=lang==='uk',idx=uk?0:1
+ const about=uk?'Створення навчального матеріалу у форматі «'+names[i][0]+'». Застосуй для розроблення або адаптації інтерактивної HTML-вправи з перевіркою і можливістю пакування SCORM 1.2.':'Create or adapt a '+names[i][1].toLowerCase()+' for a specified subject, with accessible offline HTML and optional SCORM 1.2 packaging.'
+ const body=['---','name: '+folder,'description: '+JSON.stringify(about),'---','','# '+names[i][idx],'',
+ uk?'1. З’ясуй тему, аудиторію, мову, тривалість та рішення, яке має самостійно прийняти слухач. Зафіксуй критерій успіху.':'1. Identify topic, audience, language, duration and the decision the learner must make independently. Specify a success criterion.',
+ '2. '+rules[i][idx],
+ uk?'3. Використай assets/index.html як робочий приклад. Заміни дані, інструкції, ключі й пояснення узгоджено. Використовуй синтетичні або дозволені дані. Не змінюй оригінал.':'3. Use assets/index.html as a working example. Adapt data, instructions, solutions and feedback together. Use synthetic or authorised data. Preserve the original.',
+ uk?'4. Створи автономний HTML. Для LMS візьми за основу assets/scorm, онови навчальну логіку в його index.html так само й заміни ідентифікатори та назву в маніфесті. Збережи виклики API і запакуй вміст теки з маніфестом у корені ZIP.':'4. Produce standalone HTML. For an LMS, adapt the same lesson logic in assets/scorm/index.html and update identifiers and titles in the manifest. Preserve API calls. Zip the folder contents with imsmanifest.xml at the root.',
+ uk?'5. Перевір правильний і хибний шляхи, граничну умову, керування клавіатурою, вузький екран і відновлення спроби. Звітуй окремо про імітований API та реальну LMS.':'5. Check correct and incorrect paths, a boundary case, keyboard navigation, a small screen and resume. Report simulated API checks separately from real LMS tests.',''].join('\n')
+ const files={[folder+'/SKILL.md']:body,[folder+'/assets/index.html']:exported(i,lang)}
+ for(const [k,v] of Object.entries(pack(i,lang)))files[folder+'/assets/scorm/'+k]=v
+ return files
+}
+function download(i,lang,type){
+ const data=type==='html'?new Blob([exported(i,lang)],{type:'text/html;charset=utf-8'}):archive(type==='skill'?skillFiles(i,lang):pack(i,lang))
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(data)
+ link.download='CC-'+ids[i]+'-'+lang+(type==='html'?'.html':type==='skill'?'-skill.zip':'-SCORM12.zip')
+ document.body.appendChild(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+
+const repo='https://github.com/DrRomanMykolaichuk/ContentCreator'
+const main=document.getElementById('main')
+const by=id=>document.getElementById(id)
+const session={}
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'uk'
+let route=()=>location.hash.slice(1).split('/')[0]||'home'
+const t=(uk,en)=>lang==='uk'?uk:en
+const tr=pair=>t(...pair)
+const colors=['#d6e0ff','#cef1e5','#ffe3bc','#efdffd','#cef0f7','#f9d6da']
+const githubLabel='GitHub'
+const dataLabel=()=>t('Синтетичні дані','Synthetic data')
+function art(i){
+ const ink='#1b2451',blue='#3957ed',lime='#e3ff79'
+ const rect=(x,y,w,h,fill,r=7)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'
+ const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'
+ const line=(d,stroke=ink,w=2)=>'<path d="'+d+'" stroke="'+stroke+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+ let s=''
+ if(i===0)s='<g transform="rotate(-8 190 80)">'+rect(126,24,134,99,blue)+rect(112,31,134,99,'white')+rect(125,46,63,9,ink,3)+line('M126 71H183 M126 84H166 M126 97H176')+circle(227,94,36,lime)+'<path fill="'+ink+'" d="M220 80L241 94 220 108Z"/></g>'
+ if(i===1)s=line('M107 27V120H263 M108 91H262M108 58H262','#88b3b1',1.2)+line('M120 103L159 67 221 54 255 24',ink,3)+circle(120,103,7,'white')+circle(159,67,10,blue)+circle(193,92,8,'white')+circle(221,54,16,lime)+circle(255,24,8,blue)+line('M222 80V126L233 116L245 134L254 128L243 111L259 107Z')+'<path d="M222 80V126L233 116L245 134L254 128L243 111L259 107Z" fill="white"/>'
+ if(i===2)s='<g transform="rotate(7 182 76)">'+rect(133,15,108,119,'white')+rect(150,31,47,7,ink,2)+[51,78,104].map((y,n)=>rect(151,y,14,14,n===1?blue:'white',3)+line('M177 '+(y+6)+'h44')).join('')+circle(231,95,32,lime)+line('M218 94l10 11 19-22',ink,5)+'</g>'
+ if(i===3)s=line('M109 107H150V72H211V36H265',ink,3)+circle(116,107,17,'white')+rect(161,53,40,40,blue,10)+line('M173 73L180 81 192 65','white',3)+circle(248,36,21,lime)+line('M242 36H254M248 30V42')+line('M168 121H245M236 112L245 121L236 130',ink,2)
+ if(i===4)s=rect(107,23,155,107,'white',13)+[45,77,108].map((y,n)=>line('M127 '+y+'H242',ink,3)+circle([162,220,182][n],y,13,[blue,lime,'#ffc1c3'][n])).join('')
+ if(i===5)s='<g transform="translate(185 75)">'+[-1,0,1].map(x=>[-1,0,1].map(y=>'<path d="M'+((x-y)*32)+' '+((x+y)*17-17)+'l32 17 -32 17 -32-17Z" fill="'+((x+y)%2?blue:'white')+'"/>').join('')).join('')+rect(-14,-42,28,42,lime,13)+circle(0,-40,18,lime)+rect(-22,-9,44,13,lime)+circle(61,-19,11,ink)+circle(-60,13,11,ink)+'</g>'
+ return '<svg viewBox="0 0 370 152" aria-hidden="true"><g stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round">'+s+'</g></svg>'
+}
+function navigation(){
+ by('nav').innerHTML=[['formats',t('Формати','Formats')],['catalog',t('Каталог','Catalogue')],['create',t('Створити','Create')],['about',t('Про проєкт','About')]].map(([id,title])=>'<a href="#'+id+'" '+(route()===id||id==='formats'&&ids.includes(route())?'aria-current="page"':'')+'>'+title+'</a>').join('')
+ document.documentElement.lang=lang;by('skip').textContent=t('До змісту','Skip to content')
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
+ by('footer').innerHTML='<span>ContentCreator · '+t('Багатокритеріальний вибір','Multi-criteria decision making')+'</span><a href="'+repo+'" target="_blank" rel="noopener">'+t('Вихідний код на GitHub','Source on GitHub')+' →</a>'
+}
+function dataPreview({plot,range,input,root,best,rows,quality,unit}){
+ const ms=session.limit||260
+ const info=v=>{const b=best(rows,v);return '<div class="row"><strong>'+t('Яка модель виграє?','Which model wins?')+'</strong><span class="livebadge">'+b[0]+' · '+b[2]+'/100</span></div>'+plot(v)}
+ input(el=>{session.limit=+el.value;by('limit-out').textContent=el.value+' '+unit;by('demo').innerHTML=info(+el.value)})
+ return '<div id="demo" aria-live="polite">'+info(ms)+'</div>'+range('limit',t('Ліміт затримки','Latency limit'),120,450,10,ms,' '+unit)+'<div class="mini">'+t('Змініть ліміт, щоб знайти найякіснішу допустиму модель.','Move the slider to find the highest-quality model within the limit.')+'</div>'
+}
+function cards(){
+ const count=ids.filter(id=>session[id]?.done).length
+ return '<section class="section" id="show"><div class="row"><h2>'+t('Оберіть формат','Choose a format')+'</h2><p>'+t('Завершено','Completed')+' '+count+' / 6</p></div><div class="cards">'+ids.map((id,i)=>'<a class="card" href="#'+id+'"><div class="visual" style="--tone:'+colors[i]+'"><span class="num">0'+(i+1)+'</span>'+art(i)+'</div><div class="cardbody"><h3>'+tr(names[i])+'</h3><p>'+tr(desc[i])+'</p><div class="cardfoot"><span class="'+(session[id]?.done?'done':'')+'">'+(session[id]?.done?'✓ '+t('Готово','Done'):minutes[i]+t(' хв',' min'))+'</span><span>'+t('Спробувати','Try it')+' →</span></div></div></a>').join('')+'</div></section>'
+}
+function home(){
+ main.innerHTML='<section class="hero"><div><div class="eyebrow">'+t('Багатокритеріальний вибір','Multi-criteria decision making')+'</div><h1>'+t('Одна тема.','One topic.')+' <br><span>'+t('Шість форматів.','Six formats.')+'</span></h1><p class="intro">'+t('Яку ШІ-модель обрати для перевірки робіт, якщо важливі і якість, і швидкість? Порівняйте варіанти в шести форматах — від лекції до стратегічної гри.','Which AI model should grade assignments when both quality and speed matter? Explore one decision in six ways, from an interactive lecture to a strategy game.')+'</p><div class="picks"><a class="primary" href="#lecture">'+t('Почати з лекції','Start the lecture')+' →</a><a href="#formats" class="secondary">'+t('Усі формати','All formats')+'</a></div></div><div class="showcase" id="preview"></div></section>'+cards()+'<div class="panel spread"><div><h2>'+t('Хочете створити власний матеріал?','Ready to create your own activity?')+'</h2><p>'+t('Оберіть формат, налаштуйте завдання та завантажте готовий приклад і скіл для адаптації.','Choose a format, customise the brief and download a working example and a skill for adaptation.')+'</p></div><a href="#create" class="primary">'+t('Для викладача','For educators')+' →</a></div><small>'+dataLabel()+' · '+t('Прогрес зберігається у відкритій вкладці до перезавантаження.','Progress lasts until you reload this tab.')+'</small>'
+ runModule(by('preview'),lang,dataPreview,null,()=>{})
+}
+function resources(i,extra=true){
+ return '<aside class="sheet"><h2>'+t('Для викладача','For educators')+'</h2><p>'+tr(outcomes[i])+'</p><hr><div class="label">'+t('Завантажити приклад','Download example')+' · '+lang.toUpperCase()+'</div>'+[['html',t('Автономний HTML','Offline HTML'),'.html'],['scorm','SCORM 1.2','.zip'],['skill',t('Скіл для адаптації','Authoring skill'),'.zip']].map(([key,title,ext])=>'<button class="asset" data-file="'+key+'">'+title+'<span>↓ '+ext+'</span></button>').join('')+'<details><summary>'+t('Як використовувати','How to use')+'</summary><p>'+t('HTML працює у браузері. Завантажте ZIP SCORM у LMS без розпакування. Архів скілу містить SKILL.md і зразки. Розпакуйте його та відкрийте папку в середовищі з підтримкою Agent Skills.','Open HTML in a browser. Import the SCORM ZIP into your LMS as is. The skill archive contains SKILL.md and examples. Extract it and use the folder in an Agent Skills environment.')+'</p></details>'+(extra?'<a href="#create/'+ids[i]+'" class="primary">'+t('Змінити тему','Change topic')+' →</a><button class="link" id="quick">'+t('Скопіювати промпт','Copy prompt')+'</button><div id="feedback" role="status"></div>':'')+'<a class="link" href="'+repo+'/tree/main/site" target="_blank" rel="noopener">'+t('Вихідний код','Source files')+' →</a></aside>'
+}
+function brief(i){
+ return promptFor(i,lang,tr(titlePair),tr(audiencePair),minutes[i],tr(outcomes[i]).split('. ')[0])
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);by('feedback').textContent=t('Промпт скопійовано.','Prompt copied.')}
+ catch{let a=by('prompt');if(!a){a=document.createElement('textarea');a.readOnly=true;by('feedback').replaceChildren(a)}a.value=text;a.focus();a.select();if(!document.execCommand('copy'))a.before(t('Скопіюйте виділений текст.','Copy the selected text.'))}
+}
+function bindFiles(i){
+ document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>download(i,lang,b.dataset.file))
+ if(by('quick'))by('quick').onclick=()=>copyText(brief(i))
+}
+function modulePage(i){
+ const id=ids[i],link=ids[i+1]||'formats'
+ main.innerHTML='<div class="pagehead"><a class="back" href="#formats">← '+t('Усі формати','All formats')+'</a><div class="eyebrow">0'+(i+1)+' / 06 · '+codes[i]+' · '+minutes[i]+t(' хв',' min')+'</div><h1>'+tr(names[i])+'</h1><p>'+tr(titlePair)+' · '+dataLabel()+'</p></div><div class="lab"><div><div id="run"></div><div class="under"><details><summary>'+t('Педагогічний задум і джерело','Instructional rationale and source')+'</summary><p>'+tr(research[i])+' <a class="link" target="_blank" rel="noopener" href="'+sourceLinks[i][1]+'">'+sourceLinks[i][0]+' →</a></p></details><div class="row"><a class="link" href="#'+(ids[i-1]||'home')+'">← '+(i?tr(names[i-1]):t('Головна','Home'))+'</a><a class="link" href="#'+link+'">'+(i===5?t('Усі формати','All formats'):tr(names[i+1]))+' →</a></div></div></div>'+resources(i)+'</div>'
+ bindFiles(i)
+ runModule(by('run'),lang,modules[i],session[id],s=>{session[id]=s})
+}
+function catalog(){
+ main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator · 0.1.0</div><h1>'+t('Каталог типів контенту','Content type catalogue')+'</h1><p>'+t('60 типів у 14 групах. Шість типів мають робочі приклади, інші описано в каталозі.','60 types in 14 groups. Six have working examples. The others are catalogue entries.')+'</p></div><div class="filterbar"><input id="query" type="search" aria-label="'+t('Пошук','Search')+'" placeholder="'+t('Пошук за назвою або кодом','Search by title or code')+'"><select id="only" aria-label="'+t('Доступність','Availability')+'"><option value="all">'+t('Усі типи','All types')+'</option><option value="demo">'+t('Із демонстрацією','With examples')+'</option></select></div><div id="matches" role="status"></div><div id="groups" class="cards under"></div>'
+ function filter(){
+  const term=by('query').value.toLocaleLowerCase().trim()
+  let n=0
+  by('groups').innerHTML=families.map(f=>{
+    const list=f.items.filter(item=>(by('only').value==='all'||codes.includes(item.id))&&[f.code,...f.names,item.id,...item.names].join(' ').toLocaleLowerCase().includes(term))
+    n+=list.length
+    return !list.length?'':'<article class="catalogitem"><span class="tag">'+f.code+'</span><h3>'+tr(f.names)+'</h3><ul>'+list.map(a=>{const i=codes.indexOf(a.id);return '<li>'+a.id+' · '+tr(a.names)+(i<0?'':'<br><a class="link" href="#'+ids[i]+'">'+t('Відкрити приклад','Open example')+' →</a>')+'</li>'}).join('')+'</ul></article>'
+  }).join('')
+  by('matches').textContent=t('Знайдено типів — ','Matching types — ')+n
+ }
+ by('query').oninput=by('only').onchange=filter;filter()
+}
+
+function createPage(){
+ const i=Math.max(0,ids.indexOf(location.hash.split('/')[1]))
+ main.innerHTML='<div class="pagehead"><div class="eyebrow">'+t('Для викладача','For educators')+'</div><h1>'+t('Створіть власне завдання','Design your own activity')+'</h1><p>'+t('Заповніть поля, скопіюйте промпт і передайте його ШІ разом зі скілом. Конструктор змінює текст запиту. Файли прикладу зберігають початкову тему.','Fill in the fields, then give your AI assistant the prompt and the skill. The form updates the prompt. Downloads retain the original topic.')+'</p></div><div class="lab"><div class="activity"><div class="formrow"><label>'+t('Формат','Format')+'<select id="format">'+names.map((x,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+tr(x)+'</option>').join('')+'</select></label><label>'+t('Тема','Topic')+'<input type="text" id="topic"></label><label>'+t('Аудиторія','Audience')+'<input type="text" id="who"></label><label>'+t('Тривалість, хв','Duration, minutes')+'<input type="text" inputmode="numeric" id="time"></label></div><label>'+t('Очікуваний результат','Learning outcome')+'<textarea id="goal" rows="2"></textarea></label><h3>'+t('Ваш промпт','Your prompt')+'</h3><textarea id="prompt" aria-label="'+t('Промпт','Prompt')+'" rows="10"></textarea><div class="picks"><button id="copy" class="primary">'+t('Скопіювати промпт','Copy prompt')+'</button><a class="secondary" href="#'+ids[i]+'">'+t('Переглянути приклад','View example')+'</a></div><div id="feedback" role="status"></div></div>'+resources(i,false)+'</div>'
+ const draft=session['draft'+lang]??={}
+ const update=()=>{by('prompt').value=promptFor(i,lang,by('topic').value,by('who').value,by('time').value,by('goal').value);by('feedback').textContent=''}
+ Object.entries({topic:tr(titlePair),who:tr(audiencePair),time:minutes[i],goal:tr(outcomes[i]).split('. ')[0]}).forEach(([k,v])=>{const key=k==='goal'||k==='time'?k+i:k;by(k).value=draft[key]??v;by(k).oninput=()=>{draft[key]=by(k).value;update()}})
+ by('format').onchange=()=>{location.hash='create/'+ids[+by('format').value]}
+ by('copy').onclick=()=>copyText(by('prompt').value)
+ by('prompt').oninput=()=>by('feedback').textContent=''
+ bindFiles(i);update()
+}
+function about(){
+ main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator</div><h1>'+t('Як працює ця лабораторія','How this lab works')+'</h1></div><div class="activity">'+
+ '<h2>'+tr(titlePair)+'</h2><p>'+t('Аудиторія — магістри ІТ та викладачі. Протягом приблизно 31 хвилини можна пройти всі шість форматів або обрати один. Мета — обґрунтувати вибір за двома критеріями й перевірити його за змінених умов.','Designed for IT master’s students and educators. Allow about 31 minutes for all six formats or pick just one. The aim is to justify a choice using two criteria and test it under changed conditions.')+'</p><p>'+t('Усі моделі та вимірювання синтетичні. Обираємо найбільшу якість серед моделей, що задовольняють ліміт затримки. У грі додається бюджет. Якість у балах не є виміряною точністю реальної системи.','All models and measurements are synthetic. Maximise quality among models meeting the latency cap. The game adds a budget. The quality score is not measured accuracy for any real system.')+'</p><h3>'+t('Як працювати з результатами','Using the results')+'</h3><p>'+t('На сайті дані спроби містяться лише в пам’яті поточної вкладки до перезавантаження. Для обліку імпортуйте SCORM 1.2 у LMS. Кожен пакет містить один формат однією мовою. Тест має поріг 80 %. Для інших форматів передається завершення.','The website keeps attempts only in memory until you reload the tab. For tracking, import SCORM 1.2 into an LMS. Each package covers one format in one language. The quiz pass mark is 80%. Other formats record completion.')+'</p><h3>'+t('Педагогічні орієнтири','Research informing the design')+'</h3><p>'+t('Джерела обґрунтовують окремі рішення. Навчальний ефект цих демонстрацій потребує апробації.','These sources inform individual design decisions. The demonstrations still need classroom evaluation.')+'</p><ol>'+sourceLinks.map(([name,url],i)=>'<li>'+tr(names[i])+' · <a class="link" target="_blank" rel="noopener" href="'+url+'">'+name+' →</a></li>').join('')+'</ol><div class="picks"><a class="primary" href="#formats">'+t('Відкрити формати','Explore formats')+'</a><a class="secondary" href="'+repo+'/blob/main/docs/research.md">'+t('Огляд джерел','Literature review (UK)')+' →</a></div></div>'
+}
+function routeRender(){
+ navigation()
+ const id=route(),i=ids.indexOf(id)
+ if(i>=0)modulePage(i)
+ else if(id==='catalog')catalog()
+ else if(id==='create')createPage()
+ else if(id==='about')about()
+ else home()
+ document.title=(i>=0?tr(names[i]):t('Типи навчального контенту','Learning formats'))+' · ContentCreator'
+ if(id==='formats')by('show').scrollIntoView()
+ else window.scrollTo(0,0)
+ const h=main.querySelector(id==='formats'?'#show h2':'h1')
+ if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+ lang=b.dataset.lang
+ try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+ routeRender()
+})
+by('skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
+window.addEventListener('hashchange',routeRender)
+routeRender()
+
+</script></body></html>
