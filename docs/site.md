@@ -1,6 +1,6 @@
-# ContentCreator · Decision Lab 0.7.0
+# ContentCreator · Decision Lab 1.0.0
 
-[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [44 скіли / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [60 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
 
 ## Як провести заняття
 
@@ -56,7 +56,7 @@
 ## Як створити власну вправу
 
 1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Окремо вкажіть обмеження предметної задачі та одиниці вимірювання. Конструктор формує текст завдання. Експорти містять вихідні приклади.
-2. Завантажте один двомовний скіл або комплект усіх 44. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
+2. Завантажте один двомовний скіл або комплект усіх 60. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
 3. У копії заповніть `draft.json`. Поля `learningMinutes`, `domainLimits` та `units` мають різні призначення. Додайте запитання, два ключі, пояснення, дію для виправлення помилки, нову задачу з відповіддю та два поля механіки з `references/content.json`.
 4. Окремо обчисліть правильні відповіді. Створіть файл `key.json` з полями `key1`, `key2` і `newKey`. Виконайте `python scripts/check_content.py draft.json key.json`. Перевірка виявляє незаповнені поля, розбіжності ключів, копіювання задачі та деякі службові й небезпечні фрази. Перевірте вручну правильність пояснення та самостійність нової вправи. Якщо дисципліна стосується HTML чи SCORM, перегляньте правила попереджень у скрипті.
 5. Після змістової перевірки вручну реалізуйте чернетку в шаблоні за `references/build.md`. Зміна `draft.json` не оновлює приклад автоматично. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
@@ -69,7 +69,7 @@ node scripts/build.cjs
 
 ## English
 
-Choose any of 44 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other thirty-five activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+Choose any of 60 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. Other activities record completion unless the example expressly provides a score. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
 
 Fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
 
@@ -146,3 +146,12 @@ The new tests cover all subsets, each gap, all initial branches and all resource
 The recordings use original graphics and synthetic narration and are embedded in the offline exports. The common worked example is fixed independently of the editable dataset. If the device cannot decode WebM/VP8/Opus or Ogg Opus, use the equivalent text path. Update the recordings and synchronized text together when adapting the worked example. For the narration script and model provenance, see [site/media](../site/media/README.md).
 
 Test the build and exports with `python tools/check_wave3_reading.py` and `python tools/check_wave3_media.py`. The SCORM test uses a simulated LMS API, not a live deployment.
+
+## Формати 45–60 / Formats 45–60
+
+- **A1, A4, A5, A6:** активні зони, граф передумов, шари карти й огляд синтетичної лабораторії на 360°. Клавіатурні та текстові альтернативи доступні без мережі. / Hotspots, prerequisite graph, layer map, and a 360° synthetic lab with keyboard and text routes.
+- **R4, Q3:** текстова відповідь із нормалізацією та добровільна анкета. Анкета не перевіряє знання. LMS може зберігати часткові відповіді у стані спроби до завершення; це не анонімна анкета або звіт про взаємодії. / Normalized short answer and optional ungraded survey. An LMS may save partial responses in attempt state before submission. No anonymity or interaction-report claim.
+- **T3, T4, E3, F1, F3:** симулятор дій, конструктор обмежених правил без виконання довільного коду, симуляція в часі, гра на пари й логічна головоломка. / Interface rehearsal, bounded rule builder without arbitrary code execution, time simulation, matching game, and logic puzzle.
+- **K3, G1–G4:** шаблон проєкту, дискусія, рецензування, командний кейс та колективна карта. Автономний приклад готує місцевий артефакт і пояснює передачу; робота групи, голосування й агрегування потребують викладача або відповідної LMS. / Project template, discussion, review, team case and a collective map. Offline work prepares an individual contribution and describes a real handoff. Group exchange, voting and aggregation require a facilitator or suitable LMS.
+
+Перевірки з симульованим SCORM API підтверджують запис стану та відновлення спроби, а не вчительський звіт, результат у журналі оцінок чи роботу справжньої групи. / Mock SCORM checks exercise package behavior, not teacher reporting, gradebook settings or live group collaboration.

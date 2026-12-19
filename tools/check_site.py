@@ -16,7 +16,7 @@ from build_site import build
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("CC_URL", (ROOT / "index.html").as_uri())
-IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection article pipeline single scenario procedure handbook staticgraphic comparison timeline longread slidedeck audiolecture videolecture explaineranimation interactiveslides interactivevideo interactivebook".split()
+IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection article pipeline single scenario procedure handbook staticgraphic comparison timeline longread slidedeck audiolecture videolecture explaineranimation interactiveslides interactivevideo interactivebook hotspotmap prerequisitegraph layeredmap yawpanorama shortresponse questionnaire interfacesimulator blockbuilder dynamics matchingpairsgame logicpuzzle projectworktemplate discussionpoll peerreview teamcase knowledgegroup".split()
 MOCK = """
 window.db=Object.assign({'cmi.core.entry':'ab-initio','cmi.core.lesson_status':'not attempted',
  'cmi.core.lesson_mode':'normal'},STATE);
@@ -26,6 +26,24 @@ window.API={LMSInitialize:()=>{calls.push('init');return 'true'},LMSGetValue:k=>
  LMSCommit:()=>{calls.push('commit');return 'true'},LMSFinish:()=>{calls.push('end');return 'true'}};
 """
 PATHS = {
+    # Final rollout paths
+    'hotspotmap': 'stationA stationB stationC stationD stationE hotspot-finish',
+    'prerequisitegraph': 'vertexlimit vertexmetrics vertexscreen vertexrank vertexmemo predmetrics predscreen pred-check graph-finish',
+    'layeredmap': 'layerquality mappinD map-zoomin map-finish',
+    'yawpanorama': 'yaw-stationA yaw-inspect yaw-stationB yaw-inspect yaw-stationC yaw-inspect yaw-stationD yaw-inspect yaw-stationE yaw-inspect yaw-finish',
+    'shortresponse': 'typed-response=PARETO-DOMINANCE typed-check',
+    'questionnaire': 'survey0-clear survey-finish',
+    'interfacesimulator': 'icap299 isave imodelB ivalidate ipublish',
+    'blockbuilder': 'blockfilter blockrank blockchoose btest bfinish',
+    'dynamics': 'dpredictsteady dstep dstep dstep dstep dpolicyresponsive dstep dstep dstep dstep djudgeresponsive dcheck',
+    'matchingpairsgame': 'pair-card0 pair-card3 pair-reason1 pair-card7 pair-card6 pair-reason0 pair-card1 pair-card2 pair-reason1 pair-card5 pair-card4 pair-reason0 pair-finish',
+    'logicpuzzle': 'logic-slot0=B logic-slot1=R logic-slot2=C logic-check',
+    'projectworktemplate': 'project-goal=sample project-evidence=sample project-criteria=sample project-handoff=sample project-finish',
+    'discussionpoll': 'vote-onekeep poll-first vote-tworaise group-reason=sample poll-finish',
+    'peerreview': 'review-claimyes review-capno review-check group-comment=sample group-revision=sample review-finish',
+    'teamcase': 'case-rolequality group-evidence=sample group-proposal=sample case-finish',
+    'knowledgegroup': 'map-edgefeasible map-evidenceD map-check group-log=sample map-finish',
+
  'slidedeck': 'deck-next deck-next deck-next deck-finish',
  'audiolecture': 'audio-finish',
  'videolecture': 'video-finish',
@@ -110,7 +128,7 @@ def apply(pg, actions):
 def run_test(tmp, browser):
     errors=[]
     def page(width=1100, state=None):
-        pg=browser.new_page(viewport={'width':width,'height':890})
+        pg=browser.new_page(viewport={'width':width,'height':890},offline=BASE.startswith('file:'))
         pg.set_default_timeout(4800)
         pg.on('pageerror',lambda e:errors.append(str(e)))
         if state is not None:
@@ -142,11 +160,14 @@ def run_test(tmp, browser):
         base=BASE+('?lang=' if '?' not in BASE else '&lang=')+lang
         pg.goto(base)
         assert pg.evaluate("ids")==IDS
+        wanted = {item["id"] for group in json.loads((ROOT / "catalog/content-types.json").read_text())["classes"] for family in group["families"] for item in family["types"]}
+        assert len(wanted) == 60 and set(pg.evaluate("codes")) == wanted
+        assert pg.evaluate("codes.length===new Set(codes).size && ids.length===new Set(ids).size")
         assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])
         assert pg.inner_text('.livebadge').startswith('E')
         assert pg.evaluate("paths.flat().length===ids.length && new Set(paths.flat()).size===ids.length && !paths.flat().includes(-1)")
-        for n,count in [(1,17),(2,13),(3,8),(4,6),(0,len(IDS))]:
+        for n,count in [(1,21),(2,18),(3,9),(4,12),(0,len(IDS))]:
             pg.locator(f'[data-track="{n}"]').click()
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
@@ -206,7 +227,9 @@ def run_test(tmp, browser):
                     assert target.evaluate("db['cmi.core.lesson_status']")=='incomplete'
                 acts=exam_actions(target) if key=='transfer' else PATHS[key].split()
                 # Static references may have only a completion action; suspend before it.
-                checkpoint = min(1, len(acts)-1)
+                # R4 deliberately never saves typed text. Pause before typing;
+                # its focused test verifies that the actual text is not persisted.
+                checkpoint = 0 if key == 'shortresponse' else min(1, len(acts)-1)
                 apply(target,acts[:checkpoint])
                 if mode=='scorm':
                     target.click('#exit')
