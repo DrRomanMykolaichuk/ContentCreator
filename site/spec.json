@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "topic": ["Вибір ШІ-моделі за якістю та затримкою", "Choosing an AI model by quality and latency"],
+  "labels": {
+    "item": ["Модель", "Model"], "unit": ["мс", "ms"],
+    "time": ["Затримка", "Latency"], "quality": ["Якість", "Quality"]
+  },
+  "rows": [["A",120,75,1], ["B",180,84,2], ["C",240,80,2], ["D",300,92,4], ["E",420,96,6]],
+  "trainer": [["K",290,92], ["L",130,80], ["M",210,89], ["N",250,86], ["P",180,80]],
+  "limits": [420,180,300,420],
+  "budget": 11,
+  "cap": 300,
+  "practiceCap": 260,
+  "target": 92,
+  "slider": [120,450,10],
+  "qualityRange": [70,100],
+  "quizPass": 80,
+  "transferRequired": 4,
+  "exam": [["X",140,85],["Y",180,89],["Z",200,87],["W",270,93],["V",160,85]],
+  "examCaps": [190,179],
+  "expected": {
+    "front":"ABDE","winner":"D","below":"B","threshold":300,
+    "guided":["KLM","LM","M"],"games":[344,348],"routes":[148,157],
+    "exam":["WXY","Y","X"]
+  }
+}

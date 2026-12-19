@@ -9,3 +9,38 @@ body,h1,h2,h3,p{margin:0}button,select,input,textarea{font:inherit;color:inherit
 
 .pagehead h1,.sheet,.lab>div,.activity,.hero>div{min-width:0;overflow-wrap:anywhere}.formrow label{min-width:0}.showcase .rangelabel input{accent-color:#e0ff72}.hero h1{overflow-wrap:normal}.hero sup{font-size:.5em}
 @media(max-width:370px){.hero h1{font-size:35px}.bar nav{gap:9px}.showcase strong{font-size:13px}.hero .picks a{font-size:13px}.showcase .livebadge{font-size:12px;padding:5px 8px}.logo{gap:6px}.pagehead h1{font-size:28px}}
+
+/* Lab v2: progress is distinct from evidence and grading. */
+[hidden]{display:none!important}
+.progressbar,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.progressbar{font-size:14px;color:var(--muted);gap:18px}
+.progressbar b{color:var(--ink);font-weight:650}
+.progressbar a:last-child,.progressbar a:last-child b{color:var(--blue)}
+#tracks{margin:0 0 23px}
+#tracks .chip{font-size:14px;min-height:38px;border-radius:20px}
+#tracks [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{align-items:flex-start;gap:20px}.controls .picks{margin:4px 0}
+.activity fieldset{border-radius:10px;border:1px solid var(--line);margin:14px 0;min-width:0}
+.activity fieldset legend{font-weight:650;padding:0 6px}
+.activity fieldset .picks{margin:8px 0}.activity .chip{text-align:left}
+.ordering li,blockquote{background:#f1f4ff;border-radius:8px;padding:10px 14px}
+blockquote{margin:13px 0;white-space:pre-wrap;border-left:3px solid var(--blue);overflow-wrap:anywhere}
+.examlink{display:block;border-radius:10px;padding:15px;margin:14px 0;background:#e7edff;color:#243bc2;font-weight:650}
+input[type=number]{min-width:0;display:block;width:100%;background:#f8f9fc;border:1px solid #cbd3e4;border-radius:8px;padding:11px 12px;margin:6px 0;font-weight:400;color:var(--ink)}
+#show .cards .card:last-child{grid-column:1/-1}
+@media(min-width:591px){
+ #show .cards .card:last-child{display:grid;grid-template-columns:1fr 2fr}
+ #show .cards .card:last-child .visual{display:grid;place-items:center}
+}
+@media(max-width:650px){
+ .progressbar{gap:4px 16px;font-size:13px}
+ .activity .controls{gap:6px}
+ .activity .picks .chip{font-size:14px}
+ #tracks .chip{font-size:13px;padding:7px 11px}
+ .cardbody{padding:16px 18px}
+ .activity table{table-layout:fixed;overflow-wrap:anywhere}
+ .activity .rounds>div{min-width:0}
+}
+
+
+.finish[data-result="retry"],.cardfoot .retry{color:#97410e}

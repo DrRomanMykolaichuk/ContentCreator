@@ -1,55 +1,112 @@
-const modules=[lecture,infographic,quiz,trainer,simulation,game]
-const ids=['lecture','infographic','quiz','trainer','simulation','game']
-const codes=['P2','A3','Q1','T1','E1','F4']
-const minutes=[5,3,6,5,5,7]
-const names=[
+// Each entry supplies the bilingual UI, authoring blueprint and format-specific acceptance tests.
+// Fields: activity, catalogue code, minutes, title, task, evidence, design, negative case, acceptance, source.
+const catalogues=[
+ [lecture,'P2',5,
  ['Інтерактивна лекція','Interactive lecture'],
+ ['Передбачте п’ять рішень і зіставте їх із поясненнями.','Predict five decisions and compare them with the reasoning.'],
+ ['Розрізнити строгий виграш та рівність. Перший прогноз зберігається для розбору.','Distinguish a strict gain from equality. First predictions are kept for review.'],
+ ['Постав перше питання без стрілок і таблиці. Додай контрастну пару, потім зрівняй один показник і нарешті обидва. Отримай прогноз до пояснення. Заверши обмеженням на новому кроці.','Ask the opening question without directional cues. Contrast two options, then tie one metric and finally both. Capture predictions before feedback. Finish with a constrained decision.'],
+ ['Повна рівність не дає домінування. Не підміняй непорівнянність рівністю.','Identical values imply no dominance. Do not conflate ties with trade-offs.'],
+ ['Пройди з усіма хибними відповідями. У розборі звір усі перші відповіді, правильні варіанти та пояснення. Бал відсутній.','Answer every item incorrectly. Verify each first answer, key and rationale in the ungraded review.'],0],
+ [infographic,'A3',4,
  ['Інтерактивна інфографіка','Interactive infographic'],
- ['Тест із поясненнями','Adaptive quiz'],
+ ['Знайдіть доміновану точку, потім дослідіть карту компромісів.','Identify a dominated point, then explore the trade-off map.'],
+ ['Підтвердити відношення домінування до появи лінії фронту та дослідити кожну точку.','Identify dominance before the front appears and inspect every point.'],
+ ['Визнач осі, одиниці та вигідний напрям. Дай таблицю і SVG з однаковими числами. До побудови лінії отримай вибір пари або відповідь «жодна». Розраховуй пояснення за роллю точки.','Set axes, units and preferred directions. Use identical values in SVG and table. Request a pair or “none” before showing the line. Compute explanations by point role.'],
+ ['Коли змінюється роль точки, заміни обидва пояснення. Рендер не повинен скидати фокус або нараховувати перегляди.','Changing membership must update both explanations. Rendering must not reset focus or count as exploration.'],
+ ['Зміни фронт у тестовій копії. Перевір усі описи, вибір кнопками, Enter на B і перехід Tab на C.','Change front membership in a test copy. Check every description, button selection, Enter on B and Tab to C.'],1],
+ [quiz,'Q1',6,
+ ['Тест із поясненнями','Self-check quiz'],
+ ['Перевірте п’ять правил на прикладах. Після помилки спробуйте те саме правило на інших даних.','Check five rules. Reapply each missed rule to a fresh example.'],
+ ['Для заліку потрібні 80 зі 100 і правильна перша відповідь на п’яте питання.','Pass with at least 80/100 and a correct first response on item five.'],
+ ['Опиши п’ять помилкових стратегій. Зістав кожну з правдоподібним варіантом і коригувальною задачею на ту саму операцію. Зафіксуй першу відповідь до підказки. Признач 20 балів за пункт.','List five misconceptions. Map each to a plausible distractor and a remedial question testing the same operation. Freeze first answers before remediation. Award 20 points per item.'],
+ ['Зміна часової межі не замінює побудову фронту. Коригування не змінює бал або першу відповідь.','Changing the cap does not test front construction. Remediation never changes the first answer or grade.'],
+ ['Перевір 60, обидва випадки 80 і 100. За провалу останнього пункту LMS має отримати failed навіть після правильної корекції.','Verify 60, both cases at 80, and 100. A missed final item must yield failed even after a correct remedial answer.'],2],
+ [trainer,'T1',5,
  ['Процедурний тренажер','Step-by-step trainer'],
+ ['Побудуйте фронт на нових даних, застосуйте ліміт і виберіть найкращу модель.','Construct the front, apply the cap and choose the best option on fresh data.'],
+ ['Правильно виконати кожен крок із підтримкою. Перші відповіді та виправлення зберігаються окремо.','Complete all steps with support. First responses and corrections are recorded separately.'],
+ ['Побудуй незалежний набір даних. Для кожного кроку задай допустиму множину, спосіб вибору й умову переходу. Розрізняй пропущені й зайві варіанти через дві різниці множин.','Build a fresh dataset. Define the valid set, selection mode and transition for each step. Use both set differences to distinguish omissions and extras.'],
+ ['При одночасній помилці надай обидві підказки. Якщо найкращі рядки тотожні, дозволь вибрати будь-який один.','Give both hints for a mixed error. Accept either one of two identical best rows.'],
+ ['Перевір порожню, неповну і надлишкову множини, рівність на межі та повтор після помилки. Порівняй підсумок із розрахунком.','Check empty, partial and excessive sets, an inclusive boundary and a corrected attempt. Compare the review to the computed solution.'],3],
+ [simulation,'E1',6,
  ['Параметрична симуляція','Parameter simulation'],
- ['Стратегічна гра','Strategy game']
+ ['Спрогнозуйте межу, проведіть досліди та перевірте нову вимогу.','Predict a threshold, run experiments and test a new target.'],
+ ['Знайти пару сусідніх лімітів по різні боки межі й перенести правило на нову умову.','Identify adjacent caps straddling a threshold and apply the rule to a new target.'],
+ ['Визнач незалежну змінну, фіксовану умову, одиниці та крок. Запиши прогноз без готового рецепта. Обчисли першу досяжну точку і сусідню нижчу. Виведи журнал та наступне завдання.','Define the independent variable, control, units and step. Capture a prediction without revealing the recipe. Compute the first feasible point and its predecessor. Include a log and a follow-up.'],
+ ['Відсутність розв’язку має бути окремим результатом. Збережи докази незалежно від видимого журналу.','Report infeasibility explicitly. Keep evidence separate from the visible log.'],
+ ['Звір усю сітку з незалежним перебором. Після двох правильних дослідів додай 24 інші, очисть журнал та перевір доступність наступного кроку.','Compare the entire grid with independent enumeration. Add 24 other runs, clear the log and verify the follow-up is still available.'],4],
+ [game,'F4',8,
+ ['Стратегічна гра','Strategy game'],
+ ['Розподіліть бюджет на чотири раунди. Перевірте, що змінить нова ціна C.','Budget for four rounds. Find out what changes when the price of C drops.'],
+ ['Порівняти власний план із допустимими альтернативами. Ігрові очки не є оцінкою.','Compare a plan with feasible alternatives. Game points are separate from grades.'],
+ ['Задай ціну, виграш, ліміти й бюджет. Обчисли мінімальну вартість решти раундів з кінця. Перебери стратегії. Після першої спроби запропонуй локальне поліпшення й перегравання. Зміни ціну після прогнозу.','Define costs, rewards, caps and a shared budget. Work backwards to compute minimum suffix costs. Enumerate strategies. Offer a local improvement and replay. Change one price after a prediction.'],
+ ['Не залишай порожніх гілок. Якщо завершити гру неможливо, зупини експорт. Розрізняй домінування за двома критеріями й ресурсну перевагу.','Avoid dead ends. Block export of an infeasible game. Distinguish dominance on two criteria from a resource advantage.'],
+ ['Зміни вартість найдешевшої дії, перевір нульовий бюджет, усі оптимуми і сценарій зі знижкою. Підтвердь оптимум незалежним кодом.','Change the cheapest cost, test zero budget, tied optima and the discount scenario. Confirm optima independently.'],5],
+ [explorer,'A2',3,
+ ['Інтерактивна таблиця','Interactive table'],
+ ['Змініть порядок рядків і відфільтруйте моделі до побудови фронту.','Sort and filter the models before constructing the front.'],
+ ['Відрізнити сортування від фільтрації. Позначити повну множину за заданого ліміту.','Distinguish sorting from filtering. Mark the complete set under a given cap.'],
+ ['Створи таблицю з двома незалежними операціями. Зберігай вибір за ідентифікатором рядка. Попроси порівняти повну й відфільтровану множини.','Offer two independent table operations. Preserve selections by row ID. Ask learners to compare full and filtered sets.'],
+ ['Після зміни фільтра не враховуй прихованих рядків. Сортування не змінює відповіді.','Exclude hidden rows when filtering. Sorting must not affect correctness.'],
+ ['Зміни порядок після позначення, перевір фільтр на межі та повернення всіх рядків.','Sort after selection, check the inclusive cap, then restore all rows.'],1],
+ [sequence,'W1',3,
+ ['Порядок дій','Order the steps'],
+ ['Побудуйте алгоритм і з’ясуйте, які кроки можна переставляти.','Build an algorithm and find steps that can be swapped.'],
+ ['Скласти один із допустимих порядків за залежностями кроків.','Construct one valid order from step dependencies.'],
+ ['Визнач передумови кожного кроку й незалежні пари. Перемішай картки. Дозволь послідовний вибір клавіатурою, скасування та повтор.','Define prerequisites and independent pairs. Shuffle the cards. Allow keyboard selection, undo and retry.'],
+ ['Виявляй перше порушення залежності. Альтернативний правильний порядок теж приймай.','Identify the first dependency violation. Accept alternative valid orders.'],
+ ['Перебери перестановки. Перевір обидва допустимі порядки, скасування й відновлення.','Enumerate permutations. Check both valid orders, undo and resume.'],0],
+ [spot,'W4',3,
+ ['Пошук помилки','Spot the error'],
+ ['Знайдіть першу хибну дію в записці аналітика та виправте рішення.','Locate the first flawed step in an analyst’s memo and repair the decision.'],
+ ['Відрізнити джерело помилки від наслідку й обчислити коректне рішення.','Separate the cause from the consequence and compute the corrected decision.'],
+ ['Побудуй короткий ланцюг міркувань з однією первинною помилкою. Кінцевий висновок має залежати від неї. Після локалізації вимагай виправлене рішення.','Write a short chain with one root error. Derive its faulty conclusion. After localisation require a repaired decision.'],
+ ['Відгук на вибір наслідку повинен спрямувати до попереднього порушення умови.','Selecting the consequence should direct attention to the earlier rule violation.'],
+ ['Перевір усі рядки, хибну поправку та точну межу без округлення.','Check every line, an incorrect repair and the unrounded boundary.'],2],
+ [numeric,'R2',3,
+ ['Числова задача','Numeric problem'],
+ ['Обчисліть додатковий час на один бал якості при переході від B до D.','Calculate extra time per quality point when switching from B to D.'],
+ ['Самостійно обчислити відношення приростів з точністю ±0,01.','Compute a ratio of differences within ±0.01.'],
+ ['Назви одиниці відповіді. Обчислюй еталон за даними. Розрізняй різницю, обернений дріб та помилку формату. Покажи підстановку після правильної відповіді.','State units. Compute the reference from data. Distinguish a difference, reciprocal and malformed answer. Show substitution after success.'],
+ ['Виключи нуль у знаменнику. Приймай десяткову кому й крапку. Не перетворюй порожній рядок на нуль.','Exclude a zero divisor. Accept decimal comma and point. Never coerce blanks to zero.'],
+ ['Перевір еталон, обидві межі допуску, зайві символи та обернений дріб.','Test the exact value, both tolerance boundaries, stray characters and the reciprocal.'],2],
+ [branch,'D2',4,
+ ['Розгалужений кейс','Branching case'],
+ ['Прийміть рішення для сервісу. Наступна ситуація залежатиме від вашого вибору.','Choose a service model. Your decision changes the next request.'],
+ ['Скоригувати рішення після тайм-ауту, недобору якості або зміни навантаження.','Adapt after a timeout, a quality shortfall or a load change.'],
+ ['Спроєктуй три різні наслідки першого рішення. Зміни обмеження в кожній гілці. Дай повторне рішення й розбір обох кроків.','Design three consequences for the first choice. Change constraints by branch. Require a second decision and review both.'],
+ ['Зміна тексту без зміни доступного рішення не утворює змістовної гілки.','Make the second decision depend on the new constraint as well as the story.'],
+ ['Пройди всі перші рішення та перевір допустимість другого кроку у кожній гілці.','Follow every opening choice and verify second-step feasibility in all branches.'],4],
+ [explain,'K1',4,
+ ['Аркуш самопояснення','Self-explanation worksheet'],
+ ['Напишіть коротке обґрунтування власного рішення та перевірте його за рубрикою.','Write your own justification and compare it to a rubric.'],
+ ['Сформулювати аргумент із числами. Зміст оцінює слухач або викладач.','Make a numerical argument. The learner or instructor evaluates the reasoning.'],
+ ['Запроси пояснення до відкриття зразка. Збережи першу чернетку. Дай рубрику з трьома спостережуваними ознаками й окреме поле самооцінки.','Capture an explanation before revealing a model. Preserve the first draft. Provide three observable criteria and a separate self-rating.'],
+ ['Не трактуй довжину тексту як якість. Екрануй введення. Не збирай персональні дані.','Length is a format check only. Escape input and avoid collecting personal data.'],
+ ['Перевір порожню відповідь, спеціальні символи, відновлення чернетки і нульову самооцінку без бала.','Check empty answers, special characters, draft resume and an ungraded zero self-rating.'],0],
+ [transfer,'Q2',5,
+ ['Підсумковий тест','Independent assessment'],
+ ['Розв’яжіть новий кейс без підказок. Обґрунтуйте вилучення й повторіть вибір за змінених умов.','Solve a fresh case without hints. Justify exclusions and reconsider when the cap changes.'],
+ ['Самостійно виконати всі чотири дії. Залік лише за 4/4.','Independently meet all four criteria. Only 4/4 passes.'],
+ ['Підготуй незнайомі дані, два ліміти й чотири незалежно перевірювані дії. Вимагай обґрунтування кожного вилучення. Збережи варіант і відповіді до єдиного подання.','Prepare unseen data, two caps and four checkable actions. Require evidence for each exclusion. Preserve variant and answers until a single submission.'],
+ ['Не показуй ключ до подання. Три з чотирьох дій не дають заліку. Наступна спроба змінює дані.','Hide keys until submission. Three out of four fails. Change data for a new attempt.'],
+ ['Перевір усі чотири критерії окремо. Один пропуск, помилковий доказ або причина мають давати failed. Віднови той самий варіант із LMS.','Test criteria separately. Missing evidence, a wrong witness or a wrong reason must fail. Resume the same variant in the LMS.'],3]
 ]
-const desc=[
- ['Пройдіть шлях від двох критеріїв до вибору моделі. Дайте прогноз перед кожним поясненням.','Go from two criteria to a decision. Make a prediction before each explanation.'],
- ['Дослідіть п’ять точок і з’ясуйте, чому одна з них не належить фронту Парето.','Explore five points and find out why one lies outside the Pareto front.'],
- ['Розв’яжіть п’ять завдань. Після помилки перевірте те саме правило на новому прикладі.','Answer five questions. After a mistake, try the same rule on a fresh example.'],
- ['На нових даних відкиньте доміновані варіанти, застосуйте ліміт і зробіть вибір.','On new data, remove dominated options, apply a limit and select a model.'],
- ['Змінюйте дві умови та перевірте, де виникає перше допустиме рішення.','Vary two constraints to find the first feasible solution.'],
- ['Розподіліть 11 кредитів на чотири раунди й спробуйте досягти максимальної якості.','Allocate 11 credits across four rounds and try to maximise total quality.']
-]
-const outcomes=[
- ['Розрізнити напрям критерію, домінування й обмеження. Завершення трьох кроків фіксує участь. Для перевірки навички дайте тренажер.','Distinguish criterion direction, dominance and constraints. Completing three steps records participation. Use the trainer to test transfer.'],
- ['Визначити компроміс між двома характеристиками. Попросіть пояснити, чому повільніша модель може бути недомінованою. Облік за переглядом усіх точок.','Identify a trade-off. Ask why a slower model can be nondominated. Exploring all points records completion.'],
- ['Розпізнати хибну аргументацію. За кожну правильну першу відповідь нараховується 20 балів. Поріг — 80 зі 100. Коригувальні вправи не оцінюються.','Identify faulty reasoning. Each correct first answer earns 20 points. The pass mark is 80/100. Remedial items are ungraded.'],
- ['Застосувати три кроки на нових даних. Потрібно правильно завершити кожний крок. Виправлення дозволені, результат фіксує виконання з підтримкою.','Apply three steps to fresh data. Each step must be completed correctly. Retries are allowed, so completion reflects guided practice.'],
- ['Визначити граничне значення. Зафіксувати два контрольні досліди й пояснити, чому додаткові 10 мс змінюють результат. LMS фіксує виконання дослідів.','Identify a threshold. Record two specified trials and explain why an extra 10 ms changes the outcome. The LMS tracks trial completion.'],
- ['Планувати витрати на кілька раундів. Порівняти рішення з обчисленим оптимумом. Завершення гри та ігрові очки не визначають академічної оцінки.','Plan expenditure across rounds. Compare the outcome with the computed optimum. Completion and in-game points carry no academic grade.']
-]
-const rules=[
- ['Створи три короткі етапи. На кожному попроси зробити прогноз, зафіксуй відповідь, поясни принцип на конкретних даних і запропонуй нову ситуацію.','Use three short stages. At each one collect a prediction before revealing the reasoning, explain it with concrete data and give a transfer scenario.'],
- ['Створи масштабовану SVG-візуалізацію з доступними клавіатурою кнопками, одиницями вимірювання, підписами й альтернативною таблицею. Прив’яжи пояснення до вибраного об’єкта.','Create a scalable SVG visualisation with keyboard controls, units, labels and a table alternative. Explain the selected object in context.'],
- ['Дай п’ять завдань із правдоподібними помилками. Для кожної помилки додай пояснення та нове неоцінюване питання. Рахуй лише перші відповіді, перевір граничний бал.','Create five items with plausible distractors. After errors provide reasoning and a fresh ungraded item. Score first answers only and test the pass boundary.'],
- ['Розбий процедуру на перевірювані кроки. При помилці дай конкретну підказку й повторну спробу. Перевір усі допустимі розв’язки та підсумуй виправлення.','Split the procedure into verifiable steps. For each error offer a targeted hint and a retry. Accept all valid solutions and summarise corrections.'],
- ['Опиши модель, одиниці, обмеження та допустимі значення. Дай прогноз, два контрольовані досліди, журнал і розбір межі. Оброби випадок без розв’язку.','Specify the model, units, constraints and valid values. Include a prediction, two controlled trials, a log and a threshold explanation. Handle infeasibility.'],
- ['Задай правила раундів, бюджет і ціль. Завжди залишай щонайменше один допустимий хід. Обчисли справжній оптимум, покажи відставання й дозволь переграти.','Define rounds, budget and objective. Preserve at least one legal move. Compute the actual optimum, show the gap and support replay.']
-]
-const titlePair=['Вибір ШІ-моделі за якістю та затримкою','Choosing an AI model by quality and latency']
+const column=n=>catalogues.map(x=>x[n])
+const modules=column(0),ids=modules.map(fn=>fn.name),codes=column(1),minutes=column(2)
+const names=column(3),desc=column(4),outcomes=column(5),rules=column(6),pitfalls=column(7),acceptance=column(8)
+const titlePair=spec.topic
 const audiencePair=['Магістри ІТ','IT master’s students']
-const sourceLinks=[
+const evidence=[
  ['Biggs · 1996','https://doi.org/10.1007/BF00138871'],['Noetel et al. · 2022','https://doi.org/10.3102/00346543211052329'],
  ['Van der Kleij et al. · 2015','https://doi.org/10.3102/0034654314564881'],['Yang et al. · 2021','https://doi.org/10.1037/bul0000309'],
  ['Chernikova et al. · 2020','https://doi.org/10.3102/0034654320933544'],['Wouters et al. · 2013','https://doi.org/10.1037/a0031311']
 ]
-const research=[
- ['Перед поясненням слухач приймає рішення, яке відповідає цілі заняття.','Learners make a decision aligned with the learning objective before an explanation.'],
- ['Пояснення вибраної точки розміщено поряд із графіком, а активний елемент виділено.','Explanations appear next to the chart and the selected point is highlighted.'],
- ['Після помилки слухач отримує пояснення й додаткову спробу на змінених даних. Адаптація працює за правилами.','Errors trigger an explanation and a new item using different data. Adaptation is rule-based.'],
- ['Кожен крок вимагає відтворення правила на іншому наборі даних.','Each step calls for retrieval of a rule using a different dataset.'],
- ['Контрольовані досліди допомагають перевірити прогноз за заданої умови.','Controlled trials let learners test a prediction under a specified constraint.'],
- ['Після гри доцільно дати незалежне завдання на перенесення стратегії.','Follow the game with an independent transfer task.']
-]
+const sourceLinks=column(9).map(i=>evidence[i])
+const research=rules.map((v,i)=>v.map((x,l)=>x+' '+pitfalls[i][l]))
 function promptFor(i,lang,topic,who,time,goal){
  const tr=x=>x[lang==='uk'?0:1]
- return [lang==='uk'?'Створи навчальний матеріал українською. Формат — '+tr(names[i])+'. Тема — '+topic+'. Аудиторія — '+who+'. Тривалість — '+time+' хв. Результат — '+goal:'Create an English learning activity. Format — '+tr(names[i])+'. Topic — '+topic+'. Audience — '+who+'. Duration — '+time+' min. Outcome — '+goal,tr(rules[i]),lang==='uk'?'Використай марковані синтетичні дані. Дай автономний адаптивний HTML з CSS і JS та окремий ZIP SCORM 1.2. Перевір ключі, керування клавіатурою, збереження і відновлення. Вкажи, які перевірки реально виконано.':'Use labelled synthetic data. Deliver a self-contained, responsive HTML file with CSS and JS and a separate SCORM 1.2 ZIP. Check answer keys, keyboard use, saving and resuming. State which checks you actually ran.'].join('\n\n')
+ if(![topic,who,goal].every(x=>x.trim())||!/^\d+$/.test(String(time))||+time<1||+time>240)return ''
+ return [lang==='uk'?'Створи навчальний матеріал українською. Формат — '+tr(names[i])+'. Тема — '+topic+'. Аудиторія — '+who+'. Тривалість — '+time+' хв. Результат — '+goal:'Create an English learning activity. Format — '+tr(names[i])+'. Topic — '+topic+'. Audience — '+who+'. Duration — '+time+' min. Outcome — '+goal,tr(rules[i]),tr(pitfalls[i]),lang==='uk'?'Використай марковані синтетичні дані. Дай автономний адаптивний HTML та ZIP SCORM 1.2. Звітуй окремо про виконані й невиконані перевірки.':'Use labelled synthetic data. Deliver responsive offline HTML and SCORM 1.2 ZIP. Report tests run and tests skipped separately.'].join('\n\n')
 }
