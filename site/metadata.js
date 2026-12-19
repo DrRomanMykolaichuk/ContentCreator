@@ -154,9 +154,9 @@ const catalogues=[
  [scenario,"D1",4,["Ситуаційна задача","Situational decision"],["Порадьте модель замовнику й обґрунтуйте вибір.","Recommend a model to a client and justify the decision."],["Обрати допустиму найякіснішу модель та пояснити, чому не слід приймати пораду колеги.","Choose the highest-quality eligible option and explain why the proposed option fails."],["Дай роль, практичну ситуацію, обмеження, пропозицію колеги та окремо перевір рішення і аргумент.","Give a role, case, constraint and colleague's proposal; check recommendation and rationale separately."],["Не приймай правильну модель з хибною причиною.","Do not accept a correct choice with a wrong rationale."],["Перевір правильну модель із хибною причиною, хибну модель із правильним правилом і коректну пару.","Test correct choice/wrong reason, wrong choice/correct reason, and the valid pair."],4]
 
 ]
-catalogues.push(...batch2Catalogues)
+catalogues.push(...batch2Catalogues,...batch3Catalogues)
 const column=n=>catalogues.map(x=>x[n])
-const modules=column(0),ids=modules.map(fn=>fn.name),codes=column(1),minutes=column(2)
+const modules=column(0),ids=modules.map(fn=>fn.name.toLowerCase()),codes=column(1),minutes=column(2)
 const names=column(3),desc=column(4),outcomes=column(5),rules=column(6),pitfalls=column(7),acceptance=column(8)
 const titlePair=spec.topic
 const audiencePair=['Магістри ІТ','IT master’s students']

@@ -1,6 +1,6 @@
-# ContentCreator · Decision Lab 0.6.0
+# ContentCreator · Decision Lab 0.7.0
 
-[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [37 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [44 скіли / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
 
 ## Як провести заняття
 
@@ -56,7 +56,7 @@
 ## Як створити власну вправу
 
 1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Окремо вкажіть обмеження предметної задачі та одиниці вимірювання. Конструктор формує текст завдання. Експорти містять вихідні приклади.
-2. Завантажте один двомовний скіл або комплект усіх 37. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
+2. Завантажте один двомовний скіл або комплект усіх 44. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
 3. У копії заповніть `draft.json`. Поля `learningMinutes`, `domainLimits` та `units` мають різні призначення. Додайте запитання, два ключі, пояснення, дію для виправлення помилки, нову задачу з відповіддю та два поля механіки з `references/content.json`.
 4. Окремо обчисліть правильні відповіді. Створіть файл `key.json` з полями `key1`, `key2` і `newKey`. Виконайте `python scripts/check_content.py draft.json key.json`. Перевірка виявляє незаповнені поля, розбіжності ключів, копіювання задачі та деякі службові й небезпечні фрази. Перевірте вручну правильність пояснення та самостійність нової вправи. Якщо дисципліна стосується HTML чи SCORM, перегляньте правила попереджень у скрипті.
 5. Після змістової перевірки вручну реалізуйте чернетку в шаблоні за `references/build.md`. Зміна `draft.json` не оновлює приклад автоматично. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
@@ -69,7 +69,7 @@ node scripts/build.cjs
 
 ## English
 
-Choose any of 37 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other thirty-five activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+Choose any of 44 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other thirty-five activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
 
 Fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
 
@@ -128,3 +128,21 @@ The new tests cover all subsets, each gap, all initial branches and all resource
 ## Перевірка форматів 32–37 / Testing formats 32–37
 
 `python tools/check_batch2.py` перевіряє дві мови, автономний HTML, пакет скілу і SCORM із симульованим API. Для B4/B5 перевіряються послідовність і нелінійна навігація, для V1/V3/V4 — числа, підписи й відсутність бала за читання, для P1 — фіксація хибного першого прогнозу і виправлення рішення в новому сценарії. Загальна перевірка також тестує відновлення і повторне складання. Реальну LMS та навчальний ефект не перевірено.
+
+## Мультимедіа й інтерактивні видання / Formats 38–44
+
+| ID | Приклад / Example | Що робить слухач / Learner action |
+| --- | --- | --- |
+| M1 | Слайдова презентація / Slide deck | Переглядає чотири кроки рішення та повертається до потрібного слайда. / Reviews four decision steps and revisits slides. |
+| M2 | Аудіолекція / Audio lecture | Слухає, переходить до часових міток або читає повну стенограму. / Listens, seeks by chapter, or reads the full transcript. |
+| M3 | Відеолекція / Video lecture | Дивиться лінійний розбір із субтитрами й навігацією за розділами. / Watches a linear, captioned and chaptered lesson. |
+| M4 | Пояснювальна анімація / Explanatory animation | Запускає рух за потреби або відкриває статичні етапи та описи. / Starts motion on request or reads the static stages and descriptions. |
+| P3 | Інтерактивна презентація / Interactive slides | Фіксує прогноз до пояснення; бачить власну першу відповідь. / Commits predictions before explanations and reviews the first responses. |
+| P4 | Інтерактивне відео / Interactive video | Робить прогноз до показу відповіді, а потім перевіряє перенесення на новому обмеженні. / Predicts before the reveal, then tests transfer under a new limit. |
+| P5 | Інтерактивна книга / Interactive book | Шукає розділи, зберігає закладку і застосовує правило. / Navigates chapters, saves a bookmark, and applies the rule. |
+
+Записи короткі, з оригінальною графікою й синтезованим озвученням. Носії: Ogg Opus і WebM з VP8/Opus, вбудовані в локальні копії; інтернет не потрібен. Якщо пристрій не підтримує відтворення, скористайтеся текстовим шляхом. Запис має власний незмінний приклад, який не слід плутати з редагованими даними. Після адаптації змінюйте медіа, субтитри і стенограму разом. Завершення прикладів не є оцінкою.
+
+The recordings use original graphics and synthetic narration and are embedded in the offline exports. The common worked example is fixed independently of the editable dataset. If the device cannot decode WebM/VP8/Opus or Ogg Opus, use the equivalent text path. Update the recordings and synchronized text together when adapting the worked example. For the narration script and model provenance, see [site/media](../site/media/README.md).
+
+Test the build and exports with `python tools/check_wave3_reading.py` and `python tools/check_wave3_media.py`. The SCORM test uses a simulated LMS API, not a live deployment.

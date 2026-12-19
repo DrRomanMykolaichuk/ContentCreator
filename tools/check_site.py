@@ -16,7 +16,7 @@ from build_site import build
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("CC_URL", (ROOT / "index.html").as_uri())
-IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection article pipeline single scenario procedure handbook staticgraphic comparison timeline longread".split()
+IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection article pipeline single scenario procedure handbook staticgraphic comparison timeline longread slidedeck audiolecture videolecture explaineranimation interactiveslides interactivevideo interactivebook".split()
 MOCK = """
 window.db=Object.assign({'cmi.core.entry':'ab-initio','cmi.core.lesson_status':'not attempted',
  'cmi.core.lesson_mode':'normal'},STATE);
@@ -26,6 +26,14 @@ window.API={LMSInitialize:()=>{calls.push('init');return 'true'},LMSGetValue:k=>
  LMSCommit:()=>{calls.push('commit');return 'true'},LMSFinish:()=>{calls.push('end');return 'true'}};
 """
 PATHS = {
+ 'slidedeck': 'deck-next deck-next deck-next deck-finish',
+ 'audiolecture': 'audio-finish',
+ 'videolecture': 'video-finish',
+ 'explaineranimation': 'motion-next motion-next motion-finish',
+ 'interactiveslides': 'slide-modelD islides-record islides-next slide-modelB islides-record islides-next islides-finish',
+ 'interactivevideo': 'p4-text media-predictB p4-reveal media-transferB media-transferD media-transfernone',
+ 'interactivebook': 'book-chapter1 book-chapter2 book-modelB book-check book-finish',
+
  'procedure':'procedure-next procedure-next procedure-finish',
  'handbook':'chapter2 chapter1 handbook-finish',
  'staticgraphic':'graphic-finish',
@@ -137,7 +145,8 @@ def run_test(tmp, browser):
         assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])
         assert pg.inner_text('.livebadge').startswith('E')
-        for n,count in [(1,13),(2,11),(3,7),(4,6),(0,len(IDS))]:
+        assert pg.evaluate("paths.flat().length===ids.length && new Set(paths.flat()).size===ids.length && !paths.flat().includes(-1)")
+        for n,count in [(1,17),(2,13),(3,8),(4,6),(0,len(IDS))]:
             pg.locator(f'[data-track="{n}"]').click()
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
