@@ -63,6 +63,10 @@ input[type=number]{min-width:0;display:block;width:100%;background:#f8f9fc;borde
 
 .decision-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.6rem;list-style:none;padding:0}.decision-flow li{display:flex;gap:.55rem;align-items:center;border:1px solid var(--line);border-radius:10px;padding:.7rem;overflow-wrap:anywhere}.decision-flow b{display:grid;place-items:center;flex:none;width:1.55rem;height:1.55rem;border-radius:50%;background:#e7ebff;color:var(--ink)}
 
+/* Long textual evidence and local collaboration handoffs stay contained. */
+.activity pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.activity textarea,.activity input[type="text"]{max-width:100%}
+.activity svg{max-width:100%;height:auto}
 /* Local recordings remain contained at narrow viewports. */
 .activity audio,.activity video{display:block;width:100%;max-width:100%;margin:0.75rem 0}
 .activity video{aspect-ratio:600 / 336;background:#132445;border-radius:0.5rem}

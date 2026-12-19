@@ -76,6 +76,21 @@ function art(i){
      P5:rect(100,35,170,86,'white')+line('M185 37v82 M119 59h47 M119 73h44 M202 59h42 M202 73h39')+rect(216,28,20,31,lime,3)
    })[medium]
  }
+ const family=medium[0]
+ if(finalOrder.includes(medium)){
+   const grid=(rows,cols)=>Array.from({length:rows*cols},(_,j)=>rect(112+(j%cols)*(146/cols),38+Math.floor(j/cols)*28,130/cols,20,j%3===0?lime:'white',3)).join('')
+   const artMap={
+     A:rect(103,22,164,108,'white')+line('M121 95l37-33 30 20 37-41 24 19')+circle(158,62,9,blue)+circle(225,41,9,lime),
+     R:rect(102,51,166,45,'white')+line('M121 81h100 M130 61v16')+rect(229,60,25,26,lime,3),
+     Q:rect(115,22,141,108,'white')+grid(3,3),
+     T:rect(104,24,162,105,'white')+rect(104,24,162,24,blue)+grid(2,3),
+     E:line('M120 24V119H255')+line('M136 103l24-12 21 4 24-26 16 3 28-34',blue,4)+circle(249,38,9,lime),
+     F:grid(3,4),
+     K:rect(119,18,130,117,'white')+line('M137 47h91 M137 70h91 M137 93h91 M137 111h64')+rect(177,88,35,9,lime,2),
+     G:line('M183 67l-54 42m54-42 56 42m-104 0h105',blue,3)+circle(183,61,20,lime)+circle(129,109,18,'white')+circle(239,109,18,'white')
+   }
+   s=artMap[family]
+ }
  return '<svg viewBox="0 0 370 152" aria-hidden="true"><g stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round">'+s+'</g></svg>'
 }
 function navigation(){
@@ -95,6 +110,10 @@ const paths=[[0,1,6,13,20,27,28],[3,7,8,9,2,14,15,21,22,23,29],[4,5,10,17,18,24,
 paths[0].push(...[...topicCardCodes,'M1','M2','M3','P5'].map(code=>codes.indexOf(code)))
 paths[1].push(...['P3','P4'].map(code=>codes.indexOf(code)))
 paths[2].push(codes.indexOf('M4'))
+const finalTracks=[
+ ['A1','A4','A5','A6'],['R4','T3','T4','F1','F3'],['E3'],['Q3','K3','G1','G2','G3','G4']
+]
+finalTracks.forEach((group,i)=>paths[i].push(...group.map(code=>codes.indexOf(code)).filter(n=>n>=0)))
 const tracks=()=>[t('Розібратися','Explore'),t('Практикувати','Practise'),t('Експериментувати','Experiment'),t('Обґрунтувати','Justify')]
 const showScore=k=>session[k]?.done?session[k].score+'/100 · '+(session[k].passed?t('залік','passed'):t('повторити','retry')):'—'
 function cards(){
@@ -145,7 +164,7 @@ function modulePage(i){
  })
 }
 function catalog(){
- main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator · 0.1.0</div><h1>'+t('Каталог типів контенту','Content type catalogue')+'</h1><p>'+t('60 типів у 14 групах. Робочих прикладів: '+ids.length+'. Інші типи описано в каталозі.','60 types in 14 groups. '+ids.length+' have working examples. The others are catalogue entries.')+'</p></div><div class="filterbar"><input id="query" type="search" aria-label="'+t('Пошук','Search')+'" placeholder="'+t('Пошук за назвою або кодом','Search by title or code')+'"><select id="only" aria-label="'+t('Доступність','Availability')+'"><option value="all">'+t('Усі типи','All types')+'</option><option value="demo">'+t('Із демонстрацією','With examples')+'</option></select></div><div id="matches" role="status"></div><div id="groups" class="cards under"></div>'
+ main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator · 0.1.0</div><h1>'+t('Каталог типів контенту','Content type catalogue')+'</h1><p>'+t('60 типів у 14 групах. Робочих прикладів: '+ids.length+'.','60 types in 14 groups. '+ids.length+' have working examples.')+'</p></div><div class="filterbar"><input id="query" type="search" aria-label="'+t('Пошук','Search')+'" placeholder="'+t('Пошук за назвою або кодом','Search by title or code')+'"><select id="only" aria-label="'+t('Доступність','Availability')+'"><option value="all">'+t('Усі типи','All types')+'</option><option value="demo">'+t('Із демонстрацією','With examples')+'</option></select></div><div id="matches" role="status"></div><div id="groups" class="cards under"></div>'
  function filter(){
   const term=by('query').value.toLocaleLowerCase().trim()
   let n=0

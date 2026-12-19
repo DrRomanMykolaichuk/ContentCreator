@@ -1,0 +1,98 @@
+{
+  "hotspotmap": [
+    "Назви всі області, зв’яжи їх із записами та додай рівноцінні клавіатурні кнопки.",
+    "Name regions, associate them with records and add equivalent keyboard buttons.",
+    "regions",
+    "textControls"
+  ],
+  "prerequisitegraph": [
+    "Задай передумови, напрям ребер та принаймні два допустимі початки маршруту.",
+    "Specify prerequisites, edge direction and at least two valid ways to begin.",
+    "nodes",
+    "prerequisites"
+  ],
+  "layeredmap": [
+    "Побудуй умовну карту із шарами, зміною масштабу і текстовим доступом до кожного показника.",
+    "Create a synthetic map with selectable layers, zoom and textual access to each metric.",
+    "mapLayers",
+    "mapLocations"
+  ],
+  "yawpanorama": [
+    "Повертай камеру безперервною шкалою кутів; прив’яжи стенди до кутів і дай текстовий доступ.",
+    "Rotate the camera on a continuous angular scale, assign station bearings and provide textual access.",
+    "bearings",
+    "fieldOfView"
+  ],
+  "shortresponse": [
+    "Дай однозначне запитання на один термін, нормалізовані допустимі варіанти двома мовами й окремі приклади заперечення та спорідненого неправильного терміна. Не зберігай введений текст у спробі.",
+    "Ask an unambiguous one-term question. Specify normalized bilingual accepted variants and separate examples of negation and an incorrect related term. Do not persist the typed text in attempt state.",
+    "acceptedTerms",
+    "negativeCases"
+  ],
+  "questionnaire": [
+    "Склади необов’язкові запитання про враження, окреме не бажаю відповідати й повну відмову. До відповіді повідом про часткове збереження активною спробою в LMS. Не обіцяй анонімність чи звіт і не передавай бал; не збирай імен.",
+    "Offer optional opinion questions, a separate prefer-not-to-answer option and an all-decline route. Before answering, disclose partial persistence in a writable LMS attempt. Do not promise anonymity or reporting, send a score, or collect names.",
+    "opinionItems",
+    "skipAndStorageDisclosure"
+  ],
+  "interfacesimulator": [
+    "Імітуй налаштування, перевірку і публікацію як різні стани. Дай помилку, що коригується поверненням до попереднього екрана.",
+    "Simulate configuration, validation and publishing as separate states. Include an error that requires returning to the previous screen.",
+    "workflowStates",
+    "blockingChecks"
+  ],
+  "blockbuilder": [
+    "Дай обмежений словник інструкцій і залежностей. Приймай лише допустимі порядки, покажи результати двох тестів.",
+    "Provide a closed instruction set and dependencies. Accept only valid orders and show two test outputs.",
+    "instructionSet",
+    "testCases"
+  ],
+  "dynamics": [
+    "Задай початковий стан, послідовність надходжень і два правила переходу. Покажи обидва журнали та порівняй фінальні стани.",
+    "Set an initial state, an arrival sequence and two transition rules. Show both logs and compare ending states.",
+    "initialState",
+    "transitionRules"
+  ],
+  "matchingpairsgame": [
+    "Створи чотири пари «правило–ситуація», перемішай закриті картки відтворювано, вимагай обґрунтування для фіксації пари; не оцінюй швидкість.",
+    "Create four rule–situation pairs, shuffle face-down cards reproducibly, require a reason to secure each match, and do not grade speed.",
+    "hiddenDeck",
+    "reasonedMatches"
+  ],
+  "logicpuzzle": [
+    "Дай три різні дії й дві умови з єдиним порядком. Перебери перестановки та напиши feedback до кожної умови окремо.",
+    "Use three distinct actions and two clues with a unique order. Enumerate the permutations and provide feedback for each clue separately.",
+    "clueSet",
+    "uniqueSolutionProof"
+  ],
+  "projectworktemplate": [
+    "Залиши мету, доказ, критерій і відповідальність редаговними, дай приклад і завантажувану чернетку. Перевіряй лише комплектність.",
+    "Keep objective, evidence, criterion, and responsibility editable; include an example and downloadable draft. Check completeness only.",
+    "editablePlan",
+    "acceptanceEvidence"
+  ],
+  "discussionpoll": [
+    "Сформулюй тезу без єдиної правильної позиції, два зіставні раунди й коротке пояснення вибору; реальні голоси доручи фасилітатору в LMS або на папері.",
+    "Use an open proposition, comparable rounds and a brief rationale; have the facilitator collect actual votes in the LMS or on paper.",
+    "pollRounds",
+    "facilitatorProtocol"
+  ],
+  "peerreview": [
+    "Дай калібрувальний знеособлений звіт, рубрику, пояснення ключа й маршрут реального обміну: зауваження з доказом і відповідь автора.",
+    "Provide a de-identified calibration report, rubric and answer rationale, then route an actual exchange: evidence-based feedback and an author reply.",
+    "reviewRubric",
+    "authorResponseProtocol"
+  ],
+  "teamcase": [
+    "Задай різні ролі, спільну межу, рольові внески й критерій зовнішнього командного рішення; не заявляй, що пакет засвідчує консенсус.",
+    "Specify distinct roles, a common cap, role contributions and criteria for the external team decision; do not claim that the package verifies consensus.",
+    "roleBriefs",
+    "consensusEvidence"
+  ],
+  "knowledgegroup": [
+    "Запропонуй вихідну карту v0, два варіанти спрямованого зв’язку, перевірний контрприклад і схему перевірки та приймання зміни у спільній версії.",
+    "Give a v0 map, two directed relation choices, a testable counterexample and a review-and-merge protocol for the shared version.",
+    "initialMap",
+    "versionLogProtocol"
+  ]
+}
