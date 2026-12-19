@@ -228,11 +228,11 @@ def rebuild_trial(pg,tmp):
             for file in [base.with_suffix('.html'),src/'preview/index.html']:
                 pg.goto(file.as_uri())
                 assert data['topic'][lang=='en'] in pg.inner_text('body')
-                acts=exam_actions(pg) if key=='transfer' else PATHS[key].replace('15,0','17.14').replace('69,6','70,6').split()
+                acts=exam_actions(pg) if key=='transfer' else PATHS[key].replace('15,0','17.14').replace('69,6','70,6').replace('fill24','fill25').replace('floor84','floor85').split()
                 apply(pg,acts)
                 assert pg.locator('.finish').count() and 'undefined' not in pg.inner_text('#run'),key
                 if key=='game':assert '347' in pg.inner_text('.metrics')
-    print("20 stale keys blocked, 20 corrected builds, 80 adapted HTML/SCO routes completed")
+    print("27 stale keys blocked, 27 corrected builds, 108 adapted HTML/SCO routes completed")
 
 
 if __name__=='__main__':

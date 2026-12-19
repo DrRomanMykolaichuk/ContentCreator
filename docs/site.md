@@ -1,12 +1,12 @@
-# ContentCreator · Decision Lab 0.3.0
+# ContentCreator · Decision Lab 0.4.0
 
-[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [20 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [27 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
 
 ## Як провести заняття
 
 Магістри ІТ та викладачі обирають модель за якістю і часом відповіді. Мета — обґрунтувати вибір, пояснити вилучення альтернатив і переглянути рішення після зміни обмеження. Дані синтетичні. Бали якості не є виміряною точністю реальних систем.
 
-Для короткого маршруту відведіть орієнтовно 21 хвилину. Проведіть лекцію (5), тренажер (5), симуляцію (6) та окремий тест Q2 (5). Можна додати самопояснення й обговорення ціни C. Усі 20 прикладів разом мають авторську оцінку 90 хвилин. Фактичний час не вимірювався.
+Для короткого маршруту відведіть орієнтовно 21 хвилину. Проведіть лекцію (5), тренажер (5), симуляцію (6) та окремий тест Q2 (5). Можна додати самопояснення й обговорення ціни C. Усі 27 прикладів разом мають авторську оцінку 117 хвилин. Фактичний час не вимірювався.
 
 | Тип | Дія та умова завершення |
 | --- | --- |
@@ -30,16 +30,27 @@
 | [E4 · Стохастична симуляція](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#stochastic) | Дати прогноз, порівняти вибірки з 20 і 200 спроб за сталого початкового значення та повторити експеримент з іншим. Відрізнити частоту від імовірності |
 | [F2 · Квест](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#quest) | Відновити часову межу, знайти основну та резервну моделі за додаткового обмеження |
 | [K2 · Карта понять](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#conceptmap) | Побудувати три спрямовані зв’язки з підписами. Порядок додавання довільний. Перевіряється конкретна модель понять |
+| [B3 · Пам’ятка](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#checklist) | Застосувати три правила і виправити рекомендацію після зміни дедлайну |
+| [R3 · Множинний вибір](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#multiple) | Вибрати точну множину за двома порогами |
+| [W3 · Заповнення пропусків](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#blanks) | Вставити назву моделі, різницю часу і приріст якості |
+| [Q4 · Тест із розгалуженням](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#adaptive) | Пройти пряму гілку або корекцію та виконати спільне фінальне завдання. Формувальний тест без бала |
+| [D3 · Розподіл ресурсів](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#allocation) | Розподілити п’ять кредитів між двома сервісами. Кожен запуск оплачують окремо |
+| [E2 · Віртуальна лабораторія](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#lab) | Записати прогноз, зібрати дві контрольовані проби й обрати обґрунтований висновок |
+| [K4 · Журнал рефлексії](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#reflection) | Записати рішення, пояснити його перегляд і сформулювати наступну дію. Оцінювання змісту потребує обговорення |
 
-Верхній лічильник відповідає завершеним вправам. Два результати подано окремо. Сайт зберігає спробу в пам’яті вкладки до перезавантаження. Перемикання UK/EN не скидає відповіді. Попередні й нові SCORM мають різні ідентифікатори та формат стану. Нові пакети слід імпортувати як окремі активності. У LMS стан K1 містить введену чернетку. Не вводьте персональні дані.
+Верхній лічильник відповідає завершеним вправам. Два результати подано окремо. Сайт зберігає спробу в пам’яті вкладки до перезавантаження. Перемикання UK/EN не скидає відповіді. Попередні й нові SCORM мають різні ідентифікатори та формат стану. Нові пакети слід імпортувати як окремі активності. У LMS стан K1 і K4 містить введені чернетки. Не вводьте персональні дані.
+
+<a id="author"></a>
 
 ## Як створити власну вправу
 
-1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Конструктор формує текст завдання. Експорти містять вихідні приклади.
-2. Завантажте один двомовний скіл або комплект усіх 20. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
-3. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
-4. Виконайте команду нижче з теки скілу. Складання порівнює незалежний розрахунок Python і модель JS з еталоном. За суперечності нових файлів не створює. Не використовуйте старі результати після невдалого складання.
-5. Відкрийте артефакти dist, пройдіть сценарії з references/qa.md та перевірте конкретну LMS. Для викладання потрібна предметна рецензія.
+1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Окремо вкажіть обмеження предметної задачі та одиниці вимірювання. Конструктор формує текст завдання. Експорти містять вихідні приклади.
+2. Завантажте один двомовний скіл або комплект усіх 27. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
+3. У копії заповніть `draft.json`. Поля `learningMinutes`, `domainLimits` та `units` мають різні призначення. Додайте запитання, два ключі, пояснення, дію для виправлення помилки, нову задачу з відповіддю та два поля механіки з `references/content.json`.
+4. Окремо обчисліть правильні відповіді. Створіть файл `key.json` з полями `key1`, `key2` і `newKey`. Виконайте `python scripts/check_content.py draft.json key.json`. Перевірка виявляє незаповнені поля, розбіжності ключів, копіювання задачі та деякі службові й небезпечні фрази. Перевірте вручну правильність пояснення та самостійність нової вправи. Якщо дисципліна стосується HTML чи SCORM, перегляньте правила попереджень у скрипті.
+5. Після змістової перевірки вручну реалізуйте чернетку в шаблоні за `references/build.md`. Зміна `draft.json` не оновлює приклад автоматично. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
+6. Виконайте команду нижче з теки скілу. Складання порівнює незалежний розрахунок Python і модель JS з еталоном. За суперечності нових файлів не створює. Не використовуйте старі результати після невдалого складання.
+7. Відкрийте артефакти dist, пройдіть сценарії з references/qa.md та перевірте конкретну LMS. Для викладання потрібна предметна рецензія.
 
 ```sh
 node scripts/build.cjs
@@ -47,7 +58,9 @@ node scripts/build.cjs
 
 ## English
 
-Choose any of 20 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other eighteen activities report completion. Text in the explanation worksheet is self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+Choose any of 27 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other twenty-five activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+
+Fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
 
 Use Create to prepare a prompt and download a bilingual skill or the bundle. The form edits the prompt. The example files retain the original topic. Work in a copy. Review the skill’s contract and verification checklist. Set a new activity ID, edit the JSON, decision rules, feedback and independent oracle as appropriate. Run the build command above from the skill’s root with Node 18+ and Python 3.9+ available as python or via PYTHON. The output includes two standalone pages and separate UK/EN SCORM packages.
 
@@ -55,7 +68,7 @@ Import each new ZIP intact as a separate activity. Test suspension, resumption, 
 
 ## Development
 
-Edit [the specification](../site/spec.json), [rules](../site/model.js), [shared rendering](../site/engine.js), [core activities](../site/activities.js), [additional practice](../site/practice.js), [blueprints](../site/metadata.js) [seven more activities](../site/advanced.js) and [exports](../site/export.js). Regenerate the root index.html. The published page and all examples run offline without dependencies.
+Edit [the specification](../site/spec.json), [rules](../site/model.js), [shared rendering](../site/engine.js), [core activities](../site/activities.js), [additional practice](../site/practice.js), [blueprints](../site/metadata.js), [practice extensions](../site/advanced.js), [studio](../site/studio.js), [authoring profiles](../site/author.json) and [exports](../site/export.js). Regenerate the root index.html. The published page and all examples run offline without dependencies.
 
 ```sh
 python tools/build_site.py
@@ -66,13 +79,14 @@ python -m playwright install chromium
 python tools/check_site.py
 python tools/redteam.py
 python tools/check_extension.py
+python tools/check_studio.py
 ```
 
 The authoring and browser suites require Node.js 18+ and Python 3.9+. Set CHROMIUM_PATH to use an existing Chromium. To retest an exact public copy, set CC_URL to a trusted local file URI matching the commit. The packaged schemas originate from [SCORM-Files](https://github.com/danielpoley/SCORM-Files) with a legacy default XML namespace declaration removed in ims_xml.xsd for parser compatibility.
 
 GitHub Pages publishes the root of gh-pages. After testing main, fast-forward gh-pages to the same commit. Confirm the published HTML matches the build and retest downloads.
 
-## Перевірка семи нових форматів / Testing the seven additions
+## Перевірка форматів 14–20 / Testing formats 14–20
 
 Усі сім вправ формувальні. Перші спроби та підказки допомагають розібрати помилки. Завершення не означає доведеної компетентності. Для E4 менша серія є початком більшої за однакового seed. Такі серії залежні.
 
@@ -84,3 +98,11 @@ The additional tests check repeated glossary visits, invalid matches, penalty ve
 python tools/plan_pilot.py pilot13 --all
 python tools/plan_pilot.py pilot20 --expanded
 ```
+
+## Перевірка форматів 21–27 / Testing formats 21–27
+
+Перевірте всі 32 підмножини для R3, три види помилок для W3, п’ять початкових відповідей для Q4 та 25 розподілів ресурсів D3. Для E2 пара спроб із різними порогами якості не дає підстав для висновку. Для K4 критичними є відновлення, безпечне виведення введеного тексту та відсутність бала за кількість символів.
+
+The new tests cover all subsets, each gap, all initial branches and all resource pairs. They also check a missing experimental control, review of the checklist and an escaped reflection journal.
+
+Дослід на 240 сеансів стосується перших 20 форматів. Формати 21–27 не включено. Для планування незалежного майбутнього досліду всіх 27 форматів (324 завдання) виконайте `python tools/plan_pilot.py pilot27 --studio`. Планувальник не запускає модель.

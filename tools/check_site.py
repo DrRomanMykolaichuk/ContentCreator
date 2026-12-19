@@ -16,7 +16,7 @@ from build_site import build
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("CC_URL", (ROOT / "index.html").as_uri())
-IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap".split()
+IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap checklist multiple blanks adaptive allocation lab reflection".split()
 MOCK = """
 window.db=Object.assign({'cmi.core.entry':'ab-initio','cmi.core.lesson_status':'not attempted',
  'cmi.core.lesson_mode':'normal'},STATE);
@@ -26,6 +26,13 @@ window.API={LMSInitialize:()=>{calls.push('init');return 'true'},LMSGetValue:k=>
  LMSCommit:()=>{calls.push('commit');return 'true'},LMSFinish:()=>{calls.push('end');return 'true'}};
 """
 PATHS = {
+ 'checklist':'rule0 rule1 rule2 chooseB',
+ 'multiple':'selectD selectB check',
+ 'blanks':'fill0C fill160 fill24 check',
+ 'adaptive':'startE fixD againB',
+ 'allocation':'aB bB check',
+ 'lab':'predict2 cap299 floor84 record cap300 record result1',
+ 'reflection':'chooseD entry=sample save entry=sample save entry=sample save',
  'glossary':'term0 related answer1',
  'matching':'pair0D pair1A pair2E pair3B check',
  'calculation':'utility=69,6 check utility=68 check selectB',
@@ -120,7 +127,7 @@ def run_test(tmp, browser):
         assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])
         assert pg.inner_text('.livebadge').startswith('E')
-        for n,count in [(1,4),(2,7),(3,5),(4,4),(0,20)]:
+        for n,count in [(1,5),(2,10),(3,7),(4,5),(0,27)]:
             pg.locator(f'[data-track="{n}"]').click()
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
@@ -225,7 +232,7 @@ def run_test(tmp, browser):
             target.close()
         print(lang,'80 with failed transfer item and 75 in independent test both fail',flush=True)
     assert not errors,errors
-    print('All 40 language variants and 20 bilingual skill builds agree.')
+    print('All 54 language variants and 27 bilingual skill builds agree.')
 
 
 if __name__=='__main__':

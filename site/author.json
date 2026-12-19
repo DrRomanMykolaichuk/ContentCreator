@@ -1,0 +1,164 @@
+{
+ "lecture": [
+  "Запитай прогноз, зачекай на вибір і лише тоді відкрий числовий доказ. Зміни одну умову й запропонуй новий прогноз.",
+  "Ask for a prediction, commit it and only then reveal the numerical proof. Change one condition and request a new prediction.",
+  "prediction",
+  "proof"
+ ],
+ "infographic": [
+  "Задай осі або стовпчики, їхні одиниці та ID. Запропонуй вибрати конкретну точку й пояснити її за числами. Дай еквівалентну таблицю.",
+  "Define axes or bars, units and IDs. Ask for a particular mark and a numerical reason. Provide an equivalent table.",
+  "marks",
+  "selection"
+ ],
+ "quiz": [
+  "Задай перевірне питання. Дай правдоподібну помилкову відповідь, причину й коротку коригувальну задачу з новими даними.",
+  "Write a testable question, a plausible misconception-based distractor and a corrective item with fresh data.",
+  "distractor",
+  "correction"
+ ],
+ "trainer": [
+  "Побудуй кроки з проміжними відповідями. Перевір перший крок до переходу. Розрізни зайвий і пропущений елементи.",
+  "Check intermediate answers before advancing. Distinguish missing from extra items and let the learner recover.",
+  "checkpoint",
+  "recovery"
+ ],
+ "simulation": [
+  "Запроси гіпотезу. Зміни один параметр двічі за сталих інших умов. Запиши дві різні проби і запитай висновок про межу.",
+  "Ask for a hypothesis. Hold controls fixed. Log two distinct neighbouring trials. Ask for the boundary conclusion.",
+  "factor",
+  "trials"
+ ],
+ "game": [
+  "Дай бюджет, ціну кожного ходу, виграш і два ходи. Перевір решту ресурсу. Прийми рівноцінні найкращі стратегії.",
+  "Specify a budget, cost, reward and two moves. Track remaining resources. Accept all optimal strategies.",
+  "budget",
+  "moves"
+ ],
+ "explorer": [
+  "Постав запитання до таблиці. Попроси відфільтрувати та відсортувати рядки, зберегти вибір за ID і зіставити результати.",
+  "Ask a data question. Filter and sort rows, retain selected IDs and compare results.",
+  "filter",
+  "sort"
+ ],
+ "sequence": [
+  "Дай перемішані картки дій та їхні передумови. Попроси відновити порядок і пояснити перше порушення залежності.",
+  "Give shuffled steps and prerequisites. Ask for an order and identify the first broken dependency.",
+  "cards",
+  "prerequisites"
+ ],
+ "spot": [
+  "Наведи короткий ланцюг із єдиною первинною помилкою. Попроси знайти перший хибний крок, виправити й перерахувати висновок.",
+  "Present a chain with one root error. Locate the first invalid step, fix it and recompute the outcome.",
+  "fault",
+  "repair"
+ ],
+ "numeric": [
+  "Сформулюй конкретне числове питання, одиниці і допуск. Поясни формулу підстановкою, відрізни абсолютну різницю від відносної.",
+  "Ask for a number with units and tolerance. Substitute into a formula. Distinguish absolute from relative changes.",
+  "unit",
+  "tolerance"
+ ],
+ "branch": [
+  "Дай вибір із трьома різними наслідками. Покажи, як кожне рішення змінює наступну умову. Запроси повторне рішення.",
+  "Create three consequences. Each decision changes the next constraint. Request a second decision.",
+  "transitions",
+  "consequence"
+ ],
+ "explain": [
+  "Попроси власне обґрунтування до показу зразка. Дай три видимі критерії для самоперевірки. Збережи первинний текст.",
+  "Request a rationale before showing an example. Give three observable self-check criteria. Preserve the first draft.",
+  "starter",
+  "rubric"
+ ],
+ "transfer": [
+  "Дай незнайомі дані та чотири перевірні дії. Подання одночасне. Сховай ключ і підказку до подання. Залік за всі чотири дії.",
+  "Use unseen data and four checks. Submit together. Hide keys and hints until submission. Require all four for a pass.",
+  "criteria",
+  "submission"
+ ],
+ "glossary": [
+  "Попроси знайти два терміни. Дай відмінну ознаку, приклад і контрприклад. Запитай, який термін відповідає новій ситуації.",
+  "Look up two terms. Contrast their defining features with an example and a non-example. Apply one in a new case.",
+  "terms",
+  "contrast"
+ ],
+ "matching": [
+  "Дай дві перемішані множини. Попроси встановити відповідності й пояснити одну пару. Зворотний зв’язок вкажи для хибної пари.",
+  "Supply two shuffled sets. Match items, justify one pair and give feedback on a specific mismatch.",
+  "sets",
+  "pairs"
+ ],
+ "calculation": [
+  "Задай формулу й одиниці. Попроси проміжне значення та кінцевий результат. Локалізуй першу обчислювальну помилку.",
+  "Specify formula and units. Request an intermediate value and final result. Identify the first calculation error.",
+  "formula",
+  "intermediate"
+ ],
+ "dialogue": [
+  "Дай репліку замовника з пропущеною умовою. Запропонуй уточнювальне запитання, відповідь і перегляд рекомендації.",
+  "Start with a client missing one constraint. Ask a clarifying question, reveal a reply and revise the recommendation.",
+  "question",
+  "reply"
+ ],
+ "stochastic": [
+  "Додай чітко позначену випадкову подію та її ймовірність. Запроси прогноз, порівняй дві серії за різних початкових значень і розрізни частоту та ризик.",
+  "Define a labelled random event and probability. Predict and compare two seeded series. Separate observed rate from risk.",
+  "event",
+  "seeds"
+ ],
+ "quest": [
+  "Дай дві послідовні місії. Правильна відповідь першої відкриває другу й використовується в її умові. За помилки дай підказку.",
+  "Create two gated missions. Use evidence earned in the first as a condition of the second. Offer a recovery clue.",
+  "gates",
+  "evidence"
+ ],
+ "conceptmap": [
+  "Попроси з’єднати поняття підписаними стрілками. Дай принаймні дві осмислені трійки та поясни, чому зміна напряму хибна.",
+  "Connect concepts with labelled arrows. Supply two meaningful triples. Explain a reversed edge.",
+  "nodes",
+  "triples"
+ ],
+ "checklist": [
+  "Дай стислу пам’ятку з трьома правилами й один новий випадок для застосування.",
+  "Give three concise rules and one fresh case.",
+  "rules",
+  "application"
+ ],
+ "multiple": [
+  "Запропонуй вибрати всі правильні елементи множини. Наведи два обмеження та розбери пропуски й зайві відповіді.",
+  "Ask for every valid member of a set. Use two constraints and diagnose omissions and extras.",
+  "options",
+  "solutionSet"
+ ],
+ "blanks": [
+  "Створи твердження з двома або трьома пропусками. Для кожного задай банк фрагментів та контекстну підказку.",
+  "Write a claim with two or three gaps. Give each a word bank and contextual feedback.",
+  "sentence",
+  "banks"
+ ],
+ "adaptive": [
+  "Задай діагностичне питання, дві різні корекції за типом помилки й спільне завершальне завдання.",
+  "Use one diagnostic question, two error-specific paths and a shared final item.",
+  "diagnostic",
+  "remediation"
+ ],
+ "allocation": [
+  "Сформуй дві одночасні потреби й спільний обмежений ресурс. Попроси обрати допустиму пару та обґрунтувати оптимум.",
+  "Provide two concurrent demands and a shared resource. Ask for a feasible pair and an optimality argument.",
+  "demands",
+  "sharedBudget"
+ ],
+ "lab": [
+  "Запропонуй гіпотезу, контрольовану й незалежну змінні, дві проби, таблицю доказів і обмежений даними висновок.",
+  "Provide a hypothesis, control and independent variable, two trials, recorded evidence and a bounded conclusion.",
+  "hypothesis",
+  "controls"
+ ],
+ "reflection": [
+  "Запроси початкову позицію, покажи суперечне свідчення, потім попроси перегляд висновку та майбутню дію.",
+  "Record the initial view, introduce conflicting evidence and ask for revision plus a future action.",
+  "evidence",
+  "nextAction"
+ ]
+}

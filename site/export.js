@@ -133,19 +133,24 @@ function skillFiles(i){
  const add=(n,data)=>files[prefix+n]=data
  const description='Design or adapt '+names[i][1]+' ('+names[i][0]+') for HTML and SCORM 1.2. Use for '+outcomes[i][1]+' UK and EN.'
  const body=['---','name: '+folder,'description: '+JSON.stringify(description),'---','','# '+names[i].join(' / '),'']
+ const profile=authorProfiles[ids[i]]
+ const required=profile.slice(2)
  for(const j of [0,1]){
-  const t=(a,b)=>j?b:a
-  body.push(t('## Українська','## English'),'',
-    t('1. Зафіксуй аудиторію, тему, тривалість, мову й самостійне рішення. Почни з еталона для нового кейсу. Приклад для магістрів ІТ, ','1. Specify audience, topic, time, language and independent decision. Start with an answer key for a fresh case. IT graduate example, ')+minutes[i]+t(' хв.',' min.'),
-    '2. '+outcomes[i][j],
-    '3. '+rules[i][j],
-    '4. '+pitfalls[i][j],
-    t('5. Працюй з копією. Зміни assets/spec.json та assets/format.json, включно з унікальним id матеріалу. Узгодь обидві мови, текст у assets/module.js та конкретні сценарії з новими даними. Для нової математики перепиши assets/rules.cjs і незалежно scripts/verify.py. Перевір усі припущення у references/contract.md.','5. Work on a copy. Edit assets/spec.json and assets/format.json including a unique activity id. Align both languages, assets/module.js and authored scenarios with the new data. For new mathematics update assets/rules.cjs and independently rewrite scripts/verify.py. Check references/contract.md.'),
-    t('6. Виконай node scripts/build.cjs з кореня скілу. Якщо перевірка не пройшла, зупини видачу й знайди розбіжність. Не копіюй обчислений ключ у expected без незалежного розв’язання.','6. Run node scripts/build.cjs from the skill root. On failure stop delivery and resolve the discrepancy. Never copy the computed key into expected without independent reasoning.'),
-    '7. '+acceptance[i][j],
-    t('8. Виконай сценарії з references/qa.md у двох мовах. Передай файли dist для потрібних мов і протокол перевірок. Розмежуй браузер, імітацію API і справжню LMS. Використовуй лише дозволені або синтетичні дані.','8. Run references/qa.md in both languages. Deliver the requested languages from dist with a test report. Distinguish browser, simulated API and live LMS. Use only approved or synthetic data.'),'')
+  body.push(j?'## English':'## Українська','',studentPlan(i,j),'',
+   j?'Use references/content.json for this format. Verify the draft against an independent key with scripts/check_content.py. Review meaning, then use references/build.md and references/qa.md.':'Візьми поля формату з references/content.json. Звір чернетку з незалежним ключем через scripts/check_content.py. Проведи предметну рецензію, потім застосуй references/build.md і references/qa.md.','')
  }
  add('SKILL.md',body.join('\n'))
+ add('scripts/check_content.py',authorCheck)
+ add('references/content.json',JSON.stringify({type:codes[i],required,uk:studentPlan(i,0),en:studentPlan(i,1)},null,2))
+ add('draft.json',JSON.stringify(Object.fromEntries(['learningMinutes','domainLimits','units','task','key1','key2','why','hint','new','newKey',...required].map(k=>[k,k==='learningMinutes'?minutes[i]:null])),null,2))
+ add('references/build.md',[
+  '# Після предметного контролю / After content review','',
+  'Заповни draft.json. Для кожного спеціального поля опиши механіку вправи. Незалежно підготуй key.json з key1, key2, newKey. / Fill draft.json and describe the mechanism in the two format fields. Independently prepare key.json with key1, key2 and newKey.',
+  'python scripts/check_content.py draft.json key.json',
+  'Прототип для перевірки лише структури. Після рецензії вручну перенеси сценарій у файли assets. Код складання не читає чернетку. / Structural check only. After review, manually implement the script in assets. The build does not read draft.json.',
+  'Перевірка навчального прикладу / Example-specific design and build',
+  ...buildGuide(i)
+ ].join('\n\n'))
  add('references/contract.md',[
   '# Контракт / Contract','',
   'Node.js 18+ · Python 3.9+ · node scripts/build.cjs',
@@ -193,3 +198,20 @@ function download(i,lang,type){
  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }
 
+
+function buildGuide(i){
+ const body=[]
+ for(const j of [0,1]){
+  const t=(a,b)=>j?b:a
+  body.push(t('## Українська','## English'),'',
+    t('1. Зафіксуй аудиторію, тему, тривалість, мову й самостійне рішення. Почни з еталона для нового кейсу. Приклад для магістрів ІТ, ','1. Specify audience, topic, time, language and independent decision. Start with an answer key for a fresh case. IT graduate example, ')+minutes[i]+t(' хв.',' min.'),
+    '2. '+outcomes[i][j],
+    '3. '+rules[i][j],
+    '4. '+pitfalls[i][j],
+    t('5. Працюй з копією. Зміни assets/spec.json та assets/format.json, включно з унікальним id матеріалу. Узгодь обидві мови, текст у assets/module.js та конкретні сценарії з новими даними. Для нової математики перепиши assets/rules.cjs і незалежно scripts/verify.py. Перевір усі припущення у references/contract.md.','5. Work on a copy. Edit assets/spec.json and assets/format.json including a unique activity id. Align both languages, assets/module.js and authored scenarios with the new data. For new mathematics update assets/rules.cjs and independently rewrite scripts/verify.py. Check references/contract.md.'),
+    t('6. Виконай node scripts/build.cjs з кореня скілу. Якщо перевірка не пройшла, зупини видачу й знайди розбіжність. Не копіюй обчислений ключ у expected без незалежного розв’язання.','6. Run node scripts/build.cjs from the skill root. On failure stop delivery and resolve the discrepancy. Never copy the computed key into expected without independent reasoning.'),
+    '7. '+acceptance[i][j],
+    t('8. Виконай сценарії з references/qa.md у двох мовах. Передай файли dist для потрібних мов і протокол перевірок. Розмежуй браузер, імітацію API і справжню LMS. Використовуй лише дозволені або синтетичні дані.','8. Run references/qa.md in both languages. Deliver the requested languages from dist with a test report. Distinguish browser, simulated API and live LMS. Use only approved or synthetic data.'),'')
+ }
+ return body
+}

@@ -29,15 +29,17 @@ def build():
     schemas = {f.name:read(f) for f in sorted((src/'schemas').glob('*.xsd'))}
     script = 'const schemas=' + js(schemas) + '\nconst families=' + js(families) + '\n'
     script += 'const spec=' + js(json.loads(read(src / 'spec.json'))) + '\n'
+    script += 'const authorProfiles=' + js(json.loads(read(src/'author.json'))) + '\n'
+    script += 'const authorCheck=' + js(read(src/'author.py')) + '\n'
     script += 'const verifySource=' + js(read(src / 'verify.py')) + '\n'
     script += 'const buildSource=' + js(read(src / 'rebuild.cjs')) + '\n'
-    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'metadata', 'export', 'shell'])
+    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'metadata', 'export', 'shell'])
     if '</script' in script.lower():
         raise ValueError('Unescaped script end tag')
     return """<!doctype html>
 <html lang="uk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ContentCreator — 20 навчальних форматів багатокритеріального вибору. 20 interactive learning formats for multi-criteria decisions.">
+<meta name="description" content="ContentCreator — 27 навчальних форматів багатокритеріального вибору. 27 interactive learning formats for multi-criteria decisions.">
 <title>ContentCreator · Decision Lab</title>
 <style id="theme">""" + read(src/'style.css') + """</style>
 </head><body>

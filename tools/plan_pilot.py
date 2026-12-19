@@ -28,6 +28,13 @@ FORMATS = {
     'stochastic': 'Стохастична симуляція. Дати прогноз, порівняти вибірки з 20 і 200 спроб за сталого початкового значення та повторити експеримент з іншим. Відрізнити частоту від імовірності',
     'quest': 'Квест. Відновити часову межу, знайти основну та резервну моделі за додаткового обмеження',
     'conceptmap': 'Карта понять. Побудувати три спрямовані зв’язки з підписами. Порядок додавання довільний. Перевіряється конкретна модель понять',
+    'checklist': 'Пам’ятка. Три правила для перевірки рішення за нової межі.',
+    'multiple': 'Множинний вибір. Знайдіть усі моделі, які проходять два пороги.',
+    'blanks': 'Заповнення пропусків. Відновіть висновок із трьох фрагментів.',
+    'adaptive': 'Тест із розгалуженням. Отримайте наступне питання за типом помилки.',
+    'allocation': 'Розподіл ресурсів. Розподіліть спільний бюджет між двома сервісами.',
+    'lab': 'Віртуальна лабораторія. Перевірте гіпотезу за контрольованих умов.',
+    'reflection': 'Журнал рефлексії. Зафіксуйте рішення, нове свідчення й наступну дію.',
 }
 TOPICS = {
     'near': ('Вибір плану копіювання архіву курсу. Мінімізувати час і максимізувати охоплення. '
@@ -46,8 +53,8 @@ def write_csv(file, header, rows):
         writer.writerows(rows)
 
 
-def plan(out, seed, all_formats, expanded=False):
-    keys = list(FORMATS)[:20 if expanded else 13 if all_formats else 6]
+def plan(out, seed, all_formats, expanded=False, studio=False):
+    keys = list(FORMATS)[:27 if studio else 20 if expanded else 13 if all_formats else 6]
     cases = list(product(keys, TOPICS, ('brief', 'skill'), range(1, 4)))
     rng = Random(seed)
     rng.shuffle(cases)
@@ -78,5 +85,6 @@ if __name__ == '__main__':
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--all',action='store_true',help='Original thirteen formats')
     group.add_argument('--expanded',action='store_true',help='All twenty formats')
+    group.add_argument('--studio',action='store_true',help='Twenty-seven formats')
     args=parser.parse_args()
-    plan(args.output,args.seed,args.all,args.expanded)
+    plan(args.output,args.seed,args.all,args.expanded,args.studio)
