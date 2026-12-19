@@ -160,5 +160,29 @@
   "Record the initial view, introduce conflicting evidence and ask for revision plus a future action.",
   "evidence",
   "nextAction"
+ ],
+ "article": [
+  "Напиши три короткі секції, розібраний приклад, контрприклад і окремий випадок застосування.",
+  "Write three short sections, a worked example, a counterexample and a fresh application.",
+  "sections",
+  "application"
+ ],
+ "pipeline": [
+  "Надай впорядковані вузли схеми і запит на вибір відповідального етапу.",
+  "Provide ordered diagram stages and ask which stage a changed requirement affects.",
+  "stages",
+  "affectedStage"
+ ],
+ "single": [
+  "Дай рівно один правильний варіант. Кожен дистрактор має діагностувати окрему помилку.",
+  "Use exactly one keyed response and a different misconception per distractor.",
+  "correctOption",
+  "distractors"
+ ],
+ "scenario": [
+  "Опиши рішення для замовника, обмеження і перевірні причини. Перевір і рекомендацію, і причину.",
+  "Specify the client decision, constraint and checkable reasons. Check the recommendation and the reason.",
+  "clientConstraint",
+  "rationale"
  ]
 }

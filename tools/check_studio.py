@@ -6,6 +6,35 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 from check_site import BASE,apply,IDS
 
+
+def bilingual_dominance_hint(browser):
+    # Check the learner-facing correction and layout at both viewport sizes in each language.
+    expected = {
+        'uk': 'Домінування: не гірше за обома показниками й краще хоча б за одним. У цій парі B краща за обома.',
+        'en': 'Dominance means no worse on either measure and better on at least one. In this pair, B improves both.',
+    }
+    for language, hint in expected.items():
+        separator = '&' if '?' in BASE else '?'
+        for width in (320, 1280):
+            pg = browser.new_page(viewport={'width': width, 'height': 800})
+            try:
+                pg.goto(f'{BASE}{separator}lang={language}#blanks')
+                pg.wait_for_selector('[data-do=fill0A]')
+                assert pg.locator('html').get_attribute('lang') == language
+                apply(pg, 'fill0A fill1120 fill212 check'.split())
+                assert pg.locator('#run .warn').inner_text() == hint, (language, width)
+                assert pg.evaluate('document.body.scrollWidth <= innerWidth'), (language, width)
+                # Independent fixture: equal times allow dominance; an exact tie does not.
+                assert pg.evaluate('''() => {
+                    const d = model(spec).dom;
+                    return d(['X', 180, 85], ['Y', 180, 84]) &&
+                           !d(['Y', 180, 84], ['X', 180, 85]) &&
+                           !d(['X', 180, 85], ['Z', 180, 85]);
+                }'''), (language, width)
+            finally:
+                pg.close()
+    print('W3 dominance hint and layout OK in both languages on narrow and wide viewports')
+
 def controls(pg):
     def enter(name,first):
         pg.goto(BASE+'#'+name)
@@ -107,6 +136,7 @@ if __name__=='__main__':
         pg.set_default_timeout(10000)
         errors=[]
         pg.on('pageerror',lambda e:errors.append(str(e)))
+        bilingual_dominance_hint(browser)
         controls(pg)
         enumeration(pg)
         assert not errors,errors

@@ -1,12 +1,12 @@
-# ContentCreator · Decision Lab 0.4.0
+# ContentCreator · Decision Lab 0.5.0
 
-[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [27 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [31 скіл / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
 
 ## Як провести заняття
 
 Магістри ІТ та викладачі обирають модель за якістю і часом відповіді. Мета — обґрунтувати вибір, пояснити вилучення альтернатив і переглянути рішення після зміни обмеження. Дані синтетичні. Бали якості не є виміряною точністю реальних систем.
 
-Для короткого маршруту відведіть орієнтовно 21 хвилину. Проведіть лекцію (5), тренажер (5), симуляцію (6) та окремий тест Q2 (5). Можна додати самопояснення й обговорення ціни C. Усі 27 прикладів разом мають авторську оцінку 117 хвилин. Фактичний час не вимірювався.
+Для короткого маршруту відведіть орієнтовно 21 хвилину. Проведіть лекцію (5), тренажер (5), симуляцію (6) та окремий тест Q2 (5). Можна додати самопояснення й обговорення ціни C. Орієнтовний час для 31 прикладу — 130 хвилин. Фактичний час не вимірювався.
 
 | Тип | Дія та умова завершення |
 | --- | --- |
@@ -38,6 +38,11 @@
 | [E2 · Віртуальна лабораторія](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#lab) | Записати прогноз, зібрати дві контрольовані проби й обрати обґрунтований висновок |
 | [K4 · Журнал рефлексії](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#reflection) | Записати рішення, пояснити його перегляд і сформулювати наступну дію. Оцінювання змісту потребує обговорення |
 
+| [B1 · Навчальна стаття](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#article) | Прочитати розбір домінування й застосувати правило включної межі до іншого набору |
+| [V2 · Структурна схема](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#pipeline) | Визначити, на якому з чотирьох етапів діє змінене обмеження |
+| [R1 · Одиничний вибір](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#single) | Подати один варіант і отримати розбір типу помилки; завершення без оцінки |
+| [D1 · Ситуаційна задача](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#scenario) | Рекомендувати допустиму модель та обґрунтувати вибір; перевірити обидва компоненти |
+
 Верхній лічильник відповідає завершеним вправам. Два результати подано окремо. Сайт зберігає спробу в пам’яті вкладки до перезавантаження. Перемикання UK/EN не скидає відповіді. Попередні й нові SCORM мають різні ідентифікатори та формат стану. Нові пакети слід імпортувати як окремі активності. У LMS стан K1 і K4 містить введені чернетки. Не вводьте персональні дані.
 
 <a id="author"></a>
@@ -45,7 +50,7 @@
 ## Як створити власну вправу
 
 1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Окремо вкажіть обмеження предметної задачі та одиниці вимірювання. Конструктор формує текст завдання. Експорти містять вихідні приклади.
-2. Завантажте один двомовний скіл або комплект усіх 27. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
+2. Завантажте один двомовний скіл або комплект усіх 31. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
 3. У копії заповніть `draft.json`. Поля `learningMinutes`, `domainLimits` та `units` мають різні призначення. Додайте запитання, два ключі, пояснення, дію для виправлення помилки, нову задачу з відповіддю та два поля механіки з `references/content.json`.
 4. Окремо обчисліть правильні відповіді. Створіть файл `key.json` з полями `key1`, `key2` і `newKey`. Виконайте `python scripts/check_content.py draft.json key.json`. Перевірка виявляє незаповнені поля, розбіжності ключів, копіювання задачі та деякі службові й небезпечні фрази. Перевірте вручну правильність пояснення та самостійність нової вправи. Якщо дисципліна стосується HTML чи SCORM, перегляньте правила попереджень у скрипті.
 5. Після змістової перевірки вручну реалізуйте чернетку в шаблоні за `references/build.md`. Зміна `draft.json` не оновлює приклад автоматично. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
@@ -58,7 +63,7 @@ node scripts/build.cjs
 
 ## English
 
-Choose any of 27 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other twenty-five activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+Choose any of 31 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. The other twenty-nine activities report completion. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
 
 Fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
 
@@ -68,7 +73,7 @@ Import each new ZIP intact as a separate activity. Test suspension, resumption, 
 
 ## Development
 
-Edit [the specification](../site/spec.json), [rules](../site/model.js), [shared rendering](../site/engine.js), [core activities](../site/activities.js), [additional practice](../site/practice.js), [blueprints](../site/metadata.js), [practice extensions](../site/advanced.js), [studio](../site/studio.js), [authoring profiles](../site/author.json) and [exports](../site/export.js). Regenerate the root index.html. The published page and all examples run offline without dependencies.
+Edit [the specification](../site/spec.json), [rules](../site/model.js), [shared rendering](../site/engine.js), [core activities](../site/activities.js), [additional practice](../site/practice.js), [blueprints](../site/metadata.js), [practice extensions](../site/advanced.js), [studio](../site/studio.js), [first catalogue batch](../site/starter.js), [authoring profiles](../site/author.json) and [exports](../site/export.js). Regenerate the root index.html. The published page and all examples run offline without dependencies.
 
 ```sh
 python tools/build_site.py
@@ -106,3 +111,7 @@ python tools/plan_pilot.py pilot20 --expanded
 The new tests cover all subsets, each gap, all initial branches and all resource pairs. They also check a missing experimental control, review of the checklist and an escaped reflection journal.
 
 Дослід на 240 сеансів стосується перших 20 форматів. Формати 21–27 не включено. Для планування незалежного майбутнього досліду всіх 27 форматів (324 завдання) виконайте `python tools/plan_pilot.py pilot27 --studio`. Планувальник не запускає модель.
+
+## Перевірка форматів 28–31 / Testing formats 28–31
+
+`python tools/check_starter.py` перевіряє незалежні ключі, хибні маршрути, обидві мови, клавіатуру та поділ рішення й аргументу. Спільний `tools/check_site.py` також перевіряє автономні експорти й симульований SCORM, але це не заміна перевірки в цільовій LMS.
