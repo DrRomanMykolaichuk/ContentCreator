@@ -89,26 +89,32 @@ function allocation({t,s,d,rows,head,note,table,pick,opts,submit,get,unit,draw,c
 }
 
 
-function lab({t,s,d,head,table,rows,best,get,pick,note,draw,submit,unit,complete,check}){
+function lab({t,s,d,head,table,rows,best,get,pick,note,draw,submit,unit,complete,esc}){
  const caps=[d.cap-1,d.cap,get('E')[1]],q=get('B')[2]
- const hypo=t('Гіпотеза. За незмінної нижньої межі якості додаткова мілісекунда перед порогом D змінює переможця.','Hypothesis. Holding the quality floor fixed, the last millisecond to the D threshold changes the winner.')
+ const hypo=t('Гіпотеза. За незмінної нижньої межі якості підвищення ліміту часу на одну одиницю змінює результат вибору.','Hypothesis. Holding the quality floor fixed, raising the time cap by one unit changes the outcome.')
  const options=[[1,t('Підтримую','Support')],[2,t('Сумніваюся','Doubt')]]
  if(!s.pred)return head(t('Лабораторна робота','Virtual laboratory'),hypo)+table(rows)+pick('predict',options,null,k=>{s.pred=k;draw()})
  s.samples??=[]
  const log='<table><thead><tr><th>'+unit+'</th><th>q ≥</th><th>'+t('Переможець','Winner')+'</th></tr></thead><tbody>'+
- s.samples.map(([c,f,k])=>'<tr><td>'+c+'</td><td>'+f+'</td><td>'+k+'</td></tr>').join('')+'</tbody></table>'
- const proof=s.samples.some(([c,f])=>c===caps[0]&&f===q)&&s.samples.some(([c,f])=>c===caps[1]&&f===q)
- if(s.done)return head(t('Висновок за даними','Data-backed conclusion'),hypo)+log+
- note(t('Початкова позиція — ','Initial view — ')+options[+s.pred-1][1]+'. B → D · '+caps[0]+' → '+caps[1]+' '+unit+'. '+
- t('Гіпотезу підтримано для цих даних. Зміна двох параметрів разом не ізолює ефект часу.','These observations support the hypothesis here. Changing two parameters at once does not isolate time.'))
+ s.samples.map(([c,f,k])=>'<tr><td>'+esc(c)+'</td><td>'+esc(f)+'</td><td>'+esc(k)+'</td></tr>').join('')+'</tbody></table>'
+ const pair=caps.slice(0,2).map(cap=>s.samples.find(([c,f])=>c===cap&&f===q))
+ const proof=pair.every(Boolean)
+ const changed=proof&&pair[0][2]!==pair[1][2]
+ const observation=proof?pair.map(trial=>esc(trial[2])).join(' → ')+' · '+caps[0]+' → '+caps[1]+' '+unit:''
+ const claim=changed?t('Змінився результат','The outcome changed'):t('Результат не змінився','The outcome stayed the same')
+ if(s.done&&proof)return head(t('Висновок за даними','Data-backed conclusion'),hypo)+log+
+ note(t('Початкова позиція — ','Initial view — ')+options[+s.pred-1][1]+'. '+claim+': '+observation+'. '+
+ (changed?t('Ці проби підтримують гіпотезу.','These trials support the hypothesis.'):
+ t('Ці проби не підтримують гіпотезу.','These trials do not support the hypothesis.'))+' '+
+ t('Зміна двох параметрів разом не ізолює ефект часу.','Changing two parameters at once does not isolate the effect of time.'))
  return head(t('Зберіть докази','Collect evidence'),hypo)+
- '<p>'+t('Базова якість — ','Baseline quality — ')+q+t('. Порівняйте межу D і попередню мілісекунду із цією самою якістю.','. Compare the threshold for D with the preceding millisecond at this fixed quality.')+'</p>'+
+ '<p>'+t('Базова якість — ','Baseline quality — ')+q+t('. Порівняйте два сусідні ліміти часу за незмінної якості.','. Compare the two adjacent time caps at this fixed quality.')+'</p>'+
  '<h3>'+unit+'</h3>'+pick('cap',caps.map(n=>[n,n]),s.cap,k=>{s.cap=k;draw(false)})+
  '<h3>q ≥</h3>'+pick('floor',[q,get('D')[2]].map(n=>[n,n]),s.floor,k=>{s.floor=k;draw(false)})+
  submit('record',t('Зафіксувати пробу','Record trial'),()=>{s.repeat=s.samples.some(([c,f])=>c===+s.cap&&f===+s.floor)
  if(!s.repeat)s.samples.push([+s.cap,+s.floor,best(rows,+s.cap,+s.floor)?.[0]||'—']);draw(false)},!!(s.cap&&s.floor))+
  (s.repeat?note(t('Ця проба вже записана.','This trial is already in the log.'),true):'')+log+
- (proof?'<h3>'+t('Оберіть висновок','Choose the conclusion')+'</h3>'+pick('result',[[1,t('Ліміт спричинив зміну з B на D','The time cap changed the choice from B to D')],[2,t('Переможця змінила нижня межа якості','The quality floor caused the change')],[3,t('Час завжди гарантує якість','More time always guarantees better quality')]],s.last,k=>{s.last=k;if(k==='1')complete();else draw(false)})+
+ (proof?'<h3>'+t('Оберіть висновок','Choose the conclusion')+'</h3>'+pick('result',[[1,claim+': '+observation],[2,t('Переможця змінила нижня межа якості','The quality floor caused the change')],[3,t('Час завжди гарантує якість','More time always guarantees better quality')]],s.last,k=>{s.last=k;if(k==='1')complete();else draw(false)})+
  (s.last?note(t('Порівняйте умови саме двох контрольованих проб.','Compare the conditions of the two controlled trials.'),true):''):
  note(t('Потрібна пара спостережень з фіксованою якістю. Риска означає відсутність рішення.','You need two observations at baseline quality. A dash means no solution.')))
 }

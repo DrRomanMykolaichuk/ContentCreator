@@ -8,6 +8,7 @@ const t=(uk,en)=>lang==='uk'?uk:en
 const tr=pair=>t(...pair)
 const colors=['#d6e0ff','#cef1e5','#ffe3bc','#efdffd','#cef0f7','#f9d6da','#d5e3ff','#feefb8','#ffdbcb','#d2f0e6','#e8dfff','#d2ebfe','#ddff95','#e4dbff','#ffe3bd','#cdeee7','#cfdefe','#f9dce7','#d9f3b1','#d0eafc','#d9e7fc','#ceeee3','#fbe6b4','#ded5ff','#f6d3e1','#d9f0cd','#e8d9f8','#efe8ff','#cdeee7','#ffe3bc','#d4e1ff']
 const githubLabel='GitHub'
+const topicCardCodes=['B4','B5','V1','V3','V4','P1']
 const dataLabel=()=>t('Синтетичні дані','Synthetic data')
 function art(i){
  const ink='#1b2451',blue='#3957ed',lime='#e3ff79'
@@ -46,6 +47,19 @@ function art(i){
  if(i===28)s=line('M116 37h141M184 45v83')+[37,77,117].map((y,n)=>rect(141,y-11,87,25,[blue,'white',lime][n])).join('')
  if(i===29)s=rect(128,22,115,110,'white')+[48,77,105].map((y,n)=>circle(150,y,8,n===1?lime:'white')+line('M168 '+y+'h57',ink,3)).join('')
  if(i===30)s=rect(102,32,106,82,'white')+rect(173,53,94,73,blue)+line('M119 53h53 M119 73h35 M192 79h49 M192 98h36','white',4)
+ const topicCard=topicCardCodes.indexOf(codes[i])
+ if(topicCard>=0){
+   const marker=(j,x,y)=>j%2?rect(x-11,y-11,22,22,lime,4):circle(x,y,11,blue)
+   const horizontal=(y)=>line('M112 '+y+'H257',ink,3)
+   s=[
+     rect(113,19,146,111,'white')+[45,74,102].map((y,j)=>marker(j,143,y)+line('M165 '+y+'h72')).join(''),
+     rect(104,25,161,104,'white')+line('M183 26v103 M121 49h44 M121 66h47 M200 48h44 M200 64h40')+rect(226,15,18,27,lime,2),
+     [92,153,214].map((x,j)=>rect(x,42,61,69,j===2?lime:'white')+marker(j,x+30,68)+line('M'+(x+11)+' 93h39')).join(''),
+     rect(105,25,160,103,'white')+rect(105,25,160,24,blue)+horizontal(72)+horizontal(99)+line('M152 25v103 M210 25v103'),
+     horizontal(75)+[111,184,256].map((x,j)=>marker(j,x,75)+line('M'+x+' 61v-22')).join(''),
+     rect(117,17,137,121,'white')+line('M134 37h88 M134 52h99 M134 111h84')+rect(136,67,95,31,lime)
+   ][topicCard]
+ }
  return '<svg viewBox="0 0 370 152" aria-hidden="true"><g stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round">'+s+'</g></svg>'
 }
 function navigation(){
@@ -62,6 +76,7 @@ function dataPreview({plot,range,input,root,best,rows,quality,unit}){
 }
 const serial=i=>String(i+1).padStart(2,'0')
 const paths=[[0,1,6,13,20,27,28],[3,7,8,9,2,14,15,21,22,23,29],[4,5,10,17,18,24,25],[11,12,16,19,26,30]]
+paths[0].push(...topicCardCodes.map(code=>codes.indexOf(code)))
 const tracks=()=>[t('Розібратися','Explore'),t('Практикувати','Practise'),t('Експериментувати','Experiment'),t('Обґрунтувати','Justify')]
 const showScore=k=>session[k]?.done?session[k].score+'/100 · '+(session[k].passed?t('залік','passed'):t('повторити','retry')):'—'
 function cards(){
@@ -71,7 +86,7 @@ function cards(){
  const filters='<div id="tracks" class="picks">'+[t('Усі','All'),...tracks()].map((v,k)=>'<button data-track="'+k+'" class="chip">'+v+' · '+(k?paths[k-1].length:ids.length)+'</button>').join('')+'</div>'
  return '<section class="section" id="show"><div class="row"><h2>'+t('Оберіть формат','Choose a format')+'</h2>'+progress+'</div>'+filters+'<div class="cards">'+ids.map((id,i)=>{
  const done=session[id]?.done,passed=session[id]?.passed
- return '<a class="card" href="#'+id+'"><div class="visual" style="--tone:'+colors[i]+'"><span class="num">'+serial(i)+'</span>'+art(i)+'</div><div class="cardbody"><h3>'+tr(names[i])+'</h3><p>'+tr(desc[i])+'</p><div class="cardfoot"><span class="'+(done?(passed===false?'done retry':'done'):'')+'">'+(done?(passed==null?'✓ '+t('Виконано','Done'):showScore(id)):minutes[i]+t(' хв',' min'))+'</span><span>'+t('Відкрити','Open')+' →</span></div></div></a>'
+ return '<a class="card" href="#'+id+'"><div class="visual" style="--tone:'+colors[i%colors.length]+'"><span class="num">'+serial(i)+'</span>'+art(i)+'</div><div class="cardbody"><h3>'+tr(names[i])+'</h3><p>'+tr(desc[i])+'</p><div class="cardfoot"><span class="'+(done?(passed===false?'done retry':'done'):'')+'">'+(done?(passed==null?'✓ '+t('Виконано','Done'):showScore(id)):minutes[i]+t(' хв',' min'))+'</span><span>'+t('Відкрити','Open')+' →</span></div></div></a>'
  }).join('')+'</div></section>'
 }
 function changeTrack(n){

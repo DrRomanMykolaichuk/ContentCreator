@@ -150,8 +150,8 @@
   "sharedBudget"
  ],
  "lab": [
-  "Запропонуй гіпотезу, контрольовану й незалежну змінні, дві проби, таблицю доказів і обмежений даними висновок.",
-  "Provide a hypothesis, control and independent variable, two trials, recorded evidence and a bounded conclusion.",
+  "Запропонуй гіпотезу, контрольовану й незалежну змінні, дві проби, таблицю доказів і висновок із контрольованої пари, без наперед заданих переможців.",
+  "Provide a hypothesis, control and independent variable, two trials, recorded evidence and a bounded conclusion derived from the controlled pair, without hard-coded winners.",
   "hypothesis",
   "controls"
  ],
