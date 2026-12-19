@@ -44,3 +44,19 @@ input[type=number]{min-width:0;display:block;width:100%;background:#f8f9fc;borde
 
 
 .finish[data-result="retry"],.cardfoot .retry{color:#97410e}
+
+.activity dt{font-weight:700}.activity dd{margin:5px 0 13px}
+.entry,.math{background:#eef1ff;border-radius:14px;padding:16px 19px;margin:14px 0}
+.math{text-align:center;font-weight:650;letter-spacing:.5px;color:#243999}
+.conversation{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:12px 0}
+.conversation p{padding:10px 15px;background:#edf0fa;border-radius:14px 14px 14px 0;margin:0;max-width:90%}
+.conversation p:nth-child(even){margin-left:auto;background:#273ebf;color:white;border-radius:14px 14px 0 14px}
+.freq{display:block;height:5px;margin-left:auto;background:#304be0;border-radius:3px}
+.inventory{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.inventory span{color:#fff;background:#1b285b;border-radius:10px;padding:10px 13px;font-size:14px}
+.inventory b{color:#dbff88}.concept{display:block;width:100%;max-width:500px;margin:15px auto}
+.concept text{font:600 15px "Segoe UI",Arial,sans-serif;fill:#1e2655}
+#show .cards .card:nth-child(n+14) .num:after{content:" +";color:#233baa}
+@media(min-width:981px){
+ #show .cards .card:last-child{grid-column:auto;display:flex}
+}

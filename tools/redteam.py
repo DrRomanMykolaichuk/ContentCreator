@@ -217,6 +217,7 @@ def rebuild_trial(pg,tmp):
         write(spec_file,data)
         assert build().returncode!=0 and not (src/'dist').exists()
         data['expected']['games']=[347,349]
+        data['expected']['extension'][1]=7060
         write(spec_file,data)
         rebuilt=build()
         assert rebuilt.returncode==0,rebuilt.stderr
@@ -227,11 +228,11 @@ def rebuild_trial(pg,tmp):
             for file in [base.with_suffix('.html'),src/'preview/index.html']:
                 pg.goto(file.as_uri())
                 assert data['topic'][lang=='en'] in pg.inner_text('body')
-                acts=exam_actions(pg) if key=='transfer' else PATHS[key].replace('15,0','17.14').split()
+                acts=exam_actions(pg) if key=='transfer' else PATHS[key].replace('15,0','17.14').replace('69,6','70,6').split()
                 apply(pg,acts)
                 assert pg.locator('.finish').count() and 'undefined' not in pg.inner_text('#run'),key
                 if key=='game':assert '347' in pg.inner_text('.metrics')
-    print("13 stale keys blocked, 13 corrected builds, 52 adapted HTML/SCO routes completed")
+    print("20 stale keys blocked, 20 corrected builds, 80 adapted HTML/SCO routes completed")
 
 
 if __name__=='__main__':

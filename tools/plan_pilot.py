@@ -20,7 +20,14 @@ FORMATS = {
     'numeric': 'Числова задача з аналізом типової помилки',
     'branch': 'Кейс з наслідками та трьома гілками',
     'explain': 'Аркуш самопояснення зі зразком та самооцінкою',
-    'transfer': 'Самостійне підсумкове випробування за чотирма критеріями'
+    'transfer': 'Самостійне підсумкове випробування за чотирма критеріями',
+    'glossary': 'Глосарій. Знайти два різні терміни, потім відрізнити обмеження від домінування',
+    'matching': 'Відповідності. Для кожної із чотирьох меж вибрати найякіснішу доступну модель. Виправити невідповідні пари',
+    'calculation': 'Тренажер обчислень. Обчислити корисність B і D з урахуванням штрафу за час. Зіставити значення. Допуск ±0,01',
+    'dialogue': 'Діалог із замовником. З’ясувати мету, бюджет і час, потім дати допустиму й оптимальну рекомендацію',
+    'stochastic': 'Стохастична симуляція. Дати прогноз, порівняти вибірки з 20 і 200 спроб за сталого початкового значення та повторити експеримент з іншим. Відрізнити частоту від імовірності',
+    'quest': 'Квест. Відновити часову межу, знайти основну та резервну моделі за додаткового обмеження',
+    'conceptmap': 'Карта понять. Побудувати три спрямовані зв’язки з підписами. Порядок додавання довільний. Перевіряється конкретна модель понять',
 }
 TOPICS = {
     'near': ('Вибір плану копіювання архіву курсу. Мінімізувати час і максимізувати охоплення. '
@@ -39,8 +46,8 @@ def write_csv(file, header, rows):
         writer.writerows(rows)
 
 
-def plan(out, seed, all_formats):
-    keys = list(FORMATS) if all_formats else list(FORMATS)[:6]
+def plan(out, seed, all_formats, expanded=False):
+    keys = list(FORMATS)[:20 if expanded else 13 if all_formats else 6]
     cases = list(product(keys, TOPICS, ('brief', 'skill'), range(1, 4)))
     rng = Random(seed)
     rng.shuffle(cases)
@@ -68,6 +75,8 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
     parser.add_argument('--seed',type=int,default=20261219)
-    parser.add_argument('--all',action='store_true')
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--all',action='store_true',help='Original thirteen formats')
+    group.add_argument('--expanded',action='store_true',help='All twenty formats')
     args=parser.parse_args()
-    plan(args.output,args.seed,args.all)
+    plan(args.output,args.seed,args.all,args.expanded)

@@ -154,6 +154,8 @@ function skillFiles(i){
   'Не змінюйте фіксовані літери, розмірності та одиниці без редагування сценарію. / Review fixed IDs, dimensions and units before changing the scenario.',
   'Задача зі знижкою вимагає, щоб C за 1 кредит стала необхідною. Дві межі іспиту мають змінювати переможця. / Discounted C must be essential. Exam caps must change the winner.',
   'Модель є спільною для лабораторії. Навіть окрема вправа перевіряє весь набір. Для іншого предмета замініть пов’язані обмеження та незалежну перевірку. / All formats share the lab model. Replace its constraints and independent checks when changing domains.',
+  'extension · credit = ліміт кредитів / spending cap, penalty = штраф на 100 мс / penalty per 100 ms, probability and delay = імовірність у % та величина додаткової затримки / percent risk and delay, seeds = три початкові значення / three fixed seeds.',
+  'expected.extension · пари D/A/E/B, корисність B і D у сотих бала, резерв, ризики запізнення B і D у % / matches for D/A/E/B caps, B/D utility in hundredths, fallback, B/D late risks in percent.',
   'format.json — id, entry, code, names, desc, outcomes, minutes. Порядок текстів [UK, EN]. Не перейменовуйте entry без зміни функції. / Keep entry aligned with the function name.',
   'module.js — runModule and the selected activity. rules.cjs — pure solver, constraints and export checks. examples/ contains reference HTML and SCORM for both languages. Only edit sources.',
   'Для реального курсу перевіряйте зміст із фахівцем. / Have a subject specialist review meaning and feedback.',
@@ -186,7 +188,7 @@ function download(i,lang,type){
    archive(all?Object.assign({},...ids.map((_,n)=>skillFiles(n))):skill?skillFiles(i):pack(i,lang))
  const link=document.createElement('a')
  link.href=URL.createObjectURL(data)
- link.download=all?'ContentCreator-13-skills.zip':skill?'create-'+ids[i]+'.zip':'CC-'+ids[i]+'-'+lang+(type==='html'?'.html':'-SCORM12.zip')
+ link.download=all?'ContentCreator-'+ids.length+'-skills.zip':skill?'create-'+ids[i]+'.zip':'CC-'+ids[i]+'-'+lang+(type==='html'?'.html':'-SCORM12.zip')
  document.body.appendChild(link);link.click();link.remove()
  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }

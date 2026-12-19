@@ -33,7 +33,12 @@ function model(d) {
    return [key(front(r)),...caps.map(m=>best(r,m)?.[0]||'')]
  }
  function summary(){
-   return {front:key(front(rows)),winner:best(rows,cap)?.[0],below:best(rows,cap-1)?.[0],
+   const {penalty,credit,probability,delay}=d.extension
+   const extension=[['D','A','E','B'].map(k=>best(rows,get(k)[1])?.[0]).join(''),
+     ...['B','D'].map(k=>100*get(k)[2]-penalty*get(k)[1]),
+     best(rows.filter(a=>a[3]<=credit),cap)?.[0],
+     ...['B','D'].map(k=>get(k)[1]>cap?100:get(k)[1]+delay>cap?probability:0)]
+   return {extension,front:key(front(rows)),winner:best(rows,cap)?.[0],below:best(rows,cap-1)?.[0],
      threshold:threshold(target),guided:stages(trainer,practiceCap).map(key),
      games:[plans().top,plans(true).top],routes:[plans().all.length,plans(true).all.length],exam:answer(d.exam,d.examCaps)}
  }
@@ -65,5 +70,12 @@ function validate(d){
    m.get('B')[1]<m.get('D')[1]&&m.get('B')[2]<m.get('D')[2]&&m.dom(m.get('B'),m.get('C'))&&
    m.get('B')[3]===m.get('C')[3]&&result.games[1]>result.games[0]&&
    m.plans(true).all.filter(a=>a.score===result.games[1]).every(a=>a.path.includes('C')),'teaching cases')
+ const {credit,penalty,probability,delay,seeds}=d.extension
+ const a=m.get('A'),b=m.get('B'),c=m.get('C'),e=m.get('E'),z=m.get('D')
+ requireRule([credit,penalty,probability,delay,...seeds].every(int)&&probability>0&&probability<100&&
+   seeds.length===3&&new Set(seeds).size===3&&delay>0&&b[1]+delay<=d.cap,'load distribution')
+ requireRule([a,b,z,e].every(x=>m.best(d.rows,x[1])===x)&&m.best(d.rows.filter(x=>x[3]<=credit),d.cap)===b&&
+   z[3]>credit&&b[2]>c[2]&&b[1]<c[1]&&a[2]<b[2]&&
+   b[2]-penalty*b[1]/100>z[2]-penalty*z[1]/100,'extension cases')
  return result
 }

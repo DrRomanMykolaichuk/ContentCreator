@@ -34,7 +34,16 @@ def reference(d):
                     if any(x <= v and y >= d["target"] for k, x, y, c in r))
     peak = max((y, -x) for k, x, y in qualified)
     results = [optimum(False), optimum(True)]
-    return dict(front="".join(front(r)), winner=winner(r, d["cap"]),
+    params = d["extension"]
+    by_id = {row[0]: row for row in r}
+    points = [100*q - params["penalty"]*t for k,t,q,c in r if k in ("B","D")]
+    paid = [row for row in r if row[3] <= params["credit"]]
+    def late(time):
+        return sum(w for ds,w in ((0,100-params["probability"]),(params["delay"],params["probability"]))
+                   if time+ds > d["cap"])
+    pairs = "".join(winner(r,by_id[k][1]) for k in "DAEB")
+    extension = [pairs,*points,winner(paid,d["cap"]),late(by_id["B"][1]),late(by_id["D"][1])]
+    return dict(extension=extension, front="".join(front(r)), winner=winner(r, d["cap"]),
                 below=winner(r, d["cap"]-1), threshold=threshold,
                 guided=["".join(front(p)), "".join(front(qualified)),
                         "".join(sorted(k for k, x, y in qualified if (y, -x) == peak))],

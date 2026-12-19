@@ -16,7 +16,7 @@ from build_site import build
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("CC_URL", (ROOT / "index.html").as_uri())
-IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer".split()
+IDS = "lecture infographic quiz trainer simulation game explorer sequence spot numeric branch explain transfer glossary matching calculation dialogue stochastic quest conceptmap".split()
 MOCK = """
 window.db=Object.assign({'cmi.core.entry':'ab-initio','cmi.core.lesson_status':'not attempted',
  'cmi.core.lesson_mode':'normal'},STATE);
@@ -26,6 +26,13 @@ window.API={LMSInitialize:()=>{calls.push('init');return 'true'},LMSGetValue:k=>
  LMSCommit:()=>{calls.push('commit');return 'true'},LMSFinish:()=>{calls.push('end');return 'true'}};
 """
 PATHS = {
+ 'glossary':'term0 related answer1',
+ 'matching':'pair0D pair1A pair2E pair3B check',
+ 'calculation':'utility=69,6 check utility=68 check selectB',
+ 'dialogue':'ask0 ask1 ask2 choiceB propose',
+ 'stochastic':'predB run size200 run seed43 run risk=25 check',
+ 'quest':'gate300 gateD gateB',
+ 'conceptmap':'from0 rel0 to1 add from1 rel1 to3 add from2 rel2 to3 add check',
  'lecture': 'pick1 next pick1 next pick1 next pick3 next pick4 next',
  'infographic': 'whyB check pointA pointB pointC pointD pointE end',
  'quiz': 'pick2 next pick3 next pick1 next pick3 next pick1 next',
@@ -110,17 +117,17 @@ def run_test(tmp, browser):
         base=BASE+('?lang=' if '?' not in BASE else '&lang=')+lang
         pg.goto(base)
         assert pg.evaluate("ids")==IDS
-        assert pg.locator('.card').count()==13
+        assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])
         assert pg.inner_text('.livebadge').startswith('E')
-        for n,count in [(1,3),(2,5),(3,3),(4,2),(0,13)]:
+        for n,count in [(1,4),(2,7),(3,5),(4,4),(0,20)]:
             pg.locator(f'[data-track="{n}"]').click()
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
         pg.wait_for_selector('#groups li')
         assert pg.locator('#groups li').count()==60
         pg.select_option('#only','demo')
-        assert pg.locator('#groups li').count()==13
+        assert pg.locator('#groups li').count()==len(IDS)
         pg.goto(base+'#about')
         pg.wait_for_selector('.activity ol')
         assert pg.evaluate("document.body.scrollWidth<=innerWidth")
@@ -136,7 +143,7 @@ def run_test(tmp, browser):
             skills=tmp/'skills'
             with ZipFile(get_file(pg,'all')) as z:
                 assert not z.testzip()
-                assert len([k for k in z.namelist() if k.endswith('/SKILL.md')])==13
+                assert len([k for k in z.namelist() if k.endswith('/SKILL.md')])==len(IDS)
                 z.extractall(skills)
         for key in IDS:
             go(pg,base,key)
@@ -206,7 +213,7 @@ def run_test(tmp, browser):
             print(lang,key,'site / offline / SCORM / resume / review / author rebuild OK',flush=True)
         pg.goto(base+'#formats')
         pg.wait_for_selector('.done')
-        assert pg.locator('.done').count()==13
+        assert pg.locator('.done').count()==len(IDS)
         pg.close()
         for key in ['quiz','transfer']:
             target=page(400,{})
@@ -218,7 +225,7 @@ def run_test(tmp, browser):
             target.close()
         print(lang,'80 with failed transfer item and 75 in independent test both fail',flush=True)
     assert not errors,errors
-    print('All 26 language variants and 13 bilingual skill builds agree.')
+    print('All 40 language variants and 20 bilingual skill builds agree.')
 
 
 if __name__=='__main__':
