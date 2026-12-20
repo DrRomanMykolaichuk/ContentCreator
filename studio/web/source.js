@@ -104,7 +104,7 @@ function courseSkill(code,lang){
  const instructions=guide.split(lang==='uk'?'## Українська':'## English')[1].split('## English')[0].trim()
  return {folder,template,instructions}
 }
-function sourceCourse(args){
+function baseCourse(args){
  const {lang,raw,focus='auto',minutes,pass}=args,t=draftText(lang)
  if(!Number.isInteger(minutes)||minutes<5||minutes>90||!Number.isInteger(pass)||pass<1||pass>100)throw Error(t('Тривалість 5–90 хв, поріг 1–100%. Введіть цілі числа.','Use whole minutes from 5 to 90 and an integer pass mark of 1–100%.'))
  const src=readSource(raw,lang,args.goal),{steps,terms,numbers,unit,header,core,blanks,cases}=src

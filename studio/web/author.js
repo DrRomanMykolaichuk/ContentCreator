@@ -348,7 +348,7 @@ for(const type of ['html','scorm','save','custom'])$(type).onclick=()=>{
  if(type==='save'){projectFile(doc,filename());dirty=false}
  else if(type==='custom')return newFormat()
  else if(type==='html')download(new Blob([produce(doc,'html')],{type:'text/html;charset=utf-8'}),filename()+'.html')
- else download(archive(produce(doc,'scorm')),filename()+'-SCORM12.zip')
+ else return reviewPanel(doc,()=>download(archive(produce(doc,'scorm')),filename()+'-SCORM12.zip'))
  notify(tr('Файл підготовлено. Перевірте завантаження браузера.','File prepared. Check browser downloads.'))
  }catch(e){notify(e.message,true)}
 }

@@ -40,6 +40,16 @@ function courseControls(){
  }
  const pair=el('div',null,'pair')
  pair.append(edit('audience','Аудиторія','Audience'),edit('pass','Поріг курсу, %','Pass mark, %',0,'number'))
+ const policy=list([['standard',tr('За налаштуваннями елементів','Use lesson modes')],['decisions',tr('Два обов’язкові рішення','Two required decisions')],['external',tr('Виконання з оцінкою викладача','Instructor assessment')]],course.assessment||'standard',v=>{
+   if(v==='standard')delete course.assessment
+   else{
+     course.assessment=v
+     for(const l of course.lessons)l.mode=v==='decisions'&&l.code==='D1'?'score':'practice'
+   }
+   changeCourse()
+ })
+ policy.id='course-assessment'
+ f.append(field(tr('Правило заліку','Assessment policy'),policy))
  f.append(edit('title','Назва курсу','Course title'),pair,edit('goal','Результат навчання','Learning outcome',2))
 }
 function showCourse(){
@@ -52,7 +62,13 @@ function showCourse(){
  $('course-pass').disabled=!scored
  $('scoreGuide').textContent=scored?tr('Завдань із балом — ','Scored questions · ')+scored+tr('. Вага однакова. Діє спільний поріг курсу. Потрібно правильних відповідей — ','. Equal weight. The course pass mark overrides lesson thresholds. Correct answers needed · ')+Math.ceil(scored*course.pass/100):tr('Усі елементи практичні. LMS отримає відмітку про завершення без бала.','Practice only. The LMS receives completion without a score.')
  const issues=checkCourse(course,ui)
+ if(!issues.length)$('scoreGuide').textContent+=' '+assessmentNote(course,ui)
  $('save').disabled=$('courseHTML').disabled=$('courseZip').disabled=$('restartC').disabled=!!issues.length
+ $('reviewCourse').disabled=!!issues.length
+ if(!issues.length){
+   const audit=redTeam(course,ui)
+   $('reviewCourse').textContent=tr('Ред-тім','Red team')+' · '+(audit.blocks.length?audit.blocks.length+tr(' критичних',' blocking'):tr('Перевірити','Review'))
+ }
  $('issues').textContent=n?issues.slice(0,5).join('\n'):''
  $('firstCourse').hidden=!!n
  const f=$('courseFrame');f.hidden=!!issues.length
@@ -167,7 +183,7 @@ function exportCourse(kind){
   const warnings=course.lessons.map((l,i)=>sampleWarning(l)&&!['Вибір моделі ШІ','Choosing an AI model'].includes(l.title)&&!exampleCourse(l.lang).lessons.some(v=>v.title===l.title)?i+1:null).filter(Boolean)
   if(warnings.length&&!confirm(tr('Перевірте фрагменти прикладу в елементах ','Check remaining sample content in lessons ')+warnings.join(', ')+tr('. Експортувати?','. Export?')))return
   if(kind==='html')download(new Blob([courseOutput(course,'html')],{type:'text/html;charset=utf-8'}),base+'.html')
-  else download(archive(courseOutput(course,'scorm')),base+'-SCORM12.zip')
+  else return reviewPanel(course,()=>download(archive(courseOutput(course,'scorm')),base+'-SCORM12.zip'))
  }
  courseNotice(tr('Файл підготовлено. Перевірте завантаження браузера.','File prepared. Check your downloads.'))
 }
@@ -194,6 +210,7 @@ $('newCourse').onclick=()=>{if(!replaceOK())return;course=emptyCourse(ui);course
 $('tryC').onclick=$('exampleCourse').onclick=()=>openCourse(exampleCourse(ui))
 $('restartC').onclick=showCourse
 $('courseHTML').onclick=()=>exportCourse('html')
+$('reviewCourse').onclick=()=>reviewPanel(course)
 $('courseZip').onclick=()=>exportCourse('scorm')
 $('expandC').onclick=()=>$('coursePreview').classList.toggle('wide')
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('coursePreview').classList.remove('wide')})

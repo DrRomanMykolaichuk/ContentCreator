@@ -1,0 +1,1878 @@
+[
+ {
+  "code": "B1",
+  "lang": "uk",
+  "goal": "огляд",
+  "primary": "B1",
+  "used": [
+   "B1",
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B2",
+  "lang": "uk",
+  "goal": "словник",
+  "primary": "B2",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B3",
+  "lang": "uk",
+  "goal": "пам’ятка",
+  "primary": "B3",
+  "used": [
+   "B3",
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B4",
+  "lang": "uk",
+  "goal": "інструкція",
+  "primary": "B4",
+  "used": [
+   "B4",
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B5",
+  "lang": "uk",
+  "goal": "підручник",
+  "primary": "B5",
+  "used": [
+   "B5",
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V1",
+  "lang": "uk",
+  "goal": "інфографіка",
+  "primary": "V1",
+  "used": [
+   "V1",
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V2",
+  "lang": "uk",
+  "goal": "схема",
+  "primary": "V2",
+  "used": [
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V3",
+  "lang": "uk",
+  "goal": "порівняти значення",
+  "primary": "V3",
+  "used": [
+   "V3",
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V4",
+  "lang": "uk",
+  "goal": "хронологія",
+  "primary": "V4",
+  "used": [
+   "V4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "M1",
+  "lang": "uk",
+  "goal": "слайди",
+  "primary": "M1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "M2",
+  "lang": "uk",
+  "goal": "слухати",
+  "primary": "M2",
+  "used": [
+   "M2"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "M3",
+  "lang": "uk",
+  "goal": "переглянути",
+  "primary": "M3",
+  "used": [
+   "M3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "M4",
+  "lang": "uk",
+  "goal": "анімація",
+  "primary": "M4",
+  "used": [
+   "M4",
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P1",
+  "lang": "uk",
+  "goal": "лонгрід",
+  "primary": "P1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "P1",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P2",
+  "lang": "uk",
+  "goal": "спрогнозувати",
+  "primary": "P2",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "P2",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P3",
+  "lang": "uk",
+  "goal": "інтерактивна презентація",
+  "primary": "P3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "P3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P4",
+  "lang": "uk",
+  "goal": "пауза",
+  "primary": "P4",
+  "used": [
+   "P4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "P5",
+  "lang": "uk",
+  "goal": "книга",
+  "primary": "P5",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "P5",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A1",
+  "lang": "uk",
+  "goal": "активні точки",
+  "primary": "A1",
+  "used": [
+   "A1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "A2",
+  "lang": "uk",
+  "goal": "сортування",
+  "primary": "A2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A3",
+  "lang": "uk",
+  "goal": "діаграма",
+  "primary": "A3",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A4",
+  "lang": "uk",
+  "goal": "граф передумов",
+  "primary": "A4",
+  "used": [
+   "V2",
+   "T1",
+   "A4",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A5",
+  "lang": "uk",
+  "goal": "шари",
+  "primary": "A5",
+  "used": [
+   "A5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "A6",
+  "lang": "uk",
+  "goal": "панорама",
+  "primary": "A6",
+  "used": [
+   "A6"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "R1",
+  "lang": "uk",
+  "goal": "одна відповідь",
+  "primary": "R1",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "R2",
+  "lang": "uk",
+  "goal": "різниця",
+  "primary": "R2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "R3",
+  "lang": "uk",
+  "goal": "кілька відповідей",
+  "primary": "R3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "R3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "R4",
+  "lang": "uk",
+  "goal": "пригадати",
+  "primary": "R4",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q1",
+  "lang": "uk",
+  "goal": "короткий тест",
+  "primary": "Q1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "Q1",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q2",
+  "lang": "uk",
+  "goal": "іспит",
+  "primary": "Q2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "Q2",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q3",
+  "lang": "uk",
+  "goal": "анкета",
+  "primary": "Q3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "Q3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q4",
+  "lang": "uk",
+  "goal": "розгалужений тест",
+  "primary": "Q4",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "Q4",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W1",
+  "lang": "uk",
+  "goal": "упорядкувати",
+  "primary": "W1",
+  "used": [
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W2",
+  "lang": "uk",
+  "goal": "зіставити",
+  "primary": "W2",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "W2",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W3",
+  "lang": "uk",
+  "goal": "пропуски",
+  "primary": "W3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W4",
+  "lang": "uk",
+  "goal": "знайти помилку",
+  "primary": "W4",
+  "used": [
+   "V2",
+   "T1",
+   "W4",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "T1",
+  "lang": "uk",
+  "goal": "відпрацювати кроки",
+  "primary": "T1",
+  "used": [
+   "V2",
+   "T1",
+   "K1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "T2",
+  "lang": "uk",
+  "goal": "тренажер обчислень",
+  "primary": "T2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "T2",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "T3",
+  "lang": "uk",
+  "goal": "інтерфейс",
+  "primary": "T3",
+  "used": [
+   "T3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T4",
+  "lang": "uk",
+  "goal": "фрагменти коду",
+  "primary": "T4",
+  "used": [
+   "T4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T5",
+  "lang": "uk",
+  "goal": "лабораторія коду",
+  "primary": "T5",
+  "used": [
+   "T5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "D1",
+  "lang": "uk",
+  "goal": "діагностика",
+  "primary": "D1",
+  "used": [
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "D2",
+  "lang": "uk",
+  "goal": "розгалужений сценарій",
+  "primary": "D2",
+  "used": [
+   "V2",
+   "T1",
+   "D2",
+   "W1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "D3",
+  "lang": "uk",
+  "goal": "розподілити",
+  "primary": "D3",
+  "used": [
+   "D3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "D4",
+  "lang": "uk",
+  "goal": "діалог",
+  "primary": "D4",
+  "used": [
+   "V2",
+   "T1",
+   "D4",
+   "W1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E1",
+  "lang": "uk",
+  "goal": "поріг",
+  "primary": "E1",
+  "used": [
+   "E1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E2",
+  "lang": "uk",
+  "goal": "експеримент",
+  "primary": "E2",
+  "used": [
+   "E2"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E3",
+  "lang": "uk",
+  "goal": "динаміка",
+  "primary": "E3",
+  "used": [
+   "E3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E4",
+  "lang": "uk",
+  "goal": "випадкові події",
+  "primary": "E4",
+  "used": [
+   "E4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "F1",
+  "lang": "uk",
+  "goal": "знайди пару",
+  "primary": "F1",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "F2",
+  "lang": "uk",
+  "goal": "квест",
+  "primary": "F2",
+  "used": [
+   "V2",
+   "T1",
+   "F2",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "F3",
+  "lang": "uk",
+  "goal": "головоломка",
+  "primary": "F3",
+  "used": [
+   "V2",
+   "T1",
+   "F3",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "F4",
+  "lang": "uk",
+  "goal": "ігровий бюджет",
+  "primary": "F4",
+  "used": [
+   "F4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "K1",
+  "lang": "uk",
+  "goal": "пояснити",
+  "primary": "K1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "K2",
+  "lang": "uk",
+  "goal": "карта понять",
+  "primary": "K2",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "K2",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "K3",
+  "lang": "uk",
+  "goal": "проєкт",
+  "primary": "K3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "K3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "K4",
+  "lang": "uk",
+  "goal": "рефлексія",
+  "primary": "K4",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "K4",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G1",
+  "lang": "uk",
+  "goal": "голосування",
+  "primary": "G1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "G1",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G2",
+  "lang": "uk",
+  "goal": "рецензування",
+  "primary": "G2",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "G2",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G3",
+  "lang": "uk",
+  "goal": "командна вправа",
+  "primary": "G3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "G3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G4",
+  "lang": "uk",
+  "goal": "спільна карта",
+  "primary": "G4",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "G4",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B1",
+  "lang": "en",
+  "goal": "overview",
+  "primary": "B1",
+  "used": [
+   "B1",
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B2",
+  "lang": "en",
+  "goal": "vocabulary",
+  "primary": "B2",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B3",
+  "lang": "en",
+  "goal": "checklist",
+  "primary": "B3",
+  "used": [
+   "B3",
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B4",
+  "lang": "en",
+  "goal": "walkthrough",
+  "primary": "B4",
+  "used": [
+   "B4",
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "B5",
+  "lang": "en",
+  "goal": "manual",
+  "primary": "B5",
+  "used": [
+   "B5",
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V1",
+  "lang": "en",
+  "goal": "infographic",
+  "primary": "V1",
+  "used": [
+   "V1",
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V2",
+  "lang": "en",
+  "goal": "flow",
+  "primary": "V2",
+  "used": [
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V3",
+  "lang": "en",
+  "goal": "compare values",
+  "primary": "V3",
+  "used": [
+   "V3",
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "V4",
+  "lang": "en",
+  "goal": "chronology",
+  "primary": "V4",
+  "used": [
+   "V4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "M1",
+  "lang": "en",
+  "goal": "slides",
+  "primary": "M1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "M2",
+  "lang": "en",
+  "goal": "listen",
+  "primary": "M2",
+  "used": [
+   "M2"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "M3",
+  "lang": "en",
+  "goal": "watch",
+  "primary": "M3",
+  "used": [
+   "M3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "M4",
+  "lang": "en",
+  "goal": "motion",
+  "primary": "M4",
+  "used": [
+   "M4",
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P1",
+  "lang": "en",
+  "goal": "long read",
+  "primary": "P1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "P1",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P2",
+  "lang": "en",
+  "goal": "anticipate",
+  "primary": "P2",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "P2",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P3",
+  "lang": "en",
+  "goal": "interactive presentation",
+  "primary": "P3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "P3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "P4",
+  "lang": "en",
+  "goal": "pause",
+  "primary": "P4",
+  "used": [
+   "P4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "P5",
+  "lang": "en",
+  "goal": "book",
+  "primary": "P5",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "P5",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A1",
+  "lang": "en",
+  "goal": "annotate",
+  "primary": "A1",
+  "used": [
+   "A1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "A2",
+  "lang": "en",
+  "goal": "sort",
+  "primary": "A2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A3",
+  "lang": "en",
+  "goal": "chart",
+  "primary": "A3",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A4",
+  "lang": "en",
+  "goal": "prerequisites",
+  "primary": "A4",
+  "used": [
+   "V2",
+   "T1",
+   "A4",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "A5",
+  "lang": "en",
+  "goal": "layers",
+  "primary": "A5",
+  "used": [
+   "A5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "A6",
+  "lang": "en",
+  "goal": "panorama",
+  "primary": "A6",
+  "used": [
+   "A6"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "R1",
+  "lang": "en",
+  "goal": "single choice",
+  "primary": "R1",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "R2",
+  "lang": "en",
+  "goal": "difference",
+  "primary": "R2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "R3",
+  "lang": "en",
+  "goal": "select all",
+  "primary": "R3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "R3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "R4",
+  "lang": "en",
+  "goal": "recall a term",
+  "primary": "R4",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q1",
+  "lang": "en",
+  "goal": "short quiz",
+  "primary": "Q1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "Q1",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q2",
+  "lang": "en",
+  "goal": "exam",
+  "primary": "Q2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "Q2",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q3",
+  "lang": "en",
+  "goal": "survey",
+  "primary": "Q3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "Q3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "Q4",
+  "lang": "en",
+  "goal": "adaptive quiz",
+  "primary": "Q4",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "Q4",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W1",
+  "lang": "en",
+  "goal": "reorder",
+  "primary": "W1",
+  "used": [
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W2",
+  "lang": "en",
+  "goal": "match pairs",
+  "primary": "W2",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "W2",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W3",
+  "lang": "en",
+  "goal": "cloze",
+  "primary": "W3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "W4",
+  "lang": "en",
+  "goal": "spot the error",
+  "primary": "W4",
+  "used": [
+   "V2",
+   "T1",
+   "W4",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "T1",
+  "lang": "en",
+  "goal": "guided procedure",
+  "primary": "T1",
+  "used": [
+   "V2",
+   "T1",
+   "K1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "T2",
+  "lang": "en",
+  "goal": "practice calculations",
+  "primary": "T2",
+  "used": [
+   "A2",
+   "A3",
+   "K1",
+   "T2",
+   "R2",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "T3",
+  "lang": "en",
+  "goal": "settings",
+  "primary": "T3",
+  "used": [
+   "T3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T4",
+  "lang": "en",
+  "goal": "code fragments",
+  "primary": "T4",
+  "used": [
+   "T4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T5",
+  "lang": "en",
+  "goal": "code lab",
+  "primary": "T5",
+  "used": [
+   "T5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "D1",
+  "lang": "en",
+  "goal": "diagnose",
+  "primary": "D1",
+  "used": [
+   "V2",
+   "T1",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "D2",
+  "lang": "en",
+  "goal": "branching scenario",
+  "primary": "D2",
+  "used": [
+   "V2",
+   "T1",
+   "D2",
+   "W1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "D3",
+  "lang": "en",
+  "goal": "allocate",
+  "primary": "D3",
+  "used": [
+   "D3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "D4",
+  "lang": "en",
+  "goal": "dialogue",
+  "primary": "D4",
+  "used": [
+   "V2",
+   "T1",
+   "D4",
+   "W1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E1",
+  "lang": "en",
+  "goal": "vary the cap",
+  "primary": "E1",
+  "used": [
+   "E1"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E2",
+  "lang": "en",
+  "goal": "experiment",
+  "primary": "E2",
+  "used": [
+   "E2"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E3",
+  "lang": "en",
+  "goal": "dynamic",
+  "primary": "E3",
+  "used": [
+   "E3"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E4",
+  "lang": "en",
+  "goal": "random events",
+  "primary": "E4",
+  "used": [
+   "E4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "F1",
+  "lang": "en",
+  "goal": "memory game",
+  "primary": "F1",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "F2",
+  "lang": "en",
+  "goal": "mission",
+  "primary": "F2",
+  "used": [
+   "V2",
+   "T1",
+   "F2",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "F3",
+  "lang": "en",
+  "goal": "puzzle",
+  "primary": "F3",
+  "used": [
+   "V2",
+   "T1",
+   "F3",
+   "W1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "F4",
+  "lang": "en",
+  "goal": "budget game",
+  "primary": "F4",
+  "used": [
+   "F4"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "K1",
+  "lang": "en",
+  "goal": "explain",
+  "primary": "K1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "K2",
+  "lang": "en",
+  "goal": "concept map",
+  "primary": "K2",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "K2",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "K3",
+  "lang": "en",
+  "goal": "project",
+  "primary": "K3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "K3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "K4",
+  "lang": "en",
+  "goal": "journal",
+  "primary": "K4",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "K4",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G1",
+  "lang": "en",
+  "goal": "poll",
+  "primary": "G1",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "G1",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G2",
+  "lang": "en",
+  "goal": "peer review",
+  "primary": "G2",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "G2",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G3",
+  "lang": "en",
+  "goal": "role play",
+  "primary": "G3",
+  "used": [
+   "M1",
+   "K1",
+   "W3",
+   "G3",
+   "W3",
+   "R1",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ },
+ {
+  "code": "G4",
+  "lang": "en",
+  "goal": "collaborative map",
+  "primary": "G4",
+  "used": [
+   "B2",
+   "F1",
+   "K1",
+   "G4",
+   "R1",
+   "R4",
+   "D1",
+   "D1"
+  ],
+  "blocks": [],
+  "scored": 2
+ }
+]

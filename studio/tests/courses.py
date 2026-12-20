@@ -20,7 +20,11 @@ def exercise(browser,tmp):
     p.goto(APP+'?course=demo')
     asserts=lambda x:p.evaluate(x)
     def save(sel,filename):
-        with p.expect_download() as dl:p.click(sel)
+        with p.expect_download() as dl:
+            p.click(sel)
+            if sel in ('#courseZip','#scorm'):
+                p.check('#reviewApprove')
+                p.click('#releaseZip')
         dl.value.save_as(tmp/filename)
         return tmp/filename
     assert asserts('course.lessons.length===4')

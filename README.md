@@ -1,10 +1,10 @@
 # ContentCreator
 
-**Studio 1.2 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
+**Studio 1.3 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
 
-Вставте джерело або відкрийте TXT, MD чи DOCX. Перевірте запропоновану послідовність, завдання й ключі. Збережіть редагований JSON і спільний SCORM. Генератор використовує 14 форматів із 61, підтримує локальний режим і додатковий кейс через Ollama. [Демонстрація MCP](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/MCP-uk.html) · [Пакет для LMS](studio/examples/MCP-uk-SCORM12.zip) · [Перевірки](studio/TESTS.md)
+Вставте джерело або відкрийте TXT, MD чи DOCX. Перевірте запропоновану послідовність, завдання й ключі. Збережіть редагований JSON і спільний SCORM. Studio добирає сумісні формати серед 61, генерує практичні ситуації та проводить обов’язкову педагогічну перевірку перед кожним експортом SCORM. Для перевірки виконаної роботи можна вибрати оцінювання викладачем. [Демонстрація MCP](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/MCP-uk.html) · [Пакет для LMS](studio/examples/MCP-uk-SCORM12.zip) · [Перевірки](studio/TESTS.md)
 
-**[Зібрати курс SCORM](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=demo) · [Редактор елемента](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk) · [Build a course](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=demo) · [Studio 1.1 · Guide](studio/README.md)**
+**[Зібрати курс SCORM](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=demo) · [Редактор елемента](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk) · [Build a course](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=demo) · [Studio 1.3 · Guide](studio/README.md)**
 
 **[T5 · Interactive Code Lab](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&format=T5) · [Day 3 · The Missing Tool](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/Day3-MCP-EN.html) · [SCORM 1.2](studio/examples/Day3-MCP-EN-SCORM12.zip) · [Editable course](studio/examples/Day3-MCP-EN.json)**
 

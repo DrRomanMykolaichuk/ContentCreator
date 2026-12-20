@@ -31,7 +31,11 @@ def run(browser,tmp,base,ollama=False):
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('dialog',lambda dialog:dialog.accept())
     def export(selector,name):
-        with p.expect_download() as item:p.click(selector)
+        with p.expect_download() as item:
+            p.click(selector)
+            if selector in ('#courseZip','#scorm'):
+                p.check('#reviewApprove')
+                p.click('#releaseZip')
         item.value.save_as(tmp/name)
         return tmp/name
     for lang in ('uk','en'):
@@ -39,6 +43,7 @@ def run(browser,tmp,base,ollama=False):
         p.wait_for_selector('#src-text')
         raw=p.input_value('#src-text')
         assert 'tools/list' in raw
+        p.select_option('#src-evidence','standard')
         if ollama:p.check('#src-ai')
         p.click('#generate')
         p.wait_for_function("!document.getElementById('acceptCourse').hidden || document.getElementById('generationFeedback').textContent",timeout=155000)

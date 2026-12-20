@@ -14,7 +14,8 @@ function exampleCourse(lang){
 }
 function checkCourse(c,lang='uk'){
  const t=(a,b)=>lang==='uk'?a:b
- if(!cleanRecord(c)||c.schema!=='cc.course/1'||!sameKeys(c,{schema:1,lang:1,title:1,audience:1,goal:1,pass:1,lessons:1})||
+ if(!cleanRecord(c)||c.schema!=='cc.course/1'||!sameKeys(c,{schema:1,lang:1,title:1,audience:1,goal:1,pass:1,lessons:1,...(Object.hasOwn(c,'assessment')?{assessment:1}:{})})||
+  (Object.hasOwn(c,'assessment')&&!['decisions','external'].includes(c.assessment))||
  !['uk','en'].includes(c.lang)||!Array.isArray(c.lessons))return [t('Перевірте структуру курсу.','Invalid course structure.')]
  const issues=[]
  for(let [k,max] of [['title',180],['goal',1800],['audience',260]]){
@@ -54,6 +55,7 @@ function sequence(c){
  return {title,lang,goal,pass,audience,minutes,chapters,blocks,code:'COURSE',name:lang==='uk'?'Навчальний курс':'Learning course',mode:count?'score':'practice'}
 }
 function courseOutput(c,kind){
+ if(kind==='scorm')requireReview(c)
  const d=sequence(c)
  const config={id:token(d),names:[d.title,d.title]}
  if(kind==='scorm')return makePackage(config,c.lang,d,runtimeSource(),readerCSS,library.schemas)

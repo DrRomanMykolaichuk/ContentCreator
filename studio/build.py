@@ -16,7 +16,7 @@ def build(pages=False):
     data['day3']=json.loads(read('examples/Day3-MCP-EN.json'))
     if pages:data['media']={'audio':['',''],'video':['','']}
     init='const library='+js(data)+'\nconst readerCSS='+js(read('web/reader.css'))+'\nconst labCSS='+js(read('web/lab.css'))+'\n'
-    src=[read('web/'+f+'.js') for f in ['base','presets','validate','lab','runtime','package','sequence','author','course','skills','source','import','enrich','wizard']]
+    src=[read('web/'+f+'.js') for f in ['base','presets','validate','lab','runtime','package','sequence','author','course','skills','source','import','enrich','catalog','situations','compose','planner','review','audit','wizard']]
     app='\n'.join(src)
     if pages:app='function launchStudio(){\n'+app+'\n}\n'+read('web/connect.js')
     app=init+app

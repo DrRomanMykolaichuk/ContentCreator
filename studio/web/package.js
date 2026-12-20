@@ -21,6 +21,7 @@ function produce(d,kind,from=0){
  if(errors.length)throw Error(errors[0])
  const config={id:kind==='preview'?'preview':token(d),names:[d.title,d.title]}
  const runtime=runtimeSource()
+ if(kind==='scorm')requireReview(d)
  if(kind==='scorm')return makePackage(config,d.lang,d,runtime,readerCSS,library.schemas)
  return renderDoc(config,d.lang,kind==='preview'?{...d,preview:true,start:from}:d,runtime,readerCSS,false)
 }

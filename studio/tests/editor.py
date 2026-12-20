@@ -7,7 +7,11 @@ def exercise(p,tmp,root):
     p.set_default_timeout(6000)
     def download(control,name):
         path=tmp/name
-        with p.expect_download() as item:p.locator(control).click()
+        with p.expect_download() as item:
+            p.click(control)
+            if control in ('#courseZip','#scorm'):
+                p.check('#reviewApprove')
+                p.click('#releaseZip')
         item.value.save_as(path)
         return path
     def openfile(path):
@@ -92,7 +96,7 @@ def exercise(p,tmp,root):
     assert len(json.loads(next_template.read_text(encoding='utf8'))['blocks'])==4
     p.reload()
     p.click('#choose')
-    assert p.locator('.grid button').count()==62
+    assert p.locator('.grid button').count()==63
     p.click('[data-code="X62"]')
     assert p.evaluate('doc.blocks[3].title')=='Післямова'
     p.click('#help')

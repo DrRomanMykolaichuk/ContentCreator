@@ -12,9 +12,9 @@ with sync_playwright() as pw:
         p.goto(url+'?lang='+lang)
         p.locator('.hero a[href*="course=source"]').click()
         p.click('#generate')
-        assert p.locator('.sourceCard').count()==5
+        assert p.locator('.sourceCard').count()==6
         p.click('#acceptCourse')
-        assert p.locator('.lessonCard').count()==5
+        assert p.locator('.lessonCard').count()==6
         p.on('dialog',lambda dialog:dialog.accept()) if lang=='uk' else None
         p.goto(url+'?lang='+lang)
         p.locator('.hero a[href*="course=demo"]').click()
@@ -27,7 +27,11 @@ with sync_playwright() as pw:
             assert response.ok and len(response.body())>3000
         assert not p.locator('#hydration').count()
         assert p.locator('html').get_attribute('lang')==lang
-        with p.expect_download() as item:p.click('#courseZip')
+        with p.expect_download() as item:
+            p.click('#courseZip')
+            if '#courseZip' in ('#courseZip','#scorm'):
+                p.check('#reviewApprove')
+                p.click('#releaseZip')
         with zipfile.ZipFile(item.value.path()) as zip:
             assert not zip.testzip() and zip.read('index.html').count(b'"credit":true')==4
         p.goto(url+'?lang='+lang+'#lecture')

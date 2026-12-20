@@ -3,6 +3,501 @@
   "title": "Як функція Python стає інструментом MCP",
   "lang": "uk",
   "route": "steps",
+  "primary": "B2",
+  "ranking": [
+    {
+      "code": "A4",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Інтерактивний граф",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "B1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Навчальна стаття",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "B2",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Глосарій з прикладами",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "B3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Пам’ятка",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "B4",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Покрокова інструкція",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "B5",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Електронний посібник",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "D1",
+      "need": "cases",
+      "allowed": true,
+      "weight": 1,
+      "name": "Ситуаційна задача",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "D2",
+      "need": "cases",
+      "allowed": true,
+      "weight": 1,
+      "name": "Розгалужений кейс",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "D4",
+      "need": "cases",
+      "allowed": true,
+      "weight": 1,
+      "name": "Діалог із замовником",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "F1",
+      "need": "memory",
+      "allowed": true,
+      "weight": 1,
+      "name": "Гра «Знайди пару»",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "F2",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Навчальний квест",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "F3",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Логічна головоломка",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "G1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Дискусія з голосуванням",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "G2",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Форма взаємного рецензування",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "G3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Командний кейс",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "G4",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Колективна карта знань",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "K1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Аркуш самопояснення",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "K2",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Конструктор карти понять",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "K4",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Журнал рефлексії",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "M1",
+      "need": "slides",
+      "allowed": true,
+      "weight": 1,
+      "name": "Слайдова презентація",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "M4",
+      "need": "slides",
+      "allowed": true,
+      "weight": 1,
+      "name": "Пояснювальна анімація",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "P1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Інтерактивний лонгрид",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "P2",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Інтерактивна лекція",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "P3",
+      "need": "deck",
+      "allowed": true,
+      "weight": 1,
+      "name": "Інтерактивна презентація",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "Q1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Тест із поясненнями",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "Q3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Добровільна анкета",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "R1",
+      "need": "quiz",
+      "allowed": true,
+      "weight": 1,
+      "name": "Одиничний вибір",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "R3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Множинний вибір",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "R4",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Коротка текстова відповідь",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "T1",
+      "need": "longSteps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Процедурний тренажер",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "V2",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Структурна схема",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "W1",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Порядок дій",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "W2",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Встановлення відповідностей",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "W3",
+      "need": "blanks",
+      "allowed": true,
+      "weight": 1,
+      "name": "Заповнення пропусків",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "W4",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Пошук помилки",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "K3",
+      "need": "read",
+      "allowed": true,
+      "weight": 0,
+      "name": "Шаблон проєктної роботи",
+      "reason": "Сумісна структура"
+    },
+    {
+      "code": "T5",
+      "need": "lab",
+      "allowed": false,
+      "weight": 30,
+      "name": "Інтерактивна лабораторія коду",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "A1",
+      "need": "points",
+      "allowed": false,
+      "weight": 25,
+      "name": "Зображення з активними зонами",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "A5",
+      "need": "map",
+      "allowed": false,
+      "weight": 25,
+      "name": "Інтерактивна карта",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "A6",
+      "need": "tour",
+      "allowed": false,
+      "weight": 25,
+      "name": "Віртуальна екскурсія 360°",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "D3",
+      "need": "budget",
+      "allowed": false,
+      "weight": 25,
+      "name": "Розподіл ресурсів",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "E3",
+      "need": "queue",
+      "allowed": false,
+      "weight": 25,
+      "name": "Симулятор динамічної системи",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "E4",
+      "need": "chance",
+      "allowed": false,
+      "weight": 25,
+      "name": "Стохастична симуляція",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "F4",
+      "need": "budget",
+      "allowed": false,
+      "weight": 25,
+      "name": "Стратегічна гра",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "M2",
+      "need": "audio",
+      "allowed": false,
+      "weight": 25,
+      "name": "Аудіолекція",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "M3",
+      "need": "video",
+      "allowed": false,
+      "weight": 25,
+      "name": "Відеолекція",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "T3",
+      "need": "interface",
+      "allowed": false,
+      "weight": 25,
+      "name": "Імітатор інтерфейсу",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "T4",
+      "need": "code",
+      "allowed": false,
+      "weight": 25,
+      "name": "Конструктор коду",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "V4",
+      "need": "events",
+      "allowed": false,
+      "weight": 25,
+      "name": "Шкала часу",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "A2",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Інтерактивна таблиця",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "A3",
+      "need": "chart",
+      "allowed": false,
+      "weight": 1,
+      "name": "Інтерактивна інфографіка",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "E1",
+      "need": "slider",
+      "allowed": false,
+      "weight": 1,
+      "name": "Параметрична симуляція",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "E2",
+      "need": "slider",
+      "allowed": false,
+      "weight": 1,
+      "name": "Віртуальна лабораторія",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "P4",
+      "need": "pause",
+      "allowed": false,
+      "weight": 1,
+      "name": "Інтерактивне відео",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "P5",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Інтерактивна книга",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "Q2",
+      "need": "exam",
+      "allowed": false,
+      "weight": 1,
+      "name": "Підсумковий тест",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "Q4",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Тест із розгалуженням",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "R2",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Числова задача",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "T2",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Тренажер обчислень",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "V1",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Статична інфографіка",
+      "reason": "Бракує даних"
+    },
+    {
+      "code": "V3",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Порівняльна таблиця",
+      "reason": "Бракує даних"
+    }
+  ],
+  "notes": [
+    "Переконайтеся, що нумерація задає обов’язкову послідовність."
+  ],
+  "policy": "decisions",
   "selectedBy": "structure",
   "elements": [
     {
@@ -15,7 +510,7 @@
         7,
         8
       ],
-      "minutes": 4,
+      "minutes": 3,
       "mode": "practice"
     },
     {
@@ -61,16 +556,32 @@
         15
       ],
       "minutes": 4,
-      "mode": "score"
+      "mode": "practice"
     },
     {
-      "skill": "cc-studio-d1",
       "code": "D1",
-      "why": "Прийміть рішення й окремо поясніть його.",
+      "skill": "cc-studio-d1",
+      "why": "Оберіть дію та наведіть підставу.",
       "lines": [
         17
       ],
-      "minutes": 4,
+      "method": "author",
+      "minutes": 2,
+      "mode": "score"
+    },
+    {
+      "code": "D1",
+      "skill": "cc-studio-d1",
+      "why": "Оберіть дію та наведіть підставу.",
+      "lines": [
+        6,
+        12,
+        14,
+        15,
+        17
+      ],
+      "method": "mcp",
+      "minutes": 3,
       "mode": "score"
     }
   ],

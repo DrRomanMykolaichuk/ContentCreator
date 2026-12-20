@@ -41,11 +41,21 @@ def run(browser, tmp):
         assert editor.is_disabled('#html')
         editor.close()
     editor = page(APP + '?lang=en&course=day3')
+    def sample_confirm(dialog):
+        if dialog.type == 'confirm' and dialog.message == 'Check remaining sample content in lessons 4. Export?':
+            dialog.accept()
+        else:
+            errors.append(dialog.message)
+            dialog.dismiss()
+    editor.on('dialog', sample_confirm)
     assert editor.evaluate('course') == json.loads(BASE.with_suffix('.json').read_bytes())
     assert editor.locator('.lessonCard').count() == 6
     for control, suffix in [('courseHTML', '.html'), ('courseZip', '-SCORM12.zip')]:
         with editor.expect_download() as dl:
             editor.click('#' + control)
+            if control=='courseZip':
+                editor.check('#reviewApprove')
+                editor.click('#releaseZip')
         data = dl.value.path().read_bytes()
         target = Path(str(BASE) + suffix)
         if '--write' in sys.argv:

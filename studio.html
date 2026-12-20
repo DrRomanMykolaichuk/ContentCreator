@@ -1,4 +1,4 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ContentCreator Studio</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#19284a;font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ContentCreator Studio 1.3</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#19284a;font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
 :root{--blue:#2843a2;--focus:#ec9e2e;--line:#d9dfeb;--muted:#596885;--light:#eef2ff;--green:#006655}
 .shell{max-width:1530px;padding:0 clamp(13px,3vw,46px);margin:auto}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
@@ -92,10 +92,37 @@ textarea#src-text{min-height:210px;max-height:46vh;font-size:.94rem}
 .sourceCard summary{color:var(--blue);font-size:.92rem}
 .sourceCard b{display:block;margin:14px 0 6px;font-size:.91rem}
 @media(max-width:820px){.draftGrid{grid-template-columns:1fr}.draftPreview{position:static;max-height:none;padding:13px}.draftPreview .actions{bottom:0}.wizard .modalbar{padding:12px}.wizard h2{font-size:1rem}.draftGrid .strip{gap:6px}.draftGrid button{padding:8px;font-size:.85rem}.draftGrid .strip button{font-size:.78rem}.draftInputs{grid-template-columns:1fr}}
+
+/* Studio 1.3 · source evidence and review */
+#inside pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f9;padding:12px;border-radius:9px}
+.draftGrid>section,.draftInputs>*{min-width:0}
+.draftGrid input[type=file]{padding:8px 10px;font-size:13px}
+.draftGrid .strip{justify-content:flex-start;gap:7px}
+.draftGrid .strip button{font-size:13px;padding:9px}
+.rankList{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.rankList[open]{max-height:265px;overflow:auto}
+.rankList summary{cursor:pointer;color:var(--blue);font-weight:650}
+.rankList p{padding:5px 0;font-size:.85rem;margin:0;border-bottom:1px solid var(--line)}
+.routeLead{font-size:1rem;font-weight:650;margin-top:18px}
+.pathway{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+.pathway b{background:#fff;border:1px solid #c6d4e8;padding:4px 11px;border-radius:8px;color:#35487d}
+.pathway b.scored{background:#1c426d;color:white;border-color:#1c426d}
+.draftPreview small{display:block;font-size:.8rem;color:var(--muted);margin:5px 0 10px}
+.auditDialog #inside{overflow-wrap:anywhere}
+.auditDialog p,.auditDialog b{white-space:pre-line}
+.auditDialog details{margin:16px 0;padding:14px;border-radius:10px;background:#f4f7fc}
+.auditDialog details summary{font-weight:680;cursor:pointer}
+.auditDialog .actions{position:sticky;bottom:0;padding:10px 0;background:white}
+.reviewStop,.reviewOk{padding:16px 19px;border-radius:12px;border-left:5px solid}
+.reviewStop{background:#fff0e9;color:#812e13}
+.reviewOk{background:#e1f6f0;color:#00554c}
+.reviewOk p,.reviewStop p{margin:6px 0 14px}
+@media(max-width:560px){.draftInputs{grid-template-columns:1fr}.auditDialog .actions{position:static}.draftGrid select,.draftGrid input{max-width:100%}}
+
 </style></head><body class="loading">
 <header><div class="shell top"><div class="wordmark">
 <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#253d98"/><path fill="#bcd3ff" d="M4 20 17 27 30 20 17 13Z"/><path fill="#74dfc1" d="M4 15 17 22 30 15 17 8Z"/><path fill="#fff" d="M4 10 17 17 30 10 17 4Z"/></svg>
-ContentCreator <span>Studio</span></div>
+ContentCreator <span>Studio 1.3</span></div>
 <div class="switcher"><button id="sourceTab" data-u="✦ З джерела" data-e="✦ From source"></button><button id="lessonTab" data-u="Елемент" data-e="Lesson" aria-pressed="true"></button><button id="courseTab" data-u="Курс" data-e="Course" aria-pressed="false"></button></div>
 <nav><button id="open" class="plain" data-u="Відкрити JSON" data-e="Open JSON"></button><button id="save" data-u="Зберегти проєкт" data-e="Save project"></button>
 <div class="langs"><button id="uk" lang="uk">УКР</button><button id="en" lang="en">EN</button></div><button id="help" class="smallBtn" aria-label="Help / Довідка">?</button></nav>
@@ -104,7 +131,7 @@ ContentCreator <span>Studio</span></div>
 <div id="editing" class="strip" hidden><b id="editingTitle"></b><div class="actions"><button id="cancelEdit" data-u="Скасувати" data-e="Cancel"></button><button class="primary" id="applyEdit" data-u="Застосувати до курсу" data-e="Apply to course"></button></div></div>
 <div class="toolbar">
 <div class="headline"><div class="kicker" data-u="МАТЕРІАЛ ДЛЯ ЗАНЯТТЯ" data-e="TEACHING MATERIAL"></div><h1 id="heading"></h1></div>
-<div class="actions"><button id="join" data-u="+ До курсу" data-e="+ Add to course"></button><button id="ai" data-u="Запит для ШІ" data-e="AI prompt"></button><button id="html">↓ HTML</button><button id="scorm" class="primary">↓ SCORM 1.2</button></div>
+<div class="actions"><button id="join" data-u="+ До курсу" data-e="+ Add to course"></button><button id="ai" data-u="Запит для ШІ" data-e="AI prompt"></button><button id="html">↓ HTML</button><button id="scorm" class="primary">SCORM 1.2 →</button></div>
 </div>
 <div id="notice" role="status"></div>
 <div id="stale" role="status" hidden></div>
@@ -128,12 +155,12 @@ ContentCreator <span>Studio</span></div>
 <div id="errors" hidden role="alert"></div><iframe id="view" title="Preview / Перегляд" sandbox="allow-scripts allow-downloads"></iframe>
 </section>
 </div>
-<footer><span data-u="Працює локально. Для продовження на іншому пристрої збережіть проєкт JSON." data-e="Works locally. Save the JSON project to continue on another device."></span><span>ContentCreator Studio · 1.2</span></footer>
+<footer><span data-u="Працює локально. Для продовження на іншому пристрої збережіть проєкт JSON." data-e="Works locally. Save the JSON project to continue on another device."></span><span>ContentCreator Studio · 1.3</span></footer>
 </main>
 <main class="shell" id="courseMain" hidden>
 <div class="toolbar"><div class="headline"><div class="kicker" data-u="КОНСТРУКТОР КУРСУ" data-e="COURSE BUILDER"></div><h1 id="courseHeading"></h1></div>
 <div class="actions"><button id="newCourse" data-u="Новий курс" data-e="New course"></button><button id="exampleCourse" data-u="Приклад · 4 елементи" data-e="Example · 4 elements"></button>
-<button id="courseHTML">↓ HTML</button><button class="primary" id="courseZip">↓ SCORM 1.2</button></div></div>
+<button id="reviewCourse">Red team</button><button id="courseHTML">↓ HTML</button><button class="primary" id="courseZip">SCORM 1.2 →</button></div></div>
 <div id="courseNotice" role="status" hidden></div>
 <div class="layout lessonflow"><div class="left">
 <section class="panel settings"><details id="courseDetails" open><summary data-u="Параметри курсу" data-e="Course settings"></summary><div id="courseFields"></div></details>
@@ -148,7 +175,7 @@ ContentCreator <span>Studio</span></div>
 <p data-u="Стаття → тренажер → симуляція → тест" data-e="Article → guided practice → simulation → test"></p>
 <button class="primary" id="tryC" data-u="Відкрити приклад" data-e="Open example"></button></div>
 <iframe id="courseFrame" title="Курс / Course preview" sandbox="allow-scripts allow-downloads"></iframe></section></div>
-<footer><span data-u="Курс зберігає копії елементів. Для подальшого редагування завантажте проєкт JSON." data-e="A course contains copies of its lessons. Save your project JSON to edit it later."></span><span>ContentCreator Studio · 1.2</span></footer></main>
+<footer><span data-u="Курс зберігає копії елементів. Для подальшого редагування завантажте проєкт JSON." data-e="A course contains copies of its lessons. Save your project JSON to edit it later."></span><span>ContentCreator Studio · 1.3</span></footer></main>
 <input id="lessonFiles" type="file" accept=".json,application/json" hidden multiple>
 <input id="file" type="file" accept=".json,application/json" hidden>
 <dialog id="popup"><div class="strip modalbar"><h2 id="popTitle"></h2><button id="close" class="smallBtn" aria-label="Закрити / Close">×</button></div><div id="inside"></div></dialog>
@@ -1041,6 +1068,7 @@ function produce(d,kind,from=0){
  if(errors.length)throw Error(errors[0])
  const config={id:kind==='preview'?'preview':token(d),names:[d.title,d.title]}
  const runtime=runtimeSource()
+ if(kind==='scorm')requireReview(d)
  if(kind==='scorm')return makePackage(config,d.lang,d,runtime,readerCSS,library.schemas)
  return renderDoc(config,d.lang,kind==='preview'?{...d,preview:true,start:from}:d,runtime,readerCSS,false)
 }
@@ -1065,7 +1093,8 @@ function exampleCourse(lang){
 }
 function checkCourse(c,lang='uk'){
  const t=(a,b)=>lang==='uk'?a:b
- if(!cleanRecord(c)||c.schema!=='cc.course/1'||!sameKeys(c,{schema:1,lang:1,title:1,audience:1,goal:1,pass:1,lessons:1})||
+ if(!cleanRecord(c)||c.schema!=='cc.course/1'||!sameKeys(c,{schema:1,lang:1,title:1,audience:1,goal:1,pass:1,lessons:1,...(Object.hasOwn(c,'assessment')?{assessment:1}:{})})||
+  (Object.hasOwn(c,'assessment')&&!['decisions','external'].includes(c.assessment))||
  !['uk','en'].includes(c.lang)||!Array.isArray(c.lessons))return [t('Перевірте структуру курсу.','Invalid course structure.')]
  const issues=[]
  for(let [k,max] of [['title',180],['goal',1800],['audience',260]]){
@@ -1105,6 +1134,7 @@ function sequence(c){
  return {title,lang,goal,pass,audience,minutes,chapters,blocks,code:'COURSE',name:lang==='uk'?'Навчальний курс':'Learning course',mode:count?'score':'practice'}
 }
 function courseOutput(c,kind){
+ if(kind==='scorm')requireReview(c)
  const d=sequence(c)
  const config={id:token(d),names:[d.title,d.title]}
  if(kind==='scorm')return makePackage(config,c.lang,d,runtimeSource(),readerCSS,library.schemas)
@@ -1461,7 +1491,7 @@ for(const type of ['html','scorm','save','custom'])$(type).onclick=()=>{
  if(type==='save'){projectFile(doc,filename());dirty=false}
  else if(type==='custom')return newFormat()
  else if(type==='html')download(new Blob([produce(doc,'html')],{type:'text/html;charset=utf-8'}),filename()+'.html')
- else download(archive(produce(doc,'scorm')),filename()+'-SCORM12.zip')
+ else return reviewPanel(doc,()=>download(archive(produce(doc,'scorm')),filename()+'-SCORM12.zip'))
  notify(tr('Файл підготовлено. Перевірте завантаження браузера.','File prepared. Check browser downloads.'))
  }catch(e){notify(e.message,true)}
 }
@@ -1519,6 +1549,16 @@ function courseControls(){
  }
  const pair=el('div',null,'pair')
  pair.append(edit('audience','Аудиторія','Audience'),edit('pass','Поріг курсу, %','Pass mark, %',0,'number'))
+ const policy=list([['standard',tr('За налаштуваннями елементів','Use lesson modes')],['decisions',tr('Два обов’язкові рішення','Two required decisions')],['external',tr('Виконання з оцінкою викладача','Instructor assessment')]],course.assessment||'standard',v=>{
+   if(v==='standard')delete course.assessment
+   else{
+     course.assessment=v
+     for(const l of course.lessons)l.mode=v==='decisions'&&l.code==='D1'?'score':'practice'
+   }
+   changeCourse()
+ })
+ policy.id='course-assessment'
+ f.append(field(tr('Правило заліку','Assessment policy'),policy))
  f.append(edit('title','Назва курсу','Course title'),pair,edit('goal','Результат навчання','Learning outcome',2))
 }
 function showCourse(){
@@ -1531,7 +1571,13 @@ function showCourse(){
  $('course-pass').disabled=!scored
  $('scoreGuide').textContent=scored?tr('Завдань із балом — ','Scored questions · ')+scored+tr('. Вага однакова. Діє спільний поріг курсу. Потрібно правильних відповідей — ','. Equal weight. The course pass mark overrides lesson thresholds. Correct answers needed · ')+Math.ceil(scored*course.pass/100):tr('Усі елементи практичні. LMS отримає відмітку про завершення без бала.','Practice only. The LMS receives completion without a score.')
  const issues=checkCourse(course,ui)
+ if(!issues.length)$('scoreGuide').textContent+=' '+assessmentNote(course,ui)
  $('save').disabled=$('courseHTML').disabled=$('courseZip').disabled=$('restartC').disabled=!!issues.length
+ $('reviewCourse').disabled=!!issues.length
+ if(!issues.length){
+   const audit=redTeam(course,ui)
+   $('reviewCourse').textContent=tr('Ред-тім','Red team')+' · '+(audit.blocks.length?audit.blocks.length+tr(' критичних',' blocking'):tr('Перевірити','Review'))
+ }
  $('issues').textContent=n?issues.slice(0,5).join('\n'):''
  $('firstCourse').hidden=!!n
  const f=$('courseFrame');f.hidden=!!issues.length
@@ -1646,7 +1692,7 @@ function exportCourse(kind){
   const warnings=course.lessons.map((l,i)=>sampleWarning(l)&&!['Вибір моделі ШІ','Choosing an AI model'].includes(l.title)&&!exampleCourse(l.lang).lessons.some(v=>v.title===l.title)?i+1:null).filter(Boolean)
   if(warnings.length&&!confirm(tr('Перевірте фрагменти прикладу в елементах ','Check remaining sample content in lessons ')+warnings.join(', ')+tr('. Експортувати?','. Export?')))return
   if(kind==='html')download(new Blob([courseOutput(course,'html')],{type:'text/html;charset=utf-8'}),base+'.html')
-  else download(archive(courseOutput(course,'scorm')),base+'-SCORM12.zip')
+  else return reviewPanel(course,()=>download(archive(courseOutput(course,'scorm')),base+'-SCORM12.zip'))
  }
  courseNotice(tr('Файл підготовлено. Перевірте завантаження браузера.','File prepared. Check your downloads.'))
 }
@@ -1673,6 +1719,7 @@ $('newCourse').onclick=()=>{if(!replaceOK())return;course=emptyCourse(ui);course
 $('tryC').onclick=$('exampleCourse').onclick=()=>openCourse(exampleCourse(ui))
 $('restartC').onclick=showCourse
 $('courseHTML').onclick=()=>exportCourse('html')
+$('reviewCourse').onclick=()=>reviewPanel(course)
 $('courseZip').onclick=()=>exportCourse('scorm')
 $('expandC').onclick=()=>$('coursePreview').classList.toggle('wide')
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('coursePreview').classList.remove('wide')})
@@ -1698,6 +1745,8 @@ function studioSkills(only=null){
      t('Врахуй задум формату в межах можливостей шаблону.','Use this design guidance within the capabilities of the template.'),x.profile[i],'',
      t('Дотримуйся схеми cc.lesson/1. Збережи код формату, мову, типи та порядок блоків. Зміни тему і приклади, усі змінні та пояснення. Окремо перерахуй відповіді. Не додавай HTML, скрипти чи персональні дані. Познач синтетичні дані.','Preserve cc.lesson/1, code, language, block types and order. Replace sample subject matter, variables, keys and feedback. Recompute the answers independently. Avoid HTML, scripts and personal data. Label synthetic data.'),'',fields,'',
      t('У полях блоку зберігай рядки. Залиши медіадані без змін, доки автор не надасть новий файл, стенограму й час. Для оцінювання обирай score та цілий pass. Одна оцінювана дія має вагу один. Учасники обговорюють матеріал поза програвачем.','Block values are strings. Preserve media until the author supplies replacement media, transcript and timing. For grading choose score and an integer pass. Each scored question has unit weight. Discussion occurs outside the player.'),'',
+     t('Перед SCORM виконай педагогічний ред-тім. Перевір, чи можна отримати бал копіюванням або обійти критичне рішення. Для виконання роботи потрібна перевірка продукту, для застосування потрібні нові ситуації. Повторно пройди експорт після зміни ключів.','Run the pedagogical red team before SCORM. Test for copying and compensation of a wrong decision. Use fresh cases for application and inspect the product for performance. Review again after changing keys.'),
+     t('Дані для автоматичного добору','Automatic selection input')+' · '+studioRoutes[x.code][0],
      t('Збережи lesson.json і запусти node scripts/check.cjs lesson.json. Перевір зміст незалежним способом. У Studio відкрий JSON, пройди коректний та помилковий шлях, додай до курсу. У текстовій відповіді поверни тільки JSON.','Save lesson.json and run node scripts/check.cjs lesson.json. Check meaning independently. Open the JSON in Studio and test correct and incorrect paths before adding it to a course. When responding in chat return JSON only.'),'')
     add('references/'+lang+'.json',JSON.stringify(lesson,null,2))
    }
@@ -1816,7 +1865,7 @@ function courseSkill(code,lang){
  const instructions=guide.split(lang==='uk'?'## Українська':'## English')[1].split('## English')[0].trim()
  return {folder,template,instructions}
 }
-function sourceCourse(args){
+function baseCourse(args){
  const {lang,raw,focus='auto',minutes,pass}=args,t=draftText(lang)
  if(!Number.isInteger(minutes)||minutes<5||minutes>90||!Number.isInteger(pass)||pass<1||pass>100)throw Error(t('Тривалість 5–90 хв, поріг 1–100%. Введіть цілі числа.','Use whole minutes from 5 to 90 and an integer pass mark of 1–100%.'))
  const src=readSource(raw,lang,args.goal),{steps,terms,numbers,unit,header,core,blanks,cases}=src
@@ -2069,12 +2118,587 @@ async function addLocalCase(result,model,minutes,signal){
  return acceptCase(result,payload,request,minutes)
 }
 
+// Planner signals are bilingual. Each candidate must also satisfy its evidence requirements.
+const studioRoutes={
+ B1:['read',/огляд|статт|article|overview/],B2:['terms',/словник|глосар|glossary|vocabulary/],B3:['read',/пам’ят|пам'ят|довідк|reference|checklist/],B4:['steps',/інструкц|покроков|walkthrough|guide/],B5:['terms',/довідник|підручник|handbook|manual/],
+ V1:['data',/інфограф|infographic/],V2:['steps',/схем|залежн|diagram|flow/],V3:['data',/порівняльн|порівняти знач|comparison table|compare values/],V4:['events',/хронолог|поді[йї]|timeline|chronolog/],
+ M1:['slides',/слайд|slides|slide deck/],M2:['audio',/аудіо|слухати|audio|listen/],M3:['video',/відеолек|переглянути|video lecture|watch/],M4:['slides',/анімац|рух|motion|animat/],
+ P1:['read',/лонгрід|розгорнут|longread|long read/],P2:['read',/передбач|спрогноз|predict|anticipat/],P3:['deck',/інтерактивн.+презентац|interactive presentation/],P4:['pause',/пауз|відео.*запит|checkpoint|pause|interactive video/],P5:['data',/книг|book/],
+ A1:['points',/активн.+точ|позначки|hotspot|annotat/],A2:['data',/відсорту|сортуван|фільтр|sort|filter/],A3:['chart',/діаграм|графік|chart|барчарт/],A4:['steps',/граф передумов|граф залежн|prerequisite|directed graph/],A5:['map',/шар|мап[ауі]|layer|географ|interactive map/],A6:['tour',/панорам|тур|panoram|virtual tour|360/],
+ R1:['quiz',/одн.+відповід|single choice/],R2:['data',/різниц|обчислити розмах|range|difference/],R3:['read',/кілька відповід|множинн|multiple response|select all/],R4:['terms',/пригадати|назвати|recall a term|typed answer/],
+ Q1:['read',/короткий тест|short quiz|quick test/],Q2:['exam',/іспит|підсумков|exam|final assessment/],Q3:['read',/анкет|опитуван|questionnaire|survey/],Q4:['data',/розгалужен.+тест|branching quiz|adaptive quiz/],
+ W1:['steps',/відновити порядок|упорядку|reconstruct|reorder/],W2:['terms',/зістав|відповідність|match pairs|match the/],W3:['blanks',/пропуск|gap|cloze/],W4:['steps',/знайти помилк|виявити помилк|spot the error|find the error/],
+ T1:['longSteps',/тренажер процедур|відпрацювати крок|guided procedure|procedure trainer/],T2:['data',/тренажер обчис|розрахунки|calculation trainer|practice calculations/],T3:['interface',/інтерфейс|панель|interface|settings/],T4:['code',/фрагмент.+код|порядок рядків|code fragments|code builder/],T5:['lab',/лабораторія коду|реалізувати.+mcp|python.+mcp|code lab|implement.+tool/],
+ D1:['cases',/ситуац|діагност|кейс|diagnos|case study|scenario/],D2:['cases',/розгалужен.+сценар|наслідк|branching case|branching scenario/],D3:['budget',/розподіл|розподіли|allocat|resource/],D4:['cases',/діалог|замовник|dialogue|client/],
+ E1:['slider',/поріг|порога|ліміт|threshold|vary the cap/],E2:['slider',/віртуальн.+лаборатор|експеримент|virtual lab|experiment/],E3:['queue',/динамік|черг[аиу]|queue|dynamic/],E4:['chance',/випадков|ймовірн|імовірн|probability|stochastic|random event/],
+ F1:['memory',/знайди пару|по пам’яті|memory game|matching.pairs game/],F2:['steps',/квест|quest\b|mission/],F3:['steps',/головолом|загадк|puzzle/],F4:['budget',/стратегічн.+гр|ігров|гра з|strategy game|budget game/],
+ K1:['read',/пояснити|власними словами|self.expla|explain/],K2:['terms',/карт.+понять|концептуальн|concept map/],K3:['read',/проєкт|проект|project/],K4:['read',/щоденник|рефлекс|journal|reflect/],
+ G1:['read',/дискус|голосув|discussion|poll/],G2:['read',/взаємо|реценз|peer review|peer.review/],G3:['read',/команд|рольов|team case|role play/],G4:['terms',/спільн.+карт|колективн.+карт|collective|collaborative map/]
+}
+const assetLabels={
+ event:'подія',point:'точка',layer:'шар',view:'огляд',cue:'репліка',code:'код',queue:'черга',chance:'шанс',option:'варіант',limit:'ліміт',lab:'лабораторія',setting:'налаштування',rule:'правило'
+}
+function readBrief(args){
+ const rows=args.raw.replace(/\r\n?/g,'\n').split('\n'),extras={},names=Object.keys(assetLabels),t=draftText(args.lang)
+ let fence=false
+ const clean=rows.map((s,i)=>{
+   if(/^\s*(?:~~~|\x60\x60\x60)/.test(s))fence=!fence
+   if(fence)return s
+   const [key,...a]=s.trim().split('|').map(v=>v.trim())
+   const name=names.find(x=>[x,assetLabels[x]].includes(norm(key)))
+   if(!name||!a.length||name!=='code'&&a.length===1)return s
+   if(a.some(v=>!v))throw Error(t('Порожнє поле в рядку ','Empty field on line ')+(i+1))
+   ;(extras[name]??=[]).push({n:i+1,a})
+   return ''
+ })
+ const raw=clean.join('\n'),parts=k=>(extras[k]||[]).map(r=>r.a),has=(k,len,n=1)=>parts(k).length>=n&&parts(k).every(a=>a.length===len)
+ const evidence=Object.values(extras).flat().sort((a,b)=>a.n-b.n)
+ let seed=raw
+ // Allow standalone structured material. The proxy is used only for parsing and never as an assessment.
+ let standalone=false
+ try{readSource(raw,args.lang,args.goal)}
+ catch(e){
+  if(!evidence.length||!/three substantive|три змістовні/.test(e.message))throw e
+  standalone=true
+  seed=raw+'\n1. Input supplied for analysis.\n2. Check the source data.\n3. Review the results.'
+ }
+ const src=readSource(seed,args.lang,args.goal)
+ src.rows=rows
+ if(standalone)Object.assign(src,{steps:[],core:[],blanks:[],total:0,heading:raw.match(/^\s*#+\s*([^\n]+)/m)?.[1]||t('Практикум','Practical exercise')})
+ const file=args.attachment||'',asset=tag=>isMedia(file,tag)
+ const caps={read:src.core.length>=3||!!src.numbers.length,steps:src.steps.length>=3,longSteps:src.steps.length>=4,terms:src.terms.length>=3,
+ data:src.numbers.length>=3,chart:src.numbers.some(x=>src.numbers.filter(y=>x.value===y.value).length===1),
+ memory:src.terms.length>=4&&ccUnique(src.terms.slice(0,4).flatMap(x=>[x.left,x.right])).length===8,
+ events:has('event',2,2),audio:asset('audio')&&has('cue',2,3),video:asset('video')&&has('cue',2,3),
+ points:asset('image')&&has('point',4,3),map:asset('image')&&has('layer',5,3),tour:asset('image')&&has('view',3,3),
+ code:has('code',1,3),lab:has('lab',8),interface:has('setting',3,2),
+ queue:has('queue',3),chance:has('chance',2),budget:has('option',3,2)&&has('limit',3),blanks:src.blanks.length>=3}
+ caps.pause=caps.video;caps.slider=caps.budget
+ if(extras.rule)caps.rule=true
+ caps.slides=caps.deck=src.core.length>=4
+ caps.quiz=caps.terms||caps.steps||caps.blanks||caps.data
+ caps.exam=src.numbers.length>=3
+ for(const k of Object.keys(extras)){
+   if(!has(k,({event:2,point:4,layer:5,view:3,cue:2,code:1,queue:3,chance:2,option:3,limit:3,lab:8,setting:3,rule:5})[k]))
+     throw Error(t('Перевірте поля у рядку ','Check fields on line ')+extras[k][0].n)
+   if(['limit','rule','lab','queue','chance'].includes(k)&&parts(k).length>1)throw Error(t('Повтор параметра ','Repeated parameter ')+k)
+ }
+ return {rows,raw,src,extras,evidence,parts,caps,standalone,file}
+}
+function rankFormats(ctx,args){
+ const t=draftText(args.lang),target=norm(args.goal),heading=norm(ctx.src.heading),aud=norm(args.audience)
+ const special=['lab','code','interface','queue','chance','events','points','map','tour','video','audio','budget']
+ const starter=/початк|новач|beginner|novice/.test(aud),advanced=/досвідч|експерт|advanced|expert|experienced/.test(aud)
+ const catalog=library.items.map(item=>{
+  const {code,names}=item,[need,re]=studioRoutes[code]
+  const allowed=!!ctx.caps[need]
+  const exact=names.filter(n=>target.includes(norm(n)))
+  const goal=exact.length?100+Math.max(...exact.map(n=>n.length)):re.test(target)?65+Math.min(20,target.match(re)[0].length):0
+  const fit=special.includes(need)?24:need==='cases'&&ctx.extras.rule?25:0
+  const learner=starter&&['B3','B4','V3','B2'].includes(code)||advanced&&['G2','D2','T2','W4'].includes(code)?7:0
+  const weight=goal+(re.test(heading)?5:0)+fit+learner+(item.minutes<=args.minutes/2?1:0)
+  return {code,need,allowed,weight,name:names[+(args.lang==='en')],reason:!allowed?t('Бракує даних','Missing evidence'):goal?t('Дія в меті','Outcome cue'):fit?t('Спеціальні дані','Structured input'):learner?t('Аудиторія','Audience'):t('Сумісна структура','Compatible source')}
+ })
+ return catalog.sort((a,b)=>Number(b.allowed)-Number(a.allowed)||b.weight-a.weight||a.code.localeCompare(b.code))
+}
+
+// Only source-backed or explicitly synthetic decisions. Generated answers never come from a language model.
+function decisionPair(ctx,args){
+ const {src,extras,parts}=ctx,{steps,terms,numbers}=src,t=draftText(args.lang)
+ const goal=norm(args.goal),scope=args.focus||'auto'
+ const pair=(method,items,make)=>[0,1].map(i=>{
+   const [q,right,other,third,why]=make(i)
+   return {method,evidence:items,q,choices:[right,other,third],why}
+ })
+ if(src.cases.length>=2&&!args.replaceCases)return src.cases.map(x=>({...x,method:'author',evidence:[x]}))
+ if(extras.rule){
+   const [label,str,a,b,c]=parts('rule')[0],cut=Number(str.replace(',','.'))
+   if(!Number.isFinite(cut)||!numOK(str.replace(',','.'))||ccUnique([a,b,c]).length!==3)throw Error(t('Перевірте поріг і три дії правила.','Check the rule threshold and three actions.'))
+   return pair('boundary',extras.rule,i=>{
+    const x=+(cut+ i).toFixed(6)
+    return [t('Синтетична заявка. ','Synthetic request. ')+label+' = '+x+'. '+t('Яку дію передбачає правило?','Which action follows the rule?'),i?b:a,i?a:b,c,label+' '+x+(i?' > ':' ≤ ')+cut+' → '+(i?b:a)]
+   })
+ }
+ if(/tools\/list/i.test(ctx.raw)&&/tools\/call/i.test(ctx.raw)&&/@mcp\.tool/i.test(ctx.raw)&&scope==='auto'){
+   const reg=t('Перевірити реєстрацію функції на сервері','Check registration on the running server'),call=t('Звірити поля виклику зі схемою інструмента','Compare call fields with the tool schema')
+   const proof=ctx.rows.flatMap((s,i)=>/tools\/list|tools\/call|@mcp\.tool/i.test(s)?[{n:i+1}]:[])
+   return pair('mcp',proof,i=>[t('Симуляція. ','Simulation. ')+(i?t('У tools/list видно filter_items з параметром values. Клієнт передає rows і отримує помилку входу. З чого почати?','tools/list shows filter_items with a values parameter. The client sends rows and gets an input error. What should you check first?'):t('filter_items локально працює. Після запуску tools/list показує інші функції, але filter_items відсутня. З чого почати?','filter_items works locally. After startup tools/list shows other functions but filter_items is missing. What should you check first?')),i?call:reg,i?reg:call,t('Переформатувати виведений результат','Reformat the returned result'),i?t('Інструмент видимий. Параметр rows не відповідає назві values у схемі.','Discovery worked. The field rows does not match values in the schema.'):t('Функції ще немає в переліку. Спочатку перевірте @mcp.tool() на запущеному сервері.','The tool is absent before invocation. Check @mcp.tool() on the running server first.')])
+ }
+ if(numbers.length&&(scope==='data'||scope==='auto'&&(!steps.length||/ліміт|час|показник|кільк|limit|time|numer|value/.test(goal)))){
+  const n=numbers.slice().sort((a,b)=>a.value-b.value),start=n[Math.floor((n.length-1)/2)]
+  const min=/містк|місц|вміст|вміщ|capacity|seat|fits|smallest/.test(norm(goal+' '+src.unit))
+  const mid=Math.max(2,Math.min(99999999,Math.round(start.value)||2)),vals=[mid-1,mid,mid+1]
+  return pair('constraint',numbers,i=>{
+    const lim=min?mid+i:mid-i,j=min?1+i:1-i
+    const axis=t('Синтетичні варіанти','Synthetic alternatives')+' · '+src.unit+'\n'+['X','Y','Z'].map((x,k)=>x+' = '+vals[k]).join(' · ')
+    const prompt=min?t('Оберіть найменше значення, яке становить щонайменше ','Choose the smallest value that reaches at least '):t('Оберіть найбільше значення, що не перевищує ','Choose the greatest value that does not exceed ')
+    const choices=['X','Y','Z'],right=choices.splice(j,1)[0]
+    return [axis+'\n'+prompt+lim+' '+src.unit+'.',right,...choices,right+' = '+vals[j]+'. '+(i?t('Y порушує обмеження на одну одиницю.','Y misses the constraint by one unit.'):t('Рівність дозволена. Перехід до наступного значення погіршує вибір або порушує межу.','Equality is allowed. The adjacent options either violate the bound or give a worse fit.'))]
+  })
+ }
+ if(steps.length&&scope!=='terms'&&scope!=='text'){
+   return pair('repair',steps,i=>{
+    const a=steps.slice(0,3).map(x=>x.s)
+    ;[a[i],a[i+1]]=[a[i+1],a[i]]
+    const fixes=[t('Поміняти місцями записи 1 і 2','Swap entries 1 and 2'),t('Поміняти місцями записи 2 і 3','Swap entries 2 and 3')]
+    return [t('У журналі перших трьох дій переставлено два записи. Як відновити порядок з інструкції?','Two entries in the log of the first three actions were swapped. How do you restore the documented sequence?')+'\n'+a.map((s,j)=>(j+1)+'. '+s).join('\n'),fixes[i],fixes[1-i],t('Залишити журнал як є','Keep the log as written'),t('В інструкції попередня дія передує наступній. ','This is the documented order. ')+steps[i].s+' → '+steps[i+1].s]
+   })
+ }
+ if(terms.length&&scope!=='text'){
+   return pair('classification',terms.slice(0,3),i=>{
+    const f=[0,1,2].map(j=>terms[j].right)
+    ;[f[i],f[i+1]]=[f[i+1],f[i]]
+    const actions=[t('Виправити підписи A та B','Correct labels A and B'),t('Виправити підписи B та C','Correct labels B and C')]
+    return [t('Ви редагуєте навчальну пам’ятку. Які два підписи переплутано?','You are editing a job aid. Which two labels were switched?')+'\n'+f.map((v,j)=>'ABC'[j]+'. '+terms[j].left+' — '+v).join('\n'),actions[i],actions[1-i],t('Виправити підписи A та C','Correct labels A and C'),terms.slice(i,i+2).map(x=>x.left+' — '+x.right).join('\n')]
+   })
+ }
+ return src.cases.map(x=>({...x,method:'author',evidence:[x]}))
+}
+function makeChoice(title,body,opts,feedback,offset=0,type='single',right=1){
+ const a=ccUnique(opts)
+ if(a.length<=right)throw Error('Check distinct options · '+title)
+ const pos=(offset+Array.from(body).length)%a.length
+ const correct=a.slice(0,right)
+ a.push(...a.splice(0,pos))
+ return {type,title,body,options:a.join('\n'),key:a.flatMap((v,i)=>correct.includes(v)?[i+1]:[]).join(','),feedback}
+}
+function evidenceType(c){
+ const g=norm(c.goal)
+ if(/реалізува|запрограм|написати (?:код|функці)|розробити|створити (?:власн|програм)|виконати (?:код|програм)|implement|build a|write (?:a |the )?(?:function|code)|deploy|program a/.test(g))return 'perform'
+ if(/застосува|прийняти рішення|вирішити|діагност|обрати|вибрати|виправити|виявити|добрати|підібрати|оцінити обґрунт|нов(ий|ої|ого|у) (ситуац|випадк|задач|заявк|звернен)|diagnos|choose|apply|select a |decide|resolve|judge |detect |new (case|request|submission|situation)/.test(g))return 'apply'
+ return 'recall'
+}
+
+// Construct each extra lesson from its bilingual Studio skill contract and current source.
+function assemble(ctx,args,code,blocks,why,evidence,score=false){
+ const skill=courseSkill(code,args.lang),ref=skill.template
+ if(blocks.length!==ref.blocks.length||blocks.some((b,j)=>b.type!==ref.blocks[j].type||!sameKeys(b,ref.blocks[j])))throw Error('Skill contract · '+code)
+ const unit={...ref,title:ref.name+' · '+(args.title||ctx.src.heading).slice(0,70),audience:args.audience,goal:why,pass:args.pass,mode:score?'score':'practice',blocks}
+ const errors=inspect(unit,args.lang)
+ if(errors.length)throw Error(code+' · '+errors[0])
+ const evidenceLines=[...new Set(evidence.map(x=>x.n))].sort((a,b)=>a-b)
+ if(!evidenceLines.length)throw Error('Missing source · '+code)
+ return {unit,meta:{code,skill:skill.folder,why,lines:evidenceLines,weight:Math.max(1,Math.min(3,Math.round(ref.minutes/3)))}}
+}
+function draftFormat(ctx,args,code){
+ const {src,parts,file,pair}=ctx,{numbers,steps,terms,core,blanks,unit}=src,t=draftText(args.lang)
+ const b=(type,title,body,rest={})=>({type,title,body,...rest})
+ const rows=(type,title,body,a)=>b(type,title,body,{rows:a.map(x=>Array.isArray(x)?x.join(' | '):x).join('\n')})
+ const explain=(title,body,feedback,type='reflect')=>b(type,title,body,{feedback})
+ const txt=(title,body)=>b('text',title,body)
+ const need=studioRoutes[code][0],theme=(args.title||src.heading).slice(0,110)
+ const facts=core.length?core.map(x=>x.s):numbers.map(x=>x.label+' = '+x.value+' '+unit)
+ const base=core.length?core:numbers
+ const reading=facts.join('\n'),lead=t('Що випливає з матеріалу?','What follows from the source?')
+ const glossary=terms.map(x=>[x.left,x.right]),order=steps.map(x=>x.s)
+ const hints=t('Перевірте твердження, доказ і межу висновку.','Check the claim, evidence and scope of the conclusion.')
+ const data=numbers.map(x=>[x.label,String(x.value)]),table=[[src.header,unit],...data],display=table.map(x=>x.join(' · ')).join('\n')
+ const list=items=>items.join('\n')
+ const single=(j=0)=>{
+   if(terms.length){
+     const term=terms[j%terms.length]
+     return makeChoice(t('Визначте поняття','Identify the concept'),term.right,[term.left,...terms.map(x=>x.left).filter(x=>x!==term.left).slice(0,3)],term.left+' — '+term.right,j)
+   }
+   if(numbers.length){
+     const z=numbers[j%numbers.length]
+     return makeChoice(t('Прочитайте дані','Read the data'),display+'\n'+t('Яке значення має ','What is the value for ')+z.label+'?', [z.value,...numbers.map(x=>x.value)].map(String).slice(0,6).concat(String(numbers.find(x=>x.value!==z.value).value)),z.label+' = '+z.value+' '+unit,j)
+   }
+   if(blanks.length){
+     const x=blanks[j%blanks.length]
+     if(blanks.length>=2)return makeChoice(t('Відновіть фрагмент','Restore the excerpt'),x.mask,[x.key,...blanks.slice(0,3).map(y=>y.key)],x.s,j)
+   }
+   const index=j%facts.length
+   return makeChoice(t('Звірте порядок','Check the order'),t('Який фрагмент має номер ','Which excerpt has number ')+(index+1)+'?',[facts[index],...facts.slice(0,3)],facts[index],j)
+ }
+ const multi=()=>{
+   const a=facts.slice(0,3)
+   return makeChoice(t('Оберіть два фрагменти','Select two excerpts'),t('Які два фрагменти з наведених з’являються першими у джерелі?','Which two of these excerpts occur first in the source?'),a,a.slice(0,2).join('\n'),1,'multi',2)
+ }
+ const numeric=(j=0)=>{
+   const a=numbers[j],z=numbers.at(-1),diff=String(+Math.abs(z.value-a.value).toFixed(4))
+   return b('numeric',t('Модуль різниці','Absolute difference'),display+'\n'+t('Обчисліть модуль різниці для ','Find the absolute difference for ')+a.label+' / '+z.label+'.',{key:diff,unit,tolerance:'0',feedback:'|'+z.value+' − '+a.value+'| = '+diff+' '+unit})
+ }
+ const title=library.items.find(x=>x.code===code).names[+(args.lang==='en')]
+ let why=title+' · '+theme,evidence=base,blocks
+ const pack=(bs,ev=base,objective=why)=>{blocks=bs;evidence=ev;why=objective}
+ const reasoning=t('На яке свідчення ви спираєтеся? Яка умова змінить висновок?','Which evidence supports your answer? What condition would change it?')
+ const goal=t('Зіставте твердження з його підставою.','Match a claim to its evidence.')
+ const chunk=Math.ceil(facts.length/2)
+ const read1=txt(theme,list(facts.slice(0,chunk))),read2=txt(t('Звірте висновок','Check the conclusion'),list(facts.slice(chunk)))
+ const predict=()=>explain(t('Ваш прогноз','Your prediction'),facts[0]+'\n'+t('Що, на вашу думку, буде далі?','What do you expect next?'),facts[1],'predict')
+ const slides=(a,type='slides')=>rows(type,title,theme,a.map((s,j)=>[t('Теза ','Claim ')+(j+1),s]))
+ const vote=(phase)=>b('survey',phase,t('Який фрагмент варто перевірити першим?','Which excerpt should be checked first?'),{options:list(facts.slice(0,3))})
+ const actions=t('Твердження\nДоказ із джерела\nКонтрприклад','Claim\nSource evidence\nCounterexample').split('\n')
+ const caseQ=(i=0,type='single')=>{
+   const a=pair[i];return makeChoice(t('Оберіть дію','Choose an action'),a.q,a.choices,a.why,i,type)
+ }
+ const branch=(records,choices,prompt)=>b('branch',title,prompt,{rows:records.map(row=>row.map(ccCell).join(' | ')).join('\n'),choices:list(choices)})
+ const evalStep=i=>makeChoice(t('Наступна дія','Next action'),t('Що безпосередньо після цієї дії?','What immediately follows this action?')+'\n'+order[i],[order[i+1],...order.filter((x,j)=>j!==i&&j!==i+1).slice(0,2)],order[i]+' → '+order[i+1],i,'gate')
+ const by=k=>ctx.extras[k]||[]
+ if(code==='B1')pack([txt(theme,reading),single() ],base,goal)
+ if(code==='B3')pack([rows('check',title,t('Перевірте кожне твердження.','Check each statement.'),facts),single()])
+ if(code==='B4')pack([rows('list',theme,title,order),rows('check',t('Самоперевірка','Self-check'),t('Виконайте дії та позначте виконані.','Perform and tick each action.'),order)],steps)
+ if(code==='B5')pack([txt(theme,reading),rows('list',title,goal,facts),rows('terms',title,theme,glossary),multi()],[...base,...terms])
+ if(code==='V1')pack([rows('bars',title,unit,data),txt(t('Межі даних','Data limits'),display+'\n'+t('Яких даних бракує для пояснення відмінностей?','What additional data would explain the differences?'))],numbers)
+ if(code==='V3')pack([rows('table',title,theme,table),single()],[...numbers,...terms])
+ if(code==='V4')pack([rows('timeline',title,theme,parts('event')),explain(lead,t('Яка подія передувала останній? Чи достатньо цього для висновку про причину?','Which event preceded the last? Does that establish causation?'),parts('event').at(-2).join(' · ')+'\n'+hints)],by('event'))
+ if(code==='M4')pack([slides(facts,'motion'),single()])
+ if(['M2','M3','P4'].includes(code)){
+   const cues=parts('cue'),s=cues.map(x=>x[1]),media={media:file,transcript:list(s),times:list(cues.map(x=>x[0]))}
+   const q=makeChoice(t('Звірте початок','Recall the opening'),t('Який фрагмент був першим?','Which excerpt came first?'),s.slice(0,3),s[0],1)
+   const m=makeChoice(t('Оберіть дві репліки','Choose two lines'),t('Які дві репліки з цих трьох пролунали першими?','Which two of these three lines came first?'),s.slice(0,3),list(s.slice(0,2)),1,'multi',2)
+   if(code==='P4')pack([{...q,type:'pause',question:q.body,body:theme,...media,at:cues[1][0]}],by('cue'))
+   else pack([b(code==='M2'?'audio':'video',title,theme,media),code==='M2'?q:m],by('cue'))
+ }
+ if(code==='P1')pack([read1,predict(),read2,multi()])
+ if(code==='P2')pack([predict(),txt(theme,reading),single()])
+ if(code==='P3')pack([slides(facts.slice(0,chunk)),predict(),slides(facts.slice(chunk)),multi()])
+ if(code==='P5')pack([txt(theme,display),single(),txt(t('Порівняйте записи','Compare entries'),display+'\n'+reasoning),numeric()],[...numbers,...terms])
+ if(['A1','A5','A6'].includes(code)){
+  const k={A1:'point',A5:'layer',A6:'view'}[code],a=parts(k),offset=k==='view'?1:2
+  const scene={...rows(({point:'hotspots',layer:'map',view:'tour'})[k],title,t('Дослідіть усі позначки.','Explore every marker.'),a),image:file}
+  const labels=a.slice(0,3).map(z=>z[offset]),descs=a.slice(0,3).map(z=>z[offset+1])
+  if(code==='A6')pack([scene,b('short',t('Назвіть об’єкт','Name the object'),descs[0],{rows:labels[0],feedback:labels[0]+' — '+descs[0]})],by(k))
+  else pack([scene,makeChoice(title,descs.slice(0,code==='A1'?1:2).join('\n'),labels,descs.map((d,i)=>labels[i]+' — '+d).join('\n'),1,code==='A1'?'single':'multi',code==='A1'?1:2)],by(k))
+ }
+ if(code==='A4'||code==='F3'){
+  const o=b('order',title,t('Відновіть порядок інструкції.','Restore the documented sequence.'),{rows:list(order),feedback:order.join(' → ')})
+  if(code==='A4')pack([rows('graph',title,t('Простежте залежності.','Trace the dependencies.'),order.map((s,i)=>[s,i?String(i):'-'])),o],steps)
+  else{ o.body=t('Скористайтесь обмеженнями.','Use the constraints.')+'\n'+order.slice(1).map((s,i)=>order[i]+' → '+s).reverse().join('\n');pack([o],steps) }
+ }
+ if(code==='R3')pack([multi()])
+ if(code==='Q1')pack([single(),multi()])
+ if(code==='Q2'){
+  const x=Math.max(2,Math.round(numbers[0].value)),y=x+3,z=x+9
+  const label=t('Нова синтетична вибірка','New synthetic sample')+' · '+unit+'\nL = '+x+' · M = '+y+' · N = '+z+'\n'
+  const ask=(limit,choices,i)=>makeChoice(title,label+t('Яке найбільше значення не перевищує ','Which is the largest value not exceeding ')+limit+'?',choices,choices[0]+' ≤ '+limit,i)
+  pack([ask(y,['M','N','L'],0),b('numeric',title,label+t('Який запас у L за межі ','What is the margin for L at a cap of ')+y+'?',{key:String(y-x),unit,tolerance:'0',feedback:y+' − '+x+' = '+(y-x)}),ask(y-1,['L','M','N'],1),makeChoice(title,label+t('За якої межі всі варіанти недоступні?','At which cap are all options unavailable?'),[x-1,x,z].map(String),String(x-1)+' < '+x,2)],numbers)
+ }
+ if(code==='Q3')pack([vote(title)])
+ if(code==='Q4'){
+  const a=numbers.slice(0,3).sort((x,y)=>x.value-y.value),labels=a.map(v=>v.label),n=numbers.find(v=>v.value!==numbers[0].value)
+  const d=[numbers[0],n].sort((a,b)=>a.value-b.value)
+  pack([branch([ [t('Мінімум','Minimum'),t('Який запис менший?','Which entry is smaller?'),d[0].label,d[0].label+' = '+d[0].value],[t('Максимум','Maximum'),t('Який запис більший?','Which entry is larger?'),d[1].label,d[1].label+' = '+d[1].value]],d.map(x=>x.label),d.map(x=>x.label+' = '+x.value).join('\n')),numeric()],numbers)
+ }
+ if(code==='W2')pack([rows('match',title,t('Зіставте поняття з ознаками.','Match concepts and features.'),glossary)],terms)
+ if(code==='W4'){
+  const trace=[order[0],order[2],order[1]]
+  pack([makeChoice(title,t('У якому рядку перше відхилення від інструкції?','Which line first deviates from the instructions?')+'\n'+trace.map((z,i)=>(i+1)+'. '+z).join('\n'),['2','1','3'],order.slice(0,3).join(' → '))],steps)
+ }
+ if(code==='T2')pack([numeric(),numeric(1)],numbers)
+ if(code==='T3'){
+  const a=parts('setting'),[label,key,other]=a.at(-1)
+  pack([rows('interface',title,a.map(x=>x[0]+' → '+x[1]).join('\n'),a),makeChoice(t('Звірте налаштування','Check the setting'),label,[key,other],label+' → '+key,0,'gate')],by('setting'))
+ }
+ if(code==='T4')pack([b('code',title,t('Відновіть послідовність фрагментів коду.','Restore the sequence of code fragments.'),{rows:list(parts('code').flat()),feedback:list(parts('code').flat())})],by('code'))
+ if(code==='T5'){
+  const [tool,schemaName,catalog,a,x,z,y,u]=parts('lab')[0]
+  const starter='from schemas import ___\n\n@___\ndef '+tool+'(group_a: ___, group_b: ___) -> ___:\n    """___"""\n    try:\n        return functions.___(___, ___)\n    except ValueError as error:\n        raise ToolError(str(error)) from None'
+  pack([b('lab',title,t('Зареєструйте функцію порівняння синтетичних груп і перевірте три виклики.','Register the synthetic group comparison function and test three calls.'),{tool,schemaName,catalog:catalog.split(',').map(s=>s.trim()).join('\n'),starter,unit:u,rows:a+' | '+x+'\n'+z+' | '+y,feedback:t('Поясніть знак різниці та відмову для однакових груп.','Explain the signed difference and rejection of matching groups.')})],by('lab'))
+ }
+ if(code==='D2'||code==='D4'){
+   const z=pair[0],dialog=code==='D4'
+   const a=z.choices.map((s,i)=>[s,dialog?t('Клієнт просить підставу. Що покажете?','The client asks for evidence. What would you show?'):t('Звірте наслідок із правилом. Яке рішення залишите?','Check the consequence against the rule. Which decision will you keep?'),z.choices[0],(i?t('Перегляньте початковий вибір. ','Reconsider your initial choice. '):t('Вибір узгоджено. ','Choice confirmed. '))+z.why])
+   if(dialog)a.forEach(v=>v[1]=t('Клієнт просить остаточну рекомендацію. Що запропонуєте?','The client wants a final recommendation. What will you propose?'))
+   pack([branch(a,z.choices.slice().reverse(),z.q),caseQ(1)],pair.flatMap(x=>x.evidence))
+ }
+ if(['D3','E1','E2','F4'].includes(code)){
+   const [start,floor,u]=parts('limit')[0],opts=parts('option'),ev=[...by('option'),...by('limit')]
+   const slider=b('slider',title,t('Виконайте дві проби з різними межами витрат. Знайдіть найбільший допустимий бал.','Try two different cost caps. Find the highest feasible score.'),{rows:list(opts.map(x=>x.join(' | '))),unit:u,floor,start})
+   const lab=t('Зіставте обидві проби. Чи змінився найкращий варіант?','Compare your trials. Did the best option change?')
+   if(code==='E1')pack([slider,explain(lead,lab,hints)],ev)
+   if(code==='E2')pack([explain(t('Гіпотеза','Hypothesis'),slider.rows+'\n'+t('Що зміниться зі збільшенням ліміту?','What changes if the cap increases?'),t('Перевірте припущення у двох пробах.','Test your prediction twice.'),'predict'),slider,rows('form',title,lab,[t('Початкова межа і результат','Initial cap and outcome'),t('Змінена межа і результат','Changed cap and outcome'),t('Висновок','Conclusion')])],ev)
+   if(code==='D3'||code==='F4')pack([b('budget',title,(code==='F4'?t('Гра на два ходи. ','Two-turn game. '):'')+t('Максимізуйте сумарний бал за два вибори. Повтори дозволені. Бюджет ','Maximise the total score over two choices. Repeats allowed. Budget ')+start+' '+u,{limit:start,rows:slider.rows})],ev)
+ }
+ if(code==='E3'){
+  const [initial,incoming,limit]=parts('queue')[0]
+  pack([b('queue',title,t('Змініть потужність і порівняйте два кроки.','Change the capacity and compare two steps.'),{initial,incoming,limit}),explain(lead,t('Коли черга зростає?','When does the queue grow?'),t('Порівняйте надходження і фактичне обслуговування.','Compare arrivals with completed work.'))],by('queue'))
+ }
+ if(code==='E4'){
+  const [prob,trials]=parts('chance')[0]
+  pack([b('chance',title,t('Повторіть експеримент двічі.','Repeat the experiment twice.'),{prob,trials}),explain(lead,t('Чому частки можуть відрізнятися?','Why might observed rates differ?'),t('Очікувана кількість подій за серію — ','Expected count per run · ')+Number(prob)*Number(trials)/100)],by('chance'))
+ }
+ if(code==='F2')pack([evalStep(0),evalStep(1)],steps)
+ const links=()=>rows('links',title,t('Відновіть змістові зв’язки.','Reconstruct the links.'),glossary.map(([l,r])=>[l,t('означає','means'),r]))
+ if(code==='K2')pack([links()],terms)
+ if(code==='K3')pack([rows('form',title,reading+'\n'+t('Сплануйте застосування до власної задачі.','Plan an application to your own task.'),[t('Продукт','Deliverable'),t('Кроки реалізації','Implementation steps'),t('Критерій успіху','Success criterion'),t('Граничний тест','Boundary test')])])
+ if(code==='K4')pack([explain(title,facts[0]+'\n'+reasoning,hints),txt(theme,reading),rows('form',title,t('Перегляньте свою відповідь.','Revisit your answer.'),[t('Що змінилося','What changed'),t('Підстава для зміни','Evidence for the change')])])
+ if(code==='G1')pack([vote(t('До обговорення','Before discussion')),explain(title,reading+'\n'+t('Обговоріть із колегою поза програвачем. Який аргумент найпереконливіший?','Discuss outside the player. Which argument is most convincing?'),hints),vote(t('Після обговорення','After discussion'))])
+ if(code==='G2')pack([rows('form',title,reading+'\n'+t('Перевірте висновок колеги за цим матеріалом.','Check a peer’s conclusion against this material.'),actions),explain(title,t('Погодьте одну зміну поза програвачем. Яку саме?','Agree on a revision outside the player. What changed?'),hints)])
+ if(code==='G3')pack([rows('list',title,reading,[t('Автор висуває тезу','Author proposes a claim'),t('Аналітик знаходить доказ','Analyst finds evidence'),t('Рецензент шукає виняток','Reviewer seeks an exception')]),rows('form',title,t('Обговоріть і зафіксуйте спільне рішення.','Discuss and record your joint decision.'),actions)])
+ if(code==='G4')pack([links(),rows('form',title,t('Порівняйте схеми поза програвачем.','Compare maps outside the player.'),[t('Початковий зв’язок','Original link'),t('Спільне виправлення','Joint revision'),t('Підстава','Evidence')])],terms)
+ if(!blocks)throw Error('No builder · '+code)
+ return assemble(ctx,args,code,blocks,why,evidence)
+}
+
+function sourceCourse(input){
+ const args={title:'',audience:'',goal:'',focus:'auto',policy:'auto',minutes:20,pass:75,...input}
+ const {lang,minutes,pass,policy}=args,t=draftText(lang)
+ if(!Number.isInteger(minutes)||minutes<5||minutes>90||!Number.isInteger(pass)||pass<1||pass>100)throw Error(t('Тривалість 5–90 хв, поріг 1–100 %.','Use 5–90 minutes and a 1–100% pass mark.'))
+ if(typeof args.raw!=='string'||args.raw.length>120000)throw Error(t('Введіть до 120 000 знаків.','Use up to 120,000 characters.'))
+ args.audience=args.audience.trim()||t('Дорослі слухачі','Adult learners')
+ const ctx=readBrief(args),{src,caps,standalone}=ctx
+ ctx.pair=decisionPair(ctx,args)
+ if(src.cases.length===1&&ctx.pair.length>=2)ctx.pair=[{...src.cases[0],method:'author',evidence:[src.cases[0]]},ctx.pair[1]]
+ const editorial=!ctx.pair.length&&src.core.length>=3
+ if(editorial){
+  ctx.pair=[0,1].map(i=>{
+    const fact=src.core[i],question=t('Ви редагуєте конспект. У джерелі сказано','You are editing notes. The source states')+' «'+fact.s+'»\n'+(i?t('Автор хоче додати, що це єдина можлива причина будь-якого результату. Як діяти?','The writer wants to add that this is the only possible cause of every outcome. How should you respond?'):t('Автор залишає твердження дослівно, разом із його обмеженнями. Як діяти?','The writer retains the exact claim and its qualifications. How should you respond?'))
+    const keep=t('Зберегти редакцію як підтверджену наведеним уривком','Accept the wording as supported by the quoted passage'),ask=t('Попросити додаткове обґрунтування узагальнення','Request support for the generalisation')
+    return {q:question,method:'editorial',evidence:[fact],choices:[i?ask:keep,i?keep:ask,t('Вилучити посилання на джерело','Remove the attribution')],why:i?t('Уривок сам по собі не обґрунтовує універсальну причинність.','The passage alone does not establish universal causation.'):t('Зміст і межі твердження збережено.','The wording and scope are unchanged.')}
+  })
+ }
+ caps.cases=ctx.pair.length>=2
+ const ranking=rankFormats(ctx,args),top=ranking.find(x=>x.allowed)
+ if(!top)throw Error(t('Бракує сумісних даних. Перевірте структуру, параметри та вкладення.','No compatible source. Check the structure, parameters and attachment.'))
+ const rows=ctx.rows
+ const declared=args.goal.trim()
+ const special=args.preference&&args.preference!=='auto'?ranking.find(x=>x.code===args.preference):null
+ if(special&&!special.allowed)throw Error(special.code+' · '+special.reason+' · '+special.need)
+ const lead=special||top
+ const pick=lead.weight>=5||special||standalone?lead.code:''
+ const proj={schema:'cc.course/1',lang,title:args.title.trim()||src.heading,audience:args.audience,goal:declared||t('Пояснити основні положення та перевірити їх на прикладі.','Explain the central claims and check an example.'),pass,lessons:[]}
+ const result={course:proj,map:[],kind:'structured',selectedBy:special?'author':lead.weight>=65?'goal':'structure',src,ranking,primary:pick,notes:[],policy}
+ const add=({unit,meta},index=proj.lessons.length)=>{
+   proj.lessons.splice(index,0,unit);result.map.splice(index,0,meta)
+ }
+ const inherited=['B2','V2','T1','W1','A2','A3','R2','R1','R4','F1','K1','M1','W3']
+ let focus=args.focus
+ const route={B2:'terms',F1:'terms',W2:'terms',R4:'terms',K2:'terms',G4:'terms',B5:'terms',M1:'text',W3:'text'}
+ if(focus==='auto'){
+  if(route[pick])focus=route[pick]
+  else if(['steps','longSteps'].includes(lead.need)&&pick)focus='steps'
+  else if(['data','chart'].includes(lead.need)&&pick)focus='data'
+  else if(src.terms.length&&/понят|термін|concept|term\b/.test(norm(declared)))focus='terms'
+  else if(src.numbers.length&&/повільн|найшвид|містк|сервер.*час|поріг|вимір|обчисл|значен|числ|slowest|fastest|time|capacit|measur|calculat|number/.test(norm(declared)))focus='data'
+ }
+ if(!standalone&&(caps.steps||caps.data||caps.terms||caps.blanks)){
+   const raw=ctx.raw.split('\n').map(l=>/^\s*\|?\s*(ситуація|case)\s*\|/i.test(l)?'':l).join('\n')
+   const backup=baseCourse({...args,raw,focus:focus==='text'&&!caps.blanks?'auto':focus,minutes:Math.max(minutes,pick==='F1'?20:['K1','T1'].includes(pick)?30:5)})
+   result.kind=backup.kind
+   if(!declared)proj.goal=backup.course.goal
+   backup.course.lessons.forEach((unit,i)=>add({unit,meta:backup.map[i]}))
+ }
+ const known=c=>proj.lessons.some(l=>l.code===c)
+ const include=(c,at)=>{
+   if(!known(c))add(draftFormat(ctx,args,c),at)
+ }
+ if(pick&&!known(pick)&&pick!=='D1'){
+    if(pick==='M1')add(assemble(ctx,args,'M1',[{type:'slides',title:proj.title,body:proj.goal,rows:src.core.map((x,i)=>(i+1)+' | '+x.s).join('\n')}],proj.goal,src.core),0)
+    else if(pick==='K1')add(assemble(ctx,args,'K1',[{type:'reflect',title:proj.title,body:proj.goal,feedback:src.core[0].s}],proj.goal,src.core))
+    else if(!inherited.includes(pick))include(pick,/^[BVM]/.test(pick)?0:Math.max(0,proj.lessons.findIndex(l=>l.mode==='score')<0?proj.lessons.length:proj.lessons.findIndex(l=>l.mode==='score')))
+ }
+ if(!proj.lessons.length&&caps.read)include('B1',0)
+ if(!standalone&&minutes>=30&&/досвідч|expert|advanced|experienced/.test(norm(args.audience))&&caps.read&&pick!=='G2')include('G2')
+ if(minutes>=50&&caps.read){include('K3');if(minutes>=70)include('G2')}
+ const tier=evidenceType(proj)
+ if(policy==='pair'&&['D2','D4'].includes(pick))throw Error(t('D2 і D4 вже показують розв’язки. Для незалежного заліку виберіть D1.','D2 and D4 rehearse the cases. Select D1 for an independent assessment.'))
+ const autoPair=policy==='auto'&&tier!=='perform'&&!editorial&&caps.cases&&minutes>=10&&!['D2','D4'].includes(pick)
+ const assess=policy==='pair'||autoPair
+ if(policy==='pair'&&(!caps.cases||editorial||minutes<10))throw Error(t('Для заліку додайте правило, дані, процедуру, поняття або дві ситуації. Потрібно від 10 хв.','For a decision assessment provide a rule, data, steps, terms or two cases. Allow at least 10 minutes.'))
+ const practiceOnly=policy==='external'||policy==='auto'&&(tier==='perform'||['D2','D4'].includes(pick)||tier==='apply'&&(!assess||editorial))
+ if(assess||practiceOnly)proj.lessons.forEach(l=>l.mode='practice')
+ const caseSet=policy==='standard'?ctx.pair.filter(v=>v.method==='author'):ctx.pair
+ if(assess&&ctx.pair.length>2)result.notes.push(t('У залік увійшли перші дві ситуації.','Only the first two cases count.'))
+ if(assess&&!declared){
+  const actions={boundary:t('Застосувати правило на межі та після її перевищення.','Apply a rule at and above its boundary.'),mcp:t('Діагностувати збій виявлення або виклику інструмента MCP.','Diagnose a discovery or invocation problem in MCP.'),constraint:t('Обрати граничний допустимий варіант за заданої умови.','Choose a feasible boundary option under a constraint.'),classification:t('Виявити дві помилки в підписах до понять.','Detect swapped concept labels.'),repair:t('Виправити порушення порядку в журналі дій.','Correct the sequence in an action log.')}
+  proj.goal=actions[ctx.pair.find(v=>actions[v.method])?.method]||t('Прийняти рішення у двох ситуаціях і пояснити підстави.','Decide in two situations and explain the evidence.')
+ }
+ if(ctx.extras.rule){
+   const [label,val,yes,no]=ctx.parts('rule')[0]
+   const text=label+' ≤ '+val+' → '+yes+'\n'+label+' > '+val+' → '+no
+   const details=t('Застосуйте правило до значення на межі та поза нею.','Apply the rule on and beyond the boundary.')
+   add(assemble(ctx,args,'P2',[{type:'predict',title:proj.title,body:text+'\n'+details,feedback:t('Рівність належить першій умові.','Equality satisfies the first condition.')},{type:'text',title:label,body:text},makeChoice(label,label+' = '+Number((Number(val.replace(',','.'))+2).toFixed(6))+'?', [no,yes],text)],details,ctx.extras.rule),0)
+ }
+ if(!['D2','D4'].includes(pick)||policy==='pair'){
+   const active=caseSet.slice(0,minutes<10?1:assess?2:3)
+   active.forEach((v,i)=>{
+    const why=t('Оберіть дію та наведіть підставу.','Choose an action and explain your evidence.')
+    const item=assemble(ctx,args,'D1',[makeChoice(t('Рішення ','Decision ')+(i+1),v.q,v.choices,v.why,i),{type:'reflect',title:t('Обґрунтування','Justification'),body:v.q+'\n'+t('Яка умова вирішальна? Чому альтернатива слабша?','Which condition matters? Why reject the alternative?'),feedback:t('Зіставте умову, дію та наслідок. Викладач перевіряє пояснення окремо.','Check condition, action and consequence. Justification needs instructor review.')}],why,v.evidence,assess||policy==='standard'&&v.method==='author')
+    item.meta.method=v.method;item.unit.title+=' · '+(i+1)
+    if(i===1){
+      const prev=proj.lessons.at(-1)?.blocks[0],b=item.unit.blocks[0]
+      if(prev?.key===b.key){const a=lines(b.options);a.push(a.shift());b.options=a.join('\n');b.key=String((+b.key+a.length-2)%a.length+1)}
+    }
+    add(item)
+   })
+ }
+ if(!proj.lessons.length)throw Error(t('Додайте матеріал для тренування.','Provide material for practice.'))
+ if(!result.primary||!known(result.primary))result.primary=proj.lessons[0].code
+ if(standalone&&!declared&&!assess&&ctx.extras.lab)result.notes.push(t('Перевірте код у Python окремо.','Verify execution separately in Python.'))
+ if(standalone&&!declared&&!assess)proj.goal=proj.lessons[0].goal
+ if(editorial&&policy!=='standard')result.notes.push(t('Ситуації перевіряють роботу з доказами. Для фахового рішення задайте правило або дві власні ситуації.','Editorial practice checks evidence. Supply a rule or two cases for domain decisions.'))
+ if(caps.steps)result.notes.push(t('Переконайтеся, що нумерація задає обов’язкову послідовність.','Verify that numbering denotes a required sequence.'))
+ if(ctx.file&&!proj.lessons.some(l=>l.blocks.some(b=>b.media||b.image)))result.notes.push(t('Файл не використано. Перевірте розмітку й обраний формат.','Attachment unused. Check annotations and the selected format.'))
+ if(practiceOnly)result.notes.push(t('Потрібна оцінка викладача. Автоматичний бал вимкнено.','Instructor assessment required. Automatic scoring is off.'))
+ if(assess&&pass<=50)result.notes.push(t('Для двох обов’язкових рішень установіть поріг вище 50 %.','Set a pass mark over 50% to require both decisions.'))
+ if(assess)proj.assessment='decisions'
+ if(practiceOnly)proj.assessment='external'
+ planTime(result,minutes)
+ const errors=checkCourse(proj,lang);if(errors.length)throw Error(errors.join('\n'))
+ return result
+}
+
+function assessmentNote(c,lang,generated=false){
+ const t=(uk,en)=>lang==='uk'?uk:en
+ const scored=c.lessons.flatMap(l=>l.mode==='score'?l.blocks.filter(b=>gradeTypes.includes(b.type)).map(b=>l.code):[])
+ const cases=scored.filter(v=>v==='D1').length
+ const n=scored.length,required=Math.ceil(c.pass*n/100)
+ const advice=[]
+ if(generated&&!n)advice.push(t('LMS зафіксує завершення. Для оцінювання виконання попросіть результат роботи й перевірте його окремо.','The LMS will record completion. Collect and assess the work product separately.'))
+ if(n===1)advice.push(t('Залік залежить від одного блоку. Перевірте його відповідність меті.','A single block controls the result. Check how it matches the outcome.'))
+ if(generated&&n&&!cases)advice.push(t('Оцінюються вправи на матеріалі джерела. Для застосування додайте нові ситуації. Для виконання потрібна окрема практична перевірка.','Scoring uses the source material. Add new cases for application and a practical check for performance.'))
+ if(cases){
+   const min=Math.max(0,required-(n-cases))
+   advice.push(t('За правильних інших відповідей для заліку потрібно рішень D1 — ','With all other answers correct, the minimum D1 decisions required to pass is ')+min+' / '+cases+'.')
+   if(min<cases)advice.push(t('Можна пройти з помилкою в ситуації. Перевірте поріг і склад заліку.','A case error can still pass. Review the threshold and scored items.'))
+   advice.push(t('Зміст обґрунтування D1 не оцінюється. Перевірте його окремо.','D1 justification is ungraded. Review it separately.'))
+ }
+ if(c.lessons.some(l=>l.code==='T5'))advice.push(t('T5 вимагає симуляції, але код не додає бала. Перевірте виконання Python окремо.','T5 requires simulated calls. Code earns no points. Verify Python execution separately.'))
+ return advice.join(' ')
+}
+
+// Run against the exact editable revision at each ZIP export, including imports.
+function redTeam(project,lang=project.lang){
+ const t=(u,e)=>lang==='uk'?u:e,blocks=[],warnings=[],observations=[],keysForReview=[]
+ const single=project.schema!=='cc.course/1'
+ const c=single?{schema:'cc.course/1',title:project.title,goal:project.goal,pass:project.pass,lang:project.lang,audience:project.audience,lessons:[project]}:project
+ const stop=(rule,msg)=>blocks.push({rule,msg}),warn=(rule,msg)=>warnings.push({rule,msg})
+ const seen=new Set(),visible=new Set(),forms=[],d1=[],decisions=[]
+ const clean=s=>norm(s).replace(/[\s.!?…]+$/gu,'')
+ const tier=evidenceType(c)
+ const errors=single?inspect(project,lang):checkCourse(project,lang)
+ if(errors.length)errors.forEach(e=>stop('schema',e))
+ let count=0,copiable=0,reflections=0,minutes=0
+ if(!errors.length)for(const [j,l] of c.lessons.entries()){
+   minutes+=l.minutes
+   for(const [i,b] of l.blocks.entries()){
+     const k=b.type,graded=l.mode==='score'&&gradeTypes.includes(k),id=(j+1)+'.'+(i+1)+' '+l.code+' · '
+     const r=b.rows?cells(b.rows):[],s=clean(b.body),options=b.options?lines(b.options):[]
+     if(k==='reflect'||k==='form')reflections++
+     if(k==='lab')warn('simulation',id+t('Симуляція не підтверджує виконання Python. Попросіть реальний запуск.','Simulation cannot establish Python execution. Request a live run.'))
+     if(k==='order'&&lines(b.rows).length>l.minutes*5)warn('pace',id+t('Перевірте час на картку.','Check time per card.'))
+     if(graded){
+       count++
+       const selected=options.length?keys(b.key).map(n=>options[n-1]):[]
+       const key=selected.join(' / ')||(['short','order','code'].includes(k)?lines(b.rows).join(' → '):k==='chart'?r[+b.key-1].join(' · '):b.key||r.map(x=>['gap'].includes(k)?x[1]:x.at(-1)).join(' / '))
+       const sig=k+' '+s+' '+(options.length?options.map(clean).sort().join():b.rows||'')
+       if(seen.has(sig))warn('repeat',id+t('Завдання дублює попереднє.','Repeated assessment item.'))
+       seen.add(sig)
+       const caseItem=l.code==='D1'&&k==='single'
+       if(caseItem){
+         if(!b.feedback?.trim()||clean(b.feedback)===clean(key))stop('rationale',id+t('Додайте пояснення рішення.','Explain the decision.'))
+         if(options.length<3)stop('alternatives',id+t('Потрібні дві різні альтернативи до ключа.','Supply two alternatives to the key.'))
+         if(d1.includes(s))stop('duplicate',id+t('Ситуації повторюються. Змініть вирішальну умову.','Duplicate case. Vary the deciding condition.'))
+         if(visible.has(s))stop('rehearsal',id+t('Оцінювана ситуація вже траплялася у практиці.','Scored case was already rehearsed.'))
+         d1.push(s);decisions.push(key)
+         if(/^(?:відповідь|ключ|answer|correct answer)\s*[:=]/im.test(b.body)||/(?:правильна відповідь|correct answer)\s*[:=]/i.test(b.body))stop('disclosed',id+t('Вилучіть підказку з ключем.','Remove the answer cue.'))
+         const sum=b.body.match(/(?:^|\s)(\d+)\s*([+−-])\s*(\d+)\s*[?=.]?\s*$/)
+         if(sum&&/^-?\d+$/.test(key)&&Number(key)!==(+sum[1]+(sum[2]==='+'?1:-1)*Number(sum[3])))stop('sum',id+t('Ключ суперечить арифметичній дії.','Key contradicts the arithmetic expression.'))
+         const cx=clean(b.feedback)
+         const named=options.filter(o=>o.length>=4&&cx.endsWith(' '+clean(o)))
+         if(named.length===1&&named[0]!==key&&/(?:дорівнює|equals|правильна відповідь|correct answer|висновок|conclusion)/.test(cx))stop('explanation',id+t('Пояснення підказує інший варіант.','The rationale indicates a different option.'))
+         const m=b.body.match(/X = (\d+) · Y = (\d+) · Z = (\d+)\n(.+?) (\d+) [^\n]+[.]$/)
+         if(m&&/^(Оберіть най|Choose the (smallest|greatest))/.test(m[4])){
+           const lower=/найменше|smallest/.test(m[4]),lim=+m[5]
+           const valid=m.slice(1,4).map((x,i)=>({x:+x,k:'XYZ'[i]})).filter(o=>lower?o.x>=lim:o.x<=lim).sort((a,b)=>lower?a.x-b.x:b.x-a.x)
+           if(valid[0]?.k!==key)stop('constraint',id+t('Ключ суперечить числовій межі.','Key conflicts with the numeric constraint.'))
+         }
+       }
+       const shown=visible.has(s)||(['order','code'].includes(k)&&visible.has(clean(b.rows)))||
+       (k==='single'&&selected.some(x=>visible.has(clean(b.body.replace('___',x)))||visible.has(clean(b.body.split('\n').at(-1)))))||
+       (k==='gap'&&r.every(a=>visible.has(clean(a[0].replace('___',a[1])))))||
+       (k==='numeric'&&(b.body.match(/ = [0-9.]+/g)||[]).length===2&&/абсолютна різниця|absolute difference/i.test(b.body))
+       if(shown)copiable++
+       if(k==='numeric'){
+         const nums=Array.from(b.body.matchAll(/ = ([0-9.]+)/g),m=>+m[1])
+         if(nums.length===2&&/абсолютна різниця|absolute difference/i.test(b.body)&&Math.abs(+b.key-Number(Math.abs(nums[0]-nums[1]).toFixed(4)))>Number(b.tolerance))stop('arithmetic',id+t('Перерахуйте різницю.','Recalculate the difference.'))
+       }
+       if(k==='single'&&options.some(v=>clean(v)===clean(b.feedback))&&clean(b.feedback)!==clean(key))stop('conflict',id+t('Пояснення дослівно вказує на іншу дію.','Feedback names a different option.'))
+       if(k==='single'&&selected.length&&b.feedback?.includes('→')){
+         const conclusion=clean(b.feedback.split('→').at(-1))
+         if(options.some(v=>clean(v)===conclusion)&&conclusion!==clean(key))stop('key',id+t('Ключ не відповідає поясненню.','Key contradicts the explanation.'))
+       }
+       keysForReview.push({id,prompt:b.question||b.body,key,feedback:b.feedback||''})
+       forms.push(l.code)
+     }else{
+       visible.add(s)
+       if(b.rows)visible.add(clean(b.rows))
+       if(k==='terms')r.forEach(x=>visible.add(clean(x[1])))
+       if(k==='slides')r.forEach(x=>{
+          visible.add(clean(x[1]))
+          if(typeof Intl.Segmenter==='function')for(const u of new Intl.Segmenter(c.lang,{granularity:'sentence'}).segment(x[1]))visible.add(clean(u.segment))
+       })
+     }
+   }
+ }
+ const required=Math.ceil(count*c.pass/100),needed=Math.max(0,required-(count-d1.length))
+ if(!errors.length){
+   const locked=c.assessment==='decisions'
+   if(locked&&(count!==2||d1.length!==2||required!==2))stop('pair',t('Залиште оцінюваними лише два різні D1. Поріг має бути понад 50 %.','Score only two distinct D1 decisions. Set the pass mark above 50%.'))
+   if(c.assessment==='external'&&count)stop('external',t('Ручна перевірка потребує режиму практики для всіх елементів.','Instructor review requires all lessons to be practice.'))
+   if(count&&d1.length&&needed<d1.length)stop('compensation',t('Помилку в D1 можна компенсувати іншими балами. Змініть поріг або склад заліку.','Other points can offset a wrong case. Adjust scoring or the pass mark.'))
+   if(count&&tier==='perform'&&!single)stop('performance',t('Мета потребує виконання. Перейдіть до практики й перевірте роботу окремо.','Performance outcome. Use practice with instructor review.'))
+   if(count&&tier==='apply'&&!single&&d1.length<2&&!(forms.filter(x=>x==='Q2').length>=2&&copiable<count))
+      stop('transfer',t('Мета передбачає рішення. Потрібні дві нові ситуації, підсумкове завдання Q2 або зовнішня оцінка.','Decision outcome. Supply two new cases, a Q2 assessment or instructor review.'))
+   if(d1.length>1&&new Set(decisions.map(clean)).size===1)stop('constant',t('Одна й та сама дія дає всі бали за ситуації. Змініть один кейс.','The same action solves every case. Revise a case.'))
+   if(count&&copiable>=required){
+      const msg=t('Повторення або просте віднімання може дати залік. Перевірте новизну завдань.','Repetition or simple subtraction may pass. Review item novelty.')
+      if(tier!=='recall'||locked)stop('replay',msg);else warn('replay',msg)
+   }
+   if(count===1)warn('single',t('Весь бал визначається одним блоком.','A single block determines the score.'))
+   if(!count)warn('ungraded',t('LMS отримає завершення без бала. Підготуйте окрему перевірку.','LMS receives completion without a grade. Arrange separate review.'))
+   if(reflections)warn('writing',t('Зміст письмових відповідей не оцінюється автоматично.','Written explanations are not graded automatically.'))
+   if(c.lessons.some(l=>l.code==='W1'))warn('order',t('Підтвердьте, що порядок обов’язковий.','Confirm the sequence is mandatory.'))
+   observations.push(t('Оцінювані блоки','Scored blocks')+' · '+count+'　'+t('Потрібно','Required')+' · '+required+'　D1 · '+needed+'/'+d1.length)
+   observations.push(t('Ознаки повторення або підстановки чисел','Replay or value substitution cues')+' · '+copiable+'/'+count)
+ }
+ return {schema:'cc.review/1',version:'1.3',title:c.title,goal:c.goal,tier,minutes,count,required,copiable,cases:d1.length,needed,blocks,warnings,observations,keysForReview}
+}
+function requireReview(project){
+ const result=redTeam(project)
+ if(result.blocks.length)throw Error(result.blocks.map(x=>x.msg).join('\n'))
+ return result
+}
+function reviewPanel(project,save){
+ const report=redTeam(project,ui),blocked=report.blocks.length>0,snapshot=JSON.stringify(project)
+ const box=popup(tr('Педагогічний ред-тім','Pedagogical red team'))
+ $('popup').classList.add('auditDialog')
+ $('popup').addEventListener('close',()=>$('popup').classList.remove('auditDialog'),{once:true})
+ const state=el('section',null,blocked?'reviewStop':'reviewOk');state.id='reviewState'
+ state.append(el('b',blocked?tr('Експорт зупинено','Export blocked'):tr('Автоматичні перевірки пройдено','Automated checks passed')),el('p',report.goal))
+ for(const s of report.observations)state.append(el('div',s))
+ box.append(state)
+ for(const list of [report.blocks,report.warnings])for(const x of list)box.append(el('p',x.msg,list===report.blocks?'bad':'muted'))
+ if(report.keysForReview.length){
+  const keys=el('details');keys.open=true
+  keys.append(el('summary',tr('Завдання, ключі й пояснення','Tasks, keys and explanations')))
+  for(const q of report.keysForReview)keys.append(el('p',q.id+q.prompt),el('b',q.key),el('p',q.feedback,'muted'))
+  box.append(keys)
+ }
+ const actions=el('div',null,'actions')
+ const back=click(tr('До редагування','Back to editing'),hide),json=click(tr('Звіт JSON','Review JSON'),()=>projectFile(report,'CC-review'))
+ json.id='reviewJSON';actions.append(back,json)
+ if(!blocked&&save){
+   const check=el('input');check.type='checkbox';check.id='reviewApprove'
+   const row=field(tr('Звірив мету, факти, ключі й новизну завдань. Письмові відповіді перевірю окремо.','I reviewed the outcome, facts, keys and novelty. I will review written responses separately.'),check)
+   row.className='toggle';box.append(row)
+   const go=click(tr('Завантажити SCORM','Download SCORM'),()=>{
+     if(!check.checked)return
+     if(snapshot!==JSON.stringify(project)||(project!==course&&project!==doc))return box.prepend(el('p',tr('Проєкт змінився. Повторіть перевірку.','Project changed. Run the review again.'),'bad'))
+     try{requireReview(project);save();hide()}catch(e){box.prepend(el('p',e.message,'bad'))}
+   },'primary')
+   go.id='releaseZip';go.disabled=true;check.onchange=()=>go.disabled=!check.checked;actions.append(go)
+ }
+ box.append(actions)
+}
+
 const briefStore={}
 let currentRun=null
 function sourceWizard(sample=false){
  if(pendingEdit)return
  const language=ui,t=draftText(language)
- const box=popup(t('Створити курс із джерела','Build a course from a source'))
+ const box=popup(t('Курс із джерела · Studio 1.3','Course from source · Studio 1.3'))
  const dialog=$('popup');dialog.classList.add('wizard')
  let last=null,active=false
  const previous=briefStore[language]||{}
@@ -2090,13 +2714,33 @@ function sourceWizard(sample=false){
  mins.min=5;mins.max=90;pass.min=1;pass.max=100
  const focus=list([['auto',t('Автоматичний добір','Select automatically')],['steps',t('Порядок дій','Procedure')],['terms',t('Розрізнення понять','Concepts')],['data',t('Числове порівняння','Data comparison')],['text',t('Ключові твердження','Key statements')]],previous.focus||'auto',invalidate)
  focus.id='src-focus'
+ const evidence=list([['auto',t('Авто · за результатом навчання','Auto · based on outcome')],['pair',t('Два обов’язкові рішення D1','Two required D1 decisions')],['standard',t('Відтворення · за маршрутом','Recall · use route defaults')],['external',t('Практика з оцінкою викладача','Practice with instructor review')]],previous.policy||'auto',invalidate)
+ evidence.id='src-evidence'
+ const preference=list([['auto',t('Автоматично з 61 формату','Automatically from 61 formats')],...library.items.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(x=>[x.code,x.code+' · '+x.names[+(language==='en')]])],previous.preference||'auto',invalidate)
+ preference.id='src-preference'
+ const tip=el('p',t('Для практичних рішень додайте правило з межею або дві ситуації. Якщо джерело містить достатньо даних, Studio побудує пару самостійно.','For decisions, add a boundary rule or two cases. Studio builds a pair when the source allows.'),'muted')
+ const attach=el('input');attach.type='file';attach.id='src-media';attach.accept='audio/*,video/*,image/png,image/jpeg,image/webp'
+ let attachment=''
+ attach.onchange=()=>{
+   attachment='';invalidate()
+   const f=attach.files[0];if(!f)return
+   if(f.size>12*1024*1024-100)return report.textContent=t('Файл має бути меншим за 12 МіБ.','Choose a file smaller than 12 MiB.')
+   const reader=new FileReader()
+   reader.onload=()=>{if(f===attach.files[0]){attachment=reader.result;invalidate()}}
+   reader.onerror=()=>report.textContent=t('Помилка читання файла.','File read failed.')
+   reader.readAsDataURL(f)
+ }
  const ai=el('input');ai.type='checkbox';ai.id='src-ai'
  const model=input('model',previous.model||'gemma3:1b')
  const file=el('input');file.type='file';file.accept='.md,.markdown,.txt,.docx';file.id='src-file';file.hidden=true
  const grid=el('div',null,'draftGrid'),left=el('section'),right=el('section',null,'draftPreview')
- const intro=el('p',t('Вставте матеріал. Studio добере формат для кожного етапу, збере вправи з ключами й розподілить час.','Paste a source. Studio selects formats, builds activities with keys and allocates the time.'),'muted')
- const toolbar=el('div',null,'strip'),load=click(t('Відкрити файл','Open file'),()=>file.click()),trySample=click(t('Приклад MCP','MCP example'),()=>{text.value=workshopText(language);name.value='';goal.value='';focus.value='auto';invalidate()}),clear=click(t('Очистити','Clear'),()=>{text.value='';name.value='';goal.value='';invalidate();text.focus()},'link')
- toolbar.append(load,trySample,clear,file)
+ const intro=el('p',t('Studio перевірить 61 формат, запропонує маршрут і побудує ситуації. Перед експортом SCORM ви побачите звіт про ризики оцінювання.','Studio checks 61 formats, plans a sequence and builds cases. Review assessment risks before SCORM export.'),'muted')
+ const toolbar=el('div',null,'strip'),load=click(t('Відкрити файл','Open file'),()=>file.click()),trySample=click(t('Приклад MCP','MCP example'),()=>{text.value=workshopText(language);name.value='';goal.value='';focus.value=preference.value=evidence.value='auto';invalidate()}),clear=click(t('Очистити','Clear'),()=>{text.value='';name.value='';goal.value='';invalidate();text.focus()},'link')
+ const dataset=click(t('Приклад із правилом','Rule example'),()=>{
+  text.value=t('# Майстерня · синтетичні дані\nУ класі є дванадцять робочих місць.\nГрупу в межах місткості реєструють на першу зміну.\nЯкщо місць бракує, групу розподіляють між змінами.\nПравило | Учасники | 12 | Одна зміна | Дві зміни | Скасувати заняття','# Workshop · synthetic data\nThe room has twelve workstations.\nA group that fits is booked in one session.\nIf seats run out, split the group across sessions.\nRule | Participants | 12 | One session | Two sessions | Cancel the workshop')
+  name.value='';goal.value=t('Обрати розклад за кількістю учасників.','Choose a schedule based on group size.');focus.value=preference.value=evidence.value='auto';invalidate()
+ })
+ toolbar.append(load,trySample,dataset,clear,file)
  const summary=el('small'),sourceField=field(t('Навчальний матеріал','Source material'),text)
  sourceField.append(summary)
  const details=el('details')
@@ -2104,6 +2748,8 @@ function sourceWizard(sample=false){
   el('p',t('Підійде звичайний текст із трьома або більше повними реченнями. Заголовок можна почати з #. Для розпізнавання структури використовуйте окремі рядки.','Use prose with at least three full sentences. An optional heading starts with #. Use separate lines for structured content.')),
   el('p',t('• Термін — визначення. Щонайменше три пари.\n• 1. Дія, 2. Дія, 3. Дія. Один крок на рядок.\n• Назва | одиниця. Далі щонайменше три рядки виду Варіант | 15.\n• Ситуація | питання | правильна дія | хибна дія | інша хибна дія | пояснення.','• Term — definition. At least three pairs.\n• 1. Action, 2. Action, 3. Action. One step per line.\n• Name | unit. Follow with three or more rows such as Item | 15.\n• Case | question | correct action | wrong action | other wrong action | explanation.')),
   el('p',t('Після DOCX перевірте списки й таблиці. Ілюстрації та формули замініть текстовими поясненнями.','Check lists and tables after importing DOCX. Describe figures and equations in words.')))
+ details.append(el('p',t('Для межі перша дія застосовується за значення ≤ порогу, друга — вище порогу. Остання дія хибна. Спеціальні поля можна вводити англійською в обох мовах. Для медіа додайте файл та щонайменше три репліки з часом від нуля. Для зображення додайте три точки.','For a rule the first action applies at or below the cap, the second above it. The final option is incorrect. Supply media and three timed cues starting at zero, or an image and three points.')))
+ details.append(el('pre','Rule | Label | 12 | Accept | Split | Cancel\nEvent | 2020 | First event\nCode | total = sum(values)\nSetting | Mode | Read | Write\nQueue | 10 | 4 | 6\nChance | 35 | 100\nOption | A | 3 | 70\nLimit | 10 | 60 | credits\nLab | compare_sets | Result | list_sets | X | 17 | Y | 9 | points\nCue | 0 | Transcript line\nPoint | 25 | 40 | Label | Detail\nLayer | 25 | 40 | Label | Detail | Group\nView | 90 | Label | Detail'))
  const brief=el('div',null,'draftInputs')
  brief.append(field(t('Назва курсу','Course title'),name),field(t('Аудиторія','Audience'),aud),field(t('Тривалість, хв','Minutes'),mins),field(t('Поріг, %','Pass mark, %'),pass))
  const extra=el('div'),aiLabel=field(t('Додати практичний кейс через локальну Ollama','Add a practice case with local Ollama'),ai);aiLabel.className='toggle'
@@ -2119,14 +2765,14 @@ function sourceWizard(sample=false){
   courseNotice(t('Чернетка з джерела. Перевірте завдання та ключі. Після редагування збережіть JSON і завантажте SCORM.','Source-based draft. Check activities and keys, save the project JSON and download SCORM.'))
  },'primary')
  const savePlan=click(t('План JSON','Plan JSON'),()=>{
-   if(last)projectFile({schema:'cc.plan/1',title:last.course.title,lang:language,route:last.kind,selectedBy:last.selectedBy,elements:last.map.map(({weight,...x},i)=>({...x,minutes:last.course.lessons[i].minutes,mode:last.course.lessons[i].mode})),references:last.src.refs},'ContentCreator-plan-'+language)
+   if(last)projectFile({schema:'cc.plan/1',title:last.course.title,lang:language,route:last.kind,primary:last.primary,ranking:last.ranking,notes:last.notes,policy:last.course.assessment||'standard',selectedBy:last.selectedBy,elements:last.map.map(({weight,...x},i)=>({...x,minutes:last.course.lessons[i].minutes,mode:last.course.lessons[i].mode})),references:last.src.refs},'ContentCreator-plan-'+language)
  })
  run.id='generate';apply.id='acceptCourse';savePlan.id='savePlan'
  buttons.append(run,apply,savePlan)
  right.append(el('div',t('ПЛАН І ПЕРЕВІРКА','PLAN AND REVIEW'),'kicker'),flow,report,buttons)
- left.append(intro,toolbar,sourceField,details,brief,field(t('Результат навчання','Learning outcome'),goal),field(t('Основна дія слухача','Primary learner action'),focus),aiLabel,extra)
+ left.append(intro,toolbar,sourceField,details,field(t('Додаткове медіа · за потреби','Optional media attachment'),attach),brief,field(t('Результат навчання','Learning outcome'),goal),field(t('Основна дія слухача','Primary learner action'),focus),field(t('Основний формат','Primary format'),preference),field(t('Залік','Assessment'),evidence),tip,aiLabel,extra)
  grid.append(left,right);box.append(grid)
- function values(){return {raw:text.value,title:name.value,goal:goal.value,audience:aud.value,minutes:+mins.value,pass:+pass.value,focus:focus.value,lang:language,model:model.value}}
+ function values(){return {raw:text.value,title:name.value,goal:goal.value,audience:aud.value,minutes:+mins.value,pass:+pass.value,focus:focus.value,lang:language,model:model.value,preference:preference.value,policy:evidence.value,attachment}}
  function invalidate(){
   if(active)currentRun?.abort()
   briefStore[language]=values()
@@ -2142,7 +2788,7 @@ function sourceWizard(sample=false){
    const content=await readTeachingFile(selected,language)
    if(content.length>120000)throw Error(t('Текст завеликий. Оберіть уривок до 120 000 знаків.','Choose an excerpt of up to 120,000 characters.'))
    if(!box.contains(text)||!dialog.open)return
-   text.value=content;name.value='';goal.value='';focus.value='auto';invalidate()
+   text.value=content;name.value='';goal.value='';focus.value=preference.value='auto';invalidate()
   }catch(e){report.textContent=e.message}
  }
  function review(r){
@@ -2150,8 +2796,19 @@ function sourceWizard(sample=false){
    const {course:c,src}=r,tests=sequence(c).blocks.filter(x=>x.credit).length
    const visited=new Set(r.map.flatMap(x=>x.lines))
    flow.replaceChildren(el('h3',c.title),el('p',c.goal),el('p',t('Елементів ','Elements ')+c.lessons.length+' · '+mins.value+t(' хв · Завдань із балом ',' min · Scored tasks ')+tests+' · '+t('Поріг ','Pass ')+c.pass+'% · '+t('потрібно ','need ')+Math.ceil(c.pass*tests/100)+' / '+tests,'stat'))
-   const countBy={steps:src.steps.length,terms:src.terms.length,text:src.core.length,data:src.numbers.length}
-   const action={steps:t('упорядкованих кроків','ordered steps'),terms:t('пар термінів та визначень','term and definition pairs'),text:t('опорних тверджень','selected statements'),data:t('числових записів','numeric rows')}
+   const note=assessmentNote(c,language,true)
+   const pathway=el('div',null,'pathway')
+   c.lessons.forEach(l=>pathway.append(el('b',l.code,l.mode==='score'?'scored':'')))
+   flow.append(pathway,el('small',t('Темним позначено елементи з балами.','Dark labels indicate scored lessons.')))
+   if(note)flow.append(el('p',note,'note'))
+   const choices=el('details',null,'rankList'),available=r.ranking.filter(x=>x.allowed).length
+   choices.append(el('summary',t('Добір із 61 формату · доступно ','61 formats considered · eligible ')+available))
+   r.ranking.forEach(item=>choices.append(el('p',item.code+' · '+item.name+' — '+item.reason+(item.allowed?'':' ('+item.need+')'))))
+   flow.append(el('div',r.primary+' · '+r.ranking.find(v=>v.code===r.primary)?.name,'routeLead'),choices)
+   r.notes.forEach(s=>flow.append(el('p',s,'muted')))
+   redTeam(c,language).blocks.forEach(x=>flow.append(el('p',x.msg,'bad')))
+   const countBy={structured:src.rows.length,steps:src.steps.length,terms:src.terms.length,text:src.core.length,data:src.numbers.length}
+   const action={structured:t('рядків','lines'),steps:t('упорядкованих кроків','ordered steps'),terms:t('пар термінів та визначень','term and definition pairs'),text:t('опорних тверджень','selected statements'),data:t('числових записів','numeric rows')}
    const why=r.selectedBy==='author'?t('Ваш вибір','Author selection'):r.selectedBy==='goal'?t('За результатом навчання','Based on the outcome'):t('За структурою джерела','Based on source structure')
    flow.append(el('p',why+' · '+action[r.kind]+' — '+countBy[r.kind]+'.','muted'))
    r.map.forEach((v,i)=>{
@@ -2159,6 +2816,10 @@ function sourceWizard(sample=false){
      const caption=el('summary',(i+1)+'. '+l.code+' · '+l.name+' · '+l.minutes+t(' хв',' min'))
      const why=el('p',v.why)
      d.append(caption,why,el('p',v.skill+' · '+(l.mode==='score'?t('оцінювання','scored'):t('практика','practice')),'muted'))
+     if(v.method){
+       const origin={author:t('Кейс із джерела','Authored case'),mcp:t('Діагностика MCP','MCP diagnosis'),classification:t('Пошук помилкових підписів','Mislabelling exercise'),repair:t('Виправлення журналу','Log repair'),constraint:t('Нові синтетичні значення','Synthetic values'),boundary:t('Гранична перевірка правила','Boundary check'),editorial:t('Перевірка твердження','Editorial check')}
+       d.append(el('p',origin[v.method],'note'))
+     }
      if(v.model){d.open=true;d.append(el('p',v.model+' · '+t('Перевірте ключ і пояснення.','Review the key and rationale.'),'note'))}
      l.blocks.forEach(b=>{
        d.append(el('b',b.title),el('p',b.body))
@@ -2172,15 +2833,19 @@ function sourceWizard(sample=false){
    })
    flow.append(el('p',t('Використано рядків джерела — ','Source lines used · ')+visited.size+t('. Це вибірка. Перевірте пропуски й правильність ключів.','. Review source coverage and keys.'),'muted'))
    if(src.skipped)flow.append(el('p',t('Пропущено довгих фрагментів або рядків коду — ','Long excerpts or code lines skipped · ')+src.skipped,'note'))
-   if(!src.cases.length&&!ai.checked)flow.append(el('p',t('Для перевірки перенесення додайте власну ситуацію. Базові завдання спираються на текст джерела.','For transfer, add your own case. Standard tasks use source wording.'),'muted'))
-   apply.hidden=savePlan.hidden=false;run.hidden=true;apply.focus()
+   if(!src.cases.length&&!ai.checked&&evidence.value==='standard')flow.append(el('p',t('Для перевірки перенесення додайте власну ситуацію. Базові завдання спираються на текст джерела.','For transfer, add your own case. Standard tasks use source wording.'),'muted'))
+   apply.hidden=savePlan.hidden=false;run.hidden=true
+   apply.disabled=savePlan.disabled=false;apply.focus()
  }
  async function generate(){
   if(active){currentRun?.abort();return}
   invalidate()
   try{
+    if(attach.files.length&&!attachment)throw Error(t('Перевірте вкладення або дочекайтеся читання файла.','Check attachment or wait for it to load.'))
+
     let r=sourceCourse(values())
     if(ai.checked){
+      if(r.kind==='structured')throw Error(t('Для Ollama додайте звичайний текст джерела.','Provide prose for Ollama.'))
       active=true;run.textContent=t('Зупинити генерацію','Cancel generation');currentRun=new AbortController()
       const ctrl=currentRun,timeout=setTimeout(()=>ctrl.abort(),150000)
       try{
@@ -2188,6 +2853,7 @@ function sourceWizard(sample=false){
        if(ctrl.signal.aborted||!dialog.open)return
       }finally{clearTimeout(timeout)}
     }
+
     review(r)
   }catch(e){report.textContent=e.message;report.scrollIntoView({block:'nearest'})}
   finally{active=false;run.textContent=t('Сформувати курс','Generate course')}

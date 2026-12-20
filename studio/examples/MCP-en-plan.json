@@ -3,6 +3,501 @@
   "title": "From a Python function to an MCP tool",
   "lang": "en",
   "route": "steps",
+  "primary": "B2",
+  "ranking": [
+    {
+      "code": "A4",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Interactive graph",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "B1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Learning article",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "B2",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Glossary in context",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "B3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Quick reference",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "B4",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Step-by-step guide",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "B5",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Electronic handbook",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "D1",
+      "need": "cases",
+      "allowed": true,
+      "weight": 1,
+      "name": "Situational decision",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "D2",
+      "need": "cases",
+      "allowed": true,
+      "weight": 1,
+      "name": "Branching case",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "D4",
+      "need": "cases",
+      "allowed": true,
+      "weight": 1,
+      "name": "Client dialogue",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "F1",
+      "need": "memory",
+      "allowed": true,
+      "weight": 1,
+      "name": "Matching-pairs game",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "F2",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Learning quest",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "F3",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Logic puzzle",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "G1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Discussion with polling",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "G2",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Peer-review worksheet",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "G3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Team case",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "G4",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Collective knowledge map",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "K1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Self-explanation worksheet",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "K2",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Concept map builder",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "K4",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Reflection journal",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "M1",
+      "need": "slides",
+      "allowed": true,
+      "weight": 1,
+      "name": "Slide deck",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "M4",
+      "need": "slides",
+      "allowed": true,
+      "weight": 1,
+      "name": "Explanatory animation",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "P1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Interactive longread",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "P2",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Interactive lecture",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "P3",
+      "need": "deck",
+      "allowed": true,
+      "weight": 1,
+      "name": "Interactive presentation",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "Q1",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Self-check quiz",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "Q3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Optional questionnaire",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "R1",
+      "need": "quiz",
+      "allowed": true,
+      "weight": 1,
+      "name": "Single choice",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "R3",
+      "need": "read",
+      "allowed": true,
+      "weight": 1,
+      "name": "Multiple response",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "R4",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Short typed response",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "T1",
+      "need": "longSteps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Step-by-step trainer",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "V2",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Structural diagram",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "W1",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Order the steps",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "W2",
+      "need": "terms",
+      "allowed": true,
+      "weight": 1,
+      "name": "Match the pairs",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "W3",
+      "need": "blanks",
+      "allowed": true,
+      "weight": 1,
+      "name": "Fill the gaps",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "W4",
+      "need": "steps",
+      "allowed": true,
+      "weight": 1,
+      "name": "Spot the error",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "K3",
+      "need": "read",
+      "allowed": true,
+      "weight": 0,
+      "name": "Project work template",
+      "reason": "Compatible source"
+    },
+    {
+      "code": "T5",
+      "need": "lab",
+      "allowed": false,
+      "weight": 30,
+      "name": "Interactive Code Lab",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "A1",
+      "need": "points",
+      "allowed": false,
+      "weight": 25,
+      "name": "Hotspot image",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "A5",
+      "need": "map",
+      "allowed": false,
+      "weight": 25,
+      "name": "Interactive map",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "A6",
+      "need": "tour",
+      "allowed": false,
+      "weight": 25,
+      "name": "360° virtual tour",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "D3",
+      "need": "budget",
+      "allowed": false,
+      "weight": 25,
+      "name": "Resource allocation",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "E3",
+      "need": "queue",
+      "allowed": false,
+      "weight": 25,
+      "name": "Dynamic-system simulator",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "E4",
+      "need": "chance",
+      "allowed": false,
+      "weight": 25,
+      "name": "Stochastic simulation",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "F4",
+      "need": "budget",
+      "allowed": false,
+      "weight": 25,
+      "name": "Strategy game",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "M2",
+      "need": "audio",
+      "allowed": false,
+      "weight": 25,
+      "name": "Audio lecture",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "M3",
+      "need": "video",
+      "allowed": false,
+      "weight": 25,
+      "name": "Video lecture",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "T3",
+      "need": "interface",
+      "allowed": false,
+      "weight": 25,
+      "name": "Interface simulator",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "T4",
+      "need": "code",
+      "allowed": false,
+      "weight": 25,
+      "name": "Code builder",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "V4",
+      "need": "events",
+      "allowed": false,
+      "weight": 25,
+      "name": "Timeline",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "A2",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Interactive table",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "A3",
+      "need": "chart",
+      "allowed": false,
+      "weight": 1,
+      "name": "Interactive infographic",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "E1",
+      "need": "slider",
+      "allowed": false,
+      "weight": 1,
+      "name": "Parameter simulation",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "E2",
+      "need": "slider",
+      "allowed": false,
+      "weight": 1,
+      "name": "Virtual laboratory",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "P4",
+      "need": "pause",
+      "allowed": false,
+      "weight": 1,
+      "name": "Interactive video",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "P5",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Interactive book",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "Q2",
+      "need": "exam",
+      "allowed": false,
+      "weight": 1,
+      "name": "Independent assessment",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "Q4",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Branching quiz",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "R2",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Numeric problem",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "T2",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Calculation trainer",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "V1",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Static infographic",
+      "reason": "Missing evidence"
+    },
+    {
+      "code": "V3",
+      "need": "data",
+      "allowed": false,
+      "weight": 1,
+      "name": "Comparison table",
+      "reason": "Missing evidence"
+    }
+  ],
+  "notes": [
+    "Verify that numbering denotes a required sequence."
+  ],
+  "policy": "decisions",
   "selectedBy": "structure",
   "elements": [
     {
@@ -15,7 +510,7 @@
         7,
         8
       ],
-      "minutes": 4,
+      "minutes": 3,
       "mode": "practice"
     },
     {
@@ -61,16 +556,32 @@
         15
       ],
       "minutes": 4,
-      "mode": "score"
+      "mode": "practice"
     },
     {
-      "skill": "cc-studio-d1",
       "code": "D1",
-      "why": "Decide and justify the choice independently.",
+      "skill": "cc-studio-d1",
+      "why": "Choose an action and explain your evidence.",
       "lines": [
         17
       ],
-      "minutes": 4,
+      "method": "author",
+      "minutes": 2,
+      "mode": "score"
+    },
+    {
+      "code": "D1",
+      "skill": "cc-studio-d1",
+      "why": "Choose an action and explain your evidence.",
+      "lines": [
+        6,
+        12,
+        14,
+        15,
+        17
+      ],
+      "method": "mcp",
+      "minutes": 3,
       "mode": "score"
     }
   ],
