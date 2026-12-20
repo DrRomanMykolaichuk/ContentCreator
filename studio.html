@@ -1513,4 +1513,28 @@ async function hydrate(){
 const libraryStart=new URLSearchParams(location.search).get('lang')==='en'?'en':'uk'
 hydrate().then(launchStudio)
 
+
+// Published, read-only examples are separate from the author's current draft.
+const sampleNav=document.createElement('section')
+sampleNav.className='panel settings'
+sampleNav.style.marginTop='20px'
+function updateSamples(){
+ const en=document.documentElement.lang==='en', lang=en?'en':'uk'
+ const title=document.createElement('h2'),links=document.createElement('div')
+ title.textContent=en?'Four-part example · original files':'Приклад із чотирьох елементів · вихідні файли'
+ links.className='actions'
+ links.style.marginTop='12px'
+ for(const [ext,label] of [['.html',en?'Open as learner':'Відкрити як слухач'],['.json',en?'Project JSON':'Проєкт JSON'],['-SCORM12.zip','SCORM 1.2 ZIP']]){
+   const a=document.createElement('a')
+   a.textContent=label
+   a.href='studio/examples/Course-'+lang+ext
+   if(ext==='.html'){a.target='_blank';a.rel='noopener'}else a.download=''
+   a.style.marginRight='18px'
+   links.append(a)
+ }
+ sampleNav.replaceChildren(title,links)
+}
+document.querySelector('#courseMain footer').before(sampleNav)
+new MutationObserver(updateSamples).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+updateSamples()
 </script></body></html>
