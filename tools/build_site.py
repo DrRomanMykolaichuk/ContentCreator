@@ -21,6 +21,8 @@ def build():
     families = []
     for cl in registry['classes']:
         for f in cl['families']:
+            # Decision Lab hosts the original topic. Studio-native formats use a separate player.
+            f = {**f, 'types': [i for i in f['types'] if i.get('player') != 'studio']}
             key = f['id']
             titles = en[key]
             if len(titles) != len(f['types']) + 1:

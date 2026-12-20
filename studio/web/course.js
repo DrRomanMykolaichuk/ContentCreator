@@ -198,5 +198,8 @@ $('courseZip').onclick=()=>exportCourse('scorm')
 $('expandC').onclick=()=>$('coursePreview').classList.toggle('wide')
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('coursePreview').classList.remove('wide')})
 const viewParam=new URLSearchParams(location.search).get('course')
-if(viewParam==='demo')openCourse(exampleCourse(ui))
+$('openLab').onclick=()=>{if(discard())swap(original('T5',ui))}
+$('day3').onclick=()=>{if(discard())openCourse(structuredClone(library.day3))}
+if(viewParam==='day3')openCourse(structuredClone(library.day3))
+else if(viewParam==='demo')openCourse(exampleCourse(ui))
 else if(viewParam==='1')switchView(true)

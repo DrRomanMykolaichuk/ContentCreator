@@ -10,6 +10,12 @@
      for(let a of all('textarea'))a.value='TEST_NOTE'
      q('.check')?.click()
    }
+   if(k==='lab'){
+     const field=q('textarea')
+     field.value='from schemas import '+b.schemaName+'\n@mcp.tool(structured_output=True)\ndef '+b.tool+'(group_a: str, group_b: str) -> '+b.schemaName+':\n    """Compare first minus second."""\n    try:\n        return functions.'+b.tool+'(group_a, group_b)\n    except ValueError as error:\n        raise ToolError(str(error)) from None'
+     field.dispatchEvent(new Event('input'))
+     q('.lab-check').click();all('.lab-call').forEach(v=>v.click())
+   }
    if(k==='pause')box.lastElementChild.querySelector('button').click()
    if(['single','multi','gate','chart','pause'].includes(k)){
      check();assert(next.disabled,'empty choice accepted')

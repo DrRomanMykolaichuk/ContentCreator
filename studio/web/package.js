@@ -6,10 +6,12 @@ function token(d){
 }
 function renderDoc(config,lang,d,runtime,css,sco){
  const t=(u,e)=>lang==='uk'?u:e
+ const lab=d.blocks.some(b=>b.type==='lab')
+ if(lab){css+='\n'+labCSS;runtime+='\n'+compareLab.toString()}
  const obj=JSON.stringify(d).replace(/</g,'\\u003c')
  const js='const spec='+obj+';\n'+runtime+'\n'+(sco?scoPlayer.toString():'')+'\n'+
   (sco?'scoPlayer':'runModule')+'(document.getElementById("run"),spec.lang,null,'+(sco?JSON.stringify(config.id):'null,()=>{}')+');'
- return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe(d.title)+'</title><style>'+css+'</style></head><body><main><header><div class="cap">'+safe(d.name)+' · '+d.minutes+t(' хв',' min')+'</div><h1>'+safe(d.title)+'</h1><p>'+safe(d.goal)+'</p><p class="meta">'+safe(d.audience)+(d.mode==='score'?t(' · Прохідний бал ',' · Pass mark ')+d.pass+'%':'')+'</p></header><div id="run"></div><footer class="meta">'+safe(d.code)+' · ContentCreator<div id="session" role="status"></div><button id="exit" hidden></button></footer></main><script>'+js+'<\/script></body></html>'
+ return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe(d.title)+'</title><style>'+css+'</style></head><body'+(lab?' class="workshop"':'')+'><main><header><div class="cap">'+safe(d.name)+' · '+d.minutes+t(' хв',' min')+(lab&&d.chapters?' · '+d.chapters.length+t(' елементів',' activities'):'')+'</div><h1>'+safe(d.title)+'</h1><p>'+safe(d.goal)+'</p><p class="meta">'+safe(d.audience)+(d.mode==='score'?t(' · Прохідний бал ',' · Pass mark ')+d.pass+'%':'')+'</p></header><div id="run"></div><footer class="meta">'+safe(d.code)+' · ContentCreator<div id="session" role="status"></div><button id="exit" hidden></button></footer></main><script>'+js+'<\/script></body></html>'
 }
 function runtimeSource(){
  return [lines,cells,norm,keys].map((fn,i)=>'const '+['lines','cells','norm','keys'][i]+'='+fn.toString()+';').join('\n')+'\nconst gradeTypes='+JSON.stringify(gradeTypes)+';\n'+runModule.toString()

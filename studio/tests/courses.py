@@ -114,10 +114,10 @@ def exercise(browser,tmp):
             z.extractall(tmp)
         s=launch()
         s.evaluate(ROUTE,{})
-        assert s.evaluate('spec.chapters.length')==60
+        assert s.evaluate('spec.chapters.length')==61
         assert s.evaluate("db['cmi.core.lesson_status']==='passed' && db['cmi.core.score.raw']==='100'")
         size=s.evaluate("db['cmi.suspend_data'].length")
-        print(lang,'60 lesson sequence',s.evaluate('spec.blocks.length'),'blocks',size,'chars in final suspend data')
+        print(lang,'61 lesson sequence',s.evaluate('spec.blocks.length'),'blocks',size,'chars in final suspend data')
         s.close()
     p.evaluate("""()=>{window.prac={...exampleCourse('uk'),lessons:[original('B1','uk'),original('R1','uk')]}}""")
     raw=base64.b64decode(p.evaluate('() => ('+ZIP+')(courseOutput(prac,"scorm"))'))
@@ -132,7 +132,7 @@ def exercise(browser,tmp):
     if '--skills' in sys.argv:(ROOT/'studio-skills.zip').write_bytes(files.read_bytes())
     with zipfile.ZipFile(files) as z:z.extractall(tmp/'skills')
     folders=list((tmp/'skills').iterdir())
-    assert len(folders)==60
+    assert len(folders)==61
     for f in folders:
         assert (f/'SKILL.md').read_text(encoding='utf8').startswith('---\nname: '+f.name)
         for lang in ['uk','en']:
@@ -142,7 +142,7 @@ def exercise(browser,tmp):
         (tmp/'invalid.json').write_text(json.dumps(obj))
         invalid=subprocess.run(['node',f/'scripts/check.cjs',tmp/'invalid.json'],capture_output=True)
         assert invalid.returncode!=0
-    print('60 Studio skills, 120 valid templates and 60 rejection checks OK')
+    print('61 Studio skills, 122 valid templates and 61 rejection checks OK')
     assert not errors,errors
 if __name__=='__main__':
     with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:

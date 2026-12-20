@@ -36,6 +36,15 @@ function inspect(d,ui='uk'){
   const head=rows.map(r=>r[0])
   const exact=(n,min=2)=>rows.length>=min&&rows.every(r=>r.length===n&&r.every(Boolean))
   const idlist=(v,n)=>v.split(',').every(x=>/^\d+$/.test(x.trim())&&bounds(x.trim(),1,n))&&new Set(keys(v)).size===keys(v).length
+  if(k==='lab'){
+    const valid=x=>/^[A-Za-z_][A-Za-z_0-9]{0,47}$/.test(x)&&!('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield').split(' ').includes(x)
+    const cat=lines(b.catalog)
+    if(!valid(b.tool)||!valid(b.schemaName)||!cat.length||cat.length>10||!cat.every(valid)||!unique(cat)||cat.includes(b.tool))
+      warn('Перевірте ідентифікатори й каталог MCP.','Check the Python identifiers and existing MCP catalogue.')
+    if(!exact(2)||rows.length!==2||!unique(head)||rows.some(([g,v])=>!valid(g)||!numOK(v)||!/^[+-]?\d+(?:\.\d{1,4})?$/.test(v))||+rows[0][1]===+rows[1][1])
+      warn('Потрібні дві різні групи і два різні значення.','Enter two distinct group labels and different means with at most four decimals.')
+    if(b.starter.length>2200||b.unit.length>48)warn('Скоротіть каркас або одиницю.','Shorten the starter or unit.')
+  }
   if(b.options&&(!unique(opts)||opts.length<2||opts.length>16))warn('Потрібно 2–16 різних варіантів.','Enter 2–16 distinct options.')
   if(b.rows&&(rows.length>40||rows.length<1))warn('Використайте 1–40 рядків.','Use 1–40 rows.')
   if(['single','multi','gate','pause','chart'].includes(k)){

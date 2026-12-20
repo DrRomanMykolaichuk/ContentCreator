@@ -1,0 +1,172 @@
+{
+  "schema": "cc.course/1",
+  "lang": "en",
+  "title": "The Missing Tool",
+  "goal": "Turn a Python function into an MCP tool and verify what the agent actually called.",
+  "audience": "Day 3  /  Research Data Analyst",
+  "pass": 100,
+  "lessons": [
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "P2",
+      "name": "Predict and inspect",
+      "title": "The missing tool",
+      "minutes": 2,
+      "goal": "Compare two outputs from the same synthetic data.",
+      "audience": "Day 3  /  Research Data Analyst",
+      "mode": "practice",
+      "pass": 100,
+      "blocks": [
+        {
+          "type": "single",
+          "title": "Can the agent call compare_groups?",
+          "body": "Python returns the difference between two groups. The MCP client asks the CP2 server which tools are available.\n\n    Python  /  functions.py\n    compare_groups(\"A\", \"B\")     +14.2 score points\n\n    MCP  /  tools/list\n    get_group_data\n    calculate_learning_gain\n\nCan this client call compare_groups by name on CP2?",
+          "options": "Yes. A local Python result proves that the server exposes it.\nNo. CP2 lists two tools, and compare_groups is missing.\nYes. The exact function name in a prompt registers it.",
+          "key": "2",
+          "feedback": "CP0 already contains all three Python functions. CP1 exposes the record lookup. CP2 adds the mean gain. A client could obtain the difference using two gain calls, but that would not establish a compare_groups call."
+        },
+        {
+          "type": "text",
+          "title": "From the prompt to the result",
+          "body": "At CP4, the server offers three tools. Follow one request through the agent.\n\n    1   tools/list           Client discovers tool descriptions\n    2   message.tool_calls   Model proposes a name and arguments\n    3   tools/call           Client sends the selected call\n    4   CP4                  Server runs the Python function\n\nThe result returns to the agent. The model can then explain it. A direct client call skips the model. To verify model selection, look for the proposal and the matching server trace."
+        }
+      ]
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "W2",
+      "name": "Matching",
+      "title": "Inside the wrapper",
+      "minutes": 2,
+      "goal": "Match the parts of server.py to their roles.",
+      "audience": "Day 3  /  Research Data Analyst",
+      "mode": "practice",
+      "pass": 100,
+      "blocks": [
+        {
+          "type": "match",
+          "title": "What does each part do?",
+          "body": "CP1 exposes an existing record lookup. Match each fragment to its job.\n\n    @mcp.tool(structured_output=True)\n    def get_group_data(group: str) -> GroupData:\n        \"\"\"Retrieve synthetic records for A or B.\"\"\"\n        try:\n            return functions.get_group_data(group)\n        except ValueError as error:\n            raise ToolError(str(error)) from None",
+          "rows": "@mcp.tool(…) | Register the wrapper\ngroup: str | Declare a text input\nGroupData | Describe the result structure\n\"\"\"Retrieve …\"\"\" | Tell the model when to use this tool\nfunctions.get_group_data(group) | Run the existing Python function\nToolError | Report a rejected request"
+        }
+      ]
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "T4",
+      "name": "Code builder",
+      "title": "Build with a guide",
+      "minutes": 3,
+      "goal": "Reconstruct the single-group tool that CP2 adds.",
+      "audience": "Day 3  /  Research Data Analyst",
+      "mode": "practice",
+      "pass": 100,
+      "blocks": [
+        {
+          "type": "code",
+          "title": "Give the agent a way to request a mean",
+          "body": "Select the four parts in source order. Focus on the core lines. Imports and error handling are omitted here. Use Undo to revise before checking.",
+          "rows": "@mcp.tool(structured_output=True)\ndef calculate_learning_gain(group: str) -> LearningGain:\n\"\"\"Compute mean paired score gain in points.\"\"\"\nreturn functions.calculate_learning_gain(group)",
+          "feedback": "Register the tool, declare its input and output, describe it, then return the existing function’s result. The last line sits inside try in the full version. For group B, the synthetic mean gain is 7.8 score points."
+        }
+      ]
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "T5",
+      "name": "Interactive Code Lab",
+      "title": "Your turn",
+      "minutes": 4,
+      "goal": "Move from CP2 to CP3 using a simulated server.",
+      "audience": "Day 3  /  Research Data Analyst",
+      "mode": "practice",
+      "pass": 100,
+      "blocks": [
+        {
+          "type": "lab",
+          "title": "Make compare_groups discoverable",
+          "body": "Fill the gaps in server.py. Import the result type, register the tool, type both inputs and describe the subtraction. Forward both labels to the existing function. Check registration, then run all three calls.",
+          "tool": "compare_groups",
+          "schemaName": "GroupComparison",
+          "catalog": "get_group_data\ncalculate_learning_gain",
+          "starter": "from schemas import ___\n\n@___\ndef compare_groups(group_a: ___, group_b: ___) -> ___:\n    \"\"\"___\"\"\"\n    try:\n        return functions.___(___, ___)\n    except ValueError as error:\n        raise ToolError(str(error)) from None",
+          "rows": "A | 22.0\nB | 7.8",
+          "unit": "score points",
+          "feedback": "Argument order sets the sign. Check that your docstring says first minus second. A repeated label should be rejected."
+        }
+      ]
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "W4",
+      "name": "Find the error",
+      "title": "Inspect the trace",
+      "minutes": 2,
+      "goal": "Find the first disagreement between a request and the trace.",
+      "audience": "Day 3  /  Research Data Analyst",
+      "mode": "practice",
+      "pass": 100,
+      "blocks": [
+        {
+          "type": "single",
+          "title": "The server succeeded. Can you use the answer?",
+          "body": "“Compare the mean gains. First group B, second group A. Report the signed difference.”\n\n    Simulated CP4 trace\n    1   message.tool_calls    compare_groups(\"A\", \"B\")\n    2   tools/call            compare_groups(\"A\", \"B\")\n    3   result                +14.2 score points\n\nWhich entry first conflicts with the request?",
+          "options": "Line 3. Python should always return a negative number.\nLine 2. The client changed the proposed arguments.\nLine 1. The model proposed A first.",
+          "key": "3",
+          "feedback": "The client preserved the model’s arguments. Ask for group_a=\"B\" and group_b=\"A\". The signed difference is 7.8 − 22.0 = −14.2 score points. This comparison alone cannot establish cause or statistical significance."
+        }
+      ]
+    },
+    {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "Q2",
+      "name": "Final assessment",
+      "title": "A new function",
+      "minutes": 3,
+      "goal": "Register a supplied record counter. Get all four decisions right to pass.",
+      "audience": "Day 3  /  Research Data Analyst",
+      "mode": "score",
+      "pass": 100,
+      "blocks": [
+        {
+          "type": "single",
+          "title": "01  /  Register the wrapper",
+          "body": "A colleague has already written functions.count_records(group). The new synthetic dataset contains three records for A and six for B. The supplied result type is GroupCount.\n\nWhich line directly above the wrapper registers it in the workshop’s structured-output style?",
+          "options": "@mcp.tool(structured_output=True)\nfrom schemas import GroupCount\nreturn functions.count_records(group)\nmcp.run(transport=\"stdio\")",
+          "key": "1",
+          "feedback": "The decorator registers this wrapper on the existing server. Importing a type and starting a transport serve different purposes."
+        },
+        {
+          "type": "single",
+          "title": "02  /  Declare the interface",
+          "body": "The count_records tool accepts one group label as text and returns a structured GroupCount. Which signature matches this contract?",
+          "options": "def count_records(group: int) -> GroupCount:\ndef count_records(group: str) -> int:\ndef count_records(group: str) -> GroupCount:\ndef count_records() -> GroupCount:",
+          "key": "3",
+          "feedback": "The input is the string label. The output carries both the label and the count, as defined by GroupCount."
+        },
+        {
+          "type": "single",
+          "title": "03  /  Forward the request",
+          "body": "The caller can choose any valid group. Which return statement delegates to the existing function for the requested group?",
+          "options": "return functions.count_records(\"B\")\nreturn functions.count_records(group)\nreturn count_records(group)\nreturn functions.count_records",
+          "key": "2",
+          "feedback": "Forward the variable to the implementation in functions. A fixed B passes one example but fails for A. Calling the wrapper itself would recurse."
+        },
+        {
+          "type": "single",
+          "title": "04  /  Verify the evidence",
+          "body": "A colleague has already written functions.count_records(group). The new synthetic dataset contains three records for A and six for B. The supplied result type is GroupCount.\n\n“Count the records in B.” Which trace shows a model proposal, a matching server call and the correct result?",
+          "options": "tools/list includes count_records. The assistant replies 6.\nModel proposes B. Server receives A. Result is 3.\nDirect client calls count_records(\"B\"). Result is 6.\nModel proposes count_records(\"B\"). Server receives count_records(\"B\"). Result is 6.",
+          "key": "4",
+          "feedback": "Only the last trace links the model proposal to the executed call and the correct count. For Day 4, write down one valid call, one rejection and one successful retry for your own tool."
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,22 @@
 function runModule(root,lang,fn,saved,commit,api=false,locked=false){
  const t=(u,e)=>lang==='uk'?u:e
  const d=spec,graded=d.mode==='score',bs=d.blocks
+ const labBlock=bs.find(v=>v.type==='lab')
+ function bodyText(text){
+   if(!labBlock||!text.includes('\n    '))return p(text)
+   const content=node('div')
+   for(const part of text.split(/\n\n/)){
+     if(part.startsWith('    ')){
+       const block=node('pre',null,'snippet')
+       part.split('\n').forEach((line,i)=>{
+         if(i)block.append(document.createTextNode('\n'))
+         block.append(node(i===0?'span':'code',line.slice(4)))
+       })
+       content.append(block)
+     }else content.append(p(part))
+   }
+   return content
+ }
  const empty=()=>({n:spec.start||0,hits:[],done:false,score:null})
  let s=saved||empty()
  let notes={}
@@ -47,6 +63,11 @@ function runModule(root,lang,fn,saved,commit,api=false,locked=false){
    const pane=node('section',null,'unit')
    pane.append(holder,p(part.code+' · '+part.name+' · '+part.minutes+t(' хв',' min'),'cap'),node('h3',part.title),p(part.goal),p(t('Блок ','Block ')+(s.n-part.start+1)+' / '+part.length,'meta'))
    if(graded&&part.start===0&&s.n===0)pane.append(p(t('Для заліку потрібно правильних відповідей — ','Correct responses required to pass · ')+Math.ceil(count*d.pass/100)+' / '+count,'meta'))
+   if(labBlock){
+     const strip=node('div',null,'shortcuts');strip.setAttribute('aria-hidden','true')
+     d.chapters.forEach((_,i)=>strip.append(node('i',null,i<index?'past':i===index?'here':'')))
+     pane.prepend(strip)
+   }
    root.prepend(pane)
  }
  const status=(x,ok)=>{x.className=ok?'yes':'no';x.hidden=false}
@@ -74,7 +95,7 @@ function runModule(root,lang,fn,saved,commit,api=false,locked=false){
   next.id='next';let msg=p('');msg.id='msg';msg.setAttribute('role','status');msg.hidden=true
   let caption=node('h2',b.title);caption.tabIndex=-1
   let progress=node('progress');progress.max=bs.length;progress.value=s.n+1;progress.setAttribute('aria-label',t('Поступ','Progress'))
-  root.replaceChildren(p((s.n+1)+' / '+bs.length+' · '+(graded?(marked?t('Оцінюється','Scored'):t('Практика','Practice')):t('Практика без бала','Ungraded practice')),'meta'),progress,caption,p(b.body),box,msg,next)
+  root.replaceChildren(p((s.n+1)+' / '+bs.length+' · '+(graded?(marked?t('Оцінюється','Scored'):t('Практика','Practice')):t('Практика без бала','Ungraded practice')),'meta'),progress,caption,bodyText(b.body),box,msg,next)
   if(d.chapters){
     const j=d.chapters.findIndex(x=>x.start+x.length>s.n)
     roadmap(j)
@@ -131,6 +152,14 @@ function runModule(root,lang,fn,saved,commit,api=false,locked=false){
   }
   if(marked&&[0,1].includes(s.hits[s.n])){
     note(t('Відповідь уже збережено. Перейдіть далі.','Your response was recorded. Continue to the next step.'))
+    return
+  }
+  if(k==='lab'){
+    next.disabled=true
+    compareLab(box,b,lang,(ok,code)=>{next.disabled=!ok;ready=()=>ok
+      if(ok)notes[s.n]=code
+      else delete notes[s.n]
+    })
     return
   }
   if(k==='text')return
@@ -337,6 +366,17 @@ function runModule(root,lang,fn,saved,commit,api=false,locked=false){
     if(!revealed){next.disabled=true;stage.append(btn(t('До запитання за текстом','Use text and answer'),()=>{media.pause();showQ()}))}
     chapters();box.append(media,subtitle,transcript,stage)
   }
+ }
+ if(labBlock&&d.chapters&&!api&&!d.preview){
+   const open=btn(t('Спробувати T5','Preview T5 lab'),()=>{
+     const pop=node('dialog'),title=node('h2',t('Практика T5','T5 practice lab'))
+     const body=node('div')
+     pop.setAttribute('aria-label',title.textContent)
+     pop.append(btn(t('Закрити','Close'),()=>pop.close(),'close-lab'),title,p(t('Окрема спроба без зміни поступу курсу.','Practice separately without changing your course progress.')),p(labBlock.body),body)
+     pop.onclose=()=>pop.remove()
+     document.body.append(pop);compareLab(body,labBlock,lang,()=>{});pop.showModal()
+   },'lab-open')
+   document.querySelector('header').append(open)
  }
  if(api&&!locked&&!saved)commit(s)
  render()

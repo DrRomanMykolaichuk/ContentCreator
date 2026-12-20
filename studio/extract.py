@@ -7,10 +7,10 @@ def read(key):
     return json.JSONDecoder().raw_decode(h.split('\nconst '+key+'=',1)[1])[0]
 data=dict(schemas=read('schemas'),media=read('clipAssets'),families=read('families'))
 data['items']=json.loads((root/'web/items.json').read_text(encoding='utf-8'))
-assert {r['code'] for r in data['items']}=={r['id'] for f in data['families'] for r in f['items']}
+assert {r['code'] for r in data['items'] if 'profile' not in r}=={r['id'] for f in data['families'] for r in f['items']}
 assert len(data['items'])==len(set(r['code'] for r in data['items']))
 for item in data['items']:
-    item['profile']=read('authorProfiles')[item['id']]
+    if 'profile' not in item:item['profile']=read('authorProfiles')[item['id']]
 (root/'web/library.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
 a=h.index('function archive(files)')
 b=h.index('function renderDoc(',a)

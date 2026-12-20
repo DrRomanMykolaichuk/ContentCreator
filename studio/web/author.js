@@ -40,6 +40,7 @@ function sampleWarning(docToCheck=doc){
  const doc=docToCheck
  const ids=new Set(),langs=['uk','en']
  const primary=langs.some(l=>doc.title.trim()===original('R1',l).title)
+ if(doc.code==='T5'&&langs.some(l=>doc.title===original('T5',l).title))return ''
  const sql=langs.some(l=>doc.title.trim()===library.demo[l].title)
  for(const lang of langs){
   const demo=library.demo[lang]
@@ -92,12 +93,19 @@ function meta(){
  if(doc.mode==='score')m.append(field(tr('Поріг заліку, %','Pass mark, %'),bind('pass',0,'number'),tr('Ураховуються лише блоки з позначкою «Бал». Однакова вага, одна спроба.','Only blocks marked “Scored” count. Equal weights, one attempt.')))
 }
 const labels={
+ starter:['Каркас Python','Python starter'],tool:['Назва інструмента','Tool name'],schemaName:['Схема результату','Result type'],catalog:['Наявні інструменти','Existing tools'],
  title:['Заголовок','Heading'],body:['Зміст або умова','Content or task'],rows:['Елементи','Items'],key:['Ключ','Answer key'],unit:['Одиниця вимірювання','Unit'],tolerance:['Абсолютний допуск','Absolute tolerance'],
  feedback:['Розбір після відповіді','Feedback after submission'],question:['Запитання під час паузи','Checkpoint question'],at:['Пауза, с','Pause, seconds'],options:['Варіанти відповіді','Answer options'],choices:['Варіанти другого кроку','Second-step options'],limit:['Бюджет','Budget'],start:['Початкова межа','Initial cap'],floor:['Мінімальний бал','Minimum score'],incoming:['Надходить за крок','Arrivals per step'],initial:['Початковий залишок','Starting queue'],prob:['Імовірність події, %','Event probability, %'],trials:['Спроб у серії','Trials per series'],transcript:['Стенограма','Transcript'],times:['Час початку кожної репліки, с','Start of each cue, seconds'],media:['Замінити медіафайл','Replace media'],image:['Фонове зображення, необов’язково','Optional background image']
 }
 function guidance(k,f,language=ui){
  const tr=(uk,en)=>language==='uk'?uk:en,pair=a=>a[+(language==='en')]
  const row=tr('Один елемент на рядок.','One item per line.')
+ if(k==='lab'){
+   if(f==='rows')return tr('Два рядки з різними групами та значеннями. Приклад A | 22','Two rows with distinct labels and means. Example A | 22')
+   if(f==='tool'||f==='schemaName')return tr('Ідентифікатор Python латиницею.','Use an ASCII Python identifier.')
+   if(f==='catalog')return tr('Одна унікальна назва інструмента на рядок. Новий інструмент не додавайте.','One unique tool per line. Exclude the new tool.')
+   if(f==='starter')return tr('Залиште параметри group_a, group_b, відступи, обробку помилок і пропуски. Виконання імітується.','Keep the group_a, group_b contract, indentation, error handler and gaps. Execution is simulated.')
+ }
  if(f==='key'&&k!=='numeric')return tr('Номер від 1. Для кількох відповідей розділіть комами.','Number from 1. Separate multiple answers with commas.')
  if(f==='key'||f==='tolerance')return tr('Десятковий роздільник — крапка.','Use a decimal point.')
  if(['options','choices','times','transcript'].includes(f))return row
@@ -159,7 +167,7 @@ function editFields(){
  for(const [key,v] of Object.entries(b)){
    if(key==='type')continue
    if(key==='media'||key==='image'){fs.append(mediaField(b,key));continue}
-   const rows=['body','feedback','rows','transcript','times','options','choices'].includes(key)?Math.min(10,Math.max(3,v.split('\n').length+1,Math.ceil(v.length/70))):0
+   const rows=['starter','catalog','body','feedback','rows','transcript','times','options','choices'].includes(key)?Math.min(10,Math.max(3,v.split('\n').length+1,Math.ceil(v.length/70))):0
    const f=inp(v,a=>{b[key]=a;changed()},rows)
    f.id='b-'+key
    fs.append(field(key==='limit'&&b.type==='queue'?tr('Максимальна потужність','Maximum capacity'):pair(labels[key]),f,guidance(b.type,key)))
@@ -227,7 +235,7 @@ function remember(tpl){
 }
 function newFormat(){
  let b=popup(tr('Новий формат із цих блоків','New format from these blocks'))
- let n=library.items.length+1
+ let n=61 // Keep custom X61 independent of catalogue size.
  while(presetsSaved.some(v=>v.code==='X'+n)||library.items.some(v=>v.code==='X'+n))n++
  let code=inp('X'+n,()=>{}),name=inp('',()=>{})
  code.id='own-code';name.id='own-name'
@@ -291,7 +299,7 @@ function promptPopup(){
 function help(){
  let b=popup(tr('Від теми до навчальної вправи','From topic to lesson'))
  b.append(el('p',tr('«+ До курсу» додає копію матеріалу. На вкладці «Курс» оберіть приклад або додайте формати та JSON. Стрілки змінюють порядок. Щоб змінити завдання, натисніть «Редагувати», а після змін «Застосувати до курсу». Збережіть JSON і завантажте один ZIP для LMS.','Use Add to course to append a copy. In Course, open the example or add formats and JSON. Move elements with the arrows. Edit a lesson and apply it to the course. Save JSON and export one ZIP for the LMS.'),'note'))
- b.append(click(tr('↓ 60 скілів для Studio','↓ 60 Studio skills'),()=>download(archive(studioSkills()),'ContentCreator-Studio-60-skills.zip')))
+ b.append(click(tr('↓ 61 скіл для Studio','↓ 61 Studio skills'),()=>download(archive(studioSkills()),'ContentCreator-Studio-61-skills.zip')))
  const tips=[
  ['Оберіть формат. У шаблонах показано синтетичні дані. Замініть тему, мету та вміст кожного блоку. У незмінених зразках EN відкриває англійський варіант. Власний текст перекладіть окремо.','Pick a format. Examples use synthetic data. Edit the brief and each block. Switch language to load the other version of an untouched sample. Translate your own text separately.'],
  ['Додайте блоки, переміщуйте стрілками і перевірте матеріал з початку. Новий формат зберігає копію блоків і даних у цьому браузері та окремому JSON. Імпорт шаблону додає його до списку.','Add and reorder blocks, then restart the preview. A new format saves the blocks and data as a template in this browser and in JSON. Importing a template registers it.'],

@@ -1,0 +1,52 @@
+/* T5 workshop notebook */
+body.workshop{--pine:#096859;--ink:#152f40;--fog:#e6eeee;background:#ecf1f0;color:var(--ink);padding:1px 0;font-size:16px}
+.workshop main{max-width:1020px;margin:24px auto;box-shadow:0 12px 40px #203f4d0d;padding:0;overflow:hidden;border-color:#d4e0df}
+.workshop header{background:#102f3c;color:#fff;padding:25px 5%;border:0;margin:0;position:relative;isolation:isolate}
+.workshop header:after{position:absolute;right:4%;top:-36px;content:"{ }";font:bold 185px/1.25 ui-monospace,monospace;color:#21505b;z-index:-1;letter-spacing:-30px}
+.workshop header .cap{color:#87e0c2;font-size:12px;letter-spacing:.14em;margin:0 0 4px}
+.workshop header h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;font-weight:680;margin-bottom:4px}
+.workshop header p{max-width:74%;font-size:15px;color:#e1ebee}
+.workshop header .meta{color:#afe2db;font-size:13px;margin-top:6px}
+.workshop #run{padding:22px 5% 10px}.workshop footer{margin:10px 5% 18px;color:#55747e;font-size:12px}
+.workshop .unit{border:0;background:none;padding:0;margin:0 0 10px}.workshop .unit .cap{color:var(--pine);letter-spacing:.1em}
+.workshop .unit h3,.workshop .unit>p:not(.cap){display:none}
+.workshop .unit .outline{float:right;max-width:100%;margin:0 0 6px 8px;font-size:14px}
+.workshop .unit .outline[open]{float:none;margin-left:0}
+.workshop .unit+.meta{font-size:13px}
+.workshop progress{height:6px;margin:6px 0 14px;border:none;border-radius:6px;background:#dcebe8}
+.workshop progress::-webkit-progress-bar{background:#dcebe8;border-radius:6px}
+.workshop progress::-webkit-progress-value{background:#068574;border-radius:6px}
+.workshop h2{font-size:clamp(22px,3.6vw,29px);font-weight:690;margin-bottom:10px}
+.workshop .snippet,.lab-log,.lab-source textarea,.lab-lines{font:14px/1.65 ui-monospace,Consolas,'Liberation Mono',monospace;tab-size:4}
+.workshop .snippet,.lab-log{padding:14px 19px;border-radius:10px;background:#132e3e;color:#e2f6f2;white-space:pre-wrap;overflow-wrap:anywhere}
+.workshop .snippet{border-left:4px solid #4ab79f;margin:12px 0}.workshop .snippet span{color:#8de2ce}
+.workshop .box{margin:14px 0 8px}.workshop .option{margin:7px 0;padding:10px 14px;font-size:15px}.workshop .option:hover{border-color:#63958b}
+.workshop .option:has(input:checked){background:#e8f6f1}
+.workshop .check{margin-right:10px}.workshop #next{margin-top:8px}
+.workshop .box>label:has(select){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:12px;font:14px ui-monospace,monospace}
+.workshop select{font:15px system-ui,sans-serif;white-space:normal}
+.workshop .mono ol:empty{display:none}.workshop .mono ol:not(:empty){padding:12px 20px 12px 42px;background:#f0f6f6;border-radius:10px}
+.workshop .mono li{padding:3px 6px}.workshop .mono li:nth-child(n+3){margin-left:24px}
+.cc-lab{min-width:0}.lab-label{display:inline-block;color:#795221;background:#fff2cc;border-radius:6px;padding:4px 9px;font-size:13px;font-weight:640}
+.lab-ref{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 0;font-size:14px}
+.lab-ref code,.lab-tools code{color:#114c57;background:#e6f2f5;font:14px/1.4 ui-monospace,monospace;border-radius:5px;padding:3px 6px}
+.lab-tools code.added{color:#035142;background:#d5f7e5;border:1px solid #69bc9c}
+.cc-lab details{padding:8px 13px;margin:6px 0 12px;font-size:14px}
+.cc-lab summary{color:#315f70}.cc-lab details code{display:block;font-size:14px;white-space:pre-wrap;padding:4px;background:white}
+.lab-editor{border-radius:11px;background:#102936;color:#fff;overflow:hidden}
+.lab-head{display:flex;justify-content:space-between;align-items:center;padding:8px 15px;background:#213f4f;color:#ddf4eb;font:600 13px ui-monospace,monospace}
+.lab-head span:first-child:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#fcd67b;margin-right:9px}
+.lab-source{position:relative;overflow:hidden}
+.lab-source textarea,.lab-lines{font-size:14px;padding:12px;margin:0;border:0;height:245px;white-space:pre;overflow-wrap:normal}
+.lab-source textarea{color:#f2fafb;background:#112b39;caret-color:#f3cc75;resize:vertical;padding-left:51px;min-height:174px;border-radius:0;width:100%}
+.lab-source textarea:focus-visible{outline-offset:-3px}.lab-lines{position:absolute;top:0;bottom:0;left:0;height:100%;width:41px;text-align:right;overflow:hidden;color:#93bdc8;background:#112b39;pointer-events:none;border-right:1px solid #345562}
+.lab-controls,.lab-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px}.lab-tools{padding:10px 0;margin:3px 0 9px;border-bottom:1px solid #d4e1e3}
+.lab-controls button{margin:7px 0}.lab-report{font-size:14px;padding:9px 13px;background:#edf4f6;border-radius:7px}
+.lab-report.ok,.lab-call.tested{background:#ddf4eb;color:#075d50}.lab-report.bad{color:#783d00;background:#fff0d4}
+.lab-log{margin:3px 0;font-size:13px}.lab-counter{font-variant-numeric:tabular-nums;color:#496475}
+.workshop .shortcuts{display:flex;gap:6px;height:4px;margin-bottom:14px}
+.shortcuts i{background:#e0e9e8;flex:1;border-radius:4px}.shortcuts i.past{background:#81c2af}.shortcuts i.here{background:#007767}
+.workshop .lab-open{font-size:13px;padding:6px 11px;color:#defbf2;background:#1e4755;border-color:#54858d;position:absolute;right:5%;bottom:21px;min-height:36px;margin:0}
+.workshop .lab-open:hover{color:#102936}.workshop dialog{color:inherit;border:0;max-width:min(94vw,930px);width:100%;padding:18px 3%;border-radius:14px;max-height:92vh}
+.workshop dialog::backdrop{background:#081c28aa}.workshop dialog .close-lab{float:right;margin:0 0 6px 8px}
+@media(max-width:760px){.workshop main{margin:0;border-radius:0}.workshop header{padding:20px 5%}.workshop header p{max-width:100%}.workshop header:after{display:none}.workshop .lab-open{position:static;margin-top:10px}.workshop .box>label:has(select){display:block}.workshop #run{padding-top:16px}.workshop .snippet,.lab-log{padding:12px;font-size:12.5px}.lab-source textarea,.lab-lines{font-size:13px}.workshop .unit .outline{float:none;margin-left:0}.workshop .option{font-size:14px}.workshop .mono .option{white-space:normal;overflow-wrap:anywhere}.workshop .unit .cap{margin-bottom:4px}.lab-ref code{font-size:13px}.workshop .unit .outline:not([open]){padding:5px 10px}.lab-source textarea{height:225px}.workshop .box>label>select{font-size:14px}}

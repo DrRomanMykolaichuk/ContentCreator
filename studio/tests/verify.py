@@ -41,7 +41,7 @@ def run(folder):
     studio=page()
     studio.goto(APP)
     codes=studio.evaluate('Object.keys(formats)')
-    assert len(codes)==60
+    assert len(codes)==61
     assert not studio.evaluate("[...new Set(Object.values(examples('uk')).flatMap(b=>Object.keys(b)))].filter(k=>k!=='type'&&!labels[k])")
     web,sco=page(),page(';')
     seen=set()
@@ -77,8 +77,8 @@ def run(folder):
                 sco.reload()
                 sco.evaluate(ROUTE,{'wrong':True})
                 assert sco.evaluate("db['cmi.core.lesson_status']==='failed'&&db['cmi.core.score.raw']==='0'")
-        print(lang,'61 HTML + 61 SCORM 1.2, ZIP, XSD, mock LMS and failure checks passed',flush=True)
-    assert len(seen)==40,len(seen)
+        print(lang,'62 HTML + 62 SCORM 1.2, ZIP, XSD, mock LMS and failure checks passed',flush=True)
+    assert len(seen)==41,len(seen)
     print('Covered',len(seen),'block types')
     sco.reload()
     sco.evaluate(ROUTE,{'stop':2})

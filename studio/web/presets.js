@@ -7,7 +7,7 @@ const formats={
  A1:'hotspots single',A2:'explore numeric',A3:'chart single',A4:'graph order',A5:'map multi',A6:'tour short',
  R1:'single',R2:'numeric',R3:'multi',R4:'short',Q1:'single multi',Q2:'exam1 exam2 exam3 exam4',Q3:'survey',Q4:'adaptive numeric',
  W1:'order',W2:'match',W3:'gap',W4:'spot',
- T1:'step1 step2',T2:'calc1 calc2',T3:'interface step2',T4:'code',
+ T1:'step1 step2',T2:'calc1 calc2',T3:'interface step2',T4:'code',T5:'lab',
  D1:'scenario reflect',D2:'branch single',D3:'budget',D4:'dialogue scenario',
  E1:'slider reflect',E2:'predictLab slider labnotes',E3:'queue reflectQueue',E4:'chance reflectChance',
  F1:'memory',F2:'mission1 mission2',F3:'puzzle',F4:'game',
@@ -15,6 +15,7 @@ const formats={
  G1:'vote discussion vote2',G2:'review response',G3:'roles agreement',G4:'links revisions'
 }
 const kindNames={
+ lab:['Редактор і симуляція MCP','Code editor and MCP simulation'],
  text:['Текст','Text'],list:['Картки','Cards'],check:['Контрольний список','Checklist'],terms:['Глосарій','Glossary'],
  table:['Таблиця','Table'],explore:['Пошук і сортування','Search and sort'],bars:['Діаграма','Bar chart'],chart:['Вибір на діаграмі','Chart selection'],
  flow:['Схема','Diagram'],timeline:['Події','Timeline'],slides:['Слайди','Slides'],motion:['Анімація','Animation'],
@@ -71,6 +72,13 @@ function starters(lang){
  const branch={...dialogue,title:t('Умови змінюються','Changing conditions'),body:data+'\n'+t('Оберіть контракт. Потім уточніть рішення.','Choose a contract. Then revise the choice.'),rows:t('Швидкий | До 200 мс, якість від 84. | B | B потребує 180 мс.\nЗбалансований | До 300 мс, якість від 90. | D | D має 92 бали.\nТочний | До 450 мс, якість від 95. | E | E має 96 балів.','Fast | At most 200 ms, at least 84. | B | B takes 180 ms.\nBalanced | At most 300 ms, at least 90. | D | D scores 92.\nAccurate | At most 450 ms, at least 95. | E | E scores 96.')}
  const vote=b('survey',t('Вибір до обговорення','Vote before discussion'),data+'\n'+t('Яку модель ви б рекомендували? Запишіть вибір окремо для обговорення.','Which model would you recommend? Record your vote separately for discussion.'),{options:'B\nD\nE'})
  return {
+ lab:b('lab',t('Зареєструйте третій інструмент','Register the third tool'),
+ t('Заповніть пропуски в обгортці для наявної функції. Порівняйте середні прирости синтетичних груп в обох напрямках і перевірте відмову.',
+ 'Fill the gaps in the wrapper for an existing function. Compare the two synthetic groups in both directions and test a repeated group.'),{
+  tool:'compare_groups',schemaName:'GroupComparison',catalog:'get_group_data\ncalculate_learning_gain',
+  starter:"from schemas import ___\n\n@___\ndef compare_groups(group_a: ___, group_b: ___) -> ___:\n    \"\"\"___\"\"\"\n    try:\n        return functions.___(___, ___)\n    except ValueError as error:\n        raise ToolError(str(error)) from None",
+  rows:'A | 22.0\nB | 7.8',unit:t('бала','score points'),
+  feedback:t('Порядок аргументів визначає знак різниці. Перевірте, чи опис вказує на віднімання другої групи від першої.','Argument order sets the sign. Check that your docstring says first minus second.')} ),
  lesson:b('text',t('Коли швидкості недостатньо','When speed alone is not enough'),ctx+'\n\n'+t('1. Перевірте час. Модель E дає 96 балів, однак 420 мс перевищують ліміт.\n\n2. Перевірте якість. Найшвидша модель A вкладається в ліміт часу, однак її 75 балів нижчі за поріг. C також не проходить.\n\n3. Порівняйте тих, хто залишився. У B є 84 бали, у D — 92. Рівність ліміту допускається, тому D перемагає.','1. Check time. Model E scores 96 but its 420 ms exceeds the cap.\n\n2. Check quality. The fastest model A meets the time constraint, yet scores only 75. C falls short too.\n\n3. Compare the remaining options. B scores 84 and D scores 92. The cap is inclusive, so D wins.')),
  transfer:q(t('Новий контракт','A new contract'),data+'\n'+t('Потрібно щонайменше 90 балів за час до 250 мс включно. Що запропонуєте?','The new contract requires at least 90 points in at most 250 ms. What would you recommend?'),t('B\nD\nЖодна модель','B\nD\nNo eligible model'),'3',t('A, B і C встигають, але мають менше 90 балів. D і E перевищують 250 мс. Варто переглянути умови.','A, B and C meet the deadline but score below 90. D and E take over 250 ms. Revisit the constraints.')),
  article:intro,article2:b('text',t('На межі','At the boundary'),tip),reveal:b('text',task,why+'\n'+tip),
@@ -133,6 +141,10 @@ function starters(lang){
  }
 }
 function original(code,lang){
+ if(code==='T5')return {schema:'cc.lesson/1',lang,code,name:library.items.find(x=>x.code===code).names[+(lang==='en')],
+ title:lang==='uk'?'Від Python до інструмента MCP':'From Python to an MCP tool',
+ audience:lang==='uk'?'Дослідники й викладачі':'Researchers and educators',minutes:4,
+ goal:lang==='uk'?'Зареєструйте функцію порівняння й перевірте три виклики у симуляції.':'Register a comparison function and verify three simulated calls.',mode:'practice',pass:100,blocks:[starters(lang).lab]}
  const item=library.items.find(x=>x.code===code),l=+(lang==='en'),sample=starters(lang)
  return {schema:'cc.lesson/1',lang,code,name:item.names[l],title:l?'Choosing an AI model':'Вибір моделі ШІ',audience:l?'IT master’s students':'Магістри ІТ',minutes:item.minutes,
  goal:l?'Justify a choice using score and response time.':'Обґрунтувати вибір за якістю і часом відповіді.',mode:code==='Q2'?'score':'practice',pass:code==='Q2'?100:80,

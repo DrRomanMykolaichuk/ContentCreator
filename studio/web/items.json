@@ -468,6 +468,21 @@
     "minutes": 4
   },
   {
+    "id": "interactivelab",
+    "code": "T5",
+    "names": [
+      "Інтерактивна лабораторія коду",
+      "Interactive Code Lab"
+    ],
+    "minutes": 4,
+    "profile": [
+      "Дайте завдання на реєстрацію обгортки Python, перевірку знака та відмови. Це симуляція MCP без виконання Python.",
+      "Use the scaffold to register an MCP wrapper. Check signed results in both directions and rejection of identical labels. This is a simulation without Python execution.",
+      "starter",
+      "rows"
+    ]
+  },
+  {
     "id": "dynamics",
     "code": "E3",
     "names": [

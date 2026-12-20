@@ -161,7 +161,9 @@ def run_test(tmp, browser):
         pg.goto(base)
         assert pg.evaluate("ids")==IDS
         wanted = {item["id"] for group in json.loads((ROOT / "catalog/content-types.json").read_text())["classes"] for family in group["families"] for item in family["types"]}
-        assert len(wanted) == 60 and set(pg.evaluate("codes")) == wanted
+        studio = json.loads((ROOT / 'studio/web/items.json').read_text(encoding='utf-8'))
+        assert len(wanted) == 61 and {row['code'] for row in studio} == wanted
+        assert set(pg.evaluate("codes")) == wanted - {"T5"}
         assert pg.evaluate("codes.length===new Set(codes).size && ids.length===new Set(ids).size")
         assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])

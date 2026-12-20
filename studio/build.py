@@ -9,10 +9,14 @@ def build(pages=False):
         import subprocess
         subprocess.run([sys.executable,root/'extract.py',root.parent/'index.html'],check=True)
     data=json.loads(read('web/library.json'))
+    # Include native Studio formats even if the extracted media cache predates them.
+    source={x['code']:x for x in data['items']}
+    data['items']=[x if 'profile' in x else source[x['code']] for x in json.loads(read('web/items.json'))]
     data['demo']={lang:json.loads(read('examples/X61-'+lang+'.json')) for lang in ('uk','en')}
+    data['day3']=json.loads(read('examples/Day3-MCP-EN.json'))
     if pages:data['media']={'audio':['',''],'video':['','']}
-    init='const library='+js(data)+'\nconst readerCSS='+js(read('web/reader.css'))+'\n'
-    src=[read('web/'+f+'.js') for f in ['base','presets','validate','runtime','package','sequence','author','course','skills','source','import','enrich','wizard']]
+    init='const library='+js(data)+'\nconst readerCSS='+js(read('web/reader.css'))+'\nconst labCSS='+js(read('web/lab.css'))+'\n'
+    src=[read('web/'+f+'.js') for f in ['base','presets','validate','lab','runtime','package','sequence','author','course','skills','source','import','enrich','wizard']]
     app='\n'.join(src)
     if pages:app='function launchStudio(){\n'+app+'\n}\n'+read('web/connect.js')
     app=init+app
