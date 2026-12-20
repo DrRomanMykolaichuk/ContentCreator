@@ -12,7 +12,7 @@ function switchView(value){
  $('courseMain').hidden=!value;$('lessonMain').hidden=value
  $('lessonTab').setAttribute('aria-pressed',String(!value))
  $('courseTab').setAttribute('aria-pressed',String(value))
- $('editing').hidden=!pendingEdit;$('join').hidden=!!pendingEdit
+ $('sourceTab').hidden=!!pendingEdit;$('editing').hidden=!pendingEdit;$('join').hidden=!!pendingEdit
  $('coursePreview').classList.remove('wide');$('right').classList.remove('wide')
  $('open').hidden=!!pendingEdit
  if(value){

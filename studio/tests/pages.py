@@ -10,7 +10,14 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:errors.append(str(e)))
     for lang in ['uk','en']:
         p.goto(url+'?lang='+lang)
-        p.locator('.hero a[href*="studio.html"]').click()
+        p.locator('.hero a[href*="course=source"]').click()
+        p.click('#generate')
+        assert p.locator('.sourceCard').count()==5
+        p.click('#acceptCourse')
+        assert p.locator('.lessonCard').count()==5
+        p.on('dialog',lambda dialog:dialog.accept()) if lang=='uk' else None
+        p.goto(url+'?lang='+lang)
+        p.locator('.hero a[href*="course=demo"]').click()
         p.locator('#courseMain').wait_for()
         assert p.locator('.lessonCard').count()==4
         for ext in ('.html','.json','-SCORM12.zip'):
@@ -24,7 +31,7 @@ with sync_playwright() as pw:
         with zipfile.ZipFile(item.value.path()) as zip:
             assert not zip.testzip() and zip.read('index.html').count(b'"credit":true')==4
         p.goto(url+'?lang='+lang+'#lecture')
-        p.locator('.sheet a[href*="studio.html"]').click()
+        p.locator('.sheet a[href*="studio.html"][href*="format="]').click()
         p.locator('#choose').wait_for()
         assert p.locator('#choose').inner_text().startswith('P2')
         p.goto(url+'?lang='+lang+'#create')

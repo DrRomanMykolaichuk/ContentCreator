@@ -12,7 +12,7 @@ def build(pages=False):
     data['demo']={lang:json.loads(read('examples/X61-'+lang+'.json')) for lang in ('uk','en')}
     if pages:data['media']={'audio':['',''],'video':['','']}
     init='const library='+js(data)+'\nconst readerCSS='+js(read('web/reader.css'))+'\n'
-    src=[read('web/'+f+'.js') for f in ['base','presets','validate','runtime','package','sequence','author','course','skills']]
+    src=[read('web/'+f+'.js') for f in ['base','presets','validate','runtime','package','sequence','author','course','skills','source','import','enrich','wizard']]
     app='\n'.join(src)
     if pages:app='function launchStudio(){\n'+app+'\n}\n'+read('web/connect.js')
     app=init+app

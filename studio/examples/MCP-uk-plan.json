@@ -1,0 +1,81 @@
+{
+  "schema": "cc.plan/1",
+  "title": "Як функція Python стає інструментом MCP",
+  "lang": "uk",
+  "route": "steps",
+  "selectedBy": "structure",
+  "elements": [
+    {
+      "skill": "cc-studio-b2",
+      "code": "B2",
+      "why": "Знайдіть терміни, потім зіставте їх з ознаками.",
+      "lines": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "minutes": 4,
+      "mode": "practice"
+    },
+    {
+      "skill": "cc-studio-v2",
+      "code": "V2",
+      "why": "Простежте залежності між кроками інструкції.",
+      "lines": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "minutes": 4,
+      "mode": "practice"
+    },
+    {
+      "skill": "cc-studio-t1",
+      "code": "T1",
+      "why": "Виберіть наступну дію на двох етапах із можливістю виправлення.",
+      "lines": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "minutes": 4,
+      "mode": "practice"
+    },
+    {
+      "skill": "cc-studio-w1",
+      "code": "W1",
+      "why": "Відтворіть порядок за інструкцією без підказок.",
+      "lines": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "minutes": 4,
+      "mode": "score"
+    },
+    {
+      "skill": "cc-studio-d1",
+      "code": "D1",
+      "why": "Прийміть рішення й окремо поясніть його.",
+      "lines": [
+        17
+      ],
+      "minutes": 4,
+      "mode": "score"
+    }
+  ],
+  "references": [
+    "https://modelcontextprotocol.io/docs/develop/build-server",
+    "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+  ]
+}

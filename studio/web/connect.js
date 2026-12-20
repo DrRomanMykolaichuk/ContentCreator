@@ -40,7 +40,17 @@ function updateSamples(){
    a.style.marginRight='18px'
    links.append(a)
  }
- sampleNav.replaceChildren(title,links)
+ const title2=document.createElement('h2'),links2=document.createElement('div')
+ title2.textContent=en?'From a source · Python and MCP':'Курс із джерела · Python та MCP'
+ title2.style.marginTop='22px'
+ links2.className='actions';links2.style.marginTop='12px'
+ for(const [ext,label] of [['-source.md',en?'Source':'Джерело'],['-plan.json',en?'Plan':'План'],['.html',en?'Open as learner':'Відкрити як слухач'],['.json',en?'Project JSON':'Проєкт JSON'],['-SCORM12.zip','SCORM 1.2 ZIP']]){
+   const a=document.createElement('a')
+   a.textContent=label;a.href='studio/examples/MCP-'+lang+ext
+   if(ext==='.html'){a.rel='noopener';a.target='_blank'}else a.download=''
+   a.style.marginRight='18px';links2.append(a)
+ }
+ sampleNav.replaceChildren(title,links,title2,links2)
 }
 document.querySelector('#courseMain footer').before(sampleNav)
 new MutationObserver(updateSamples).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})

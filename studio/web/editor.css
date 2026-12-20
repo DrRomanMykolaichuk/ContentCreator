@@ -76,3 +76,19 @@ dialog .bad{padding:10px;border-radius:6px;white-space:pre-line}.note{margin:10p
 @media(max-width:570px){.switcher button{font-size:.77rem;padding:4px 6px}.switcher{padding:2px}.top{gap:6px}.wordmark{font-size:1rem}.wordmark svg{width:25px}#lessonList .lessonCard{padding:10px}}
 
 .loading header,.loading main{display:none}#hydration{max-width:780px;margin:30px auto;text-align:center}
+#sourceTab{color:#006651;background:#e0f5eb}
+.wizard{width:min(1170px,96vw);max-height:94dvh}
+.draftGrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+.draftGrid .strip{margin:12px 0}
+.draftGrid textarea{min-height:68px;font:inherit;font-weight:420;line-height:1.48}
+textarea#src-text{min-height:210px;max-height:46vh;font-size:.94rem}
+.draftGrid details{margin:8px 0 15px}.draftGrid details p{font-size:.9rem}
+.draftGrid p{white-space:pre-line;overflow-wrap:anywhere}
+.draftInputs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.draftPreview{background:#f4f7fc;padding:19px;border:1px solid var(--line);border-radius:16px;position:sticky;top:70px;max-height:calc(94dvh - 115px);overflow:auto}
+.draftPreview h3{margin-top:10px}.draftPreview .stat{color:var(--green);font-weight:650;font-size:.9rem}
+.draftPreview .actions{position:sticky;bottom:-19px;padding:14px 0 13px;background:#f4f7fc}
+.sourceCard{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px}
+.sourceCard summary{color:var(--blue);font-size:.92rem}
+.sourceCard b{display:block;margin:14px 0 6px;font-size:.91rem}
+@media(max-width:820px){.draftGrid{grid-template-columns:1fr}.draftPreview{position:static;max-height:none;padding:13px}.draftPreview .actions{bottom:0}.wizard .modalbar{padding:12px}.wizard h2{font-size:1rem}.draftGrid .strip{gap:6px}.draftGrid button{padding:8px;font-size:.85rem}.draftGrid .strip button{font-size:.78rem}.draftInputs{grid-template-columns:1fr}}

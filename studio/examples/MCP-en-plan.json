@@ -1,0 +1,81 @@
+{
+  "schema": "cc.plan/1",
+  "title": "From a Python function to an MCP tool",
+  "lang": "en",
+  "route": "steps",
+  "selectedBy": "structure",
+  "elements": [
+    {
+      "skill": "cc-studio-b2",
+      "code": "B2",
+      "why": "Look up the terms and match them with their features.",
+      "lines": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "minutes": 4,
+      "mode": "practice"
+    },
+    {
+      "skill": "cc-studio-v2",
+      "code": "V2",
+      "why": "Trace dependencies between the steps.",
+      "lines": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "minutes": 4,
+      "mode": "practice"
+    },
+    {
+      "skill": "cc-studio-t1",
+      "code": "T1",
+      "why": "Choose the next action at two stages, with corrective practice.",
+      "lines": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "minutes": 4,
+      "mode": "practice"
+    },
+    {
+      "skill": "cc-studio-w1",
+      "code": "W1",
+      "why": "Reconstruct the specified order without hints.",
+      "lines": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "minutes": 4,
+      "mode": "score"
+    },
+    {
+      "skill": "cc-studio-d1",
+      "code": "D1",
+      "why": "Decide and justify the choice independently.",
+      "lines": [
+        17
+      ],
+      "minutes": 4,
+      "mode": "score"
+    }
+  ],
+  "references": [
+    "https://modelcontextprotocol.io/docs/develop/build-server",
+    "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+  ]
+}

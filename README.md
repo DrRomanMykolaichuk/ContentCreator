@@ -1,5 +1,9 @@
 # ContentCreator
 
+**Studio 1.2 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
+
+Вставте джерело або відкрийте TXT, MD чи DOCX. Перевірте запропоновану послідовність, завдання й ключі. Збережіть редагований JSON і спільний SCORM. Генератор використовує 14 форматів із 60, підтримує локальний режим і додатковий кейс через Ollama. [Демонстрація MCP](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/MCP-uk.html) · [Пакет для LMS](studio/examples/MCP-uk-SCORM12.zip) · [Перевірки](studio/TESTS.md)
+
 **[Зібрати курс SCORM](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=demo) · [Редактор елемента](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk) · [Build a course](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=demo) · [Studio 1.1 · Guide](studio/README.md)**
 
 Редагуйте навчальні матеріали та об’єднуйте їх у послідовний курс. Studio підтримує 60 базових форматів, власні шаблони, переносні проєкти JSON, автономний HTML та один SCORM 1.2 зі спільним балом. У довідці Studio можна завантажити 60 скілів для підготовки редагованих елементів. Для імпорту в LMS доступний [приклад курсу українською](studio/examples/Course-uk-SCORM12.zip).
