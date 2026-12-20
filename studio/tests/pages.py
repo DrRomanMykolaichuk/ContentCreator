@@ -13,6 +13,11 @@ with sync_playwright() as pw:
         p.locator('.hero a[href*="studio.html"]').click()
         p.locator('#courseMain').wait_for()
         assert p.locator('.lessonCard').count()==4
+        for ext in ('.html','.json','-SCORM12.zip'):
+            link=p.locator('#courseMain a[href$="Course-'+lang+ext+'"]')
+            assert link.count()==1
+            response=p.request.get(url+link.get_attribute('href'))
+            assert response.ok and len(response.body())>3000
         assert not p.locator('#hydration').count()
         assert p.locator('html').get_attribute('lang')==lang
         with p.expect_download() as item:p.click('#courseZip')

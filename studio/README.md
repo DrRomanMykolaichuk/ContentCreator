@@ -100,3 +100,12 @@ The build is self-contained. To use a specific Chromium executable, set CHROMIUM
 To add a permanent profile, edit web/items.json, the item list in web/library.json, and the composition in web/presets.js together. For a new interaction, add the bilingual starter and label, fields in web/author.js, checks in web/validate.js, learner behaviour in web/runtime.js and a route in tests/path.js. Update the expected catalogue counts in tests after a deliberate change. The player dispatches on block type independently of the template ID.
 
 Source snapshot for metadata, prompts, demo media, XSD and export helpers — [ContentCreator 9037efb](https://github.com/DrRomanMykolaichuk/ContentCreator/tree/9037efb13f7311132e8041595662cf248b3cf4b9). The optional extract.py script reads the matching original site HTML and replaces web/base.js and web/library.json. Run it only when refreshing this reference on a separate copy. It is unnecessary for normal builds.
+
+## Публічні приклади / Public examples
+
+| Мова | Курс для слухача | Вихідний проєкт | Пакет для LMS |
+|---|---|---|---|
+| Українська | [Пройти курс](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/Course-uk.html) | [JSON](examples/Course-uk.json) | [SCORM 1.2](examples/Course-uk-SCORM12.zip) |
+| English | [Take the course](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/Course-en.html) | [JSON](examples/Course-en.json) | [SCORM 1.2](examples/Course-en-SCORM12.zip) |
+
+Під редактором курсу на GitHub Pages доступні вихідні файли прикладу. Кнопки експорту вгорі стосуються поточної авторської версії.
