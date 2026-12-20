@@ -1,5 +1,11 @@
 # ContentCreator
 
+**[Зібрати курс SCORM](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=demo) · [Редактор елемента](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk) · [Build a course](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=demo) · [Studio 1.1 · Guide](studio/README.md)**
+
+Редагуйте навчальні матеріали та об’єднуйте їх у послідовний курс. Studio підтримує 60 базових форматів, власні шаблони, переносні проєкти JSON, автономний HTML та один SCORM 1.2 зі спільним балом. У довідці Studio можна завантажити 60 скілів для підготовки редагованих елементів. Для імпорту в LMS доступний [приклад курсу українською](studio/examples/Course-uk-SCORM12.zip).
+
+Create editable lessons and arrange them into a sequential course with a shared score. Export HTML, project JSON or one SCORM 1.2 package. [Sample SCORM course in English](studio/examples/Course-en-SCORM12.zip). [Studio tests and limits](studio/TESTS.md).
+
 **[Спробувати 60 форматів](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [Try 60 learning formats](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [Документація / Guide](docs/site.md)**
 
 Двомовна лабораторія багатокритеріального вибору використовує одну тему для 60 навчальних матеріалів. Кожен має автономну версію, експорт SCORM 1.2 і скіл із шаблоном. Для запуску без мережі збережіть [index.html](index.html) і відкрийте у браузері.

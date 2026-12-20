@@ -1,0 +1,61 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ContentCreator Studio</title><style>/*style*/</style></head><body>
+<header><div class="shell top"><div class="wordmark">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#253d98"/><path fill="#bcd3ff" d="M4 20 17 27 30 20 17 13Z"/><path fill="#74dfc1" d="M4 15 17 22 30 15 17 8Z"/><path fill="#fff" d="M4 10 17 17 30 10 17 4Z"/></svg>
+ContentCreator <span>Studio</span></div>
+<div class="switcher"><button id="lessonTab" data-u="Елемент" data-e="Lesson" aria-pressed="true"></button><button id="courseTab" data-u="Курс" data-e="Course" aria-pressed="false"></button></div>
+<nav><button id="open" class="plain" data-u="Відкрити JSON" data-e="Open JSON"></button><button id="save" data-u="Зберегти проєкт" data-e="Save project"></button>
+<div class="langs"><button id="uk" lang="uk">УКР</button><button id="en" lang="en">EN</button></div><button id="help" class="smallBtn" aria-label="Help / Довідка">?</button></nav>
+</div></header>
+<main class="shell" id="lessonMain">
+<div id="editing" class="strip" hidden><b id="editingTitle"></b><div class="actions"><button id="cancelEdit" data-u="Скасувати" data-e="Cancel"></button><button class="primary" id="applyEdit" data-u="Застосувати до курсу" data-e="Apply to course"></button></div></div>
+<div class="toolbar">
+<div class="headline"><div class="kicker" data-u="МАТЕРІАЛ ДЛЯ ЗАНЯТТЯ" data-e="TEACHING MATERIAL"></div><h1 id="heading"></h1></div>
+<div class="actions"><button id="join" data-u="+ До курсу" data-e="+ Add to course"></button><button id="ai" data-u="Запит для ШІ" data-e="AI prompt"></button><button id="html">↓ HTML</button><button id="scorm" class="primary">↓ SCORM 1.2</button></div>
+</div>
+<div id="notice" role="status"></div>
+<div id="stale" role="status" hidden></div>
+<div class="layout">
+<div class="left">
+<section class="panel settings">
+<div class="strip"><span class="cap" data-u="Формат" data-e="Format"></span><button id="custom" class="link" data-u="+ Зберегти як новий формат" data-e="+ Save as a new format"></button></div>
+<button id="choose" class="choice"></button>
+<div class="strip sample"><small data-u="60 базових форматів" data-e="60 starter formats"></small><button id="demo" class="link" data-u="Спробувати X61 · SQL" data-e="Try X61 · SQL"></button></div>
+<details id="info" open><summary data-u="Тема та умови" data-e="Topic and settings"></summary><div id="meta"></div></details>
+</section>
+<section class="panel edit">
+<div class="strip"><h2 id="amount"></h2><button class="link" id="add" data-u="+ Додати блок" data-e="+ Add block"></button></div>
+<div class="tabs" id="steps"></div>
+<div class="strip controls"><div id="kind"></div><div><button id="up">↑</button><button id="down">↓</button><button id="dup" data-u="Копія" data-e="Clone"></button><button class="del" id="remove" data-u="Видалити" data-e="Remove"></button></div></div>
+<div id="fields"></div>
+</section></div>
+<section id="right" class="panel">
+<div class="strip previewtop"><div><div class="cap" data-u="Очима слухача" data-e="Learner view"></div><div class="state" id="state"></div></div>
+<div class="controls"><button id="start" data-u="↺ Спочатку" data-e="↺ Restart"></button><button id="current" data-u="Цей блок" data-e="This step"></button><button id="expand">⛶</button></div></div>
+<div id="errors" hidden role="alert"></div><iframe id="view" title="Preview / Перегляд" sandbox="allow-scripts allow-downloads"></iframe>
+</section>
+</div>
+<footer><span data-u="Працює локально. Для продовження на іншому пристрої збережіть проєкт JSON." data-e="Works locally. Save the JSON project to continue on another device."></span><span>ContentCreator Studio · 1.1</span></footer>
+</main>
+<main class="shell" id="courseMain" hidden>
+<div class="toolbar"><div class="headline"><div class="kicker" data-u="КОНСТРУКТОР КУРСУ" data-e="COURSE BUILDER"></div><h1 id="courseHeading"></h1></div>
+<div class="actions"><button id="newCourse" data-u="Новий курс" data-e="New course"></button><button id="exampleCourse" data-u="Приклад · 4 елементи" data-e="Example · 4 elements"></button>
+<button id="courseHTML">↓ HTML</button><button class="primary" id="courseZip">↓ SCORM 1.2</button></div></div>
+<div id="courseNotice" role="status" hidden></div>
+<div class="layout lessonflow"><div class="left">
+<section class="panel settings"><details id="courseDetails" open><summary data-u="Параметри курсу" data-e="Course settings"></summary><div id="courseFields"></div></details>
+<div id="courseStats"></div><div id="scoreGuide" class="muted"></div></section>
+<section class="panel edit"><div class="strip"><h2 data-u="Послідовність" data-e="Sequence"></h2>
+<div class="controls"><button id="fromLibrary" class="primary" data-u="+ Формат" data-e="+ Format"></button><button id="fromJSON" data-u="+ З JSON" data-e="+ From JSON"></button></div></div>
+<div id="lessonList"></div><div id="issues" role="alert"></div></section>
+</div>
+<section class="panel" id="coursePreview"><div class="strip previewtop"><div><div class="cap" data-u="Очима слухача" data-e="Learner view"></div><div class="state" data-u="Послідовний курс · один SCO" data-e="Sequential course · one SCO"></div></div>
+<div class="controls"><button id="restartC" data-u="↺ Спочатку" data-e="↺ Restart"></button><button id="expandC" aria-label="Розгорнути / Expand">⛶</button></div></div>
+<div id="invalidC" hidden></div><div id="firstCourse" hidden><h2 data-u="Почніть із готової послідовності" data-e="Start with a sample sequence"></h2>
+<p data-u="Стаття → тренажер → симуляція → тест" data-e="Article → guided practice → simulation → test"></p>
+<button class="primary" id="tryC" data-u="Відкрити приклад" data-e="Open example"></button></div>
+<iframe id="courseFrame" title="Курс / Course preview" sandbox="allow-scripts allow-downloads"></iframe></section></div>
+<footer><span data-u="Курс зберігає копії елементів. Для подальшого редагування завантажте проєкт JSON." data-e="A course contains copies of its lessons. Save your project JSON to edit it later."></span><span>ContentCreator Studio · 1.1</span></footer></main>
+<input id="lessonFiles" type="file" accept=".json,application/json" hidden multiple>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<dialog id="popup"><div class="strip modalbar"><h2 id="popTitle"></h2><button id="close" class="smallBtn" aria-label="Закрити / Close">×</button></div><div id="inside"></div></dialog>
+<script>/*app*/</script></body></html>

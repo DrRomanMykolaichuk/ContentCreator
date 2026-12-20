@@ -1,0 +1,37 @@
+{
+  "schema": "cc.template/1",
+  "lang": "en",
+  "code": "X61",
+  "name": "Predict → challenge → transfer",
+  "title": "Why did a JOIN inflate order revenue?",
+  "audience": "IT students familiar with SQL JOIN and SUM",
+  "minutes": 6,
+  "goal": "Explain how rows multiply and calculate revenue counting each order ID once.",
+  "mode": "score",
+  "pass": 100,
+  "blocks": [
+    {
+      "type": "predict",
+      "title": "Predict the query result",
+      "body": "Synthetic data. Order 1 totals UAH 100 and has three items. Order 2 totals UAH 50 and has one. The orders table has one row per order. The items table has one row per item.\n\nSELECT SUM(o.total)\nFROM orders o JOIN items i\nON i.order_id = o.id\n\nWhich number will the query return? Write your prediction and give a reason.",
+      "feedback": "The query returns 350. The joined rows contain 100 three times and 50 once. That gives 100 + 100 + 100 + 50 = 350. The two orders total UAH 150."
+    },
+    {
+      "type": "single",
+      "title": "A counterexample for DISTINCT",
+      "body": "A colleague switched to SUM(DISTINCT o.total). That gave 150 for the first data set. Now there are two different orders for UAH 60 each. One has two items and the other has three. What will the revised query return after the join?",
+      "options": "120\n300\n60",
+      "key": "3",
+      "feedback": "All five rows contain 60. DISTINCT retains a single amount. The two different orders should contribute 60 each, for a total of 120."
+    },
+    {
+      "type": "numeric",
+      "title": "Transfer the rule to invoices",
+      "body": "Calculate the full invoice total for invoices with at least one payment. Joining invoices to payments gives these pairs of invoice ID and full amount in UAH.\n\nA / 80\nA / 80\nB / 80\nC / 40\nC / 40\nC / 40\n\nWhich total should the report show?",
+      "key": "200",
+      "unit": "UAH",
+      "tolerance": "0",
+      "feedback": "Count A, B and C once each. 80 + 80 + 40 = UAH 200. A correlated EXISTS check on payments lets you sum the amounts in the invoices table once per qualifying invoice."
+    }
+  ]
+}

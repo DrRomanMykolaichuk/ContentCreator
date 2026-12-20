@@ -1,0 +1,102 @@
+# ContentCreator Studio 1.1 · UK / EN
+
+[Курс із чотирьох елементів](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=demo) · [Власний курс](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=1) · [English course](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=demo)
+
+## Зібрати курс
+
+1. Оберіть вкладку **Курс**. Відкрийте приклад або натисніть **Новий курс**. Приклад розрахований на магістрів ІТ й займає орієнтовно 20 хвилин. Після практики слухач вибирає сервіс з урахуванням часу та якості на нових даних.
+2. Додайте елементи кнопкою **+ Формат** чи виберіть кілька JSON-проєктів через **+ З JSON**. Так можна додати й збережений курс, розгорнувши його елементи в поточному. **Відкрити JSON** натомість відкриває курс як окремий проєкт. У редакторі окремого матеріалу скористайтеся **+ До курсу**. Копії незалежні.
+3. Розгорніть **Параметри курсу**. Укажіть назву, аудиторію, спільний результат і поріг. Стрілки змінюють порядок. Відкрийте **Редагувати**, змініть елемент і натисніть **Застосувати до курсу**. Перевірте, чи вихід одного елемента готує слухача до наступного.
+4. Увімкніть **До оцінки** лише для потрібних елементів. Усі автоматично перевірні запитання таких елементів мають однакову вагу. Спільний поріг курсу замінює локальні пороги. Три правильні з чотирьох дають 75%. За порога 75% це залік. Практичні завдання, прогнози й нотатки не дають балів. У курсі без оцінюваних запитань фіксується завершення.
+5. Пройдіть курс з початку у вікні перегляду. Збережіть JSON для редагування. **↓ HTML** готує автономний курс, **↓ SCORM 1.2** завантажує єдиний ZIP для імпорту в LMS. У курсі один SCO зі спільним результатом. Проходження послідовне. Слухач бачить маршрут і поточний елемент. Розбір оцінюваних відповідей з’являється наприкінці.
+
+| Етап прикладу | Формат | Час | Що робить слухач |
+|---|---|---|---|
+| 1 | B1 · Стаття | 4 хв | Розбирає два обмеження і випадок без рішення |
+| 2 | T1 · Процедурний тренажер | 5 хв | Відбирає допустимі моделі та вибирає найкращу |
+| 3 | E1 · Симуляція | 6 хв | Порівнює ліміти 299 і 300 мс |
+| 4 | Q2 · Підсумковий тест | 5 хв | Розв’язує чотири завдання на нових даних |
+
+Проєкт cc.course/1 містить мову, назву, аудиторію, навчальну мету, поріг і впорядкований масив lessons. Кожен запис має схему cc.lesson/1. У межах однієї мовної версії можна поєднувати власні та базові композиції. Обмеження редактора становлять 100 елементів, 500 блоків і 52 МіБ JSON на один курс. Підтримується імпорт редагованих JSON. Довільні сторонні ZIP та HTML потребують окремого перенесення змісту.
+
+Папка examples містить Course-uk.json та Course-en.json. Для повторної перевірки у LMS імпортуйте Course-uk-SCORM12.zip, пройдіть перший елемент і вийдіть. Після повернення перевірте початок тренажера. На першому оцінюваному запитанні зафіксуйте відповідь, вийдіть до переходу далі й перевірте, що вона врахована один раз. У нових спробах звірте 3/4 та 2/4 із журналом. Окремо перевірте повторний перегляд без зміни бала.
+
+## Скіли Studio
+
+У довідці **?** є ZIP з 60 скілами. Через **Запит для ШІ** доступний скіл конкретної базової композиції. Кожна папка містить SKILL.md, два редаговані зразки та перевірку структури. Відкрийте потрібну папку, створіть lesson.json за зразком і виконайте `node scripts/check.cjs lesson.json`. Коректний файл відкрийте в редакторі. Не сплутайте з попередніми скілами Decision Lab, які розраховані на окремі програмні приклади. Валідатор Studio перевіряє формат даних. Факти й ключі перевіряйте окремо.
+
+## Course builder in English
+
+Open **Course**, select **Example** or start a new course. Add formats or editable Studio JSON files. **Add to course** copies a lesson. Reorder the copies, edit each one and click **Apply to course**. Mark the lessons to count towards the grade. Questions in scored lessons have equal weights. The common pass mark replaces individual thresholds. Save the project JSON, then download HTML or one SCORM 1.2 ZIP. One SCO handles navigation, resume and the shared score. An all-practice course reports completion without a score. No third-party ZIP import. The **?** dialog offers 60 bilingual Studio skills.
+
+## Збірка й тести
+
+Для локальної роботи відкрийте studio.html із комплекту. Якщо ви працюєте у клоні GitHub, з кореня репозиторію запустіть `python studio/build.py`. Перший запуск витягне наявні медіа із сусіднього index.html. Для оновлення вебверсії виконайте `python studio/build.py --pages`. Команда створить кореневий studio.html, який використовує медіа з index.html на тому самому сервері. З кореня каталогу Studio також виконайте `python tests/courses.py --examples --skills` для перевірки складених курсів і скілів. Потрібен Node.js 18+. Сторінки перевіряються командою `python tests/pages.py http://localhost:8000` після запуску вебсервера з кореня репозиторію.
+
+## Окремий елемент
+
+
+Автономний редактор навчальних матеріалів. Відкрийте **studio.html** у сучасному браузері. Достатньо одного файла. Додаткові програми потрібні тільки для зміни коду або повторення тестів.
+
+## Спробуйте за кілька хвилин
+
+1. Натисніть **Спробувати X61 · SQL**. Це окремий приклад до каталогу з 60 стартових форматів. Матеріал розрахований на студентів ІТ, які вже знають JOIN та SUM. За шість хвилин вони мають пояснити множення рядків і перенести спосіб підрахунку на рахунки.
+2. У правій панелі запишіть прогноз. Перевірте, як зміниться пояснення після фіксації відповіді. Прогноз слугує для самоперевірки. Два наступні завдання дають по 50 балів. Поріг заліку становить 100.
+3. Натисніть **Зберегти як новий формат**. Укажіть назву, наприклад «Прогноз, контрприклад і перенесення». Збережіть завантажений JSON. У новій бібліотеці це буде X61.
+4. Виберіть останній блок у лівій панелі. Додайте після нього «Власна відповідь». Замініть приклад запитанням «Чому два різні рахунки по 80 гривень не можна об’єднати за сумою?» Додайте критерій самоперевірки «Відповідь розрізняє ідентифікатор рахунку і його суму». Збережіть композицію як X62.
+5. Натисніть **Спочатку** й пройдіть весь матеріал. Завантажте HTML для слухача або ZIP SCORM 1.2 для LMS. Для подальшого редагування залиште собі JSON проєкту.
+
+У каталозі є 60 початкових композицій на тему вибору моделі ШІ. Їх зібрано із 40 типів блоків. У деяких форматах є спільні механіки. Це редаговані версії, які можуть відрізнятися деталями взаємодії від демонстрацій на GitHub Pages. X61 використовує три наявні типи блоків. Його можна зберегти під іншим кодом. Усі навчальні дані в прикладах умовні.
+
+## Власна тема
+
+- Кнопка з кодом і назвою формату відкриває пошук за кодом, українською чи англійською назвою. Зміна формату замінює блоки. Щоб перенести тему, аудиторію, час і мету, позначте відповідний прапорець. Збережіть попередній проєкт окремо.
+- Заповніть умови, виберіть мову матеріалу, змініть зміст кожного блоку, перевірте дистрактори, ключі та розбір. Новий блок вставляється після вибраного. Стрілки змінюють порядок. Дозволено 1–40 блоків у матеріалі. Кількість власних шаблонів обмежує сховище браузера.
+- Кнопки УКР та EN перемикають інтерфейс і мову незмінених вбудованих зразків. Для власного перекладу створіть копію, виберіть мову матеріалу й перекладіть всі поля. Використовуйте різні коди для двох мовних версій власного формату, наприклад X61UK і X61EN. Приклади JSON у папці examples мають один код X61, тому одночасний імпорт обох версій запропонує замінити першу.
+- Для заповнення через ШІ відкрийте **Запит для ШІ**, додайте факти й обмеження, скопіюйте запит у вибрану модель. Вставте її JSON та натисніть **Перевірити й відкрити**. Редактор готує запит локально. Зовнішній сервіс отримає лише те, що ви самі передасте. Перед копіюванням вилучіть конфіденційні дані. Замість файлів медіа в запиті є позначки @asset. Для нового змісту замініть записи, стенограму та часові мітки самостійно.
+- Валідатор звіряє структуру, діапазони та частину зв’язків між полями. Попередження про залишки прикладу шукає точні збіги окремих полів. Факти, дидактичну доцільність, правильність розв’язків, ліцензії та відповідність запису стенограмі перевіряє автор. Зіставте ключ з незалежним розрахунком.
+- **Зберегти проєкт** створює cc.lesson/1. **Зберегти як новий формат** створює cc.template/1 з поточним вмістом і додає шаблон до локальної бібліотеки. **Відкрити JSON** приймає обидва види. Через **?** можна вивантажувати і прибирати власні шаблони. Зберігайте JSON як переносну копію. Сховище браузера може залежати від шляху до HTML, дозволів та обсягу медіа. Автозбереження проєкту відсутнє.
+
+## Що входить до пакета
+
+| Файл | Призначення |
+|---|---|
+| studio.html | Автономний редактор з усіма шаблонами |
+| examples/X61-uk.json, examples/X61-en.json | Редаговані версії нового формату |
+| examples/X61-uk.html, examples/X61-en.html | Готові вправи для слухачів |
+| examples/X61-uk-SCORM12.zip, examples/X61-en-SCORM12.zip | Саме ці ZIP імпортуйте в LMS по одному |
+| web, build.py, extract.py | Вихідний код і складання |
+| tests, requirements.txt, TESTS.md | Відтворювані технічні перевірки |
+
+## Обмеження та перевірка для LMS
+
+Практика дає негайний розбір. Оцінювання використовує рівну вагу блоків із позначкою «Бал». За блок нараховується повна вага або нуль, розбір доступний у підсумку. Відкриті відповіді та відвідування сторінок не дають балів. Оцінка у відсотках відображається до сотих з округленням униз. Поріг застосовано до точної частки. Групову комунікацію та збір думок організовує викладач за межами сторінки.
+
+SCORM 1.2 містить один SCO. Після переходу до наступного блоку зберігаються позиція й ознаки правильності. Введення на незавершеному кроці та нотатки зникають після закриття. Нотатки можна завантажити наприкінці як TXT. У практиці очікується completed, в оцінюванні passed або failed і 0–100. Ключі доступні у вихідному коді клієнта. Для захищеного іспиту використовуйте серверну перевірку.
+
+Перед навчальним запуском імпортуйте приклад у тестовий курс. Під тестовим обліковим записом вийдіть після другого кроку, поверніться до третього, завершіть і звірте журнал. Повторіть з неправильною відповіддю в новій спробі. Перевірте збереження на цільовій LMS та відтворення власних медіа в браузері слухача.
+
+## English quick start
+
+Open **studio.html** in a current browser and choose **EN**. Select a starter by name or code, or use **Try X61 · SQL**. Edit the brief, every block and its key. Changing the topic alone leaves exercise content in place. Use **AI prompt** to draft content in an external model if desired. Paste its JSON back for structural validation. Review facts, translations, media and keys yourself.
+
+Use **Save project** for an editable JSON lesson. **Save as a new format** registers a reusable composition with its content in this browser and downloads a portable JSON template. Use **Open JSON** to restore one. Choose separate codes for two language versions. Browser storage may be unavailable or limited. Keep your JSON copies. Add, clone and reorder blocks to create more formats without coding. Brand-new interaction types require a player and validation changes.
+
+Download HTML for offline use or import the individual SCORM 1.2 ZIP into an LMS. Each package uses one SCO. Practice reports completion. Scored blocks have equal weight and report a score and a pass or fail status. Notes stay in the tab and can be downloaded at the end. Collaboration happens outside the page. Answers are accessible in client code. Test resume and grades in your target LMS before deployment.
+
+## Розроблення / Development
+
+Для повторного складання достатньо Python 3.10+. Додаткові залежності потрібні для тестів.
+
+```sh
+python build.py
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python tests/verify.py --examples
+```
+
+The build is self-contained. To use a specific Chromium executable, set CHROMIUM_PATH. The optional --examples flag regenerates the two learner HTML files and SCORM packages. To deploy separately, place studio.html next to a static site. Links such as studio.html?lang=en&format=Q2 and studio.html?lang=uk&format=X61 open specific starting points. No deployment is performed by these scripts.
+
+To add a permanent profile, edit web/items.json, the item list in web/library.json, and the composition in web/presets.js together. For a new interaction, add the bilingual starter and label, fields in web/author.js, checks in web/validate.js, learner behaviour in web/runtime.js and a route in tests/path.js. Update the expected catalogue counts in tests after a deliberate change. The player dispatches on block type independently of the template ID.
+
+Source snapshot for metadata, prompts, demo media, XSD and export helpers — [ContentCreator 9037efb](https://github.com/DrRomanMykolaichuk/ContentCreator/tree/9037efb13f7311132e8041595662cf248b3cf4b9). The optional extract.py script reads the matching original site HTML and replaces web/base.js and web/library.json. Run it only when refreshing this reference on a separate copy. It is unnecessary for normal builds.

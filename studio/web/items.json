@@ -1,0 +1,542 @@
+[
+  {
+    "id": "lecture",
+    "code": "P2",
+    "names": [
+      "Інтерактивна лекція",
+      "Interactive lecture"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "infographic",
+    "code": "A3",
+    "names": [
+      "Інтерактивна інфографіка",
+      "Interactive infographic"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "quiz",
+    "code": "Q1",
+    "names": [
+      "Тест із поясненнями",
+      "Self-check quiz"
+    ],
+    "minutes": 6
+  },
+  {
+    "id": "trainer",
+    "code": "T1",
+    "names": [
+      "Процедурний тренажер",
+      "Step-by-step trainer"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "simulation",
+    "code": "E1",
+    "names": [
+      "Параметрична симуляція",
+      "Parameter simulation"
+    ],
+    "minutes": 6
+  },
+  {
+    "id": "game",
+    "code": "F4",
+    "names": [
+      "Стратегічна гра",
+      "Strategy game"
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "explorer",
+    "code": "A2",
+    "names": [
+      "Інтерактивна таблиця",
+      "Interactive table"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "sequence",
+    "code": "W1",
+    "names": [
+      "Порядок дій",
+      "Order the steps"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "spot",
+    "code": "W4",
+    "names": [
+      "Пошук помилки",
+      "Spot the error"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "numeric",
+    "code": "R2",
+    "names": [
+      "Числова задача",
+      "Numeric problem"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "branch",
+    "code": "D2",
+    "names": [
+      "Розгалужений кейс",
+      "Branching case"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "explain",
+    "code": "K1",
+    "names": [
+      "Аркуш самопояснення",
+      "Self-explanation worksheet"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "transfer",
+    "code": "Q2",
+    "names": [
+      "Підсумковий тест",
+      "Independent assessment"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "glossary",
+    "code": "B2",
+    "names": [
+      "Глосарій з прикладами",
+      "Glossary in context"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "matching",
+    "code": "W2",
+    "names": [
+      "Встановлення відповідностей",
+      "Match the pairs"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "calculation",
+    "code": "T2",
+    "names": [
+      "Тренажер обчислень",
+      "Calculation trainer"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "dialogue",
+    "code": "D4",
+    "names": [
+      "Діалог із замовником",
+      "Client dialogue"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "stochastic",
+    "code": "E4",
+    "names": [
+      "Стохастична симуляція",
+      "Stochastic simulation"
+    ],
+    "minutes": 6
+  },
+  {
+    "id": "quest",
+    "code": "F2",
+    "names": [
+      "Навчальний квест",
+      "Learning quest"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "conceptmap",
+    "code": "K2",
+    "names": [
+      "Конструктор карти понять",
+      "Concept map builder"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "checklist",
+    "code": "B3",
+    "names": [
+      "Пам’ятка",
+      "Quick reference"
+    ],
+    "minutes": 2
+  },
+  {
+    "id": "multiple",
+    "code": "R3",
+    "names": [
+      "Множинний вибір",
+      "Multiple response"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "blanks",
+    "code": "W3",
+    "names": [
+      "Заповнення пропусків",
+      "Fill the gaps"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "adaptive",
+    "code": "Q4",
+    "names": [
+      "Тест із розгалуженням",
+      "Branching quiz"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "allocation",
+    "code": "D3",
+    "names": [
+      "Розподіл ресурсів",
+      "Resource allocation"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "lab",
+    "code": "E2",
+    "names": [
+      "Віртуальна лабораторія",
+      "Virtual laboratory"
+    ],
+    "minutes": 6
+  },
+  {
+    "id": "reflection",
+    "code": "K4",
+    "names": [
+      "Журнал рефлексії",
+      "Reflection journal"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "article",
+    "code": "B1",
+    "names": [
+      "Навчальна стаття",
+      "Learning article"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "pipeline",
+    "code": "V2",
+    "names": [
+      "Структурна схема",
+      "Structural diagram"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "single",
+    "code": "R1",
+    "names": [
+      "Одиничний вибір",
+      "Single choice"
+    ],
+    "minutes": 2
+  },
+  {
+    "id": "scenario",
+    "code": "D1",
+    "names": [
+      "Ситуаційна задача",
+      "Situational decision"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "procedure",
+    "code": "B4",
+    "names": [
+      "Покрокова інструкція",
+      "Step-by-step guide"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "handbook",
+    "code": "B5",
+    "names": [
+      "Електронний посібник",
+      "Electronic handbook"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "staticgraphic",
+    "code": "V1",
+    "names": [
+      "Статична інфографіка",
+      "Static infographic"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "comparison",
+    "code": "V3",
+    "names": [
+      "Порівняльна таблиця",
+      "Comparison table"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "timeline",
+    "code": "V4",
+    "names": [
+      "Шкала часу",
+      "Timeline"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "longread",
+    "code": "P1",
+    "names": [
+      "Інтерактивний лонгрид",
+      "Interactive longread"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "slidedeck",
+    "code": "M1",
+    "names": [
+      "Слайдова презентація",
+      "Slide deck"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "audiolecture",
+    "code": "M2",
+    "names": [
+      "Аудіолекція",
+      "Audio lecture"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "videolecture",
+    "code": "M3",
+    "names": [
+      "Відеолекція",
+      "Video lecture"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "explaineranimation",
+    "code": "M4",
+    "names": [
+      "Пояснювальна анімація",
+      "Explanatory animation"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "interactiveslides",
+    "code": "P3",
+    "names": [
+      "Інтерактивна презентація",
+      "Interactive presentation"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "interactivevideo",
+    "code": "P4",
+    "names": [
+      "Інтерактивне відео",
+      "Interactive video"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "interactivebook",
+    "code": "P5",
+    "names": [
+      "Інтерактивна книга",
+      "Interactive book"
+    ],
+    "minutes": 6
+  },
+  {
+    "id": "hotspotmap",
+    "code": "A1",
+    "names": [
+      "Зображення з активними зонами",
+      "Hotspot image"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "prerequisitegraph",
+    "code": "A4",
+    "names": [
+      "Інтерактивний граф",
+      "Interactive graph"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "layeredmap",
+    "code": "A5",
+    "names": [
+      "Інтерактивна карта",
+      "Interactive map"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "yawpanorama",
+    "code": "A6",
+    "names": [
+      "Віртуальна екскурсія 360°",
+      "360° virtual tour"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "shortresponse",
+    "code": "R4",
+    "names": [
+      "Коротка текстова відповідь",
+      "Short typed response"
+    ],
+    "minutes": 3
+  },
+  {
+    "id": "questionnaire",
+    "code": "Q3",
+    "names": [
+      "Добровільна анкета",
+      "Optional questionnaire"
+    ],
+    "minutes": 2
+  },
+  {
+    "id": "interfacesimulator",
+    "code": "T3",
+    "names": [
+      "Імітатор інтерфейсу",
+      "Interface simulator"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "blockbuilder",
+    "code": "T4",
+    "names": [
+      "Конструктор коду",
+      "Code builder"
+    ],
+    "minutes": 4
+  },
+  {
+    "id": "dynamics",
+    "code": "E3",
+    "names": [
+      "Симулятор динамічної системи",
+      "Dynamic-system simulator"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "matchingpairsgame",
+    "code": "F1",
+    "names": [
+      "Гра «Знайди пару»",
+      "Matching-pairs game"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "logicpuzzle",
+    "code": "F3",
+    "names": [
+      "Логічна головоломка",
+      "Logic puzzle"
+    ],
+    "minutes": 5
+  },
+  {
+    "id": "projectworktemplate",
+    "code": "K3",
+    "names": [
+      "Шаблон проєктної роботи",
+      "Project work template"
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "discussionpoll",
+    "code": "G1",
+    "names": [
+      "Дискусія з голосуванням",
+      "Discussion with polling"
+    ],
+    "minutes": 7
+  },
+  {
+    "id": "peerreview",
+    "code": "G2",
+    "names": [
+      "Форма взаємного рецензування",
+      "Peer-review worksheet"
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "teamcase",
+    "code": "G3",
+    "names": [
+      "Командний кейс",
+      "Team case"
+    ],
+    "minutes": 9
+  },
+  {
+    "id": "knowledgegroup",
+    "code": "G4",
+    "names": [
+      "Колективна карта знань",
+      "Collective knowledge map"
+    ],
+    "minutes": 8
+  }
+]
