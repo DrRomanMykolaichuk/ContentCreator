@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentCreator · AI Studio</title>
+<link rel="stylesheet" href="/ui/studio.css"><script defer src="/ui/studio.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.1</span></div>
+  <span id="modelState" class="tag">Пошук Ollama…</span>
+</div></header>
+<main>
+<aside>
+  <button id="fresh" class="primary">＋ Новий курс</button>
+  <button id="compare">Порівняти моделі</button>
+  <h3>Останні проєкти</h3><nav id="projects"></nav>
+  <div class="local">Дані проєкту зберігаються на цьому комп’ютері.</div>
+</aside>
+<section id="workspace">
+<div id="alert" role="alert" hidden></div>
+<section id="brief">
+  <div class="overline">01 / 04　 ·　 НОВИЙ КУРС</div>
+  <h1>Чого навчиться слухач?</h1>
+  <p>Опишіть практичну дію та додайте джерело. Ви зможете вибрати один із трьох задумів і відредагувати його перед створенням вправ.</p>
+  <form id="create" class="panel">
+    <div class="line"><strong>Педагогічний задум</strong><button type="button" class="link" id="example">Взяти приклад MCP ↗</button></div>
+    <label>Завдання<textarea name="idea" rows="3" required minlength="6" maxlength="1200" placeholder="Навчити знаходити перше місце збою в журналі викликів MCP…"></textarea></label>
+    <label>Аудиторія та попередній досвід<input name="audience" required maxlength="230" placeholder="Магістри ІТ, які знають Python"></label>
+    <div class="grid"><label>Мова курсу<select name="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
+    <label>Тривалість, хв<input name="minutes" type="number" min="10" max="90" value="20" required></label>
+    <label>Автор · Ollama<input name="model" list="models" value="gemma4:latest" required></label></div>
+    <div class="grid">
+      <label>Незалежний рецензент<input name="reviewer" value="llama3.2:3b" list="models" required></label>
+      <label>Пошук у джерелах<select name="retrieval"><option value="tfidf">TF-IDF · за словами</option><option value="embeddinggemma:latest">EmbeddingGemma + TF-IDF</option></select></label>
+      <label>Автовиправлення<select name="repairs"><option value="2">До двох спроб</option><option value="1">Одна спроба</option><option value="0">Тільки рецензія</option></select></label>
+    </div>
+    <small>Потрібні дві локальні моделі з різними вагами. Автоправки набувають чинності лише після повторної перевірки.</small>
+    <datalist id="models"></datalist>
+    <div class="line"><strong>Джерело</strong><label class="upload">Додати документи або ZIP<input id="file" type="file" multiple accept=".txt,.md,.pdf,.docx,.zip,.py,.sql,.js,.ts,.ipynb,.java,.cpp,.rst,.c,.h" hidden></label></div>
+    <small id="importLog">PDF з текстом, DOCX, TXT, MD, код або ZIP репозиторію. До 12 МБ на файл. Перевірте текст і видаліть конфіденційні дані.</small>
+    <textarea name="source" aria-label="Джерело" rows="6" minlength="50" maxlength="120000" required placeholder="Вставте текст або відкрийте локальний файл. Мінімум 50 знаків."></textarea>
+    <label>Основна вправа<select name="focus" id="focus"><option value="auto">Автоматичний добір</option></select></label>
+    <details id="mediaPanel"><summary>Медіафайл і спеціальні формати</summary>
+      <p>Для A1, A5 та A6 додайте зображення, для M2 аудіо, для M3 і P4 відео. Опишіть об’єкти, координати чи часові позначки в джерелі. Перевірте їх вручну. T5 вимагає рядка Lab з двома групами.</p>
+      <label>Медіа до 5 МБ<input id="asset" type="file" accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,audio/mp4,video/mp4,video/webm,video/ogg"></label>
+    </details>
+    <label class="check"><input type="checkbox" name="use_memory" checked>Застосувати мої педагогічні правила для цієї мови</label>
+    <details><summary>Пам’ять між курсами</summary><div id="rules"></div></details>
+    <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
+    <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
+  </form>
+</section>
+<section id="benchmark" hidden>
+  <div class="overline">ЛАБОРАТОРІЯ МОДЕЛЕЙ</div><h1>Однакове завдання для всіх</h1>
+  <p>Кожна модель отримає шість синтетичних журналів MCP без ключів і створить власну ситуацію. Рахуємо правильні класифікації. Власну ситуацію оцінює викладач.</p>
+  <form class="panel" id="bench">
+    <label>Локальні моделі через кому<input id="locals" value="gemma4:latest"></label>
+    <label class="check"><input type="checkbox" id="cloud">Дозволяю передати в Ollama Cloud лише вбудований синтетичний приклад MCP. Можуть діяти ліміти вашого облікового запису.</label>
+    <label id="remoteRow" hidden>Хмарна модель через Ollama<input id="remote" value="gemma4:cloud"></label>
+    <div class="line bottom"><small>Матеріали ваших курсів не передаються</small><button class="primary">Порівняти →</button></div>
+  </form>
+</section>
+<section id="job" aria-live="polite" hidden></section>
+</section>
+</main>
+</body></html>

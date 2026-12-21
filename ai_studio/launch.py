@@ -1,0 +1,42 @@
+"""VS Code entry point. Isolate dependencies from existing workshop environments."""
+
+import os
+import subprocess
+import sys
+import venv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ENV = ROOT / ".venv-ai"
+PYTHON = ENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+
+def main():
+    if sys.version_info < (3, 10):
+        raise SystemExit("Python 3.10+ required")
+    if not PYTHON.exists():
+        venv.create(ENV, with_pip=True)
+    flag = ENV / "cc-ai-installed"
+    requirements = ROOT / "ai_studio/requirements.txt"
+    signature = (
+        requirements.read_bytes() + (ROOT / "studio/requirements.txt").read_bytes()
+    )
+    if not flag.exists() or flag.read_bytes() != signature:
+        subprocess.run(
+            [PYTHON, "-m", "pip", "install", "-r", requirements], cwd=ROOT, check=True
+        )
+        if not os.getenv("CHROMIUM_PATH"):
+            subprocess.run(
+                [PYTHON, "-m", "playwright", "install", "chromium", "--only-shell"],
+                cwd=ROOT,
+                check=True,
+            )
+        flag.write_bytes(signature)
+    command = ["ai_studio", *sys.argv[1:]]
+    if sys.argv[1:2] == ["--diagnostic"]:
+        command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
+    subprocess.run([PYTHON, "-X", "utf8", "-m", *command], cwd=ROOT, check=True)
+
+
+if __name__ == "__main__":
+    main()

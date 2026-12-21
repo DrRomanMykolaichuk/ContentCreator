@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-ai/
+.env
+*.sqlite3*
+.ruff_cache/

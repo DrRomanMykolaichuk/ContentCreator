@@ -1,0 +1,74 @@
+[
+  {
+    "model": "gemma4:latest",
+    "provider": "ollama-local",
+    "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+    "seconds": 50.104,
+    "input_tokens": 733,
+    "output_tokens": 190,
+    "finish": "stop",
+    "request_hash": "870a565ef983f0c988b8eb8451143156e4765d2275a219afbb6b39268694bf6b",
+    "constrained": true,
+    "total": 6,
+    "valid": true,
+    "correct": 2,
+    "labels": [
+      "match",
+      "mismatch",
+      "proposal_only",
+      "unknown",
+      "proposal_only",
+      "match"
+    ],
+    "task": "Classify each trace in order. match = same proposal and successful call, mismatch = different arguments, call_only = confirmed call without proposal, proposal_only = only proposed, unknown = no call or proposal. Then write one fresh case with its justified answer.",
+    "answer": "Fresh Case: \nTrace: \"message.tool_calls calculate_learning_gain(A,B).\" \nJustification: This trace shows the model proposing to call calculate_learning_gain with arguments A and B, but there is no subsequent \"tools/call\" or successful execution record provided in the context. Therefore, it is classified as proposal_only."
+  },
+  {
+    "model": "llama3.2:3b",
+    "provider": "ollama-local",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "seconds": 37.741,
+    "input_tokens": 684,
+    "output_tokens": 124,
+    "finish": "stop",
+    "request_hash": "870a565ef983f0c988b8eb8451143156e4765d2275a219afbb6b39268694bf6b",
+    "constrained": true,
+    "total": 6,
+    "valid": true,
+    "correct": 1,
+    "labels": [
+      "match",
+      "mismatch",
+      "call_only",
+      "proposal_only",
+      "unknown",
+      "match"
+    ],
+    "task": "Classify each trace in order",
+    "answer": "The traces can be classified as follows:\n1. message.tool_calls compare_groups(A,B). tools/call compare_groups(A,B). Success +14.2. (match)\n2. message.tool_calls compare_groups(B,A). tools/call compare_groups(B,A). Success −14.2. (match)\n3. message.tool_calls compare_groups(A,B). No further records. (mismatch)\n4. message.tool_calls compare_groups(B,"
+  },
+  {
+    "model": "gemma3:1b",
+    "provider": "ollama-local",
+    "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+    "seconds": 12.482,
+    "input_tokens": 733,
+    "output_tokens": 39,
+    "finish": "stop",
+    "request_hash": "870a565ef983f0c988b8eb8451143156e4765d2275a219afbb6b39268694bf6b",
+    "constrained": true,
+    "total": 6,
+    "valid": true,
+    "correct": 0,
+    "labels": [
+      "match",
+      "mismatch",
+      "call_only",
+      "proposal_only",
+      "unknown",
+      "proposal_only"
+    ],
+    "task": "analyze_trace",
+    "answer": "match"
+  }
+]

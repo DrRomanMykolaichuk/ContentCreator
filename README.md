@@ -1,5 +1,7 @@
 # ContentCreator
 
+**[AI Studio 2.1 · Локальне створення курсів](ai_studio/README.md)** — 61 формат українською й англійською, локальний пошук у документах, `gemma4:latest` як автор, окремий рецензент, виправлення з повторною перевіркою та експорт SCORM 1.2. [Результати пілоту](ai_studio/TESTS.md).
+
 **Studio 1.3 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
 
 Вставте джерело або відкрийте TXT, MD чи DOCX. Перевірте запропоновану послідовність, завдання й ключі. Збережіть редагований JSON і спільний SCORM. Studio добирає сумісні формати серед 61, генерує практичні ситуації та проводить обов’язкову педагогічну перевірку перед кожним експортом SCORM. Для перевірки виконаної роботи можна вибрати оцінювання викладачем. [Демонстрація MCP](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/MCP-uk.html) · [Пакет для LMS](studio/examples/MCP-uk-SCORM12.zip) · [Перевірки](studio/TESTS.md)

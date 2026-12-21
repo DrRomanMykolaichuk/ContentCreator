@@ -1,0 +1,56 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ContentCreator · Запустити AI Studio",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ai_studio/launch.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false
+    },
+    {
+      "name": "ContentCreator · Перевірити AI Studio з Ollama",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ai_studio/launch.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false,
+      "args": [
+        "--diagnostic",
+        "${input:studioProbe}"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "studioProbe",
+      "type": "pickString",
+      "description": "Локальна перевірка на синтетичних матеріалах",
+      "options": [
+        {
+          "label": "Знайти й виправити хибний ключ",
+          "value": "wrong-key"
+        },
+        {
+          "label": "Перевірити український курс MCP",
+          "value": "mcp"
+        },
+        {
+          "label": "Перевірити початкову версію без помилки",
+          "value": "original"
+        },
+        {
+          "label": "Пошук у PDF, DOCX і ZIP через EmbeddingGemma",
+          "value": "rag"
+        },
+        {
+          "label": "Створити вправи T5, E3 і D3 через Gemma 4",
+          "value": "exercises"
+        }
+      ]
+    }
+  ]
+}

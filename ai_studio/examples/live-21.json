@@ -1,0 +1,1362 @@
+{
+  "environment": {
+    "ollama": "0.40.25",
+    "os": "Linux",
+    "device": "CPU",
+    "cloud": false,
+    "seed": 42,
+    "num_ctx": 8192,
+    "temperature": 0
+  },
+  "alias_control": {
+    "author": {
+      "model": "gemma4:latest",
+      "provider": "ollama-local",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    },
+    "reviewer": {
+      "model": "cc-review-control:local21",
+      "provider": "ollama-local",
+      "digest": "2e316c2207a311116eda570fbbae7916c592d99dc9f820bf06182bf88fab7a04",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    },
+    "blocked": "Виберіть дві локальні моделі з різними перевіреними вагами."
+  },
+  "retrieval": {
+    "index": {
+      "method": "embeddinggemma:latest",
+      "count": 10,
+      "identity": {
+        "model": "embeddinggemma:latest",
+        "provider": "ollama-local",
+        "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "weights": "0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515"
+      },
+      "hash": "10628655d0f68fb99f94966d9382076d48d0ce3668a7cda683af4e8550661fd2"
+    },
+    "results": [
+      {
+        "query": "Як скасувати зміни в базі даних?",
+        "top": "The database transaction is undone using rollback.",
+        "source": "guide.pdf · p. 1",
+        "hit": true
+      },
+      {
+        "query": "Коли завершується запис на курс?",
+        "top": "Annex: The course enrollment deadline is Friday.",
+        "source": "agenda.docx · §2",
+        "hit": true
+      },
+      {
+        "query": "Where is the shipping fee computed from the parcel weight?",
+        "top": "def shipping_fee(weight): return weight * 4",
+        "source": "demo/pricing.py",
+        "hit": true
+      }
+    ]
+  },
+  "registration": {
+    "fixture": "registration-21.json",
+    "note": "Synthetic course. Software selected first concept. Key in lesson 3 was changed from 2 to 1 before review. Approval simulated only in isolated tests.",
+    "identity": {
+      "model": "gemma4:latest",
+      "provider": "ollama-local",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    },
+    "reviewer": {
+      "model": "llama3.2:3b",
+      "provider": "ollama-local",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+    },
+    "index": {
+      "method": "embeddinggemma:latest",
+      "count": 4,
+      "identity": {
+        "model": "embeddinggemma:latest",
+        "provider": "ollama-local",
+        "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "weights": "0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515"
+      },
+      "hash": "9c41c510f2d39847a999445af6d3290970a85f09d5785c37b521dd86705218bf"
+    },
+    "concepts": [
+      {
+        "title": "Diagnosis: Session Selection Rule",
+        "hook": "How do you decide on the right session count for your workshop?",
+        "outcome": "The instructor can correctly apply the registration limit rule.",
+        "proof": "The instructor correctly selects one or two sessions based on new student counts."
+      },
+      {
+        "title": "Worked Example: Applying the Limit",
+        "hook": "Let's see how the attendance limit dictates session choices.",
+        "outcome": "The instructor can determine the required session count for a given registration number.",
+        "proof": "The instructor correctly applies the rule to two new student count scenarios."
+      },
+      {
+        "title": "Challenge: New Case Application",
+        "hook": "Test your knowledge with a completely new registration scenario.",
+        "outcome": "The instructor can accurately choose the session type for a novel registration count.",
+        "proof": "The instructor correctly selects the session type using two new counts."
+      }
+    ],
+    "generation": [
+      {
+        "model": "gemma4:latest",
+        "seconds": 49.508,
+        "input_tokens": 378,
+        "output_tokens": 234,
+        "finish": "stop",
+        "request_hash": "46b90b02618da2e4247ebad09561bdaa3aadac64707edf9696e296ccd65f2c2d",
+        "constrained": true,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "lane": "author",
+        "role": "Instructional Designer",
+        "attempt": 1,
+        "valid": true
+      },
+      {
+        "model": "gemma4:latest",
+        "seconds": 33.877,
+        "input_tokens": 290,
+        "output_tokens": 63,
+        "finish": "stop",
+        "request_hash": "3abdc0fcfa4d69fa8e1570bebfe6201f3e6b02a22080dd5c8ebc2e098b88d67b",
+        "constrained": true,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "lane": "author",
+        "role": "Course Architect",
+        "attempt": 1,
+        "valid": true
+      },
+      {
+        "model": "gemma4:latest",
+        "seconds": 50.905,
+        "input_tokens": 756,
+        "output_tokens": 291,
+        "finish": "stop",
+        "request_hash": "845e29a25c87dd9027c7d5a19eb95518f169b778048249c53deb7c426bbd1a16",
+        "constrained": true,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "lane": "author",
+        "role": "Content Author",
+        "attempt": 1,
+        "valid": true
+      },
+      {
+        "model": "gemma4:latest",
+        "seconds": 28.737,
+        "input_tokens": 735,
+        "output_tokens": 207,
+        "finish": "stop",
+        "request_hash": "4c6024250fcff4c382a8de9db843e7e277bea8045fc33b1244ae7ac23b3fad23",
+        "constrained": true,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "lane": "author",
+        "role": "Interaction Designer",
+        "attempt": 1,
+        "valid": true
+      },
+      {
+        "model": "gemma4:latest",
+        "seconds": 26.766,
+        "input_tokens": 466,
+        "output_tokens": 203,
+        "finish": "stop",
+        "request_hash": "a82a838743348e57131904425b0bab8de19a7e3e4ad55f3b2e6b3196e234297d",
+        "constrained": true,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "lane": "author",
+        "role": "Assessment Designer",
+        "attempt": 1,
+        "valid": true
+      }
+    ],
+    "development_control": {
+      "state": "blocked",
+      "rejected": [
+        [
+          "Зміна умови через саму розбіжність заборонена."
+        ],
+        [
+          "Repair author · No change"
+        ]
+      ]
+    },
+    "repaired": {
+      "state": "review",
+      "history": [
+        {
+          "original": {
+            "revision": "2bfee15d162762fb7dc9092465670d42feaf1db55b4d4fc84e8e7c51906f4e43",
+            "studio_blocks": [
+              {
+                "rule": "constant",
+                "msg": "The same action solves every case. Revise a case."
+              }
+            ],
+            "problems": [
+              "The same action solves every case. Revise a case.",
+              "#3 · Незалежна відповідь 2. Following the Synthetic workshop rule, for 10 students, one session should be chosen (L1.1) and for 14 students, two sessions should be chosen (L2.1)."
+            ],
+            "profiles": {
+              "expert": {
+                "options": [
+                  "2",
+                  "3"
+                ],
+                "reason": "Following the Synthetic workshop rule, for 10 students, one session should be chosen (L1.1) and for 14 students, two sessions should be chosen (L2.1)."
+              },
+              "novice": {
+                "options": [
+                  "2",
+                  "3"
+                ],
+                "reason": "To determine the number of sessions needed, we need to divide the total number of students by the capacity per session. For 10 students, we would need 1 session. For 14 students, we would be"
+              },
+              "typical": {
+                "options": [
+                  "1",
+                  "3"
+                ],
+                "reason": "The rule used is the registration limit rule, which states that the number of sessions should be equal to or greater than the number of students registered. In both cases, the number of 14 ("
+              },
+              "shortcut": {
+                "options": [
+                  "1",
+                  "3"
+                ],
+                "reason": "Both cases have the same option, 'Choose two sessions.'"
+              },
+              "misconception": {
+                "options": [
+                  "1",
+                  "3"
+                ],
+                "reason": "The instructor should schedule two sessions for 10 students and 14 students, respectively. This is because the capacity of each session is 12 students, and the instructor should not schedule"
+              },
+              "skeptic": {
+                "options": [
+                  "2",
+                  "3"
+                ],
+                "reason": "Based on the provided workshop rule (L1.1), if 12 or fewer students register, one session should be chosen. Since 10 students registered in case 1, the correct choice is to choose onesession"
+              }
+            },
+            "critic": {
+              "accuracy": "PASS",
+              "assessment": "PASS",
+              "design": "PASS",
+              "lesson": "1",
+              "advice": "The instructor should schedule one session if 12 or fewer students register, and two sessions if more than 12 students register. The key detail that determines the decision is the number of registered students. The instructor should link the condition (number of registered students), action (number of sessions), andcon",
+              "verdict": "PASS"
+            }
+          },
+          "changes": [
+            {
+              "lesson": 3,
+              "block": 1,
+              "field": "key",
+              "before": "1",
+              "after": "2"
+            }
+          ],
+          "accepted": true,
+          "rejected": []
+        }
+      ],
+      "final": {
+        "revision": "0069293d2b473bef89b1c772abc44a4da45984fe4faaff55b8fe7797e028870e",
+        "studio_blocks": [],
+        "problems": [],
+        "profiles": {
+          "expert": {
+            "options": [
+              "2",
+              "3"
+            ],
+            "reason": "Following the Synthetic workshop rule, for 10 students, one session should be chosen (L1.1) and for 14 students, two sessions should be chosen (L2.1)."
+          },
+          "novice": {
+            "options": [
+              "2",
+              "3"
+            ],
+            "reason": "To determine the number of sessions needed, we need to divide the total number of students by the capacity per session. For 10 students, we would need 1 session. For 14 students, we would be"
+          },
+          "typical": {
+            "options": [
+              "1",
+              "3"
+            ],
+            "reason": "The rule used is the registration limit rule, which states that the number of sessions should be equal to or greater than the number of students registered. In both cases, the number of 14 ("
+          },
+          "shortcut": {
+            "options": [
+              "1",
+              "3"
+            ],
+            "reason": "Both cases have the same option, 'Choose two sessions.'"
+          },
+          "misconception": {
+            "options": [
+              "1",
+              "3"
+            ],
+            "reason": "The instructor should schedule two sessions for 10 students and 14 students, respectively. This is because the capacity of each session is 12 students, and the instructor should not schedule"
+          },
+          "skeptic": {
+            "options": [
+              "2",
+              "3"
+            ],
+            "reason": "Based on the provided workshop rule (L1.1), if 12 or fewer students register, one session should be chosen. Since 10 students registered in case 1, the correct choice is to choose onesession"
+          }
+        },
+        "critic": {
+          "accuracy": "PASS",
+          "assessment": "PASS",
+          "design": "PASS",
+          "lesson": "1",
+          "advice": "For the workshop registration limit rule, if 12 or fewer students register, choose one session. If more than 12 students register, choose two sessions. Consider the total number of registered students to determine the correct number of sessions to schedule. Make sure to link the condition, action, and consequence in a ",
+          "verdict": "PASS"
+        }
+      },
+      "restored_exact_original": true,
+      "recheck_calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 24.136,
+          "input_tokens": 326,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "9db21a942ddeeb9a077fbafd2f56385f95cddb302ab24a0261a079c5f67fde1a",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 13.5,
+          "input_tokens": 331,
+          "output_tokens": 71,
+          "finish": "stop",
+          "request_hash": "8dbfec36ba57c238c18684714d752b879a6407eef6aec5f4d7a4c83aa61ea890",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / novice",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 12.345,
+          "input_tokens": 334,
+          "output_tokens": 61,
+          "finish": "stop",
+          "request_hash": "d2326dcb83d1c28708edb1d8c90ac4c3bb1ca402cca613bdbda182918c3aef41",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / typical",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 9.325,
+          "input_tokens": 289,
+          "output_tokens": 43,
+          "finish": "stop",
+          "request_hash": "a6a623f18079d0dc3e8e7c8e423f24f381fdf0ef73bb083e2ace0435ad28273e",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / shortcut",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 12.14,
+          "input_tokens": 341,
+          "output_tokens": 59,
+          "finish": "stop",
+          "request_hash": "6e73acd808e1fbe60673ce84a76a3edb0c1fcb295026a9d1de47e2de7b7f5a4d",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / misconception",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 12.495,
+          "input_tokens": 328,
+          "output_tokens": 65,
+          "finish": "stop",
+          "request_hash": "3fae575f3eb41543121328ad49a847702c2e5c0a5c7a403e95dfcaca5c8fad73",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / skeptic",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 27.657,
+          "input_tokens": 927,
+          "output_tokens": 82,
+          "finish": "stop",
+          "request_hash": "3eb2e6fdb5eec76c637181ebb652322174eeb705393c10c43ad74d60dee08479",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Independent reviewer",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "gemma4:latest",
+          "seconds": 27.43,
+          "input_tokens": 227,
+          "output_tokens": 47,
+          "finish": "stop",
+          "request_hash": "ee47421b21c4ff54efa60c7d9934da6d2c001e60dd37ed42d5b50fefce0e2f48",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Blind recomputation",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 18.068,
+          "input_tokens": 326,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "9db21a942ddeeb9a077fbafd2f56385f95cddb302ab24a0261a079c5f67fde1a",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 13.382,
+          "input_tokens": 331,
+          "output_tokens": 71,
+          "finish": "stop",
+          "request_hash": "8dbfec36ba57c238c18684714d752b879a6407eef6aec5f4d7a4c83aa61ea890",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / novice",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 12.062,
+          "input_tokens": 334,
+          "output_tokens": 61,
+          "finish": "stop",
+          "request_hash": "d2326dcb83d1c28708edb1d8c90ac4c3bb1ca402cca613bdbda182918c3aef41",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / typical",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 10.208,
+          "input_tokens": 289,
+          "output_tokens": 43,
+          "finish": "stop",
+          "request_hash": "a6a623f18079d0dc3e8e7c8e423f24f381fdf0ef73bb083e2ace0435ad28273e",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / shortcut",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 11.844,
+          "input_tokens": 341,
+          "output_tokens": 59,
+          "finish": "stop",
+          "request_hash": "6e73acd808e1fbe60673ce84a76a3edb0c1fcb295026a9d1de47e2de7b7f5a4d",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / misconception",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 12.223,
+          "input_tokens": 328,
+          "output_tokens": 65,
+          "finish": "stop",
+          "request_hash": "3fae575f3eb41543121328ad49a847702c2e5c0a5c7a403e95dfcaca5c8fad73",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / skeptic",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 32.161,
+          "input_tokens": 927,
+          "output_tokens": 84,
+          "finish": "stop",
+          "request_hash": "a8ebc888d69219d90f5ea6275e94de459836276750b9d8083c3c16e7ecfed388",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Independent reviewer",
+          "attempt": 1,
+          "valid": true
+        }
+      ],
+      "emulator": {
+        "browser": "138.0.7204.0",
+        "manifest": "XSD OK",
+        "sco": 1,
+        "emulator": [
+          {
+            "wrong_case": 0,
+            "status": "passed",
+            "score": "100",
+            "resumed": true
+          },
+          {
+            "wrong_case": 1,
+            "status": "failed",
+            "score": "50",
+            "resumed": false
+          },
+          {
+            "wrong_case": 2,
+            "status": "failed",
+            "score": "50",
+            "resumed": false
+          }
+        ]
+      }
+    }
+  },
+  "mcp": {
+    "fixture": "mcp-course-uk.json",
+    "expected": [
+      "1",
+      "3"
+    ],
+    "development_only": {
+      "note": "Unsafe intermediate rule allowed a wrong rekey. Discarded test output. No change made to the source fixture.",
+      "changes": [
+        {
+          "lesson": 5,
+          "block": 1,
+          "field": "key",
+          "before": "3",
+          "after": "1"
+        }
+      ],
+      "accepted": true,
+      "before": {
+        "revision": "8220c79c9e36bf5d730ffe45ee64fe66df7133e1b9ba6da930001a3018570595",
+        "studio_blocks": [],
+        "problems": [
+          "#5 · Незалежна відповідь 1. Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено."
+        ],
+        "profiles": {
+          "expert": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено."
+          },
+          "novice": {
+            "options": [
+              "2",
+              "3"
+            ],
+            "reason": "Сервер виконав запит, вибір моделі не підтверджено."
+          },
+          "typical": {
+            "options": [
+              "1",
+              "2"
+            ],
+            "reason": "Синтетичний журнал однієї спроби.\n\ntools/call: compare_groups(A, B)\nВідповідь сервера +14,2 бала.\n\nІнших записів вам не передали."
+          },
+          "shortcut": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Синтетичний журнал однієї спроби. tools/call: compare_groups(A, B) Відповідь сервера +14,2 бала.\n\nІнших записів вам не передали. Який висновок можна обґрунтувати?"
+          },
+          "misconception": {
+            "options": [
+              "1",
+              "3"
+            ],
+            "reason": "Модель обрала інструмент, клієнт передав її аргументи."
+          },
+          "skeptic": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Модель обрала інструмент, клієнт передав її аргументи."
+          }
+        },
+        "critic": {
+          "accuracy": "PASS",
+          "assessment": "PASS",
+          "design": "PASS",
+          "lesson": "1",
+          "advice": "Ви повинні визначити першу розбіжність між запитом, пропозицією, викликом і результатом. Важно розрізняти порядок аргументів, який може бути зміненим клієнтом, та правильний порядок, який повинен бути в пропозиції моделі. Важно також розрізняти серверну відповідь та результат, який може бути зміненим клієнтом. Важно вг",
+          "verdict": "PASS"
+        }
+      },
+      "after": {
+        "revision": "7d5a1f593d3df2b7f7ad365fc8516cc891a9313f3f92d06f2449db9e8b7e24a6",
+        "studio_blocks": [],
+        "problems": [],
+        "profiles": {
+          "expert": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено."
+          },
+          "novice": {
+            "options": [
+              "2",
+              "3"
+            ],
+            "reason": "Сервер виконав запит, вибір моделі не підтверджено."
+          },
+          "typical": {
+            "options": [
+              "1",
+              "2"
+            ],
+            "reason": "Синтетичний журнал однієї спроби.\n\ntools/call: compare_groups(A, B)\nВідповідь сервера +14,2 бала.\n\nІнших записів вам не передали."
+          },
+          "shortcut": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Синтетичний журнал однієї спроби. tools/call: compare_groups(A, B) Відповідь сервера +14,2 бала.\n\nІнших записів вам не передали. Який висновок можна обґрунтувати?"
+          },
+          "misconception": {
+            "options": [
+              "1",
+              "3"
+            ],
+            "reason": "Модель обрала інструмент, клієнт передав її аргументи."
+          },
+          "skeptic": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Модель обрала інструмент, клієнт передав її аргументи."
+          }
+        },
+        "critic": {
+          "accuracy": "PASS",
+          "assessment": "PASS",
+          "design": "PASS",
+          "lesson": "1",
+          "advice": "Ви повинні визначити першу розбіжність між запитом, пропозицією, викликом і результатом.",
+          "verdict": "PASS"
+        }
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 32.657,
+          "input_tokens": 826,
+          "output_tokens": 72,
+          "finish": "stop",
+          "request_hash": "0b23e4ba08cd112741c4d3d65e923a311bf9abc44d5edd86fe4ec08d0886424c",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 16.694,
+          "input_tokens": 723,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "25457158460353b2af62ecdaf228c29fc634951eef0b2eff55288c775a9ecea6",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / novice",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 19.613,
+          "input_tokens": 726,
+          "output_tokens": 92,
+          "finish": "stop",
+          "request_hash": "8d01e4ebcd8c4be26cebd856efc21bfb7d219bfa1a31f65ff9c19b0a256763c0",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / typical",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 17.158,
+          "input_tokens": 529,
+          "output_tokens": 100,
+          "finish": "stop",
+          "request_hash": "f3f3aaa395e7ee2f19899979d236a09617305069c9d20d0ab7800f5a36f5b1fd",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / shortcut",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 16.422,
+          "input_tokens": 733,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "0a73981544fba1ef68ba1898eed01ffecf53c59a5104b2d32d723aaf5486c04f",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / misconception",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 18.333,
+          "input_tokens": 828,
+          "output_tokens": 57,
+          "finish": "stop",
+          "request_hash": "16a561d14639bfdfaba633651114d002f788b78ff82fb61b900f58898134be2b",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / skeptic",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 61.646,
+          "input_tokens": 2072,
+          "output_tokens": 113,
+          "finish": "stop",
+          "request_hash": "3f399547b7b2f51deb6c6d495f4ea86068add1607227d4e4afa05988c120be01",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Independent reviewer",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "gemma4:latest",
+          "seconds": 37.845,
+          "input_tokens": 577,
+          "output_tokens": 63,
+          "finish": "stop",
+          "request_hash": "a50998fa9e67f713a531e3737e284992587da4c7458fb0ddda56c54a4171c7af",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Blind recomputation",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 28.15,
+          "input_tokens": 826,
+          "output_tokens": 72,
+          "finish": "stop",
+          "request_hash": "0b23e4ba08cd112741c4d3d65e923a311bf9abc44d5edd86fe4ec08d0886424c",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 19.57,
+          "input_tokens": 723,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "25457158460353b2af62ecdaf228c29fc634951eef0b2eff55288c775a9ecea6",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / novice",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 21.462,
+          "input_tokens": 726,
+          "output_tokens": 92,
+          "finish": "stop",
+          "request_hash": "8d01e4ebcd8c4be26cebd856efc21bfb7d219bfa1a31f65ff9c19b0a256763c0",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / typical",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 18.556,
+          "input_tokens": 529,
+          "output_tokens": 100,
+          "finish": "stop",
+          "request_hash": "f3f3aaa395e7ee2f19899979d236a09617305069c9d20d0ab7800f5a36f5b1fd",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / shortcut",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 17.768,
+          "input_tokens": 733,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "0a73981544fba1ef68ba1898eed01ffecf53c59a5104b2d32d723aaf5486c04f",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / misconception",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 21.658,
+          "input_tokens": 828,
+          "output_tokens": 57,
+          "finish": "stop",
+          "request_hash": "16a561d14639bfdfaba633651114d002f788b78ff82fb61b900f58898134be2b",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / skeptic",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 48.307,
+          "input_tokens": 2072,
+          "output_tokens": 49,
+          "finish": "stop",
+          "request_hash": "1e57789bb472267c443ede16e33c0d61f6822fe1af9e3fae40468d02fcca4b11",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Independent reviewer",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    "final": {
+      "state": "blocked",
+      "final_keys": [
+        "1",
+        "3"
+      ],
+      "review": {
+        "revision": "8220c79c9e36bf5d730ffe45ee64fe66df7133e1b9ba6da930001a3018570595",
+        "studio_blocks": [],
+        "problems": [
+          "#5 · Незалежна відповідь 1. Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено."
+        ],
+        "profiles": {
+          "expert": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено."
+          },
+          "novice": {
+            "options": [
+              "2",
+              "3"
+            ],
+            "reason": "Сервер виконав запит, вибір моделі не підтверджено."
+          },
+          "typical": {
+            "options": [
+              "1",
+              "2"
+            ],
+            "reason": "Синтетичний журнал однієї спроби.\n\ntools/call: compare_groups(A, B)\nВідповідь сервера +14,2 бала.\n\nІнших записів вам не передали."
+          },
+          "shortcut": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Синтетичний журнал однієї спроби. tools/call: compare_groups(A, B) Відповідь сервера +14,2 бала.\n\nІнших записів вам не передали. Який висновок можна обґрунтувати?"
+          },
+          "misconception": {
+            "options": [
+              "1",
+              "3"
+            ],
+            "reason": "Модель обрала інструмент, клієнт передав її аргументи."
+          },
+          "skeptic": {
+            "options": [
+              "1",
+              "1"
+            ],
+            "reason": "Модель обрала інструмент, клієнт передав її аргументи."
+          }
+        },
+        "critic": {
+          "accuracy": "PASS",
+          "assessment": "PASS",
+          "design": "PASS",
+          "lesson": "1",
+          "advice": "Ви повинні визначити першу розбіжність між запитом, пропозицією, викликом і результатом. Важно розрізняти порядок аргументів, який може бути зміненим клієнтом, та правильний порядок, який повинен бути в пропозиції моделі. Важно також розрізняти серверну відповідь та результат, який може бути зміненим клієнтом. Важно вг",
+          "verdict": "PASS"
+        }
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 33.125,
+          "input_tokens": 826,
+          "output_tokens": 72,
+          "finish": "stop",
+          "request_hash": "0b23e4ba08cd112741c4d3d65e923a311bf9abc44d5edd86fe4ec08d0886424c",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 16.583,
+          "input_tokens": 723,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "25457158460353b2af62ecdaf228c29fc634951eef0b2eff55288c775a9ecea6",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / novice",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 20.633,
+          "input_tokens": 726,
+          "output_tokens": 92,
+          "finish": "stop",
+          "request_hash": "8d01e4ebcd8c4be26cebd856efc21bfb7d219bfa1a31f65ff9c19b0a256763c0",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / typical",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 18.504,
+          "input_tokens": 529,
+          "output_tokens": 100,
+          "finish": "stop",
+          "request_hash": "f3f3aaa395e7ee2f19899979d236a09617305069c9d20d0ab7800f5a36f5b1fd",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / shortcut",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 17.338,
+          "input_tokens": 733,
+          "output_tokens": 60,
+          "finish": "stop",
+          "request_hash": "0a73981544fba1ef68ba1898eed01ffecf53c59a5104b2d32d723aaf5486c04f",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / misconception",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 17.537,
+          "input_tokens": 828,
+          "output_tokens": 57,
+          "finish": "stop",
+          "request_hash": "16a561d14639bfdfaba633651114d002f788b78ff82fb61b900f58898134be2b",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / skeptic",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "llama3.2:3b",
+          "seconds": 58.723,
+          "input_tokens": 2072,
+          "output_tokens": 113,
+          "finish": "stop",
+          "request_hash": "3f399547b7b2f51deb6c6d495f4ea86068add1607227d4e4afa05988c120be01",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Independent reviewer",
+          "attempt": 1,
+          "valid": true
+        },
+        {
+          "model": "gemma4:latest",
+          "seconds": 29.269,
+          "input_tokens": 577,
+          "output_tokens": 63,
+          "finish": "stop",
+          "request_hash": "a50998fa9e67f713a531e3737e284992587da4c7458fb0ddda56c54a4171c7af",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Blind recomputation",
+          "attempt": 1,
+          "valid": true
+        }
+      ],
+      "repairs": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Дві моделі пропонують іншу відповідь, але правила Studio не виявили суперечності в ключі. Оригінал збережено. Звірте умову з джерелом."
+          ]
+        }
+      ],
+      "approval": false
+    }
+  },
+  "exercises_development": [
+    {
+      "code": "T5",
+      "calls": [
+        {
+          "model": "gemma4:latest",
+          "seconds": 83.733,
+          "input_tokens": 634,
+          "output_tokens": 372,
+          "finish": "stop",
+          "request_hash": "d0fc9ca6aeb016d259e021dc0855104ecf39f0f782cb5bf6d6f309b52e2322c3",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Interaction Designer",
+          "attempt": 1,
+          "valid": true
+        }
+      ],
+      "failure": null,
+      "notes": "Invented GroupA and GroupB objects, wrong explanation of signed difference. Replaced with structured computation."
+    },
+    {
+      "code": "E3",
+      "calls": [
+        {
+          "model": "gemma4:latest",
+          "seconds": 38.786,
+          "input_tokens": 604,
+          "output_tokens": 296,
+          "finish": "stop",
+          "request_hash": "8b0218d70f063843b851bcea9f61f676f3ff273cc0dfcce7f180b8290111c11c",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Interaction Designer",
+          "attempt": 1,
+          "valid": false,
+          "error": "1 · Use nonnegative integers and positive capacity."
+        },
+        {
+          "model": "gemma4:latest",
+          "seconds": 26.515,
+          "input_tokens": 624,
+          "output_tokens": 172,
+          "finish": "stop",
+          "request_hash": "3d5a7d9962b347fecde3f75de0c86dd566dc3b44c8d3ca1abf72eb33b37ab697",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Interaction Designer",
+          "attempt": 2,
+          "valid": true
+        }
+      ],
+      "failure": null,
+      "notes": "Numeric schema retry succeeded but generic queue feedback did not match the simulator. Added calculated two-step feedback."
+    },
+    {
+      "code": "D3",
+      "calls": [],
+      "failure": "Ollama HTTP 500 · gemma4:latest. Перевірте модель, авторизацію та журнал Ollama.",
+      "notes": "Local HTTP 500 on this attempt. Retried in a separate session."
+    },
+    {
+      "code": "E3",
+      "notes": "Model inserted a different arrival rate and a placeholder. Replaced the reflection question with an exact numerical prompt derived from the same parameters as the simulator and reran E3.",
+      "calls": [
+        {
+          "model": "gemma4:latest",
+          "seconds": 44.458,
+          "input_tokens": 620,
+          "output_tokens": 262,
+          "finish": "stop",
+          "request_hash": "d10a011bca875cfb24a8167d0ced304a2656b22a21f3ed7fd16bdb478f3de91a",
+          "constrained": true,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "lane": "author",
+          "role": "Interaction Designer",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    }
+  ],
+  "direct_generation": {
+    "author": {
+      "model": "gemma4:latest",
+      "provider": "ollama-local",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    },
+    "items": [
+      {
+        "code": "T5",
+        "calls": [
+          {
+            "model": "gemma4:latest",
+            "seconds": 38.431,
+            "input_tokens": 633,
+            "output_tokens": 76,
+            "finish": "stop",
+            "request_hash": "af54c1c20329e7a001e955a5da9973c2203a05554c2fdf5e76e97d04ab93bfde",
+            "constrained": true,
+            "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+            "lane": "author",
+            "role": "Interaction Designer",
+            "attempt": 1,
+            "valid": false,
+            "error": "Write only one short reflection question ending with a question mark. No code or group objects."
+          },
+          {
+            "model": "gemma4:latest",
+            "seconds": 6.689,
+            "input_tokens": 661,
+            "output_tokens": 55,
+            "finish": "stop",
+            "request_hash": "88a270d8771df60dbb53b9e00270977c14be8e82aa4b4f5d7d5de029283bbed9",
+            "constrained": true,
+            "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+            "lane": "author",
+            "role": "Interaction Designer",
+            "attempt": 2,
+            "valid": true
+          }
+        ],
+        "source": "Навчальний приклад із синтетичними даними. У CP0 функція compare_groups існує в Python. У цій лабораторії декоратор @mcp.tool() реєструє обгортку на сервері FastMCP.\nCP2 пропонує тільки get_group_data та calculate_learning_gain. У CP4 до каталогу додано compare_groups. Вона обчислює приріст першої групи мінус приріст другої. Синтетичні середні прирости A = 22.5 та B = 8.3 бала. Результат A мінус B дорівнює +14.2 бала, B мінус A дорівнює −14.2 бала. Однакові групи відхиляються.\nУ лабораторному журналі tools/list показує доступні інструменти. Це не підтверджує виклик. Запис message.tool_calls фіксує пропозицію моделі з назвою та аргументами. Після цього клієнт надсилає tools/call. Успішне виконання підтверджує відповідний результат сервера.\nПрямий виклик клієнта може обійти модель. Щоб довести вибір моделі та виконання, зіставте її пропозицію з викликом і результатом тієї самої спроби. Збіг числа сам по собі нічого не доводить.\nLab | compare_groups | GroupComparison | get_group_data,calculate_learning_gain | A | 22.5 | B | 8.3 | points",
+        "goal": "Зареєструйте compare_groups і перевірте обидва порядки аргументів та однакові групи.",
+        "lesson": {
+          "schema": "cc.lesson/1",
+          "lang": "uk",
+          "code": "T5",
+          "name": "Інтерактивна лабораторія коду",
+          "title": "Порівняння груп: порядок аргументів",
+          "audience": "IT",
+          "minutes": 5,
+          "goal": "Зареєструйте compare_groups і перевірте обидва порядки аргументів та однакові групи.",
+          "mode": "practice",
+          "pass": 75,
+          "blocks": [
+            {
+              "type": "lab",
+              "title": "Порівняння груп: порядок аргументів",
+              "body": "Заповніть пропуски в обгортці й перевірте в симуляторі три виклики. Аргументи є мітками груп.\ncompare_groups(A, B), compare_groups(B, A), compare_groups(A, A).\nЧому зміна порядку аргументів у функції може змінити знак результату порівняння?",
+              "tool": "compare_groups",
+              "schemaName": "GroupComparison",
+              "catalog": "get_group_data\ncalculate_learning_gain",
+              "rows": "A | 22.5\nB | 8.3",
+              "unit": "points",
+              "feedback": "A − B = +14.2 points, B − A = -14.2 points. Однакові групи потрібно відхилити.",
+              "starter": "from schemas import ___\n\n@___\ndef compare_groups(group_a: ___, group_b: ___) -> ___:\n    \"\"\"___\"\"\"\n    try:\n        return functions.___(___, ___)\n    except ValueError as error:\n        raise ToolError(str(error)) from None"
+            }
+          ]
+        },
+        "refs": [
+          "L5.1"
+        ]
+      },
+      {
+        "code": "E3",
+        "calls": [
+          {
+            "model": "gemma4:latest",
+            "seconds": 44.437,
+            "input_tokens": 601,
+            "output_tokens": 67,
+            "finish": "stop",
+            "request_hash": "70f5b74f6aa6b716adf1484d7b9c0252d285304634f4162943025c5216f7154f",
+            "constrained": true,
+            "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+            "lane": "author",
+            "role": "Interaction Designer",
+            "attempt": 1,
+            "valid": true
+          }
+        ],
+        "source": "Synthetic workload. At the start, four requests wait. Seven new requests arrive per period. The maximum service rate is twelve requests per period.",
+        "goal": "Predict queue length using initial 4, incoming 7 and limit 12.",
+        "lesson": {
+          "schema": "cc.lesson/1",
+          "lang": "en",
+          "code": "E3",
+          "name": "Dynamic-system simulator",
+          "title": "Queue Simulation Exercise",
+          "audience": "IT",
+          "minutes": 5,
+          "goal": "Predict queue length using initial 4, incoming 7 and limit 12.",
+          "mode": "practice",
+          "pass": 75,
+          "blocks": [
+            {
+              "type": "queue",
+              "title": "Queue Simulation Exercise",
+              "body": "Predict the queue length after each period given the initial queue length, incoming requests, and service limit. Set capacity to 12 for the first two steps.",
+              "initial": "4",
+              "incoming": "7",
+              "limit": "12"
+            },
+            {
+              "type": "reflect",
+              "title": "Reflection on Queue Dynamics",
+              "body": "Start with 4 requests. With 7 arrivals per step and capacity 12, how many requests remain after two steps? Explain both transitions.",
+              "feedback": "Add 7 and subtract the selected capacity at every step. Clamp the result at zero. With capacity 12 on both steps the queue follows 4 → 0 → 0."
+            }
+          ]
+        },
+        "refs": [
+          "L1.1"
+        ]
+      },
+      {
+        "code": "D3",
+        "calls": [
+          {
+            "model": "gemma4:latest",
+            "seconds": 19.063,
+            "input_tokens": 559,
+            "output_tokens": 93,
+            "finish": "stop",
+            "request_hash": "df927bcd3a683d078686ed5a01db91df5277ea165268260e911023a0c8a58a0f",
+            "constrained": true,
+            "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+            "lane": "author",
+            "role": "Interaction Designer",
+            "attempt": 1,
+            "valid": true
+          }
+        ],
+        "source": "Synthetic budget of 5 units. Workshop A costs 1 with benefit 75. B costs 2 with benefit 84. D costs 4 with benefit 92.",
+        "goal": "Maximise total benefit with two moves subject to a budget of 5.",
+        "lesson": {
+          "schema": "cc.lesson/1",
+          "lang": "en",
+          "code": "D3",
+          "name": "Resource allocation",
+          "title": "Project Budget Optimization",
+          "audience": "IT",
+          "minutes": 5,
+          "goal": "Maximise total benefit with two moves subject to a budget of 5.",
+          "mode": "practice",
+          "pass": 75,
+          "blocks": [
+            {
+              "type": "budget",
+              "title": "Project Budget Optimization",
+              "body": "You have a budget of 5 units. Select two projects to maximize total benefit. Each project has a cost and a benefit.",
+              "limit": "5",
+              "rows": "A | 1 | 75\nB | 2 | 84\nD | 4 | 92"
+            }
+          ]
+        },
+        "refs": [
+          "L1.1"
+        ]
+      }
+    ]
+  }
+}
