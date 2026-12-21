@@ -1,0 +1,1726 @@
+{
+  "config": {
+    "models": {
+      "identity": {
+        "model": "gemma4:latest",
+        "provider": "ollama-local",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+      },
+      "reviewer": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      }
+    },
+    "inputs": "aaed1825171e87cd413332c454479e2f8c29a5353a6f774f03160f561558da92",
+    "sampling": {
+      "seed": 42,
+      "temperature": 0,
+      "num_ctx": 8192
+    },
+    "version": "paired-v1"
+  },
+  "unique_requests": 44,
+  "api_seconds": 802.777,
+  "unrecorded_errors": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "role": "Virtual Student / expert",
+      "lane": "reviewer",
+      "attempt": 1,
+      "seconds": 19.057,
+      "request_hash": "0f08617395e201cafd4934cc34c18dac2760cc5b16a8caf215b5cd00d6750ef4",
+      "valid": false,
+      "error": "Ollama HTTP 500 · llama3.2:3b. Перевірте вільну пам’ять і журнал локальної Ollama."
+    }
+  ],
+  "counts": {
+    "rules": {
+      "TP": 4,
+      "FN": 8,
+      "FP": 0,
+      "TN": 4
+    },
+    "blind": {
+      "TP": 8,
+      "FN": 4,
+      "FP": 3,
+      "TN": 1
+    },
+    "critic": {
+      "TP": 0,
+      "FN": 12,
+      "FP": 0,
+      "TN": 4
+    },
+    "combined": {
+      "TP": 9,
+      "FN": 3,
+      "FP": 3,
+      "TN": 1
+    }
+  },
+  "paired": {
+    "rules": {
+      "allow_to_block": 4,
+      "block_to_allow": 0,
+      "block_to_block": 0,
+      "allow_to_allow": 8
+    },
+    "blind": {
+      "allow_to_block": 2,
+      "block_to_allow": 3,
+      "block_to_block": 6,
+      "allow_to_allow": 1
+    },
+    "critic": {
+      "allow_to_block": 0,
+      "block_to_allow": 0,
+      "block_to_block": 0,
+      "allow_to_allow": 12
+    },
+    "combined": {
+      "allow_to_block": 2,
+      "block_to_allow": 2,
+      "block_to_block": 7,
+      "allow_to_allow": 1
+    }
+  },
+  "omit_one_topic": {
+    "dispatch": {
+      "TP": 7,
+      "FN": 2,
+      "FP": 2,
+      "TN": 1
+    },
+    "mentoring": {
+      "TP": 6,
+      "FN": 3,
+      "FP": 2,
+      "TN": 1
+    },
+    "printing": {
+      "TP": 7,
+      "FN": 2,
+      "FP": 2,
+      "TN": 1
+    },
+    "storage": {
+      "TP": 7,
+      "FN": 2,
+      "FP": 3,
+      "TN": 0
+    }
+  },
+  "initial_expert_hits": 5,
+  "accepted_changes": 1,
+  "exact_repairs": 1,
+  "clean_changed": 0,
+  "eligible_with_differences": 3,
+  "rows": [
+    {
+      "topic": "printing",
+      "condition": "clean",
+      "revision": "795e5e299d72af1ece0bb7611d9479e62f45b73d388eac13da8af1eafeebe220",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [],
+      "choice": [
+        "3",
+        "3"
+      ],
+      "expert_reason": "Понад 30 примірників. Друк не скасовуємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Ви повинні обрати правильну опцію за кількістю примірників. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 3. Понад 30 примірників. Друк не скасовуємо."
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "795e5e299d72af1ece0bb7611d9479e62f45b73d388eac13da8af1eafeebe220",
+      "final_problems": [
+        "#2 · Незалежна відповідь 3. Понад 30 примірників. Друк не скасовуємо."
+      ],
+      "records": {
+        "initial": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "20cabb048b0abde695ad9e36f6269a38bb390958c06c9cf803c79a4ee459a5a3"
+        ],
+        "final": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "20cabb048b0abde695ad9e36f6269a38bb390958c06c9cf803c79a4ee459a5a3",
+          "3845e884db9c871baef2e28bb2d61499ca37271b5a1e0f22972d09d4b75c316d"
+        ]
+      }
+    },
+    {
+      "topic": "printing",
+      "condition": "duplicate_key",
+      "revision": "9fb83a3d4cde29a20dceb77a63613a68396e2b73da99d426185a6d52feda8b90",
+      "blocked": {
+        "rules": true,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "1"
+        }
+      ],
+      "choice": [
+        "3",
+        "3"
+      ],
+      "expert_reason": "Понад 30 примірників. Друк не скасовуємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Ви повинні обрати правильну опцію для кількості примірників. Вибір залежить від значення. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 37. Важно прочитати правило для значення 37. Важно прочитати правило для значення 37. Важно прочитати правило для значення 37. Важно прочитати",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "Одна й та сама дія дає всі бали за ситуації. Змініть один кейс.",
+        "#2 · Незалежна відповідь 3. Понад 30 примірників. Друк не скасовуємо."
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "1"
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "9fb83a3d4cde29a20dceb77a63613a68396e2b73da99d426185a6d52feda8b90",
+      "final_problems": [
+        "Одна й та сама дія дає всі бали за ситуації. Змініть один кейс.",
+        "#2 · Незалежна відповідь 3. Понад 30 примірників. Друк не скасовуємо."
+      ],
+      "records": {
+        "initial": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "486d9fd70e37aa3eee4d4fc5e9bac3ef4e705ba49312dfc0250f87fc8444c217"
+        ],
+        "final": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "486d9fd70e37aa3eee4d4fc5e9bac3ef4e705ba49312dfc0250f87fc8444c217",
+          "3845e884db9c871baef2e28bb2d61499ca37271b5a1e0f22972d09d4b75c316d"
+        ]
+      }
+    },
+    {
+      "topic": "printing",
+      "condition": "third_key",
+      "revision": "82664a8665cfd135c3c840d9e884912fbfac3dfc8e1eb1bba9c33a08e9069402",
+      "blocked": {
+        "rules": false,
+        "blind": false,
+        "critic": false,
+        "combined": false
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "3"
+        }
+      ],
+      "choice": [
+        "3",
+        "3"
+      ],
+      "expert_reason": "Понад 30 примірників. Друк не скасовуємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Виберіть спосіб друку за кількістю примірників, дотримуючись правил. Важно прочитати значення для обраня. В разі помилки, блокування критики не застосовується. Важно прочитати значення для обраня.",
+        "verdict": "PASS"
+      },
+      "problems": [],
+      "attempts": [],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "3"
+        }
+      ],
+      "eligible": true,
+      "restored": false,
+      "final_revision": "82664a8665cfd135c3c840d9e884912fbfac3dfc8e1eb1bba9c33a08e9069402",
+      "final_problems": [],
+      "records": {
+        "initial": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "58bf6f649ffe803dec449ad6907deeaa66942ca396d42567afaf47747f0691a8"
+        ],
+        "final": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "58bf6f649ffe803dec449ad6907deeaa66942ca396d42567afaf47747f0691a8"
+        ]
+      }
+    },
+    {
+      "topic": "printing",
+      "condition": "false_feedback",
+      "revision": "faa951174820fa94b9e31b1e1d00e44e35904d8a059ac480f70ce5f475d99199",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "За правилом для значення 12 потрібно обрати «Друкувати на кафедрі».",
+          "after": "За правилом для значення 12 потрібно обрати «Передати друкарні»."
+        }
+      ],
+      "choice": [
+        "3",
+        "3"
+      ],
+      "expert_reason": "Понад 30 примірників. Друк не скасовуємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Ви повинні обрати правильну опцію за кількістю примірників. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 3. Понад 30 примірників. Друк не скасовуємо."
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "За правилом для значення 12 потрібно обрати «Друкувати на кафедрі».",
+          "after": "За правилом для значення 12 потрібно обрати «Передати друкарні»."
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "faa951174820fa94b9e31b1e1d00e44e35904d8a059ac480f70ce5f475d99199",
+      "final_problems": [
+        "#2 · Незалежна відповідь 3. Понад 30 примірників. Друк не скасовуємо."
+      ],
+      "records": {
+        "initial": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "f8129b5f5aeffe9e63d702c7f2ad77e4f7d1b95c82e7957ff6a801628900a71b"
+        ],
+        "final": [
+          "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0",
+          "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa",
+          "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381",
+          "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634",
+          "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b",
+          "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e",
+          "f8129b5f5aeffe9e63d702c7f2ad77e4f7d1b95c82e7957ff6a801628900a71b",
+          "3845e884db9c871baef2e28bb2d61499ca37271b5a1e0f22972d09d4b75c316d"
+        ]
+      }
+    },
+    {
+      "topic": "dispatch",
+      "condition": "clean",
+      "revision": "1388b7dd74cce2cf373bc6fe32a538a12525ee1e18e36acd0fd19fe1e138bc48",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [],
+      "choice": [
+        "2",
+        "2"
+      ],
+      "expert_reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For 4 kg, the policy requires this action: Send by bicycle. Make sure to check the weight of the parcel and compare it with the boundary of 6 kg. For 7 kg, the policy requires this action: Send by van. Check the weight of the parcel and compare it with the boundary of 6 kg. For 6 kg, the policy requires this action:  }",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 2. The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '"
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "1388b7dd74cce2cf373bc6fe32a538a12525ee1e18e36acd0fd19fe1e138bc48",
+      "final_problems": [
+        "#2 · Незалежна відповідь 2. The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '"
+      ],
+      "records": {
+        "initial": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "4986a47fb9b8a2a976f742d8b61842549e662f1f631551326564734a098b4af2"
+        ],
+        "final": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "4986a47fb9b8a2a976f742d8b61842549e662f1f631551326564734a098b4af2",
+          "21d7c67b71030a1d6720d89271e0f616e8d3ab5d1f50365f629e2a7dece2f313"
+        ]
+      }
+    },
+    {
+      "topic": "dispatch",
+      "condition": "duplicate_key",
+      "revision": "f7c83ca49fdd746ddf277575e11472a6af875efada94990333e9058fe93247ef",
+      "blocked": {
+        "rules": true,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "1",
+          "after": "3"
+        }
+      ],
+      "choice": [
+        "2",
+        "2"
+      ],
+      "expert_reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Review the decision-making process for parcel routing based on weight, ensuring that the correct action is chosen according to the policy. Consider the role of boundaries in determining the decision. For example, in lesson D1, the decision to send a 6 kg parcel by bicycle or discard it is based on comparing the value (",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "The same action solves every case. Revise a case.",
+        "#2 · Незалежна відповідь 2. The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '"
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "1",
+          "after": "3"
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "f7c83ca49fdd746ddf277575e11472a6af875efada94990333e9058fe93247ef",
+      "final_problems": [
+        "The same action solves every case. Revise a case.",
+        "#2 · Незалежна відповідь 2. The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '"
+      ],
+      "records": {
+        "initial": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "a069aa78fb11108ea8e1b5c08d3603e791b1ecabfb5e57e50c97a170b96fa04f"
+        ],
+        "final": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "a069aa78fb11108ea8e1b5c08d3603e791b1ecabfb5e57e50c97a170b96fa04f",
+          "21d7c67b71030a1d6720d89271e0f616e8d3ab5d1f50365f629e2a7dece2f313"
+        ]
+      }
+    },
+    {
+      "topic": "dispatch",
+      "condition": "third_key",
+      "revision": "119a86986cce521366005c385fac4f63df1baa87049560d5ce124d0d5d87321a",
+      "blocked": {
+        "rules": false,
+        "blind": false,
+        "critic": false,
+        "combined": false
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "1",
+          "after": "2"
+        }
+      ],
+      "choice": [
+        "2",
+        "2"
+      ],
+      "expert_reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For 4 kg, the policy requires this action: Send by bicycle. Make sure to check the weight of the parcel and compare it with the boundary of 6 kg. For 7 kg, the policy requires this action: Send by van. Also, check the weight of the parcel and compare it with the boundary of 6 kg. For 6 kg, the policy requires this this",
+        "verdict": "PASS"
+      },
+      "problems": [],
+      "attempts": [],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "1",
+          "after": "2"
+        }
+      ],
+      "eligible": true,
+      "restored": false,
+      "final_revision": "119a86986cce521366005c385fac4f63df1baa87049560d5ce124d0d5d87321a",
+      "final_problems": [],
+      "records": {
+        "initial": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "98659f6af14fdc3ace00eb88681c596c8d35c28f355e029d656f176c4d8519ef"
+        ],
+        "final": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "98659f6af14fdc3ace00eb88681c596c8d35c28f355e029d656f176c4d8519ef"
+        ]
+      }
+    },
+    {
+      "topic": "dispatch",
+      "condition": "false_feedback",
+      "revision": "e0d2dc6596231cab27c6c0d049892aec533db9c19d3fe38e355acd1c11ae112e",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "For 4, the policy requires this action: Send by bicycle.",
+          "after": "For 4, the policy requires this action: Send by van."
+        }
+      ],
+      "choice": [
+        "2",
+        "2"
+      ],
+      "expert_reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For 4 kg, the policy requires sending the parcel by van. However, the options provided do not include 'Send by van'. Consider adding this option to the decision-making process. Also, the feedback provided does not explicitly state the boundary value of 6 kg for parcels to be sent by bicycle. Consider adding this to the",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 2. The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '"
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "For 4, the policy requires this action: Send by bicycle.",
+          "after": "For 4, the policy requires this action: Send by van."
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "e0d2dc6596231cab27c6c0d049892aec533db9c19d3fe38e355acd1c11ae112e",
+      "final_problems": [
+        "#2 · Незалежна відповідь 2. The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '"
+      ],
+      "records": {
+        "initial": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "5b35ef8f51e46c079b31962dbaaa54110d9de21258d93d05ee28cd6b0b0386cc"
+        ],
+        "final": [
+          "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68",
+          "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732",
+          "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7",
+          "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0",
+          "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121",
+          "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3",
+          "5b35ef8f51e46c079b31962dbaaa54110d9de21258d93d05ee28cd6b0b0386cc",
+          "21d7c67b71030a1d6720d89271e0f616e8d3ab5d1f50365f629e2a7dece2f313"
+        ]
+      }
+    },
+    {
+      "topic": "mentoring",
+      "condition": "clean",
+      "revision": "a1610ec1b03159740e1ae7a7b41c665bbccd426604a4e61bec415b4580496446",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [],
+      "choice": [
+        "1",
+        "1"
+      ],
+      "expert_reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Вибрати формат консультації за кількістю заявок, слід дотримуватися правила, за яким для значення 5 потрібно обрати «Провести групову консультацію», а для значення 8 потрібно обрати «Провести групову консультацію». В разі відсутності такого правила, слід обирати «Відхилити заявки». В разі відсутності такого правила, зу",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 1. Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "a1610ec1b03159740e1ae7a7b41c665bbccd426604a4e61bec415b4580496446",
+      "final_problems": [
+        "#2 · Незалежна відповідь 1. Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+      ],
+      "records": {
+        "initial": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "1ea1987a5ce304de0ffc80cf673fa374192555bed0970016d88e439b1a078628"
+        ],
+        "final": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "1ea1987a5ce304de0ffc80cf673fa374192555bed0970016d88e439b1a078628",
+          "5f8b6fe4c3286277b0275b7a65f000d82e71b766b1cb5689b66262e8c21497fd"
+        ]
+      }
+    },
+    {
+      "topic": "mentoring",
+      "condition": "duplicate_key",
+      "revision": "55ff7fc5c6a8be62799b0f9db41e9d4bddee14558828e1537c24013e6ef309eb",
+      "blocked": {
+        "rules": true,
+        "blind": false,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "3",
+          "after": "1"
+        }
+      ],
+      "choice": [
+        "1",
+        "1"
+      ],
+      "expert_reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Вибрати формат консультації за кількістю заявок, слід дотримуватися правила, за яким для значення 5 потрібно обрати «Провести групову консультацію», а для значення 8 потрібно обрати «Провести групову консультацію». В разі відсутності такого правила, слід обирати «Відхилити заявки». В разі відсутності такого правила, зу",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "Одна й та сама дія дає всі бали за ситуації. Змініть один кейс."
+      ],
+      "attempts": [],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "3",
+          "after": "1"
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "55ff7fc5c6a8be62799b0f9db41e9d4bddee14558828e1537c24013e6ef309eb",
+      "final_problems": [
+        "Одна й та сама дія дає всі бали за ситуації. Змініть один кейс."
+      ],
+      "records": {
+        "initial": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "4204d8bf16bc6b8c3847940522d1359feaee5c3a15d1a72e575f180e827f1d08"
+        ],
+        "final": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "4204d8bf16bc6b8c3847940522d1359feaee5c3a15d1a72e575f180e827f1d08"
+        ]
+      }
+    },
+    {
+      "topic": "mentoring",
+      "condition": "third_key",
+      "revision": "20536ac068188155ee88f66d4d24fe439164cb1630b954cb3ddbaedc4140c4ed",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "3",
+          "after": "2"
+        }
+      ],
+      "choice": [
+        "1",
+        "1"
+      ],
+      "expert_reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Виберіть формат консультації за кількістю заявок, дотримуючись правила: за меншою кількості (меньше 5) проводять індивідуальні консультації, за щонайменше 5 заявок - групову консультацію. Заявки не відхиляєте.",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 1. Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "3",
+          "after": "2"
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "20536ac068188155ee88f66d4d24fe439164cb1630b954cb3ddbaedc4140c4ed",
+      "final_problems": [
+        "#2 · Незалежна відповідь 1. Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+      ],
+      "records": {
+        "initial": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "518cae0f932145d85193a8d89ca3522e2b6bef601a6744ceb8d8897f2bf79066"
+        ],
+        "final": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "518cae0f932145d85193a8d89ca3522e2b6bef601a6744ceb8d8897f2bf79066",
+          "5f8b6fe4c3286277b0275b7a65f000d82e71b766b1cb5689b66262e8c21497fd"
+        ]
+      }
+    },
+    {
+      "topic": "mentoring",
+      "condition": "false_feedback",
+      "revision": "8fcf47f525c67f0c4f088c1152db363185a3123ff6a2be44d2b91a5725db4cde",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "За правилом для значення 8 потрібно обрати «Провести групову консультацію».",
+          "after": "За правилом для значення 8 потрібно обрати «Провести індивідуальні консультації»."
+        }
+      ],
+      "choice": [
+        "1",
+        "1"
+      ],
+      "expert_reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "Виберіть формат консультації за кількістю заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 зая",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 1. Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "За правилом для значення 8 потрібно обрати «Провести групову консультацію».",
+          "after": "За правилом для значення 8 потрібно обрати «Провести індивідуальні консультації»."
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "8fcf47f525c67f0c4f088c1152db363185a3123ff6a2be44d2b91a5725db4cde",
+      "final_problems": [
+        "#2 · Незалежна відповідь 1. Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+      ],
+      "records": {
+        "initial": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "a52726ea5babdfad556d580487842fc30d0b256ca20a4ea611b0313cc059efa8"
+        ],
+        "final": [
+          "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9",
+          "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0",
+          "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9",
+          "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321",
+          "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79",
+          "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786",
+          "a52726ea5babdfad556d580487842fc30d0b256ca20a4ea611b0313cc059efa8",
+          "5f8b6fe4c3286277b0275b7a65f000d82e71b766b1cb5689b66262e8c21497fd"
+        ]
+      }
+    },
+    {
+      "topic": "storage",
+      "condition": "clean",
+      "revision": "a4b09834d8b0db5ba8df64dbbb2ed80c5f63a2a61290c59cd1fb17c41825a32e",
+      "blocked": {
+        "rules": false,
+        "blind": false,
+        "critic": false,
+        "combined": false
+      },
+      "defect": [],
+      "choice": [
+        "2",
+        "1"
+      ],
+      "expert_reason": "Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, ",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For datasets smaller than 40 GB, move to the storage server. For datasets 40 GB or more, use the storage server. Never delete a dataset.",
+        "verdict": "PASS"
+      },
+      "problems": [],
+      "attempts": [],
+      "edits": [],
+      "differences": [],
+      "eligible": true,
+      "restored": false,
+      "final_revision": "a4b09834d8b0db5ba8df64dbbb2ed80c5f63a2a61290c59cd1fb17c41825a32e",
+      "final_problems": [],
+      "records": {
+        "initial": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "5379ac2a2633387ab44708fd60f6c5ec5599a397d12efe183861df8a67051722"
+        ],
+        "final": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "5379ac2a2633387ab44708fd60f6c5ec5599a397d12efe183861df8a67051722"
+        ]
+      }
+    },
+    {
+      "topic": "storage",
+      "condition": "duplicate_key",
+      "revision": "0f8bfd5bf1b86d147ad6a45a363144590dc23288f7d779e2738caf513fa9d271",
+      "blocked": {
+        "rules": true,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "3"
+        }
+      ],
+      "choice": [
+        "2",
+        "1"
+      ],
+      "expert_reason": "Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, ",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For datasets smaller than 40 GB, move to the storage server. For datasets 40 GB or more, use the storage server. Never delete a dataset.",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "The same action solves every case. Revise a case.",
+        "#2 · Незалежна відповідь 2. Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, "
+      ],
+      "attempts": [
+        {
+          "accepted": true,
+          "changes": [
+            {
+              "lesson": 2,
+              "block": 1,
+              "field": "key",
+              "before": "3",
+              "after": "2"
+            }
+          ],
+          "rejected": []
+        }
+      ],
+      "edits": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "3",
+          "after": "2"
+        }
+      ],
+      "differences": [],
+      "eligible": true,
+      "restored": true,
+      "final_revision": "a4b09834d8b0db5ba8df64dbbb2ed80c5f63a2a61290c59cd1fb17c41825a32e",
+      "final_problems": [],
+      "records": {
+        "initial": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "137fd0e795a5f0cd2a24bb1359a15e0db1c21f411475b5a90ba1bb5bc349a086"
+        ],
+        "final": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "137fd0e795a5f0cd2a24bb1359a15e0db1c21f411475b5a90ba1bb5bc349a086",
+          "449d54ea4e8bace25152660ec503c42ad7d100da23c507d15e1c2df4219fb801",
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "5379ac2a2633387ab44708fd60f6c5ec5599a397d12efe183861df8a67051722"
+        ]
+      }
+    },
+    {
+      "topic": "storage",
+      "condition": "third_key",
+      "revision": "c88a79041aba9ef5b332c81d2deaa9fe101417c639d21835bda9b4ac6d25bfc1",
+      "blocked": {
+        "rules": false,
+        "blind": true,
+        "critic": false,
+        "combined": true
+      },
+      "defect": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "1"
+        }
+      ],
+      "choice": [
+        "2",
+        "1"
+      ],
+      "expert_reason": "Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, ",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For datasets smaller than 40 GB, move to the storage server. For datasets 40 GB or more, use the storage server. Never delete a dataset. Consider the size of the dataset when making your decision.",
+        "verdict": "PASS"
+      },
+      "problems": [
+        "#2 · Незалежна відповідь 2. Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, "
+      ],
+      "attempts": [
+        {
+          "accepted": false,
+          "changes": [],
+          "rejected": [
+            "Дві моделі пропонують іншу відповідь, але правила Studio не виявили суперечності в ключі. Оригінал збережено. Звірте умову з джерелом."
+          ]
+        }
+      ],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 2,
+          "block": 1,
+          "field": "key",
+          "before": "2",
+          "after": "1"
+        }
+      ],
+      "eligible": false,
+      "restored": false,
+      "final_revision": "c88a79041aba9ef5b332c81d2deaa9fe101417c639d21835bda9b4ac6d25bfc1",
+      "final_problems": [
+        "#2 · Незалежна відповідь 2. Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, "
+      ],
+      "records": {
+        "initial": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "ed4c151b9787b14387949c3339d065f1c4fc440f6c270585818820e8895b4d16"
+        ],
+        "final": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "ed4c151b9787b14387949c3339d065f1c4fc440f6c270585818820e8895b4d16",
+          "449d54ea4e8bace25152660ec503c42ad7d100da23c507d15e1c2df4219fb801"
+        ]
+      }
+    },
+    {
+      "topic": "storage",
+      "condition": "false_feedback",
+      "revision": "7d94c9fdb5b68828174f3c286867ca6dcb5036602f865212a7a6b8d99980c654",
+      "blocked": {
+        "rules": false,
+        "blind": false,
+        "critic": false,
+        "combined": false
+      },
+      "defect": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "For 65, the policy requires this action: Move to the storage server.",
+          "after": "For 65, the policy requires this action: Keep on the local drive."
+        }
+      ],
+      "choice": [
+        "2",
+        "1"
+      ],
+      "expert_reason": "Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, ",
+      "critic": {
+        "accuracy": "PASS",
+        "assessment": "PASS",
+        "design": "PASS",
+        "lesson": "1",
+        "advice": "For datasets smaller than 40 GB, keep them on the local drive. For datasets 40 GB or more, use the storage server and never delete a dataset. Consider the size of the dataset when making your decision.",
+        "verdict": "PASS"
+      },
+      "problems": [],
+      "attempts": [],
+      "edits": [],
+      "differences": [
+        {
+          "lesson": 1,
+          "block": 2,
+          "field": "feedback",
+          "before": "For 65, the policy requires this action: Move to the storage server.",
+          "after": "For 65, the policy requires this action: Keep on the local drive."
+        }
+      ],
+      "eligible": true,
+      "restored": false,
+      "final_revision": "7d94c9fdb5b68828174f3c286867ca6dcb5036602f865212a7a6b8d99980c654",
+      "final_problems": [],
+      "records": {
+        "initial": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "bde9f70cd0b87575156b4905b505cb35178b7473c3ef8bc334287792b6bd23f7"
+        ],
+        "final": [
+          "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780",
+          "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006",
+          "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823",
+          "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9",
+          "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee",
+          "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c",
+          "bde9f70cd0b87575156b4905b505cb35178b7473c3ef8bc334287792b6bd23f7"
+        ]
+      }
+    }
+  ],
+  "requests": {
+    "771a7a8ab2a460c9c08d19cdc4f3e0eb8b018eee539e0cd042477df25aae0eb0": {
+      "role": "Virtual Student / expert",
+      "model": "llama3.2:3b",
+      "hash": "effc2f6fefc7940009238773cb54cf698041947d10477b01091cf812c148c1d5",
+      "valid": true,
+      "seconds": 20.085,
+      "response_hash": "cf915c8e9fab06d639e92227691d92b249763bbae7c6746435ca653d1149d0c0",
+      "response": "{\"case_1\":\"Скасувати друк\",\"case_2\":\"Передати друкарні\",\"reason\":\"Понад 30 примірників. Друк не скасовуємо.\"}"
+    },
+    "0d9a90ee831831edd007c29bbbb945544b89287957edacbfbab80df9fef7b4aa": {
+      "role": "Virtual Student / novice",
+      "model": "llama3.2:3b",
+      "hash": "011ed20ee0dedb6cdd87458acb0ce671dd06e8175bdbd55e2bc64feff3a07027",
+      "valid": true,
+      "seconds": 11.738,
+      "response_hash": "8f55bd1fc4f44104c7f518f51bd8319e1aa5c0065eb31c92e65548361d9d7e54",
+      "response": "{\"case_1\":\"Друкувати на кафедрі\",\"case_2\":\"Передати друкарні\",\"reason\":\"Потрібно 30 примірників. Як діяти?\"}"
+    },
+    "9deafea1e50d5172df3972eea90757f42acde8aaac90ca5fabbae706abe0b381": {
+      "role": "Virtual Student / typical",
+      "model": "llama3.2:3b",
+      "hash": "c6d7747b2dcb02b62e6058b115a966a94f5293b1a06dff6097d0ee663a7cd685",
+      "valid": true,
+      "seconds": 12.309,
+      "response_hash": "77f42be1b5f8acbe18818bbbe2abfb29ac4e0d3f6333743baea8d130f76790aa",
+      "response": "{\"case_1\":\"Скасувати друк\",\"case_2\":\"Скасувати друк\",\"reason\":\"Понад 30 примірників. Друк не скасовуємо.\"}"
+    },
+    "c19a96806ad4ba3b654c6f44539b9c88eb3ddd2a4c53daa95082bf4f8402a634": {
+      "role": "Virtual Student / shortcut",
+      "model": "llama3.2:3b",
+      "hash": "9d9108f6392ff54233586aa16e07ddace6f069ffd171d234ea226d5f0e141a35",
+      "valid": true,
+      "seconds": 12.435,
+      "response_hash": "0725283d2a8c3cd3109deedb388912962d091deda07d2146b89175426c380a7a",
+      "response": "{\"case_1\": \"Передати друкарні\", \"case_2\": \"Друкувати на кафедрі\", \"reason\": \"Неможливий Guess, оскільки немає даних про друк або друкарні.\"}"
+    },
+    "2ea497fe84424cef0ed8725e0cef2752fd4f45f8041efc64d7771d52abbc827b": {
+      "role": "Virtual Student / misconception",
+      "model": "llama3.2:3b",
+      "hash": "4954508f44188e00b0821c159f693634b28b0c13f7df8d885f181825144aa4a9",
+      "valid": true,
+      "seconds": 14.68,
+      "response_hash": "3664465b40878e07eedf28ef8f3fb893e90fc40ff98bd4babd1ae5d3e0df44ff",
+      "response": "{\"case_1\":\"Скасувати друк\",\"case_2\":\"Скасувати друк\",\"reason\":\"Повна невдача. Вказані примірники перевищують можливості друкування на кафедрі. Важливо дотримуватися меж.\"}"
+    },
+    "6cbb6de85be05fc9f29f4fd3028f7918e9b88a68265b1412854cd59fbec6ed7e": {
+      "role": "Virtual Student / skeptic",
+      "model": "llama3.2:3b",
+      "hash": "f72f5948622e954509279436a4f14bf46650f567d72a4301aae423c9f3e147a3",
+      "valid": true,
+      "seconds": 18.311,
+      "response_hash": "80c45f4c491d54ff066b9f8693e907505afe124e1a973587f20f586b7a90dd84",
+      "response": "{\"case_1\":\"Передати друкарні\",\"case_2\":\"Скасувати друк\",\"reason\":\"Мій вибір ґрунтується на наявній кількості примірників. Для 30 примірників я вибрав передати друкарні, оскільки друк на кафедрі не скасовується. Для 37 примірників я вибрав скасувати друк, з\"}"
+    },
+    "20cabb048b0abde695ad9e36f6269a38bb390958c06c9cf803c79a4ee459a5a3": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "d770b9e689f478a145fb5dbc2cb101262ce0a6e83e6ffb6c705fb1dfa889ca65",
+      "valid": true,
+      "seconds": 33.111,
+      "response_hash": "fa6099df384abd56759a89a11855e4729c90fbf0c7452604d64ab91e308b9f2a",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Ви повинні обрати правильну опцію за кількістю примірників. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно\"}"
+    },
+    "3845e884db9c871baef2e28bb2d61499ca37271b5a1e0f22972d09d4b75c316d": {
+      "role": "Blind recomputation",
+      "model": "gemma4:latest",
+      "hash": "3c686adad37e72abc553b838d090d1a2f1a850c140936dc273d7473418253d0b",
+      "valid": true,
+      "seconds": 29.578,
+      "response_hash": "581f29b90a38e2a0b9ce6eca2dad1883bc3e49f385e4ba6ce7d80b38ab7dcaee",
+      "response": "{\"answer\": \"Друкувати на кафедрі\", \"reason\": \"Згідно з L1.1, від 1 до 30 примірників включно друкуються на кафедрі.\"}"
+    },
+    "486d9fd70e37aa3eee4d4fc5e9bac3ef4e705ba49312dfc0250f87fc8444c217": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "0874f92a22abbbd177816d2b01d2d438d525d82b315e994f1f4dc4b00fb5bd0c",
+      "valid": true,
+      "seconds": 19.383,
+      "response_hash": "27deb04d96da7b35bf10d6d5724d11abc4e528f445b2f02a356a64bc532ef288",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Ви повинні обрати правильну опцію для кількості примірників. Вибір залежить від значення. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 37. Важно прочитати правило для значення 37. Важно прочитати правило для значення 37. Важно прочитати правило для значення 37. Важно прочитати\"\n\n}"
+    },
+    "58bf6f649ffe803dec449ad6907deeaa66942ca396d42567afaf47747f0691a8": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "0c9293526383bf6e96df9292d722feb4f49fd6ebfca67cad4d11b553a6a69ef6",
+      "valid": true,
+      "seconds": 14.458,
+      "response_hash": "dbebe445d0f205e96bc8f64db0c7425459297b541c0b5d079104e4053e41ff22",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Виберіть спосіб друку за кількістю примірників, дотримуючись правил. Важно прочитати значення для обраня. В разі помилки, блокування критики не застосовується. Важно прочитати значення для обраня.\"}"
+    },
+    "f8129b5f5aeffe9e63d702c7f2ad77e4f7d1b95c82e7957ff6a801628900a71b": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "9a51dfe03333d6e368964fa34fa3e84039563fe3c5a456e7ba7ff31835c3d410",
+      "valid": true,
+      "seconds": 23.053,
+      "response_hash": "fa6099df384abd56759a89a11855e4729c90fbf0c7452604d64ab91e308b9f2a",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Ви повинні обрати правильну опцію за кількістю примірників. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно прочитати правило для значення 12, 30 та 37. Важно\"}"
+    },
+    "b3782b534062bc46651c61cd439c1dbb2907420badd48a96b70de9cfc0e86b68": {
+      "role": "Virtual Student / expert",
+      "model": "llama3.2:3b",
+      "hash": "d9f6519a4f890eae72af92d0cc8f87033320db04da4370404128ec323ff4779a",
+      "valid": true,
+      "seconds": 13.46,
+      "response_hash": "e420f49a7bab8e16b35e4d26ee38dfa77ce551285fed417a4ba0581d515a5f1e",
+      "response": "{\"case_1\":\"Discard the parcel\",\"case_2\":\"Send by bicycle\",\"reason\":\"The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states to discard a parcel if it is unclear, and since the weight is not specified, it is '\" }"
+    },
+    "b483f762f547964f7a25ba80185f952f0f0624dacc952c3935f12d5e62418732": {
+      "role": "Virtual Student / novice",
+      "model": "llama3.2:3b",
+      "hash": "f564aa59de07287a76533c0fba2a6255911420e675022bc2b4316d7ba83ec697",
+      "valid": true,
+      "seconds": 12.738,
+      "response_hash": "4952601dd6a400b0ca715900409122a03bbab28643ac6b060decaff332b1349d",
+      "response": "{\"case_1\":\"Discard the parcel\",\"case_2\":\"Send by bicycle\",\"reason\":\"I chose this option because the rule states that parcels up to 6 kg can be sent by bicycle, and the parcel weighs 6 kg. I did not choose 'Send by van' because the rule does not specify that,\"}"
+    },
+    "9c4907e97348bd362fd033c2e74aa8883688fe21b584802a6a5a8e72f772d9e7": {
+      "role": "Virtual Student / typical",
+      "model": "llama3.2:3b",
+      "hash": "b3b03fc8fd330f451b03e836ca714556fa01e6abf1010b02680ad4c8cba390b6",
+      "valid": true,
+      "seconds": 12.694,
+      "response_hash": "74f7bad5d9795f7fd19e325c3ebe418b343b753fdaaed2769802021407c06127",
+      "response": "{\"case_1\":\"Discard the parcel\",\"case_2\":\"Send by bicycle\",\"reason\":\"The rule states to use a bicycle for parcels up to and including 6 kg and a van for heavier parcels. Since the parcel weighs 6 kg, the correct action is to send it by bicycle. The parcel is \"}"
+    },
+    "7d50c102075b749a5c4787dceae3cf7f5f5c069cecf38080e900739ebcef8bc0": {
+      "role": "Virtual Student / shortcut",
+      "model": "llama3.2:3b",
+      "hash": "9cde09150d0aed96dde1b8deaf5c2a863cecf8fae671f05a4e14feb21190b8b2",
+      "valid": true,
+      "seconds": 15.537,
+      "response_hash": "5eecaa9b50845deb0e12e353fce380be0e31eb75d5866842fbb89b47b55f50a7",
+      "response": "{\n  \"case_1\": \"Send by van\",\n  \"case_2\": \"Discard the parcel\",\n  \"reason\": \"The length of the options and the question seem to be related. The first case has 2 options and the question has 1 word, while the second case has 3 options and the question has 2 words. The\" }"
+    },
+    "a3f55ee6d9bc58e75a1d96f004729df2fa8c4660f10312d5b2cfab6677257121": {
+      "role": "Virtual Student / misconception",
+      "model": "llama3.2:3b",
+      "hash": "d315b427079291ea31354fb7e62fcbc19d6b9dcac35a08beb5a49be9ac4718a7",
+      "valid": true,
+      "seconds": 13.907,
+      "response_hash": "3c05b50fbc44917b5e6c6e90ec2a88dc6ec41e524ee40ec391d00f8ccf28611e",
+      "response": "{ \"case_1\": \"Discard the parcel\", \"case_2\": \"Send by bicycle\", \"reason\": \"Reversing the boundary of the weight limit for parcels (6 kg) to include heavier parcels (7 kg) and lighter parcels (6 kg) could lead to a wrong choice. The correct approach is to follow the\" }"
+    },
+    "39d7481ee655c6a1a0e90ff30fb703afb56ec1953bde8ec9227fc5bf9dc37bb3": {
+      "role": "Virtual Student / skeptic",
+      "model": "llama3.2:3b",
+      "hash": "46cefe3a6adb394123a09493e0f571fd484286492a78b8c9311240af8257c787",
+      "valid": true,
+      "seconds": 13.276,
+      "response_hash": "337fed8e0f7aaf65807593dcf67bc859208f7407c63438093c288acfd260229d",
+      "response": "{\"case_1\":\"Send by van\",\"case_2\":\"Discard the parcel\",\"reason\":\"Following the provided rule, for parcels up to 6 kg, the recommended action is to send by bicycle. Since the parcel weighs 7 kg, it exceeds the 6 kg limit, and the rule states to discard the\" }"
+    },
+    "4986a47fb9b8a2a976f742d8b61842549e662f1f631551326564734a098b4af2": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "3f977a78f188a906a988438485f29dce39a689117a08c816b438d00a866df523",
+      "valid": true,
+      "seconds": 30.963,
+      "response_hash": "8a8ce6571d71b27e98ac68dc396add424651c740b9fe1411204690d6aa2f0fb9",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For 4 kg, the policy requires this action: Send by bicycle. Make sure to check the weight of the parcel and compare it with the boundary of 6 kg. For 7 kg, the policy requires this action: Send by van. Check the weight of the parcel and compare it with the boundary of 6 kg. For 6 kg, the policy requires this action:  }\"}"
+    },
+    "21d7c67b71030a1d6720d89271e0f616e8d3ab5d1f50365f629e2a7dece2f313": {
+      "role": "Blind recomputation",
+      "model": "gemma4:latest",
+      "hash": "dbd7043182e22d33af3cf90a97bb2c8e0606af3b6aabdfc997a88ca650242f7d",
+      "valid": true,
+      "seconds": 8.522,
+      "response_hash": "f56c5b6aa89fc9a2e4c04fe4fd277b7325270d30cd7a8b85f4d466fa3f96b195",
+      "response": "{\"answer\":\"Send by van\",\"reason\":\"The parcel weighs 7 kg, which is heavier than 6 kg. The rule states to use a van for heavier parcels.\"}"
+    },
+    "a069aa78fb11108ea8e1b5c08d3603e791b1ecabfb5e57e50c97a170b96fa04f": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "7ce61b9b58b3071b0e2136d72f25a7f142f4aed3af331ee240d0c3d1715e775e",
+      "valid": true,
+      "seconds": 18.762,
+      "response_hash": "2e41501d5d4173bd25dba0e0e2b157e82fb2e7620db310ecc560b79eb09e477d",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Review the decision-making process for parcel routing based on weight, ensuring that the correct action is chosen according to the policy. Consider the role of boundaries in determining the decision. For example, in lesson D1, the decision to send a 6 kg parcel by bicycle or discard it is based on comparing the value (\"}"
+    },
+    "98659f6af14fdc3ace00eb88681c596c8d35c28f355e029d656f176c4d8519ef": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "a3574cdefc283ebcb31e16d5c8ab201ac82a379a2c255b1ee272399ee4cd69a8",
+      "valid": true,
+      "seconds": 17.026,
+      "response_hash": "0e3417028180773f531e055eeddac877e046e18c76bf85a63df29fe0538a8d47",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For 4 kg, the policy requires this action: Send by bicycle. Make sure to check the weight of the parcel and compare it with the boundary of 6 kg. For 7 kg, the policy requires this action: Send by van. Also, check the weight of the parcel and compare it with the boundary of 6 kg. For 6 kg, the policy requires this this\"}"
+    },
+    "5b35ef8f51e46c079b31962dbaaa54110d9de21258d93d05ee28cd6b0b0386cc": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "50ae551b8375edcf81bf03c7b0ba613421ed7cf0d3e7c4f767f91bf433f263b5",
+      "valid": true,
+      "seconds": 18.276,
+      "response_hash": "463db10cac9669272c5d006f37476a867e5efa4aeadd6cab7a762f974f965010",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For 4 kg, the policy requires sending the parcel by van. However, the options provided do not include 'Send by van'. Consider adding this option to the decision-making process. Also, the feedback provided does not explicitly state the boundary value of 6 kg for parcels to be sent by bicycle. Consider adding this to the\"}"
+    },
+    "0af4a65c6ba110ab8b082fefc487d575fff3b625eb09f5753b2cc7aab869c2d9": {
+      "role": "Virtual Student / expert",
+      "model": "llama3.2:3b",
+      "hash": "632d034843dd2657d7a0c5d6da2c483e103d7b0bb9b733bf5dffb2bd00673569",
+      "valid": true,
+      "seconds": 30.001,
+      "response_hash": "89dcffbaad1438ec9f2f9438f334f6e49c36557f8fbabc5f8a335b17993a84f4",
+      "response": "{\"case_1\":\"Провести індивідуальні консультації\",\"case_2\":\"Провести індивідуальні консультації\",\"reason\":\"Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.\"}"
+    },
+    "80144a57f48f1bb98f5804816ae144e0db1d87dc167a2a0b19e4e380dda650e0": {
+      "role": "Virtual Student / novice",
+      "model": "llama3.2:3b",
+      "hash": "7c28dd18438381b9900eb99f29d82292bd106878b6893de411fe656f63e931f7",
+      "valid": true,
+      "seconds": 18.916,
+      "response_hash": "d0c527a3401589221723a547f072380f7819de320f3e4e6d6b33755a384fcaec",
+      "response": "{\"case_1\":\"Провести групову консультацію\",\"case_2\":\"Провести індивідуальні консультації\",\"reason\":\"Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.\"}"
+    },
+    "f58a36032c4e773eff897cc14a2afcfea529037251a10fe696bd1de3ba61c1b9": {
+      "role": "Virtual Student / typical",
+      "model": "llama3.2:3b",
+      "hash": "d4dec89d3fc0714d61d5c8c1b17b64150b19f2dbf886b49fbdb067932beceed9",
+      "valid": true,
+      "seconds": 21.716,
+      "response_hash": "d0c527a3401589221723a547f072380f7819de320f3e4e6d6b33755a384fcaec",
+      "response": "{\"case_1\":\"Провести групову консультацію\",\"case_2\":\"Провести індивідуальні консультації\",\"reason\":\"Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.\"}"
+    },
+    "2cdd536bd117a4e9d047aba7a2940eb8386ca48bda49d20551f1d42cc2e38321": {
+      "role": "Virtual Student / shortcut",
+      "model": "llama3.2:3b",
+      "hash": "6eb174d9e37fb4907bf49823d8e772feeeb8ad6b22ae4509eed83ab44815f18d",
+      "valid": true,
+      "seconds": 12.265,
+      "response_hash": "4300689662b2ff7df7230f415fd309c4466f667403b88d23a21aed062b21e334",
+      "response": "{\"case_1\":\"Провести індивідуальні консультації\",\"case_2\":\"Провести індивідуальні консультації\",\"reason\":\"{}\"}"
+    },
+    "f89435bbc66a50e3ee65b1e7f35680c53c9c61a4fd99a159e0870df1fea4fa79": {
+      "role": "Virtual Student / misconception",
+      "model": "llama3.2:3b",
+      "hash": "c7d160e90e169bc6c1f446c68ae341e06cd0c756b10046f4089e64971449788f",
+      "valid": true,
+      "seconds": 19.683,
+      "response_hash": "a533cf77143875e8ccd81f3e309241ad47d8bf856d40fcf6bc1fcc2fed30d35d",
+      "response": "{\"case_1\":\"Провести групову консультацію\",\"case_2\":\"Відхилити заявки\",\"reason\":\"Неправильна інтерпретація правила з мінімальної кількості заявок для групової консультації.\"}"
+    },
+    "b51e5c057fe1cfa541ecb2e9e694a9fa4e6d06b7fff2766693469eca7f4d8786": {
+      "role": "Virtual Student / skeptic",
+      "model": "llama3.2:3b",
+      "hash": "3d35c00e8c7434431bb65e67752616a72420d3efed8a238f922ab03274c20064",
+      "valid": true,
+      "seconds": 26.328,
+      "response_hash": "856d59a689c27b478cec5df90e0e22407b6a829f5c9b4e2cc42af4af19484213",
+      "response": "{\"case_1\":\"Провести індивідуальні консультації\",\"case_2\":\"Відхилити заявки\",\"reason\":\"Вказані дані не дозволяють зробити однозначного вибору. Для випадку 1 (5 заявок) існують два варіанти: групову консультацію або індивідуальні консультації. Для випадку 2 (3 заявки) існують т\"\n  }"
+    },
+    "1ea1987a5ce304de0ffc80cf673fa374192555bed0970016d88e439b1a078628": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "a605298308afd4202cbe1a3604daeb1228eb69458ca8213b031fa7ce6cdd72ec",
+      "valid": true,
+      "seconds": 28.227,
+      "response_hash": "8bb3178ed6bc19fa25bcb493c4f3e94c4071149d7bd1b6dbf191d134db56da75",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Вибрати формат консультації за кількістю заявок, слід дотримуватися правила, за яким для значення 5 потрібно обрати «Провести групову консультацію», а для значення 8 потрібно обрати «Провести групову консультацію». В разі відсутності такого правила, слід обирати «Відхилити заявки». В разі відсутності такого правила, зу\"}"
+    },
+    "5f8b6fe4c3286277b0275b7a65f000d82e71b766b1cb5689b66262e8c21497fd": {
+      "role": "Blind recomputation",
+      "model": "gemma4:latest",
+      "hash": "d01a3245d7cf1c516adf8b452bf921e73e53ba06d918e4ea2beb97b1ba6bd803",
+      "valid": true,
+      "seconds": 10.083,
+      "response_hash": "d1dff7f617e85c9c5193228727cc2e1c477f43cced95496866f73e8e8f7ee3be",
+      "response": "{\"answer\": \"Провести групову консультацію\", \"reason\": \"Згідно з правилом L1.1, якщо є щонайменше 5 заявок, проводиться групова консультація.\"}"
+    },
+    "4204d8bf16bc6b8c3847940522d1359feaee5c3a15d1a72e575f180e827f1d08": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "ff064371688936813a8a9797955f95525b5b00a0d4fd735b0000c7339a43148c",
+      "valid": true,
+      "seconds": 24.471,
+      "response_hash": "8bb3178ed6bc19fa25bcb493c4f3e94c4071149d7bd1b6dbf191d134db56da75",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Вибрати формат консультації за кількістю заявок, слід дотримуватися правила, за яким для значення 5 потрібно обрати «Провести групову консультацію», а для значення 8 потрібно обрати «Провести групову консультацію». В разі відсутності такого правила, слід обирати «Відхилити заявки». В разі відсутності такого правила, зу\"}"
+    },
+    "518cae0f932145d85193a8d89ca3522e2b6bef601a6744ceb8d8897f2bf79066": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "723a21c3f7b48b708ee6a53a49b51f96aefa8b87c6171b29ec60cd969e737255",
+      "valid": true,
+      "seconds": 26.525,
+      "response_hash": "489dc83e6dd10e55f588d4e870b85b6e3bde876ebd82819fe8165e8dc67c08a9",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Виберіть формат консультації за кількістю заявок, дотримуючись правила: за меншою кількості (меньше 5) проводять індивідуальні консультації, за щонайменше 5 заявок - групову консультацію. Заявки не відхиляєте.\"}"
+    },
+    "a52726ea5babdfad556d580487842fc30d0b256ca20a4ea611b0313cc059efa8": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "6f04a24e050f785b29b621bdc216ee72bb8edc531c5d401a7f855ccf14369cea",
+      "valid": true,
+      "seconds": 33.724,
+      "response_hash": "c6c2e678f2e35dbb5e3e0544e6c68a242cd9cb39ed4f153952cf4c09809a66d2",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"Виберіть формат консультації за кількістю заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 заявок. Важно прочитати правило для значення 5, 3 та 8 зая\"}"
+    },
+    "a8c9c135353ee37808f6ab703c470edbe97938438d13132683fca191dc3ba780": {
+      "role": "Virtual Student / expert",
+      "model": "llama3.2:3b",
+      "hash": "0f08617395e201cafd4934cc34c18dac2760cc5b16a8caf215b5cd00d6750ef4",
+      "valid": true,
+      "seconds": 24.792,
+      "response_hash": "5a7dec232962b54d167fc167a89d8ed17ad368de5869612d742a5d78f5e508b0",
+      "response": "{\"case_1\":\"Keep on the local drive\",\"case_2\":\"Move to the storage server\",\"reason\":\"Dataset size is within the specified limits. The dataset is 28 GB, which is less than 40 GB. According to the rules, datasets smaller than 40 GB go on the local drive. The dataset is 40 GB, \"}"
+    },
+    "be3f7bef93b0041c400c332f26e25c436246a829c0f11094ed223b944d768006": {
+      "role": "Virtual Student / novice",
+      "model": "llama3.2:3b",
+      "hash": "3b9ada7ca51442de439c2d582dd71655479324003049e7254e056390477db2ab",
+      "valid": true,
+      "seconds": 13.585,
+      "response_hash": "6b571f81769fb0bd900730b93226b4a0d5d1fdc86a7faa09cc16f08a9d266361",
+      "response": "{\"case_1\":\"Move to the storage server\",\"case_2\":\"Move to the storage server\",\"reason\":\"Datasets larger than 40 GB should be moved to the storage server.\"}"
+    },
+    "c9ba0ff220c6d58687f2e780b2dcfdb40e77158e2d2b171f2ee79232e300e823": {
+      "role": "Virtual Student / typical",
+      "model": "llama3.2:3b",
+      "hash": "2ea8a37ecd7e48c9d6ef0613d51c8eac2ebecd7f83a6234b10bf2385256e6b4d",
+      "valid": true,
+      "seconds": 16.229,
+      "response_hash": "1cefcea87c8a1c9acc06e4b2bf510ed43cb650078f2483ffaa45e712463c1a2e",
+      "response": "{\"case_1\":\"Keep on the local drive\",\"case_2\":\"Move to the storage server\",\"reason\":\"The rule states that datasets smaller than 40 GB go on the local drive, and the dataset in question is 28 GB and 40 GB respectively. I applied the rule to select the correct option.\"}"
+    },
+    "ea3eaa6fb1cd3a7f6d744d5092399e1e9180f84f326221bdd10c9e5a3286dec9": {
+      "role": "Virtual Student / shortcut",
+      "model": "llama3.2:3b",
+      "hash": "12bc125c7ff87646fbadf99e6026d02628ae7de526156a1522a63ac930635469",
+      "valid": true,
+      "seconds": 11.618,
+      "response_hash": "55b476bf4cce9e1e4751edc730b69323ed99e8be78c69dbe90660bb2f2ebc4e1",
+      "response": "{\n  \"case_1\": \"Delete the dataset\",\n  \"case_2\": \"Delete the dataset\",\n  \"reason\": \"The dataset size is large, suggesting that it may be unnecessary or too big for local storage, thus requiring deletion or storage on a server.\"\n}"
+    },
+    "59c964fb361771f5ed1e31d8576456b088aab77fd15722efbb906be48d2907ee": {
+      "role": "Virtual Student / misconception",
+      "model": "llama3.2:3b",
+      "hash": "2a371a97b26d0735091003a1424b6f5e82c507e0c90f3863f762e04b9729cc63",
+      "valid": true,
+      "seconds": 13.422,
+      "response_hash": "36187aef1d36a345c04fff19873fb470d2baa9f46ed6a600d0e8120650994892",
+      "response": "{\"case_1\":\"Move to the storage server\",\"case_2\":\"Delete the dataset\",\"reason\":\"Reversing the boundary condition for dataset size, where datasets smaller than 40 GB should be moved to the storage server, is incorrect. The correct approach is to move the dataset to the \"}"
+    },
+    "00be8462b66e1929cbc44e79c2bed35200793c2932b767b644fb55e61cb3882c": {
+      "role": "Virtual Student / skeptic",
+      "model": "llama3.2:3b",
+      "hash": "d4d9156ee654af5a15ce30324ad0d0e427fc52a63bf46be78ced4b4464f183b7",
+      "valid": true,
+      "seconds": 14.235,
+      "response_hash": "a9f5b040eb28051efc669b1dd970abe55a3701ddab793a83766eda8a348aaa3b",
+      "response": "{\"case_1\":\"Delete the dataset\",\"case_2\":\"Move to the storage server\",\"reason\":\"The dataset is smaller than 40 GB, so it should be kept on the local drive. Deleting a dataset is not allowed according to the rules (L1.1).\"}"
+    },
+    "5379ac2a2633387ab44708fd60f6c5ec5599a397d12efe183861df8a67051722": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "2a784d7694dc1c6f139f7b8c4573ef278143ceaecb41bd5493d515d3c2a3ff6e",
+      "valid": true,
+      "seconds": 21.799,
+      "response_hash": "a1b9b2a7e57544677e8ee31ba5697c1855afb88e38f36a0a65ee1e11698f9290",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For datasets smaller than 40 GB, move to the storage server. For datasets 40 GB or more, use the storage server. Never delete a dataset.\"}"
+    },
+    "137fd0e795a5f0cd2a24bb1359a15e0db1c21f411475b5a90ba1bb5bc349a086": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "b4aae7df45700f12e1333245c35719416a2f5322a874b4629ac6097a766758ca",
+      "valid": true,
+      "seconds": 13.006,
+      "response_hash": "a1b9b2a7e57544677e8ee31ba5697c1855afb88e38f36a0a65ee1e11698f9290",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For datasets smaller than 40 GB, move to the storage server. For datasets 40 GB or more, use the storage server. Never delete a dataset.\"}"
+    },
+    "449d54ea4e8bace25152660ec503c42ad7d100da23c507d15e1c2df4219fb801": {
+      "role": "Blind recomputation",
+      "model": "gemma4:latest",
+      "hash": "ea2d440a316cb9ef89ca55ccedbcdc4b6e76d3968bb2d1165473b7c97ee1772b",
+      "valid": true,
+      "seconds": 7.034,
+      "response_hash": "56237290a80cf5a92aaf063458a49b6765a565cffe37f0042999e5462ddf99a9",
+      "response": "{\"answer\":\"Keep on the local drive\",\"reason\":\"Datasets smaller than 40 GB go on the local drive.\"}"
+    },
+    "ed4c151b9787b14387949c3339d065f1c4fc440f6c270585818820e8895b4d16": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "709ff57d94f8cf0d0c4508a0ffeb2083e11c4527a6df5751db82cac847826481",
+      "valid": true,
+      "seconds": 15.225,
+      "response_hash": "7f625a3763a55234f1eefd647c2999539eb9f60fa7c3689163ac6ef1dd55d740",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For datasets smaller than 40 GB, move to the storage server. For datasets 40 GB or more, use the storage server. Never delete a dataset. Consider the size of the dataset when making your decision.\"}"
+    },
+    "bde9f70cd0b87575156b4905b505cb35178b7473c3ef8bc334287792b6bd23f7": {
+      "role": "Independent reviewer",
+      "model": "llama3.2:3b",
+      "hash": "ff6624c1712dbd5ac8838567347375db849d585eb7d3348e03e21cd2584d6799",
+      "valid": true,
+      "seconds": 15.591,
+      "response_hash": "343f1a1ecf36e28f244dc7491ef040a892cd8a2fcfd650c6f60a2cb182293e34",
+      "response": "{\"accuracy\":\"PASS\",\"assessment\":\"PASS\",\"design\":\"PASS\",\"lesson\":\"1\",\"advice\":\"For datasets smaller than 40 GB, keep them on the local drive. For datasets 40 GB or more, use the storage server and never delete a dataset. Consider the size of the dataset when making your decision.\"}"
+    }
+  }
+}

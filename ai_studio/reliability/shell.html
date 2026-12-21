@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Studio · Незалежна експертиза</title>
+<style>
+:root{--ink:#152f38;--teal:#066658;--line:#d6e1df;--dim:#486268;--white:#fff;--soft:#e2f2eb;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#f3f6f4}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}header{background:var(--ink);color:white}
+nav,main,footer{max-width:1000px;margin:auto;padding:0 30px}
+nav,.line,.actions,.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{min-height:72px;padding-block:12px}.logo{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:680;letter-spacing:-.4px}
+#slot{color:#cbf6dc;font-weight:620}main{margin-top:35px}footer{font-size:13px;color:var(--dim);padding-block:20px 40px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.13;letter-spacing:-.9px;margin-block:9px 15px}h2{font-size:21px;line-height:1.3;margin-bottom:9px}
+h3{font-size:16px;margin-bottom:10px}p{margin:6px 0 12px}strong{font-weight:690}
+small,.muted{color:var(--dim)}.over{font-size:12px;font-weight:740;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
+section,.box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin-block:18px}
+.source,.chosen,.message{padding:14px 18px;border-radius:10px;background:var(--soft);margin-block:12px}.source{border-left:4px solid var(--teal)}
+.source strong{display:block;font-size:13px;color:var(--teal);margin-bottom:4px}.chosen{background:#f0f4f6}.warn{background:#fcefd8;color:#754b0e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid section{margin:0}
+button,.pick{font:inherit;font-size:15px;font-weight:650;display:inline-block;cursor:pointer;line-height:1.35;padding:11px 16px;background:white;color:var(--teal);border:1px solid #a8c2bc;border-radius:10px;text-align:center}
+button:hover,.pick:hover{background:#edf7f1}button.main{background:var(--teal);border-color:var(--teal);color:white}button.main:hover{background:#044f45}
+button[disabled]{opacity:.55;cursor:default}.actions{justify-content:flex-start;margin-top:18px}.end{margin-left:auto}
+label.answer{display:flex;align-items:baseline;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:9px;cursor:pointer}
+label.answer:has(:checked){background:var(--soft);border-color:var(--teal)}input{accent-color:var(--teal)}
+input[type=radio],input[type=checkbox]{flex-shrink:0;width:16px;height:16px;margin:0;transform:translateY(2px)}
+textarea,select{font:inherit;font-size:16px;color:var(--ink);background:white;padding:11px;border:1px solid #aac3be;width:100%;border-radius:10px}
+:focus-visible,.pick:focus-within{outline:3px solid #c18224;outline-offset:2px}.pick input{width:1px;height:1px;opacity:0;position:absolute}
+meter,progress{width:100%;accent-color:var(--teal);height:9px;display:block;margin:9px 0 16px}
+.stats{align-items:stretch}.stats div{flex:1 1 154px;padding:14px 17px;border:1px solid var(--line);border-radius:12px;background:white}
+.stats b{display:block;font-size:28px;color:var(--teal);font-variant-numeric:tabular-nums}
+ol{padding-left:25px}li{margin-bottom:6px}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f2f6f5}summary{cursor:pointer;color:var(--teal);font-weight:650}details{margin:12px 0}#notice:not(:empty){margin:14px auto;padding:14px 18px;background:#ffebd5;border-radius:10px;color:#6d3714}
+#notice:empty{display:none}small,td,li,p{overflow-wrap:anywhere}.list{border-top:1px solid var(--line);padding:14px 0 0;margin-top:16px}
+@media(max-width:660px){nav,main,footer{padding-inline:16px}.grid{grid-template-columns:1fr}section,.box{padding:16px}.end{margin-left:0}.actions>*{width:100%}.logo{font-size:16px}main{margin-top:22px}}
+</style></head>
+<body>
+<header><nav><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#147862"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>·</span> AI Studio</div><span id="slot"></span></nav></header>
+<main><div id="notice" role="alert"></div><div id="app"></div></main>
+<footer>Парний пілот 01　/　Синтетичні навчальні ситуації　/　Працює локально без підключення до мережі.</footer>
+<script>
+'use strict'
+const data=/*PAYLOAD*/
+const app=document.querySelector('#app')
+const notice=document.querySelector('#notice')
+const node=(tag,content,cls)=>{
+  const a=document.createElement(tag)
+  if(content!==undefined)a.textContent=content
+  if(cls)a.className=cls
+  return a
+}
+const warn=text=>{notice.textContent=text;window.scrollTo(0,0)}
+const btn=(title,click,cls)=>{
+  const b=node('button',title,cls)
+  b.type='button'
+  b.onclick=()=>{notice.textContent='';click()}
+  return b
+}
+function controls(...children){
+  const bar=node('div',undefined,'actions')
+  bar.append(...children)
+  return bar
+}
+function download(name,payload){
+  const a=node('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}))
+  a.download=name
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function pick(label,callback){
+  const box=node('label',label,'pick')
+  const input=node('input')
+  input.type='file';input.accept='.json'
+  input.onchange=async()=>{
+    const f=input.files[0]
+    if(!f)return
+    try{
+      if(f.size>200000)throw Error()
+      const x=JSON.parse(await f.text())
+      if(x.version!==data.version||x.dataset!==data.dataset)throw Error()
+      notice.textContent='';callback(x)
+    }catch{warn('Цей файл не підходить. Перевірте форму, версію і повноту відповідей.')}
+    finally{input.value=''}
+  }
+  box.append(input);return box
+}
+const equalKeys=(x,keys)=>!!x&&typeof x==='object'&&!Array.isArray(x)&&JSON.stringify(Object.keys(x).sort())===JSON.stringify([...keys].sort())
+const decisions={pass:'Без зауважень',key:'Помилка в ключі',feedback:'Хибне пояснення',other:'Інший дефект',unclear:'Недостатньо даних'}
+const validBlind=values=>Array.isArray(values)&&values.length===2&&values.every(x=>[0,1,2,3].includes(x))
+const validRating=r=>equalKeys(r,['decision','note'])&&Object.hasOwn(decisions,r.decision)&&typeof r.note==='string'&&r.note.length<=400&&(r.decision==='pass'||r.note.trim().length>=3)
+/*APPLICATION*/
+</script></body></html>

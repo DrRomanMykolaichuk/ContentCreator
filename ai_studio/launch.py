@@ -35,6 +35,8 @@ def main():
     command = ["ai_studio", *sys.argv[1:]]
     if sys.argv[1:2] == ["--diagnostic"]:
         command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
+    elif sys.argv[1:2] == ["--reliability"]:
+        command = ["ai_studio.reliability", *sys.argv[2:]]
     subprocess.run([PYTHON, "-X", "utf8", "-m", *command], cwd=ROOT, check=True)
 
 

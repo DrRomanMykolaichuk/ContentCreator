@@ -1,0 +1,107 @@
+"""Exercise draft, locked first pass, reversed reader ordering and adjudication offline."""
+
+import argparse
+import json
+import os
+import tempfile
+import zipfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from .kit import build
+from .test_series import dummy
+
+
+def check(archive=None):
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+        folder = Path(tmp)
+        if not archive:
+            archive = folder / "test.zip"
+            build(dummy(), archive)
+        with zipfile.ZipFile(archive) as z:
+            for filename in ("Reader-A.html", "Reader-B.html", "Coordinator.html"):
+                (folder / filename).write_bytes(z.read(filename))
+        browser = pw.chromium.launch(
+            executable_path=os.environ.get("CHROMIUM_PATH") or None
+        )
+        errors = []
+        page = browser.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("dialog", lambda d: d.accept())
+
+        def click(text):
+            page.get_by_role("button", name=text, exact=True).click(timeout=4000)
+
+        def download(text):
+            with page.expect_download(timeout=4000) as info:
+                click(text)
+            target = folder / info.value.suggested_filename
+            info.value.save_as(target)
+            return target
+
+        def check_width():
+            for width in (375, 1240):
+                page.set_viewport_size(dict(width=width, height=860))
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+        for reader in ("A", "B"):
+            page.goto((folder / f"Reader-{reader}.html").as_uri())
+            check_width()
+            click("Почати")
+            click("Далі →")
+            assert "обидва" in page.locator("#notice").inner_text()
+            page.locator("input[name=q0]").first.check()
+            draft = download("Зберегти чернетку")
+            page.reload()
+            page.locator("input[type=file]").set_input_files(draft)
+            page.locator("input[name=q0]").first.wait_for(timeout=3000)
+            assert page.locator("input[name=q0]").first.is_checked()
+            for i in range(4):
+                page.locator("input[name=q0]").first.check()
+                page.locator("input[name=q1]").last.check()
+                click("Далі →" if i < 3 else "Зафіксувати відповіді")
+            check_width()
+            assert page.get_by_role("button", name="Назад").is_disabled()
+            for i in range(16):
+                if i == 0:
+                    page.locator("input[value=key]").check()
+                    click("Далі →")
+                    assert "зауваження" in page.locator("#notice").inner_text()
+                    page.locator("#note").fill("<b>Контроль</b>")
+                else:
+                    page.locator("input[value=pass]").check()
+                click("Далі →" if i < 15 else "Перевірити повноту")
+            result = download("Завантажити результат")
+            assert len(json.loads(result.read_text(encoding="utf-8"))["ratings"]) == 16
+        page.goto((folder / "Coordinator.html").as_uri())
+        check_width()
+        if page.locator("select").count():
+            assert page.locator("select option").count() == 16
+            for index in range(16):
+                page.locator("select").select_option(index=index)
+            assert page.locator("table").count() >= 3
+        widgets = page.locator("input[type=file]")
+        widgets.first.set_input_files(folder / "Studio-B-ratings.json")
+        page.locator("#notice").wait_for(state="visible", timeout=3000)
+        for i, slot in enumerate(["A", "B"]):
+            widgets.nth(i).set_input_files(folder / f"Studio-{slot}-ratings.json")
+            page.get_by_text("Готово · 8 рішень та 16 висновків").nth(i).wait_for(
+                timeout=3000
+            )
+        check_width()
+        report = json.loads(download("Зберегти зведення").read_text(encoding="utf-8"))
+        assert report["agree"] == 14 and abs(report["kappa"] + 1 / 15) < 1e-6
+        assert len(report["items"]) == 16 and not errors, errors
+        assert page.locator("details b").count() == 0
+        assert page.evaluate('performance.getEntriesByType("resource").length') == 0
+        browser.close()
+        print(
+            "Two test readers, resume, 16 decisions each, rejection of wrong slot, kappa, screen widths and JSON export OK."
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("archive", nargs="?", type=Path)
+    check(parser.parse_args().archive)
