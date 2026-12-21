@@ -1,0 +1,463 @@
+"""Blind attempts, independent audit and fail-closed, bounded repairs."""
+
+import copy
+import re
+
+from .knowledge import chunks
+from .models import (
+    ask,
+    assert_pair,
+    choice,
+    dump,
+    fingerprint,
+    obj,
+    string,
+    verify_model,
+)
+from .quality import workshop_checks
+
+PROFILES = {
+    "expert": (
+        "Експерт",
+        "Solve each task precisely from the stated facts. Check boundary conditions.",
+    ),
+    "novice": (
+        "Початківець",
+        "Use only the learner-facing wording. Identify unexplained prerequisites.",
+    ),
+    "typical": (
+        "Практик",
+        "Apply the worked example to each new case. State the rule you used.",
+    ),
+    "shortcut": (
+        "Пошук підказок",
+        "Guess from wording, length or position alone. Identify any clue. Do not use subject knowledge.",
+    ),
+    "misconception": (
+        "Хибне уявлення",
+        "Consider a plausible mistaken assumption, such as reversing a boundary. Show how it could lead to a wrong choice.",
+    ),
+    "skeptic": (
+        "Скептик",
+        "Look for another defensible choice. Answer unclear if the evidence permits multiple answers.",
+    ),
+}
+RUBRIC = "cc.review/2.1"
+
+
+def revision(job):
+    return fingerprint(
+        {k: job[k] for k in ("course", "refs", "selected", "identity", "reviewer")}
+        | {"source": job["brief"]["source"], "rubric": RUBRIC}
+    )
+
+
+def visible(b):
+    return {k: v for k, v in b.items() if k not in ("image", "media")}
+
+
+def release_ok(job):
+    r = job.get("review", {})
+    if not job.get("reviewer") or not job.get("identity"):
+        return False
+
+    try:
+        assert_pair(job["identity"], job["reviewer"])
+    except (KeyError, ValueError):
+        return False
+    expected = [
+        l["blocks"][0]["key"] for l in job["course"]["lessons"] if l["mode"] == "score"
+    ]
+    profiles = r.get("profiles", {})
+    if set(profiles) != set(PROFILES):
+        return False
+    for role, p in profiles.items():
+        answers = p.get("answers", [])
+        if len(answers) != len(expected) or not p.get("reason"):
+            return False
+        if not expected and not p.get("approach"):
+            return False
+        if role == "expert" and [a.get("option") for a in answers] != expected:
+            return False
+    if not all(
+        r.get("critic", {}).get(k) == "PASS"
+        for k in ("accuracy", "assessment", "design", "verdict")
+    ):
+        return False
+    return (
+        r.get("rubric") == RUBRIC
+        and r.get("revision") == revision(job)
+        and r.get("reviewer") == job["reviewer"]
+        and r.get("author") == job["identity"]
+        and r.get("problems") == []
+        and r.get("studio", {}).get("blocks") == []
+    )
+
+
+def profile(job, course, docs, profile_id, publish):
+    label, style = PROFILES[profile_id]
+    graded = [l["blocks"][0] for l in course["lessons"] if l["mode"] == "score"]
+    fields = {}
+    prompts = {}
+    if graded:
+        for j, b in enumerate(graded):
+            k = f"case_{j + 1}"
+            opts = b["options"].splitlines()
+            # Rotate by profile, never by stored key. Match by exact text after inference.
+            shift = (list(PROFILES).index(profile_id) + j) % len(opts)
+            opts = opts[shift:] + opts[:shift]
+            prompts[k] = {"question": b["body"], "options": opts}
+            fields[k] = choice(opts + ["unclear"])
+    else:
+        # No model scores an external performance.
+        prompts["task"] = [
+            {"title": b["title"], "body": b["body"]}
+            for b in course["lessons"][-1]["blocks"]
+        ]
+        fields["approach"] = string(190)
+    context = {"tasks": prompts}
+    if profile_id in ["expert", "skeptic"]:
+        context["references"] = docs
+    if profile_id in ["typical", "novice", "misconception"]:
+        context["practice"] = [
+            l["blocks"][0]["body"][:350]
+            for l in course["lessons"]
+            if l["mode"] == "practice"
+        ]
+    schema = obj(**fields, reason=string(190))
+    result = ask(
+        job,
+        "Virtual Student / " + profile_id,
+        style
+        + " Select one exact option per case or describe your approach to the practical task. Explain briefly.",
+        context,
+        schema,
+        publish,
+        reviewer=True,
+    )
+    answers = []
+    for j, b in enumerate(graded):
+        value = result[f"case_{j + 1}"]
+        opts = b["options"].splitlines()
+        position = str(opts.index(value) + 1) if value in opts else "unclear"
+        answers.append(
+            dict(option=position, correct=position == b["key"], reason=result["reason"])
+        )
+    return {
+        "name": label,
+        "answers": answers,
+        "reason": result["reason"],
+        "approach": result.get("approach", ""),
+    }
+
+
+def critique(job, course, docs, publish):
+    items = [
+        {
+            "number": i + 1,
+            "code": l["code"],
+            "mode": l["mode"],
+            "blocks": [visible(b) for b in l["blocks"]],
+        }
+        for i, l in enumerate(course["lessons"])
+    ]
+    data = {
+        "goal": course["goal"],
+        "proof": job["selected"]["proof"],
+        "evidence": docs,
+        "lessons": items,
+    }
+    if len(dump(data).encode()) > 22000:
+        raise OverflowError(
+            "Контекст рецензента перевищено. Скоротіть блоки або кількість опорних фрагментів."
+        )
+    schema = obj(
+        accuracy=choice(["PASS", "BLOCK"]),
+        assessment=choice(["PASS", "BLOCK"]),
+        design=choice(["PASS", "BLOCK"]),
+        lesson=choice([str(x["number"]) for x in items] + ["all"]),
+        advice=string(320),
+    )
+    verdict = ask(
+        job,
+        "Independent reviewer",
+        "Check facts against evidence, correctness of one-based keys and fairness. BLOCK a criterion only for a definite error and identify the lesson, exact conflict and a fix. PASS otherwise. Practice does not award points. The player hides keys and feedback until submission. T5 is a simulation with three built-in tests. Give one short specific comment.",
+        data,
+        schema,
+        publish,
+        reviewer=True,
+    )
+    verdict["verdict"] = (
+        "BLOCK"
+        if "BLOCK" in [verdict[k] for k in ("accuracy", "assessment", "design")]
+        else "PASS"
+    )
+    return verdict
+
+
+def findings(job, studio, publish):
+
+    verify_model(job)
+    course = job["course"]
+    rev = revision(job)
+    report = {
+        "rubric": RUBRIC,
+        "revision": rev,
+        "reviewer": job["reviewer"],
+        "author": job["identity"],
+        "profiles": {},
+        "problems": [],
+        "targets": [],
+    }
+
+    def issue(message, index=None):
+        report["problems"].append(message)
+        if index is not None and index not in report["targets"]:
+            report["targets"].append(index)
+
+    publish("Studio · аудит")
+    audit = studio.audit(course)
+    report["studio"] = audit
+    docs = chunks(job["brief"]["source"])
+    ids = {k for refs in job["refs"] for k in refs}
+    if (
+        not ids
+        or not ids.issubset(docs)
+        or len(job["refs"]) != len(course["lessons"])
+        or not all(job["refs"])
+    ):
+        issue("Перевірте посилання на джерела.")
+        return report
+    graded = [i for i, l in enumerate(course["lessons"]) if l["mode"] == "score"]
+    for row in audit["blocks"]:
+        loc = re.match(r"^(\d+)\.", row["msg"])
+        issue(row["msg"], int(loc[1]) - 1 if loc else None)
+    if any(
+        x["rule"] in ("schema", "pair", "external", "compensation", "performance")
+        for x in audit["blocks"]
+    ):
+        return report
+    for i, l in enumerate(course["lessons"]):
+        for m in workshop_checks({"lessons": [l]}, job["brief"]["source"]):
+            issue(f"#{i + 1} {m}", i)
+    evidence = {k: docs[k] for k in sorted(ids)}
+    if len(dump(evidence).encode()) > 13500:
+        issue("Скоротіть набір опорних фрагментів для рецензента.")
+        return report
+    # Only exact, unmodified input can reuse a completed blind attempt after an interruption.
+    cache = job.setdefault("attempts", {}).setdefault(rev, {})
+    for role in PROFILES:
+        if role not in cache:
+            cache[role] = profile(job, course, evidence, role, publish)
+        report["profiles"][role] = cache[role]
+    report["student"] = report["profiles"]["expert"]["answers"]
+    for i, a in zip(graded, report["student"], strict=True):
+        if not a["correct"]:
+            issue(f"#{i + 1} · Незалежна відповідь {a['option']}. {a['reason']}", i)
+    try:
+        report["critic"] = critic = critique(job, course, evidence, publish)
+    except OverflowError as exc:
+        issue(str(exc))
+        report["targets"] = []
+        return report
+    if critic["verdict"] == "BLOCK":
+        i = int(critic["lesson"]) - 1 if critic["lesson"] != "all" else None
+        issue(critic["advice"], i)
+    verify_model(job)
+    return report
+
+
+def proven_key(block):
+    """Only use a deterministic answer where the complete question is an arithmetic expression."""
+    if block["type"] != "single":
+        return None
+    m = re.fullmatch(r"\s*(-?\d+)\s*([+−-])\s*(-?\d+)\s*[?=]?\s*", block["body"])
+    if not m:
+        return None
+    answer = int(m[1]) + (int(m[3]) if m[2] == "+" else -int(m[3]))
+    opts = block["options"].splitlines()
+    if opts.count(str(answer)) != 1:
+        return None
+    return str(opts.index(str(answer)) + 1)
+
+
+def changes(before, after):
+    return [
+        dict(lesson=i + 1, block=j + 1, field=k, before=b[k], after=z[k])
+        for i, (old, new) in enumerate(
+            zip(before["lessons"], after["lessons"], strict=True)
+        )
+        for j, (b, z) in enumerate(zip(old["blocks"], new["blocks"], strict=True))
+        for k in b
+        if b[k] != z[k]
+    ]
+
+
+def key_evidence(report, index):
+    """Require a separate, rule-based contradiction before applying model consensus."""
+    for problem in report["studio"]["blocks"]:
+        if (
+            problem["rule"] == "constant"
+            and sum(not a["correct"] for a in report.get("student", [])) == 1
+        ):
+            return "constant"
+        if problem["rule"] in {
+            "sum",
+            "constraint",
+            "explanation",
+            "conflict",
+            "key",
+        } and problem["msg"].startswith(f"{index + 1}.1 "):
+            return problem["rule"]
+    return None
+
+
+class NeedsInstructor(ValueError):
+    """Unresolved disagreement. No more attempts for this version."""
+
+
+def patch(job, report, publish, feedback):
+    """Keep content outside the cited lesson frozen. Never apply executable or structural patches."""
+    proposal = copy.deepcopy(job["course"])
+    docs = chunks(job["brief"]["source"])
+    scored = [j for j, l in enumerate(proposal["lessons"]) if l["mode"] == "score"]
+    blind = dict(zip(scored, report.get("student", [])))
+    for i in report["targets"]:
+        if not 0 <= i < len(proposal["lessons"]):
+            raise ValueError("Unknown lesson")
+        lesson = proposal["lessons"][i]
+        if len(lesson["blocks"]) == 0:
+            continue
+        b = lesson["blocks"][0]
+        key = proven_key(b)
+        if key and key != b["key"]:
+            b["key"] = key
+            continue
+        if i in blind and not blind[i]["correct"]:
+            # No prior answer, hints, model comments or old key enter the second solution.
+            options = b["options"].splitlines()
+            if blind[i]["option"] == "unclear":
+                raise NeedsInstructor(
+                    "Немає однозначної відповіді. Змініть умову вручну."
+                )
+            values = options[::-1]
+            ctx = {
+                "question": b["body"],
+                "options": values,
+                "evidence": {k: docs[k] for k in job["refs"][i]},
+            }
+            recomputed = ask(
+                job,
+                "Blind recomputation",
+                "Solve this task using only the supplied facts. Select the exact answer text, or unclear for ambiguous cases. Explain briefly.",
+                ctx,
+                obj(answer=choice(values + ["unclear"]), reason=string(160)),
+                publish,
+            )
+            if (
+                recomputed["answer"] == "unclear"
+                or str(options.index(recomputed["answer"]) + 1) != blind[i]["option"]
+            ):
+                raise NeedsInstructor(
+                    "Моделі не погодилися щодо ключа. Потрібне рішення викладача."
+                )
+            if not key_evidence(report, i):
+                raise NeedsInstructor(
+                    "Дві моделі пропонують іншу відповідь, але правила Studio не виявили суперечності в ключі. Оригінал збережено. Звірте умову з джерелом."
+                )
+            b["key"] = blind[i]["option"]
+            continue
+        fields = {}
+        for j, block in enumerate(lesson["blocks"]):
+            for k in (
+                "title",
+                "body",
+                "feedback",
+                "key",
+                "options",
+                "rows",
+                "question",
+            ):
+                if lesson["mode"] == "score" and k in ("key", "options"):
+                    continue
+                if k in block and not (block["type"] == "lab" and k == "rows"):
+                    fields[f"{j + 1}.{k}"] = block[k]
+        if not fields:
+            continue
+        schema = obj(field=choice(fields), value=string(1200), why=string(180))
+        related = {k: docs[k] for k in job["refs"][i]}
+        ctx = {
+            "lesson": [visible(x) for x in lesson["blocks"]],
+            "evidence": related,
+            "issues": report["problems"],
+            "last_rejection": feedback,
+        }
+
+        def validate(v):
+            if fields[v["field"]].strip() == v["value"].strip():
+                raise ValueError("No change")
+
+        result = ask(
+            job,
+            "Repair author",
+            "Fix only the single field responsible for the problem. Return the complete corrected value. Key is one-based. Recompute from evidence. Do not change the question to match a wrong answer. Leave unrelated text untouched.",
+            ctx,
+            schema,
+            publish,
+            validate,
+        )
+        idx, k = result["field"].split(".")
+        target = lesson["blocks"][int(idx) - 1]
+        # A blind disagreement is never a licence to rewrite the test to suit a model.
+        if (
+            lesson["mode"] == "score"
+            and k in ("body", "options", "title")
+            and report["critic"]["verdict"] == "PASS"
+        ):
+            raise ValueError("Зміна умови через саму розбіжність заборонена.")
+        target[k] = result["value"].strip()
+    return proposal
+
+
+def review(job, studio, publish, repair=False):
+    job.pop("approved", None)
+    job.pop("review", None)
+    first = findings(job, studio, publish)
+    job["review"] = first
+    limit = job["brief"].get("repairs", 2) if repair else 0
+    feedback = []
+    for round_id in range(1, limit + 1):
+        if not first["problems"] or not first["targets"] or not first.get("critic"):
+            break
+        log = {"round": round_id, "original": first, "accepted": False, "changes": []}
+        job.setdefault("repairs", []).append(log)
+        try:
+            candidate = patch(job, first, publish, feedback)
+            log["changes"] = changes(job["course"], candidate)
+            if not log["changes"]:
+                log["rejected"] = ["Виправлення не змінило вправу."]
+                break
+            validation = studio.audit(candidate)
+            if validation["blocks"]:
+                raise ValueError(str(validation["blocks"])[:400])
+        except ValueError as exc:
+            feedback = [str(exc)]
+            log["rejected"] = feedback
+            if isinstance(exc, NeedsInstructor):
+                break
+            continue
+        shadow = {**job, "course": candidate, "lessons": candidate["lessons"]}
+        try:
+            result = findings(shadow, studio, publish)
+        except Exception:
+            log["rejected"] = [
+                "Повторну рецензію перервано. Збережено початкову версію."
+            ]
+            raise
+        log["after"] = result
+        if release_ok({**shadow, "review": result}):
+            job.update(course=candidate, lessons=candidate["lessons"], review=result)
+            log["accepted"] = True
+            break
+        feedback = log["rejected"] = result["problems"]
+    job["state"] = "review" if release_ok(job) else "blocked"

@@ -1,0 +1,184 @@
+{
+  "brief": {
+    "idea": "Choose the correct session type for workshop registration using the attendance limit. Use two new counts.",
+    "audience": "Workshop instructors",
+    "source": "Synthetic workshop rule. If 12 or fewer students register, choose one session.\nIf more than 12 students register, choose two sessions.\nCancellation is never required. Count only registered students.\nAt exactly 12 students the small group fits in one session.",
+    "minutes": 20,
+    "lang": "en",
+    "model": "gemma4:latest",
+    "manual": false,
+    "reviewer": "llama3.2:3b",
+    "retrieval": "embeddinggemma:latest",
+    "focus": "B3",
+    "asset": "",
+    "use_memory": true,
+    "repairs": 2
+  },
+  "course": {
+    "schema": "cc.course/1",
+    "lang": "en",
+    "audience": "Workshop instructors",
+    "goal": "The instructor can correctly apply the registration limit rule.",
+    "title": "Diagnosis: Session Selection Rule",
+    "lessons": [
+      {
+        "schema": "cc.lesson/1",
+        "lang": "en",
+        "code": "P2",
+        "name": "Interactive lecture",
+        "title": "Predicting Session Count",
+        "audience": "Workshop instructors",
+        "minutes": 5,
+        "goal": "The instructor can correctly apply the registration limit rule.",
+        "mode": "practice",
+        "pass": 75,
+        "blocks": [
+          {
+            "type": "predict",
+            "title": "Predicting Session Count",
+            "body": "A workshop has a capacity of 12 students per session. If 10 students register, how many sessions should the instructor schedule?",
+            "feedback": "Correct! When the number of registered students is 12 or fewer, the rule dictates scheduling only one session."
+          },
+          {
+            "type": "text",
+            "title": "Applying the Registration Limit Rule",
+            "body": "The registration limit rule dictates the number of sessions based on the total number of registered students. If the count is 12 or fewer, one session is sufficient. If the count exceeds 12, two sessions must be scheduled to accommodate all participants."
+          },
+          {
+            "type": "single",
+            "title": "Session Selection Scenario",
+            "body": "Based on the rule, if 15 students register for the workshop, how many sessions should the instructor schedule?",
+            "options": "One session\nTwo sessions\nThree sessions",
+            "key": "2",
+            "feedback": "Correct. Since 15 is more than 12, the rule requires scheduling two sessions."
+          }
+        ]
+      },
+      {
+        "schema": "cc.lesson/1",
+        "lang": "en",
+        "code": "B3",
+        "name": "Quick reference",
+        "title": "Applying the Registration Limit Rule",
+        "audience": "Workshop instructors",
+        "minutes": 5,
+        "goal": "The instructor can correctly apply the registration limit rule.",
+        "mode": "practice",
+        "pass": 75,
+        "blocks": [
+          {
+            "type": "check",
+            "title": "Applying the Registration Limit Rule",
+            "body": "Based on the registration limit rule, how many sessions should be scheduled for the following student counts?",
+            "rows": "If 10 students register, choose one session.\nIf 13 students register, choose two sessions."
+          },
+          {
+            "type": "single",
+            "title": "Session Count Decision",
+            "body": "A workshop has received 12 student registrations. According to the rule, how many sessions should be scheduled?",
+            "options": "One session\nTwo sessions\nThree sessions",
+            "key": "1",
+            "feedback": "Correct. If 12 or fewer students register, you should choose one session."
+          }
+        ]
+      },
+      {
+        "schema": "cc.lesson/1",
+        "lang": "en",
+        "code": "D1",
+        "name": "Situational decision",
+        "title": "Case 1",
+        "audience": "Workshop instructors",
+        "minutes": 5,
+        "goal": "The instructor can correctly apply the registration limit rule.",
+        "mode": "score",
+        "pass": 75,
+        "blocks": [
+          {
+            "type": "single",
+            "title": "Case 1",
+            "body": "10 students register. How many sessions should be chosen?",
+            "options": "Choose two sessions.\nChoose one session.\nCancel all sessions.",
+            "key": "2",
+            "feedback": "The workshop rule states one session if 12 or fewer students register. (L1.1)"
+          },
+          {
+            "type": "reflect",
+            "title": "Evidence",
+            "body": "10 students register. How many sessions should be chosen?\nWhat detail determined your decision?",
+            "feedback": "Link the condition, action and consequence."
+          }
+        ]
+      },
+      {
+        "schema": "cc.lesson/1",
+        "lang": "en",
+        "code": "D1",
+        "name": "Situational decision",
+        "title": "Case 2",
+        "audience": "Workshop instructors",
+        "minutes": 5,
+        "goal": "The instructor can correctly apply the registration limit rule.",
+        "mode": "score",
+        "pass": 75,
+        "blocks": [
+          {
+            "type": "single",
+            "title": "Case 2",
+            "body": "14 students register. How many sessions should be chosen?",
+            "options": "Choose one session.\nCancel all sessions.\nChoose two sessions.",
+            "key": "3",
+            "feedback": "If more than 12 students register, two sessions must be chosen. (L2.1)"
+          },
+          {
+            "type": "reflect",
+            "title": "Evidence",
+            "body": "14 students register. How many sessions should be chosen?\nWhat detail determined your decision?",
+            "feedback": "Link the condition, action and consequence."
+          }
+        ]
+      }
+    ],
+    "pass": 75,
+    "assessment": "decisions"
+  },
+  "plan": {
+    "opening": "P2",
+    "practice": "B3",
+    "reason": "An interactive lecture provides a dynamic introduction to the concept, while a quick reference allows for immediate, practical application of the rule.",
+    "task": "Create a quick reference card summarizing the steps to apply the registration limit rule when new student counts change.",
+    "route": [
+      "P2",
+      "B3",
+      "D1",
+      "D1"
+    ],
+    "minutes": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "manual": false
+  },
+  "selected": {
+    "title": "Diagnosis: Session Selection Rule",
+    "hook": "How do you decide on the right session count for your workshop?",
+    "outcome": "The instructor can correctly apply the registration limit rule.",
+    "proof": "The instructor correctly selects one or two sessions based on new student counts."
+  },
+  "refs": [
+    [
+      "L1.1"
+    ],
+    [
+      "L1.1"
+    ],
+    [
+      "L1.1"
+    ],
+    [
+      "L2.1"
+    ]
+  ]
+}

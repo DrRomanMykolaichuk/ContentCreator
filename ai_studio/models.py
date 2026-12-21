@@ -29,6 +29,12 @@ class Brief(BaseModel):
     lang: Literal["uk", "en"] = "uk"
     model: ModelName = DEFAULT
     manual: bool = False
+    reviewer: ModelName = "llama3.2:3b"
+    retrieval: Literal["tfidf", "embeddinggemma:latest"] = "tfidf"
+    focus: str = Field(default="auto", max_length=5)
+    asset: str = Field(default="", max_length=6800000)
+    use_memory: bool = True
+    repairs: int = Field(default=2, ge=0, le=2)
 
 
 def dump(x):
@@ -70,7 +76,16 @@ def identify(name, allow_cloud=False):
         raise ValueError(
             "Для основного запуску потрібна локальна модель без хмарного перенаправлення."
         )
-    return {"model": normal, "provider": "ollama-local", "digest": entry["digest"]}
+    # Two tags can differ in their template or parameters while sharing a weight blob.
+    blob = re.search(
+        r"(?im)^FROM .*?sha256[-:]([0-9a-f]{64})", info.get("modelfile", "")
+    )
+    return {
+        "model": normal,
+        "provider": "ollama-local",
+        "digest": entry["digest"],
+        "weights": blob.group(1).lower() if blob else None,
+    }
 
 
 def parse(text, schema):
@@ -81,6 +96,10 @@ def parse(text, schema):
         e = errors[0]
         raise ValueError(f"{e.json_path}: {e.message[:240]}")
     return obj
+
+
+class TemporaryModelError(ValueError):
+    """Transient failure of this local provider. Never route to a different model."""
 
 
 def request(model, messages, schema):
@@ -101,6 +120,10 @@ def request(model, messages, schema):
     start = time.monotonic()
     with httpx.Client(trust_env=False, timeout=httpx.Timeout(600, connect=5)) as client:
         r = client.post(URL + "/api/chat", json=payload)
+        if not cloud and r.status_code in (500, 502, 503, 504):
+            raise TemporaryModelError(
+                f"Ollama HTTP {r.status_code} · {model}. Перевірте вільну пам’ять і журнал локальної Ollama."
+            )
         if not r.is_success:
             raise ValueError(
                 f"Ollama HTTP {r.status_code} · {model}. Перевірте модель, авторизацію та журнал Ollama."
@@ -154,9 +177,10 @@ def messages(role, lang, task, context, schema):
     ]
 
 
-def ask(job, role, task, context, schema, publish, check=None):
+def ask(job, role, task, context, schema, publish, check=None, *, reviewer=False):
     """One bounded retry. Retain prompts and model diagnostics only in the private workspace."""
     base = messages(role, job["brief"]["lang"], task, context, schema)
+    target = job["reviewer" if reviewer else "identity"]
     problem = ""
     for attempt in range(2):
         publish(role + (" · повтор" if attempt else ""))
@@ -165,7 +189,28 @@ def ask(job, role, task, context, schema, publish, check=None):
             if problem
             else []
         )
-        raw, entry = request(job["brief"]["model"], turns, schema)
+        start = time.monotonic()
+        try:
+            raw, entry = request(target["model"], turns, schema)
+        except TemporaryModelError as exc:
+            job["calls"].append(
+                dict(
+                    model=target["model"],
+                    digest=target["digest"],
+                    role=role,
+                    lane="reviewer" if reviewer else "author",
+                    attempt=attempt + 1,
+                    seconds=round(time.monotonic() - start, 3),
+                    request_hash=fingerprint([turns, schema]),
+                    valid=False,
+                    error=str(exc),
+                )
+            )
+            if attempt:
+                raise
+            time.sleep(1)
+            continue
+        entry.update(digest=target["digest"], lane="reviewer" if reviewer else "author")
         entry.update(role=role, attempt=attempt + 1)
         job["calls"].append(entry)
         try:
@@ -178,3 +223,24 @@ def ask(job, role, task, context, schema, publish, check=None):
             problem = str(exc)[:300]
             entry.update(valid=False, error=problem)
     raise ValueError(role + " · " + problem)
+
+
+def assert_pair(a, r):
+    if (
+        not a.get("weights")
+        or not r.get("weights")
+        or a["digest"] == r["digest"]
+        or a["weights"] == r["weights"]
+        or a["model"] == r["model"]
+        or any(x["provider"] != "ollama-local" for x in (a, r))
+    ):
+        raise ValueError("Виберіть дві локальні моделі з різними перевіреними вагами.")
+
+
+def verify_model(job):
+    assert_pair(job["identity"], job["reviewer"])
+    if (
+        identify(job["brief"]["model"]) != job["identity"]
+        or identify(job["brief"]["reviewer"]) != job["reviewer"]
+    ):
+        raise ValueError("Модель змінилася. Створіть новий проєкт для цієї версії.")

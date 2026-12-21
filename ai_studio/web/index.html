@@ -7,7 +7,7 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.1</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
@@ -29,10 +29,24 @@
     <label>Аудиторія та попередній досвід<input name="audience" required maxlength="230" placeholder="Магістри ІТ, які знають Python"></label>
     <div class="grid"><label>Мова курсу<select name="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
     <label>Тривалість, хв<input name="minutes" type="number" min="10" max="90" value="20" required></label>
-    <label>Локальна модель<input name="model" list="models" value="gemma4:latest" required></label></div>
+    <label>Автор · Ollama<input name="model" list="models" value="gemma4:latest" required></label></div>
+    <div class="grid">
+      <label>Незалежний рецензент<input name="reviewer" value="llama3.2:3b" list="models" required></label>
+      <label>Пошук у джерелах<select name="retrieval"><option value="tfidf">TF-IDF · за словами</option><option value="embeddinggemma:latest">EmbeddingGemma + TF-IDF</option></select></label>
+      <label>Автовиправлення<select name="repairs"><option value="2">До двох спроб</option><option value="1">Одна спроба</option><option value="0">Тільки рецензія</option></select></label>
+    </div>
+    <small>Потрібні дві локальні моделі з різними вагами. Автоправки набувають чинності лише після повторної перевірки.</small>
     <datalist id="models"></datalist>
-    <div class="line"><strong>Джерело</strong><label class="upload">Додати TXT або MD<input id="file" type="file" accept=".txt,.md" hidden></label></div>
+    <div class="line"><strong>Джерело</strong><label class="upload">Додати документи або ZIP<input id="file" type="file" multiple accept=".txt,.md,.pdf,.docx,.zip,.py,.sql,.js,.ts,.ipynb,.java,.cpp,.rst,.c,.h" hidden></label></div>
+    <small id="importLog">PDF з текстом, DOCX, TXT, MD, код або ZIP репозиторію. До 12 МБ на файл. Перевірте текст і видаліть конфіденційні дані.</small>
     <textarea name="source" aria-label="Джерело" rows="6" minlength="50" maxlength="120000" required placeholder="Вставте текст або відкрийте локальний файл. Мінімум 50 знаків."></textarea>
+    <label>Основна вправа<select name="focus" id="focus"><option value="auto">Автоматичний добір</option></select></label>
+    <details id="mediaPanel"><summary>Медіафайл і спеціальні формати</summary>
+      <p>Для A1, A5 та A6 додайте зображення, для M2 аудіо, для M3 і P4 відео. Опишіть об’єкти, координати чи часові позначки в джерелі. Перевірте їх вручну. T5 вимагає рядка Lab з двома групами.</p>
+      <label>Медіа до 5 МБ<input id="asset" type="file" accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,audio/mp4,video/mp4,video/webm,video/ogg"></label>
+    </details>
+    <label class="check"><input type="checkbox" name="use_memory" checked>Застосувати мої педагогічні правила для цієї мови</label>
+    <details><summary>Пам’ять між курсами</summary><div id="rules"></div></details>
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>

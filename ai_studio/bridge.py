@@ -16,8 +16,6 @@ from studio.build import build
 from studio.tests.verify import MOCK, ROUTE
 
 ROOT = Path(__file__).resolve().parents[1]
-# Authored directly. Other compatible source-bound formats come from Studio 1.3.
-DIRECT = {"P2", "B1", "W1", "W2", "W4", "T4", "K1", "V2", "R1", "T1", "B3", "K3", "D1"}
 PACK = """async c=>{
  const bytes=new Uint8Array(await archive(courseOutput(c,'scorm')).arrayBuffer())
  let raw=''

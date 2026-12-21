@@ -11,14 +11,14 @@ import uvicorn
 from playwright.sync_api import sync_playwright
 
 from .server import create_app
-from .test_studio import fake_request
+from .test_studio import fake_identity, fake_request
 
 
 def run():
     port = 18765
     with (
         tempfile.TemporaryDirectory() as tmp,
-        patch("ai_studio.workflow.identify", return_value={"model": "test"}),
+        patch("ai_studio.models.identify", side_effect=fake_identity),
         patch("ai_studio.models.request", side_effect=fake_request),
         patch("ai_studio.server.catalogue", return_value={"gemma4:latest": {}}),
     ):
@@ -41,9 +41,19 @@ def run():
                 errors = []
                 p.on("pageerror", lambda e: errors.append(str(e)))
                 p.goto(f"http://127.0.0.1:{port}/")
-                p.wait_for_function(
-                    "document.querySelector('#modelState').textContent.includes('1 лок.')"
+                p.get_by_text("1 лок.", exact=False).wait_for()
+                assert p.locator("#focus option").count() == 62
+                assert p.input_value("[name=reviewer]") == "llama3.2:3b"
+                p.set_input_files(
+                    "#file",
+                    dict(
+                        name="notes.md",
+                        mimeType="text/plain",
+                        buffer=b"Import local file",
+                    ),
                 )
+                p.get_by_text("notes.md", exact=False).wait_for()
+                assert "Import local file" in p.input_value("[name=source]")
                 p.click("#example")
                 assert p.input_value("[name=model]") == "gemma4:latest"
                 assert "compare_groups" in p.input_value("[name=source]")
@@ -72,6 +82,16 @@ def run():
                 with p.expect_download() as download:
                     p.locator("#job .actions a").first.click()
                 assert download.value.path().read_bytes().startswith(b"PK")
+                p.get_by_text("Зберегти педагогічне правило", exact=False).click()
+                p.locator("#job textarea").first.fill(
+                    "Порівняти граничний та типовий випадки."
+                )
+                p.get_by_text("Підтвердити й зберегти правило").click()
+                p.get_by_text("Правило збережено локально").wait_for()
+                p.click("#fresh")
+                p.get_by_text("Пам’ять між курсами").click()
+                p.get_by_text("Видалити правило").click()
+                p.locator("#rules button").wait_for(state="detached")
                 p.click("#compare")
                 p.check("#cloud")
                 assert p.is_visible("#remote")

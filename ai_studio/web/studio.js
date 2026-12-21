@@ -55,25 +55,83 @@ function form(id,fn){
 $('fresh').onclick=()=>{show('brief');recent().catch(fail)}
 $('compare').onclick=()=>{show('benchmark');recent().catch(fail)}
 $('example').onclick=()=>{
-  if(!pilot)return
-  for(const [k,v] of Object.entries(pilot)){
+  if(pilot)loadBrief(pilot)
+}
+function loadBrief(brief){
+  $('create').reset()
+  $('mediaPanel').open=false
+  $('alert').hidden=true
+  $('importLog').textContent='Перевірте текст джерела. Для медіаформатів виберіть файл із комп’ютера.'
+  for(const [k,v] of Object.entries(brief)){
     const f=$('create').elements[k]
+    if(!f||f.type==='file')continue
     if(f.type==='checkbox')f.checked=v
     else f.value=v
   }
 }
 $('file').onchange=async ev=>{
-  const file=ev.target.files[0]
-  if(!file)return
-  const text=await file.text()
-  if(text.length>120000)return fail(Error('Джерело перевищує 120 000 знаків. Виберіть потрібний фрагмент.'))
-  $('create').elements.source.value=text
+  const src=$('create').elements.source
+  const btn=$('create').querySelector('button.primary')
+  btn.disabled=true
+  try{
+    const logs=[]
+    for(const file of ev.target.files){
+      if(file.size>12000000)throw Error('Максимум 12 МБ на файл.')
+      const r=await fetch('/api/extract?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-CC-Studio':'1'},body:file})
+      const result=await r.json()
+      if(!r.ok)throw Error(result.detail||'Не вдалося імпортувати файл.')
+      const text=[src.value,result.text].filter(Boolean).join('\n')
+      if(Array.from(text).length>120000)throw Error('Виберіть менший обсяг джерел.')
+      src.value=text
+      logs.push(file.name+' · додано '+result.included+' · пропущено '+result.skipped)
+      $('importLog').textContent=logs.join(' / ')
+    }
+  }catch(e){fail(e)}finally{btn.disabled=false;ev.target.value=''}
 }
+async function rules(){
+  const entries=await api('memory')
+  const parent=$('rules')
+  parent.replaceChildren(make('p','Видалення вплине на нові проєкти. Поточні зберігають власні копії правил.'))
+  for(const m of entries){
+    parent.append(make('strong',m.lang+' · '+m.code),make('p',m.rule),button('Видалити правило',async()=>{
+      await api('memory/'+m.id+'/forget',{})
+      await rules()
+    }))
+  }
+}
+function memoryEditor(job){
+  const panel=make('details')
+  const code=make('select')
+  const text=make('textarea')
+  text.maxLength=300
+  text.placeholder='Наприклад, перевіряти граничний випадок перед перенесенням правила на нову ситуацію.'
+  code.add(new Option('Усі формати','all'))
+  for(const id of new Set(job.course.lessons.map(l=>l.code)))code.add(new Option(id,id))
+  panel.append(make('summary','Зберегти педагогічне правило для наступних курсів'),make('p','Введіть узагальнену пораду без імен і матеріалів курсу. Мова правила · '+job.brief.lang),code,text,button('Підтвердити й зберегти правило',async()=>{
+    await api('projects/'+job.id+'/memory',{rule:text.value,code:code.value,confirmed:true})
+    await rules()
+    panel.replaceChildren(make('summary','Правило збережено локально'))
+  }))
+  return panel
+}
+$('focus').onchange=()=>{$('mediaPanel').open=['A1','A5','A6','M2','M3','P4','T5'].includes($('focus').value)}
 $('cloud').onchange=()=>{$('remoteRow').hidden=!$('cloud').checked}
-form('create',()=>{
+form('create',async()=>{
   const data=Object.fromEntries(new FormData($('create')))
   data.minutes=Number(data.minutes)
   data.manual=!!data.manual
+  data.use_memory=!!data.use_memory
+  data.repairs=Number(data.repairs)
+  const media=$('asset').files[0]
+  if(media){
+    if(media.size>5000000)throw Error('Медіафайл перевищує 5 МБ.')
+    data.asset=await new Promise((resolve,reject)=>{
+      const r=new FileReader()
+      r.onload=()=>resolve(r.result)
+      r.onerror=reject
+      r.readAsDataURL(media)
+    })
+  }
   return submit('projects',data)
 })
 form('bench',()=>{
@@ -116,7 +174,7 @@ function choices(job,parent){
 }
 function lessonEditor(job,parent){
   const review=job.review
-  const editable=job.state!=='ready'
+  const editable=job.state!=='ready'&&!!review.rubric
   const panel=make('div',null,'panel')
   const refs=job.brief.source.split(/\r?\n/)
   const labels={title:'Заголовок',body:'Зміст',options:'Варіанти, по одному в рядку',key:'Ключ, нумерація з 1',feedback:'Зворотний зв’язок',rows:'Дані'}
@@ -126,7 +184,8 @@ function lessonEditor(job,parent){
   const submitReview=button('Погодити й перевірити SCORM →',()=>submit('projects/'+job.id+'/release',{confirmed:approve.checked,revision:review.revision}),'primary')
   submitReview.disabled=true
   const save=button('Повторно перевірити правки',()=>submit('projects/'+job.id+'/edit',{course:job.course,refs:job.refs,revision:review.revision}))
-  const mark=()=>{changed=true;approve.checked=false;approve.disabled=true;submitReview.disabled=true;save.className='primary'}
+  const repair=button('Спробувати виправити зауваження',()=>submit('projects/'+job.id+'/repair',{revision:review.revision,confirmed:true}))
+  const mark=()=>{changed=true;repair.disabled=true;approve.checked=false;approve.disabled=true;submitReview.disabled=true;save.className='primary'}
   panel.append(make('h2','Зміст і ключі'),make('p',job.plan.reason))
   if(editable){
     const preview=make('a','Завантажити HTML для перегляду')
@@ -149,7 +208,8 @@ function lessonEditor(job,parent){
     for(const block of l.blocks){
       for(const [k,v] of Object.entries(block)){
         if(k==='type')continue
-        if(editable&&labels[k]&&(block.type!=='lab'||['title','body','feedback'].includes(k)))d.append(field(labels[k],v,s=>{block[k]=s;mark()}))
+        if(['media','image'].includes(k)){d.append(make('small','Медіафайл · '+v.split(',')[0]));continue}
+        if(editable&&k!=='starter'&&(block.type!=='lab'||['title','body','feedback'].includes(k)))d.append(field(labels[k]||k,v,s=>{block[k]=s;mark()}))
         else d.append(make('small',labels[k]||k),make('pre',v))
       }
     }
@@ -163,13 +223,33 @@ function lessonEditor(job,parent){
   results.append(make('h2','Педагогічна перевірка'))
   for(const msg of review.problems)results.append(make('p',msg,'warning'))
   if(!review.problems.length)results.append(make('p','Блокувальних зауважень немає.','info'))
-  if(review.student){
+  if(review.profiles){
+    results.append(make('strong','Сліпі спроби · '+job.reviewer.model))
+    for(const p of Object.values(review.profiles)){
+      const a=p.answers.map(r=>r.option+(r.correct?' ✓':' ×')).join(' / ')
+      results.append(disclosure(p.name+' · '+(a||'Практична робота'),[p.approach,p.reason].filter(Boolean).join('\n')))
+    }
+    results.append(make('small','Шість симуляцій однією моделлю. Для заліку враховується збіг ключів з вибором експерта.'))
+  }else if(review.student){
     results.append(make('strong','Відповіді моделі без доступу до ключів'))
     review.student.forEach((row,i)=>results.append(make('p',(i+1)+'. Вибір '+row.option+' · '+row.reason)))
   }
-  if(review.critic)results.append(make('strong','Рецензент'),make('p',review.critic.advice))
+  if(review.critic){
+    const c=review.critic
+    results.append(make('strong','Рецензент · '+c.verdict),make('p','Факти · '+c.accuracy+' / Оцінювання · '+c.assessment+' / Дизайн · '+c.design),make('p',c.advice))
+  }
   for(const f of review.studio.warnings)results.append(make('small',f.msg),make('br'))
-  if(job.state==='review'){
+  for(const item of job.repairs||[]){
+    const diff=item.changes.map(x=>'#'+x.lesson+'.'+x.block+' '+x.field+' · '+x.before+' → '+x.after)
+    results.append(disclosure('Автоправка '+item.round+' · '+(item.accepted?'прийнято':'відхилено'),[...item.original.problems,...diff,...(item.rejected||[])].join('\n')))
+  }
+  if(job.state==='blocked'){
+    const last=job.repairs?.at(-1)
+    const rejection=last?.original.revision===review.revision&&last.rejected?.[0]
+    if(rejection)results.append(make('p',rejection,'warning'))
+    if(job.brief.repairs&&review.critic&&review.targets?.length)results.append(repair)
+  }
+  if(job.state==='review'&&review.rubric){
     const check=make('label',null,'check')
     approve.onchange=()=>{submitReview.disabled=changed||!approve.checked}
     check.append(approve,document.createTextNode('Звірив факти, ключі та завдання з джерелом. Погоджую цю версію курсу.'))
@@ -182,6 +262,14 @@ function render(job){
   node.replaceChildren()
   const title=job.state==='choice'?'Оберіть педагогічний задум':job.selected?.title||job.brief?.idea||'Порівняння моделей'
   node.append(make('div',states[job.state].toUpperCase()+'　·　'+(job.brief?.model||'MCP'),'overline'),make('h1',title))
+  if(job.reviewer)node.append(make('small','Автор · '+job.identity.model+' / Рецензент · '+job.reviewer.model+' / '+(job.index?.method||'')+' · '+(job.index?.count||0)+' уривків'))
+  if(job.memory?.length)node.append(disclosure('Доступні правила викладача',job.memory.map(m=>m.code+' · '+m.rule).join('\n')))
+  if(job.review&&!job.review.rubric)node.append(make('p','Архів 2.0. Для нового експорту створіть проєкт із незалежним рецензентом.','warning'))
+  if(job.brief&&job.state!=='busy')node.append(button('Створити новий курс із цього завдання',()=>{
+    loadBrief(job.brief)
+    show('brief')
+    window.scrollTo(0,0)
+  },'link'))
   if(job.state==='busy'){
     const panel=make('div',null,'panel')
     panel.append(make('h2',job.step),make('progress'),make('p','Можна перейти до іншого проєкту. Залиште локальну програму запущеною.'))
@@ -207,10 +295,11 @@ function render(job){
     const links=make('div',null,'actions')
     for(const name of ['course-SCORM12.zip','course.html','course.json','instructor-kit.zip'])links.append(download(job.id,name))
     card.append(links,disclosure('Протокол перевірки',JSON.stringify(job.tests,null,2)))
+    if(job.review.rubric)card.append(memoryEditor(job))
     node.append(card)
   }
   if(['blocked','ready','review'].includes(job.state))lessonEditor(job,node)
-  if(job.calls?.length)node.append(disclosure('Журнал роботи агентів',job.calls.map(x=>x.role+'  ·  '+x.seconds+' с  ·  '+(x.valid?'JSON ✓':x.error)).join('\n')))
+  if(job.calls?.length)node.append(disclosure('Журнал роботи агентів',job.calls.map(x=>x.role+'  ·  '+x.model+'  ·  '+x.seconds+' с  ·  '+(x.valid?'JSON ✓':x.error)).join('\n')))
   if(job.source_note)node.append(make('p',job.source_note,'warning'))
 }
 async function openJob(id){
@@ -226,8 +315,10 @@ async function init(){
   await recent()
   const data=await api('status')
   pilot=data.pilot
+  for(const f of data.formats)$('focus').add(new Option(f.code+' · '+f.names[0],f.code))
+  await rules()
   $('modelState').textContent=data.online?'● Ollama · '+data.models.length+' лок.':'Ollama недоступна'
-  for(const name of data.models)$('models').append(make('option',name))
-  if(data.models.length)$('locals').value=data.models.slice(0,4).join(', ')
+  for(const name of data.models.filter(n=>!n.includes('embed')))$('models').append(make('option',name))
+  if(data.models.length)$('locals').value=data.models.filter(n=>!n.includes('embed')).slice(0,4).join(', ')
 }
 init().catch(fail)

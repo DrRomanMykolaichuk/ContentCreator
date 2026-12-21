@@ -1,56 +1,52 @@
 """Small role-specific contexts, shared source IDs and explicit instructor checkpoints."""
 
-import math
-import re
-from collections import Counter
-
-from .models import array, ask, choice, fingerprint, identify, obj, string
+from . import formats, models
+from .knowledge import index, project_search, retrieve
+from .models import (
+    array,
+    ask,
+    assert_pair,
+    choice,
+    fingerprint,
+    obj,
+    string,
+    verify_model,
+)
 from .quality import workshop_checks
+from .review import review, revision
 
 
-def chunks(source):
-    result = {}
-    for n, line in enumerate(source.splitlines(), 1):
-        for i in range(0, len(line), 680):
-            if part := line[i : i + 680].strip():
-                result[f"L{n}.{1 + i // 680}"] = part
-    return result
+def revise_id(job):
+    return revision(job)
+
+
+def preferences(job, code="all"):
+    return [m["rule"] for m in job.get("memory", []) if m["code"] in ("all", code)][:4]
 
 
 def search(source, query, limit=6):
-    """Rank local passages lexically. Keep the input order when scores tie."""
-
-    def terms(s):
-        return Counter(w[:6] for w in re.findall(r"[\w./-]{3,}", s.casefold()))
-
-    docs = chunks(source)
-    index = {k: terms(s) for k, s in docs.items()}
-    freq = Counter(t for v in index.values() for t in v)
-    q = terms(query)
-
-    def score(k):
-        return sum(
-            math.log(1 + len(docs) / freq[t]) * min(2, n)
-            for t, n in index[k].items()
-            if t in q
-        )
-
-    return {k: docs[k] for k in sorted(docs, key=score, reverse=True)[:limit]}
+    return retrieve(index(source, "tfidf"), source, [query], limit)[0]
 
 
 def brief_context(b):
     return {k: b[k] for k in ["idea", "audience", "minutes", "lang", "manual"]}
 
 
-def design(job, publish):
+def design(job, publish, store=None):
     b = job["brief"]
     publish("Ollama")
-    job["identity"] = identify(b["model"])
+    job["identity"] = models.identify(b["model"])
+    job["reviewer"] = models.identify(b["reviewer"])
+    assert_pair(job["identity"], job["reviewer"])
     publish("Researcher")
-    job["sources"] = search(b["source"], b["idea"])
+    job["sources"] = project_search(job, store, [b["idea"]])[0]
     if not job["sources"]:
         raise ValueError("Додайте текст джерела.")
-    context = {**brief_context(b), "evidence": job["sources"]}
+    context = {
+        **brief_context(b),
+        "evidence": job["sources"],
+        "instructor_preferences": preferences(job),
+    }
     schema = obj(
         concepts=array(
             obj(
@@ -80,11 +76,6 @@ def design(job, publish):
     job["state"] = "choice"
 
 
-def verify_model(job):
-    if identify(job["brief"]["model"]) != job["identity"]:
-        raise ValueError("Модель змінилася. Створіть новий проєкт для цієї версії.")
-
-
 def plan(job, studio, publish):
     b = job["brief"]
     concept = job["selected"]
@@ -99,11 +90,20 @@ def plan(job, studio, publish):
     manual = b["manual"] or studio.page.evaluate(
         "g=>evidenceType({goal:g})==='perform'", goal
     )
-    core = ["W1", "W2", "W4", "T4", "T1", "V2", "K1", "R1", "B3"]
+    allowed = formats.compatible(b)
+    requested = b.get("focus", "auto")
+    if requested != "auto":
+        if requested not in allowed:
+            raise ValueError("Для формату потрібне сумісне медіа або рядок Lab.")
+        core = [requested]
+        extra = None
+        job["extra"] = None
+    else:
+        core = sorted(allowed - {"B1", "P2", "D1", "K3"})
     if extra:
         core = [c for c in core if c != extra["lesson"]["code"]]
     schema = obj(
-        opening=choice(["P2", "B1"]),
+        opening=choice([v for v in ["P2", "B1"] if v != requested]),
         practice=choice(core),
         reason=string(200),
         task=string(240),
@@ -113,8 +113,9 @@ def plan(job, studio, publish):
         "audience": b["audience"],
         "source_activity": extra and extra["lesson"]["code"],
         "formats": {
-            code: studio.skill(code, b["lang"])["template"]["name"]
-            for code in ["P2", "B1"] + core
+            x["code"]: x["names"][int(b["lang"] == "en")]
+            for x in formats.ITEMS
+            if x["code"] in ["P2", "B1"] + core
         },
     }
     result = ask(
@@ -149,26 +150,12 @@ def lesson_shell(job, studio, i):
         audience=b["audience"],
         minutes=plan["minutes"][i],
         goal=c["outcome"],
-        mode="score" if code == "D1" else "practice",
+        mode="score"
+        if code == "D1" and not plan["manual"] and i >= len(plan["route"]) - 2
+        else "practice",
         **{"pass": 75},
     )
     return lesson, skill["instructions"]
-
-
-def block_schema(block):
-    attrs = {}
-    for k in block:
-        if k == "type":
-            continue
-        if k == "key":
-            attrs[k] = choice(["1", "2", "3"])
-        elif k == "options":
-            attrs[k] = array(string(160), 3)
-        elif k == "rows":
-            attrs[k] = array(string(180), 3, 5)
-        else:
-            attrs[k] = string(95 if k == "title" else 650 if k == "body" else 280)
-    return obj(**attrs)
 
 
 def author(job, studio, i, publish, correction=""):
@@ -177,14 +164,12 @@ def author(job, studio, i, publish, correction=""):
     lesson, instructions = lesson_shell(job, studio, i)
     code = lesson["code"]
     plan = job["plan"]
-    docs = search(b["source"], concept["outcome"] + " " + plan["task"], 5)
-    schema = obj(
-        ref=choice(docs),
-        **{
-            f"{j + 1}_{v['type']}": block_schema(v)
-            for j, v in enumerate(lesson["blocks"])
-        },
-    )
+    docs = job["retrieved"]["practice"]
+    if code == "T5":
+        docs = {k: v for k, v in formats.lab(b["source"]).items()}
+        if not docs:
+            raise ValueError("Додайте один коректний рядок Lab.")
+    schema = formats.contract(lesson, docs)
     context = {
         "concept": concept,
         "purpose": plan["task"],
@@ -192,28 +177,19 @@ def author(job, studio, i, publish, correction=""):
         "skill": instructions[:520],
         "earlier": [l["title"] for l in job.get("lessons", [])[:i]],
         "revision": correction,
+        "instructor_preferences": preferences(job, code),
     }
     task = (
         "Fill this lesson, no placeholders. Choose a supporting ref. Use concise concrete examples and explanatory feedback. "
-        "Each choice has exactly one correct answer, key 1..3. No labels on options. For rows use one item per string, correct order. For match use unique term | meaning pairs. "
+        "For single choice provide 3 options with one correct answer, key 1..3. No labels on options. For rows use one item per string, correct order. For match use unique term | meaning pairs. "
         "For a project worksheet require a real submitted product and state the rubric."
     )
+    task += " " + formats.instructions(lesson)
     if "tools/call" in b["source"]:
         task += " Include actual traces in error exercises, e.g. message.tool_calls: name(args). Use group labels, not numeric averages as arguments. Avoid unsupported signatures. Missing records alone do not prove execution failure."
 
     def make(data):
-        blocks = []
-        for j, original in enumerate(lesson["blocks"]):
-            v = data[f"{j + 1}_{original['type']}"]
-            block = {"type": original["type"]}
-            for k, x in v.items():
-                if isinstance(x, list):
-                    if any("\n" in s or "\r" in s for s in x):
-                        raise ValueError("One line per item")
-                    x = "\n".join(x)
-                block[k] = x.strip()
-            blocks.append(block)
-        unit = {**lesson, "title": blocks[0]["title"], "blocks": blocks}
+        unit = formats.materialize(lesson, data, b.get("asset", ""), b["source"])
         studio.validate(unit)
         caught = workshop_checks({"lessons": [unit]}, b["source"])
         if caught:
@@ -228,7 +204,7 @@ def author(job, studio, i, publish, correction=""):
 def assess(job, studio, publish, correction=""):
     b = job["brief"]
     goal = job["selected"]
-    docs = search(b["source"], goal["proof"] + " " + goal["outcome"], 5)
+    docs = job["retrieved"]["assessment"]
     schema = obj(
         cases=array(
             obj(
@@ -246,6 +222,7 @@ def assess(job, studio, publish, correction=""):
         "evidence": docs,
         "avoid": [l["title"] for l in job["lessons"]],
         "fix": correction,
+        "instructor_preferences": preferences(job, "D1"),
     }
 
     def check(x):
@@ -308,19 +285,16 @@ def assess(job, studio, publish, correction=""):
     return units
 
 
-def revise_id(job):
-    return fingerprint(
-        {
-            "course": job["course"],
-            "refs": job["refs"],
-            "concept": job["selected"],
-            "source": job["brief"]["source"],
-        }
-    )
-
-
-def compose(job, studio, publish):
+def compose(job, studio, publish, store=None):
     verify_model(job)
+    if "retrieved" not in job:
+        c = job["selected"]
+        practice, test = project_search(
+            job,
+            store,
+            [c["outcome"] + " " + c["hook"], c["proof"] + " " + c["outcome"]],
+        )
+        job["retrieved"] = dict(practice=practice, assessment=test)
     if "plan" not in job:
         plan(job, studio, publish)
     b = job["brief"]
@@ -331,7 +305,7 @@ def compose(job, studio, publish):
     for i, code in enumerate(p["route"]):
         if i < len(units):
             continue
-        if code == "D1":
+        if code == "D1" and not p["manual"] and i >= len(p["route"]) - 2:
             for unit, ref in assess(job, studio, publish):
                 units.append(unit)
                 refs.append(ref)
@@ -359,104 +333,3 @@ def compose(job, studio, publish):
         "assessment": "external" if p["manual"] else "decisions",
     }
     review(job, studio, publish, repair=True)
-
-
-def review(job, studio, publish, repair=False):
-    """The solver does not see keys. A mismatch blocks release even when the critic agrees."""
-    c = job["course"]
-    publish("Studio 1.3 · Red Team")
-    findings = studio.audit(c)
-    previous = job.get("review", {})
-    job["review"] = {"studio": findings, "revision": revise_id(job)}
-    current = job["review"]
-    problems = [row["msg"] for row in findings["blocks"]]
-    if not problems:
-        problems.extend(workshop_checks(c, job["brief"]["source"]))
-        docs = chunks(job["brief"]["source"])
-        ids = {k for keys in job["refs"] for k in keys}
-        evidence = {k: docs[k] for k in sorted(ids) if k in docs}
-        if not evidence or set(evidence) != ids:
-            problems.append("Перевірте посилання на джерело.")
-        scored = [l["blocks"][0] for l in c["lessons"] if l["mode"] == "score"]
-        if scored:
-            questions = [{k: q[k] for k in ("body", "options")} for q in scored]
-            schema = obj(
-                solutions=array(
-                    obj(option=choice(["1", "2", "3", "unclear"]), reason=string(180)),
-                    2,
-                )
-            )
-            if (
-                previous.get("revision") == current["revision"]
-                and previous.get("student")
-                and not previous.get("critic")
-            ):
-                attempt = {"solutions": previous["student"]}
-            else:
-                attempt = ask(
-                    job,
-                    "Virtual Student",
-                    "Solve each question from the source independently. Use one-based option numbers in original order or unclear if ambiguous. Briefly justify.",
-                    {"evidence": evidence, "questions": questions},
-                    schema,
-                    publish,
-                )
-            current["student"] = attempt["solutions"]
-            for i, (q, answer) in enumerate(zip(scored, current["student"])):
-                if q["key"] != answer["option"]:
-                    problems.append(
-                        f"D1 #{i + 1}: {answer['reason']} (key {q['key']}, blind choice {answer['option']})"
-                    )
-        # The critic gets a fresh context, including feedback but no student response.
-        summary = [dict(code=x["code"], blocks=x["blocks"]) for x in c["lessons"]]
-        critic = ask(
-            job,
-            "Subject Expert & Pedagogical Red Team",
-            "Check factual accuracy, unique keys, answer leakage, transfer and competition between plausible alternatives. Assess accuracy (contradiction with supplied facts), assessment (wrong or ambiguous keys) and design (answer leakage or impossible task). Use BLOCK for definite defects and identify the affected lesson, precise error and correction in advice. Use PASS for a sound criterion. Do not copy the evidence into the report. Do not demand a real runtime for a labelled simulation. For T5 the player presents buttons for both group orders and a same-group test, and shows code hints. The learner sees feedback only after answering. Give one short recommendation.",
-            {
-                "goal": c["goal"],
-                "proof": job["selected"]["proof"],
-                "evidence": evidence,
-                "lessons": summary,
-            },
-            obj(
-                accuracy=choice(["PASS", "BLOCK"]),
-                assessment=choice(["PASS", "BLOCK"]),
-                design=choice(["PASS", "BLOCK"]),
-                advice=string(400),
-            ),
-            publish,
-        )
-        current["critic"] = critic
-        blocked = [
-            key
-            for key in ("accuracy", "assessment", "design")
-            if critic[key] == "BLOCK"
-        ]
-        if blocked:
-            problems.append(", ".join(blocked) + " · " + critic["advice"])
-    current["problems"] = problems
-    if (
-        problems
-        and repair
-        and not job["plan"]["manual"]
-        and not findings["blocks"]
-        and current.get("student")
-        and any(
-            q["option"] != l["blocks"][0]["key"]
-            for q, l in zip(current["student"], c["lessons"][-2:])
-        )
-    ):
-        job.setdefault("history", []).append(
-            {"review": current, "cases": c["lessons"][-2:], "refs": job["refs"][-2:]}
-        )
-        replacements = assess(
-            job,
-            studio,
-            publish,
-            "Rewrite both test items to remove ambiguity. " + str(problems)[:560],
-        )
-        c["lessons"][-2:] = [v for v, _ in replacements]
-        job["refs"][-2:] = [r for _, r in replacements]
-        return review(job, studio, publish, False)
-    job["state"] = "blocked" if problems else "review"

@@ -32,7 +32,10 @@ def main():
                 check=True,
             )
         flag.write_bytes(signature)
-    subprocess.run([PYTHON, "-m", "ai_studio", *sys.argv[1:]], cwd=ROOT, check=True)
+    command = ["ai_studio", *sys.argv[1:]]
+    if sys.argv[1:2] == ["--diagnostic"]:
+        command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
+    subprocess.run([PYTHON, "-X", "utf8", "-m", *command], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,15 @@ CHOICE = {
 }
 
 
+def fake_identity(name):
+    return dict(
+        model=name,
+        provider="ollama-local",
+        digest=fingerprint(name),
+        weights=fingerprint([name]),
+    )
+
+
 def fake_request(model, messages, schema):
     role = messages[0]["content"].split("You are the ")[-1].split(" for a practical")[0]
     ctx = json.loads(messages[1]["content"].split("\nDATA\n", 1)[1])
@@ -96,22 +105,40 @@ def fake_request(model, messages, schema):
                 ),
             ]
         }
-    elif role == "Virtual Student":
-        for q in ctx["questions"]:
-            assert "key" not in q and "feedback" not in q
-        answers = ["The matching server result", "Client trace"]
-        result = {
-            "solutions": [
-                dict(
-                    option=str(q["options"].splitlines().index(a) + 1),
-                    reason="The trace shows the step.",
-                )
-                for q, a in zip(ctx["questions"], answers)
-            ]
+    elif role.startswith("Virtual Student / "):
+        assert model == "llama3.2:3b"
+        assert (
+            "instructor_preferences" not in ctx
+            and "key" not in ctx
+            and "feedback" not in ctx
+        )
+        result = {"reason": "The trace shows the step."}
+        if "task" in ctx["tasks"]:
+            result["approach"] = "Submit the trace."
+        else:
+            for k, answer in enumerate(
+                ["The matching server result", "Client trace"], 1
+            ):
+                key = f"case_{k}"
+                q = ctx["tasks"][key]
+                assert set(q) == {"question", "options"} and answer in q["options"]
+                result[key] = answer
+    elif role == "Blind recomputation":
+        assert set(ctx) == {"question", "options", "evidence"}
+        assert model == "gemma4:latest"
+        result = dict(answer="Client trace", reason="The trace will show dispatch.")
+    elif role == "Independent reviewer":
+        assert model == "llama3.2:3b" and not set(ctx) & {
+            "profiles",
+            "instructor_preferences",
+            "calls",
         }
-    elif role == "Subject Expert & Pedagogical Red Team":
         result = dict(
-            accuracy="PASS", assessment="PASS", design="PASS", advice="Check transfer."
+            accuracy="PASS",
+            assessment="PASS",
+            design="PASS",
+            lesson="all",
+            advice="Check transfer.",
         )
     else:
         raise ValueError(role)
@@ -126,7 +153,7 @@ class Flow(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.home = tmp.name
         for m in [
-            patch("ai_studio.workflow.identify", return_value={"model": "test"}),
+            patch("ai_studio.models.identify", side_effect=fake_identity),
             patch("ai_studio.models.request", side_effect=fake_request),
         ]:
             m.start()
@@ -224,6 +251,39 @@ class Flow(unittest.TestCase):
 
     def test_auto(self):
         self.run_flow(False)
+
+    def test_explicit_repair(self):
+        job = self.post("projects", PILOT.model_dump())
+        url = "projects/" + job["id"] + "/"
+        job = self.post(url + "choose", dict(index=0, **CHOICE))
+        key = job["course"]["lessons"][-1]["blocks"][0]["key"]
+        block = job["course"]["lessons"][-1]["blocks"][0]
+        block["key"] = str(int(key) % 3 + 1)
+        block["feedback"] = "Inspect the trace → Client trace"
+        updated = self.post(
+            url + "edit", dict(course=job["course"], revision=job["review"]["revision"])
+        )
+        self.assertEqual(updated["state"], "blocked")
+        self.assertFalse(updated.get("repairs"))
+        rev = updated["review"]["revision"]
+        self.assertEqual(
+            self.client.post(
+                "/api/" + url + "repair", json=dict(revision="stale", confirmed=True)
+            ).status_code,
+            409,
+        )
+        fixed = self.post(url + "repair", dict(revision=rev, confirmed=True))
+        self.assertEqual(fixed["state"], "review", fixed["review"]["problems"])
+        self.assertEqual(fixed["repairs"][-1]["changes"][0]["after"], key)
+        self.assertNotEqual(fixed["review"]["revision"], rev)
+        self.assertNotIn("approved", fixed)
+        self.assertEqual(
+            self.client.post(
+                "/api/" + url + "memory",
+                json=dict(rule="Wait until release.", confirmed=True),
+            ).status_code,
+            409,
+        )
 
     def test_manual(self):
         self.run_flow(True)

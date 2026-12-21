@@ -16,11 +16,14 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from .bridge import engine
+from .formats import ITEMS, compatible
 from .guide import guide
-from .models import Brief, ModelName, catalogue, is_cloud
+from .knowledge import chunks, extract, provenance
+from .models import Brief, ModelName, catalogue, is_cloud, verify_model
 from .pilot import PILOT, benchmark
+from .review import release_ok
 from .storage import Store
-from .workflow import chunks, compose, design, review, revise_id, verify_model
+from .workflow import compose, design, review, revise_id
 
 WEB = Path(__file__).parent / "web"
 PORT = 8765
@@ -46,6 +49,13 @@ class Release(BaseModel):
     confirmed: bool
 
 
+class Memory(BaseModel):
+    rule: str = Field(min_length=6, max_length=300)
+    code: str = "all"
+    confirmed: bool
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+
 class Compare(BaseModel):
     models: list[ModelName] = Field(min_length=1, max_length=5)
     cloud: bool = False
@@ -57,7 +67,8 @@ def encoded(data):
 
 def bundle(job, studio):
     if (
-        job.get("approved") != revise_id(job)
+        not release_ok(job)
+        or job.get("approved") != revise_id(job)
         or job["review"]["revision"] != job["approved"]
         or job["review"]["problems"]
     ):
@@ -77,10 +88,15 @@ def bundle(job, studio):
         "concept": job["selected"],
         "course-plan": job["plan"],
         "review": job["review"],
+        "repairs": job.get("repairs", []),
+        "retrieval": job.get("index"),
+        "provenance": provenance(job["brief"]["source"]),
         "tests": report,
         "sources": {"refs": job["refs"], "passages": chunks(job["brief"]["source"])},
         "experiment": {
             "model": job["identity"],
+            "reviewer": job["reviewer"],
+            "memory_ids": [m["id"] for m in job.get("memory", [])],
             "calls": job["calls"],
             "revision": job["approved"],
             "history": job.get("history", []),
@@ -108,7 +124,7 @@ def run_stage(job, store):
     try:
         action = job["action"]
         if action == "design":
-            design(job, publish)
+            design(job, publish, store)
         elif action == "compare":
             job["results"] = []
             for model in job["models"]:
@@ -127,10 +143,10 @@ def run_stage(job, store):
                     files = bundle(job, sdk)
                     job["state"] = "ready"
                 elif action == "compose":
-                    compose(job, sdk, publish)
-                elif action == "edit":
+                    compose(job, sdk, publish, store)
+                elif action in ("edit", "repair"):
                     verify_model(job)
-                    review(job, sdk, publish)
+                    review(job, sdk, publish, repair=action == "repair")
                 else:
                     raise ValueError("Unknown step")
         job["step"] = ""
@@ -153,14 +169,7 @@ def valid_edit(job, course):
         for lesson in clone["lessons"]:
             for block in lesson["blocks"]:
                 for k in list(block):
-                    if k in (
-                        "body",
-                        "title",
-                        "feedback",
-                        "options",
-                        "key",
-                        "rows",
-                    ) and (
+                    if k not in ("type", "image", "media", "starter") and (
                         block["type"] != "lab" or k in ("body", "title", "feedback")
                     ):
                         if (
@@ -201,7 +210,7 @@ def create_app(home=None, port=PORT):
             return Response(status_code=403)
         if request.method != "GET" and request.headers.get("x-cc-studio") != "1":
             return Response(status_code=403)
-        if int(request.headers.get("content-length", "0") or 0) > 1200000:
+        if int(request.headers.get("content-length", "0") or 0) > 12000000:
             return Response(status_code=413)
         response = await call_next(request)
         response.headers.update(
@@ -224,6 +233,22 @@ def create_app(home=None, port=PORT):
             raise HTTPException(404)
         return FileResponse(WEB / name)
 
+    @app.post("/api/extract")
+    async def import_text(request: Request, name: str):
+        raw = bytearray()
+        async for part in request.stream():
+            if len(raw) + len(part) > 12000000:
+                raise HTTPException(413)
+            raw.extend(part)
+        try:
+            return extract(Path(name).name[:180], bytes(raw))
+        except ValueError as e:
+            raise HTTPException(400, str(e)[:240]) from e
+        except Exception as e:
+            raise HTTPException(400, "Не вдалося прочитати документ або архів.") from e
+
+    formats = [{"code": item["code"], "names": item["names"]} for item in ITEMS]
+
     @app.get("/api/status")
     def status():
         try:
@@ -232,9 +257,14 @@ def create_app(home=None, port=PORT):
                 for k, v in catalogue().items()
                 if not is_cloud(k) and not v.get("remote_host")
             ]
-            return {"models": models, "online": True, "pilot": PILOT}
+            return {
+                "models": models,
+                "online": True,
+                "pilot": PILOT,
+                "formats": formats,
+            }
         except (httpx.HTTPError, KeyError, ValueError):
-            return {"models": [], "online": False, "pilot": PILOT}
+            return {"models": [], "online": False, "pilot": PILOT, "formats": formats}
 
     @app.get("/api/projects")
     def projects():
@@ -260,9 +290,40 @@ def create_app(home=None, port=PORT):
 
     @app.post("/api/projects")
     def new(b: Brief):
-        if is_cloud(b.model):
+        if is_cloud(b.model) or is_cloud(b.reviewer):
             raise HTTPException(400, "Для курсу виберіть локальну модель.")
-        return enqueue({"brief": b.model_dump(), "calls": []}, "design")
+        if b.model == b.reviewer:
+            raise HTTPException(400, "Потрібні різні моделі.")
+        brief = b.model_dump()
+        try:
+            allowed = compatible(brief)
+            if b.focus != "auto" and b.focus not in allowed:
+                raise ValueError("Перевірте формат, медіа або рядок Lab.")
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+        memory = store.memories(b.lang)[:24] if b.use_memory else []
+        return enqueue({"brief": brief, "calls": [], "memory": memory}, "design")
+
+    @app.get("/api/memory")
+    def memory():
+        return store.memories()
+
+    @app.post("/api/projects/{id}/memory")
+    def remember(id: str, d: Memory):
+        job = get(id, ["ready"])
+        if (
+            not d.confirmed
+            or not release_ok(job)
+            or d.code not in ["all", *[x["code"] for x in job["course"]["lessons"]]]
+        ):
+            raise HTTPException(409, "Підтвердьте правило для випущеного курсу.")
+        return {"id": store.remember(job, d.code, d.rule)}
+
+    @app.post("/api/memory/{key}/forget")
+    def forget(key: str):
+        if not store.forget(key):
+            raise HTTPException(404)
+        return {"removed": True}
 
     @app.post("/api/compare")
     def compare(d: Compare):
@@ -276,6 +337,8 @@ def create_app(home=None, port=PORT):
     def choose(id: str, d: Approval):
         with lock:
             job = get(id, ["choice"])
+            if "reviewer" not in job:
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.1.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -283,6 +346,10 @@ def create_app(home=None, port=PORT):
     def update(id: str, d: Edit):
         with lock:
             job = get(id, ["blocked", "review"])
+            if not job.get("reviewer"):
+                raise HTTPException(
+                    409, "Створіть новий проєкт 2.1 з незалежним рецензентом."
+                )
             if revise_id(job) != d.revision:
                 raise HTTPException(409, "Версія змінилася.")
             if not valid_edit(job, d.course):
@@ -309,12 +376,25 @@ def create_app(home=None, port=PORT):
             job["lessons"] = d.course["lessons"]
             return enqueue(job, "edit")
 
+    @app.post("/api/projects/{id}/repair")
+    def repair(id: str, d: Release):
+        with lock:
+            job = get(id, ["blocked"])
+            if (
+                not d.confirmed
+                or not job["brief"].get("repairs")
+                or d.revision != revise_id(job)
+            ):
+                raise HTTPException(409, "Перевірте версію і ліміт правок.")
+            return enqueue(job, "repair")
+
     @app.post("/api/projects/{id}/release")
     def release(id: str, d: Release):
         with lock:
             job = get(id, ["review"])
             if (
                 not d.confirmed
+                or not release_ok(job)
                 or d.revision != revise_id(job)
                 or d.revision != job["review"]["revision"]
                 or job["review"]["problems"]
@@ -327,6 +407,8 @@ def create_app(home=None, port=PORT):
     def retry(id: str):
         with lock:
             job = get(id, ["error"])
+            if "brief" in job and "reviewer" not in job["brief"]:
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.1.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")
