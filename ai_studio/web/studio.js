@@ -223,6 +223,19 @@ function lessonEditor(job,parent){
   results.append(make('h2','Педагогічна перевірка'))
   for(const msg of review.problems)results.append(make('p',msg,'warning'))
   if(!review.problems.length)results.append(make('p','Блокувальних зауважень немає.','info'))
+  if(review.specialists){
+    const labels={facts:'Факти',alignment:'Відповідність меті',feedback:'Пояснення'}
+    const decision={PASS:'Без зауважень',BLOCK:'Виявлено проблему',UNCERTAIN:'Потрібне уточнення'}
+    results.append(make('strong','Три окремі перевірки · '+job.reviewer.model))
+    for(const [id,r] of Object.entries(review.specialists)){
+      const details=disclosure(labels[id]+' · '+decision[r.verdict]+' · вправа '+r.lesson,
+        [r.finding,r.remedy==='-'?'':'Рекомендація · '+r.remedy,r.ref+' · '+r.excerpt].filter(Boolean).join('\n'))
+      details.open=r.verdict!=='PASS'
+      results.append(details)
+    }
+    results.append(make('small','Перевірки виконано однією моделлю в окремих запитах. Уривок показано за посиланням рецензента.'))
+  }
+  if(review.rubric==='cc.review/2.1'&&editable)results.append(make('p','Версія 2.1. Натисніть «Повторно перевірити правки» для переходу на 2.2.','warning'))
   if(review.profiles){
     results.append(make('strong','Сліпі спроби · '+job.reviewer.model))
     for(const p of Object.values(review.profiles)){
@@ -247,9 +260,9 @@ function lessonEditor(job,parent){
     const last=job.repairs?.at(-1)
     const rejection=last?.original.revision===review.revision&&last.rejected?.[0]
     if(rejection)results.append(make('p',rejection,'warning'))
-    if(job.brief.repairs&&review.critic&&review.targets?.length)results.append(repair)
+    if(job.brief.repairs&&review.rubric==='cc.review/2.2'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice')&&!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN'))results.append(repair)
   }
-  if(job.state==='review'&&review.rubric){
+  if(job.state==='review'&&review.rubric==='cc.review/2.2'){
     const check=make('label',null,'check')
     approve.onchange=()=>{submitReview.disabled=changed||!approve.checked}
     check.append(approve,document.createTextNode('Звірив факти, ключі та завдання з джерелом. Погоджую цю версію курсу.'))
@@ -295,7 +308,7 @@ function render(job){
     const links=make('div',null,'actions')
     for(const name of ['course-SCORM12.zip','course.html','course.json','instructor-kit.zip'])links.append(download(job.id,name))
     card.append(links,disclosure('Протокол перевірки',JSON.stringify(job.tests,null,2)))
-    if(job.review.rubric)card.append(memoryEditor(job))
+    if(job.review.rubric==='cc.review/2.2')card.append(memoryEditor(job))
     node.append(card)
   }
   if(['blocked','ready','review'].includes(job.state))lessonEditor(job,node)

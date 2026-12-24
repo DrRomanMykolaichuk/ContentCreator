@@ -164,7 +164,7 @@ def exercises(sdk, only=None):
 
 
 def show_summary(case, data):
-    print("AI Studio 2.1 · тестовий запуск ·", case)
+    print("AI Studio 2.2 · тестовий запуск ·", case)
     if case == "rag":
         for entry in data["results"]:
             print("✓" if entry["hit"] else "×", entry["source"], entry["top"])
@@ -223,7 +223,14 @@ def run():
         "case", choices=["mcp", "wrong-key", "original", "exercises", "rag"]
     )
     parser.add_argument("--summary", action="store_true")
+    parser.add_argument(
+        "--package-dir",
+        type=Path,
+        help="Save an isolated, checked synthetic SCORM package for Moodle testing.",
+    )
     args = parser.parse_args()
+    if args.package_dir and args.case in {"rag", "exercises"}:
+        parser.error("--package-dir requires a course")
     with engine() as sdk:
         if args.case == "rag":
             result = rag(sdk)
@@ -236,7 +243,13 @@ def run():
             )
             if release_ok(job):
                 job["approved"] = revision(job)
-                bundle(job, sdk)
+                files = bundle(job, sdk)
+                if args.package_dir:
+                    args.package_dir.mkdir(parents=True, exist_ok=True)
+                    path = args.package_dir / ("test-" + args.case + "-SCORM12.zip")
+                    with path.open("xb") as output:
+                        output.write(files["course-SCORM12.zip"])
+                    print("Synthetic SCORM ·", path.resolve(), file=sys.stderr)
             result = {
                 k: job.get(k)
                 for k in (

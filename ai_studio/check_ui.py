@@ -69,6 +69,8 @@ def run():
                 check = p.locator("#job input[type=checkbox]")
                 check.wait_for(timeout=40000)
                 assert p.locator("#job .primary").is_disabled()
+                for label in ["Факти", "Відповідність меті", "Пояснення"]:
+                    p.get_by_text(label+" · Без зауважень", exact=False).first.wait_for()
                 check.check()
                 assert p.locator("#job .primary").is_enabled()
                 for width in (375, 1310):

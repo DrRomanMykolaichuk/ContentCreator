@@ -208,6 +208,14 @@ class Controls(unittest.TestCase):
                     answer="Choose two sessions." if outcome == "disagree" else claim,
                     reason="Rule",
                 )
+            elif role.startswith("Specialist / "):
+                assert "profiles" not in ctx and "critic" not in ctx
+                result = dict(
+                    verdict="PASS",
+                    citation="1@" + ctx["lessons"][0]["refs"][0],
+                    finding="Source agrees.",
+                    remedy="-",
+                )
             else:
                 self.assertEqual(role, "Independent reviewer")
                 self.assertEqual(model, job["reviewer"]["model"])

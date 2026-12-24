@@ -14,6 +14,16 @@ def guide(browser, job, tests):
     def e(value):
         return escape(str(value))
 
+    labels = dict(
+        facts=tr("Факти", "Facts"),
+        alignment=tr("Відповідність меті", "Alignment"),
+        feedback=tr("Пояснення", "Feedback"),
+    )
+    notes = "".join(
+        f"<article><strong>{labels[k]} · {e(v['verdict'])} · #{e(v['lesson'])} · {e(v['ref'])}</strong>"
+        f"<p>{e(v['finding'])}</p><small>{e(v['excerpt'])}</small></article>"
+        for k, v in review.get("specialists", {}).items()
+    )
     minutes = 0
     route = []
     for l in c["lessons"]:
@@ -65,7 +75,7 @@ def guide(browser, job, tests):
     <h2>{tr("Доказ виконання", "Evidence")}</h2><p>{e(concept["proof"])}</p>
     <h2>{tr("План заняття", "Lesson plan")}</h2><table>{"".join(route)}</table>
     <section><header>{top}　 /　{tr("Ключі", "Answer key")}</header><h1>{tr("Оцінювання", "Assessment")}</h1>{cases}
-    <h2>{tr("Рекомендація рецензента ШІ", "AI reviewer suggestion")}</h2><p>{e(review["critic"]["advice"])}</p>
+    <h2>{tr("Рекомендація рецензента ШІ", "AI reviewer suggestion")}</h2><p>{e(review["critic"]["advice"])}</p>{notes}
     <aside><strong>SCORM 1.2　 /　{tr("Емулятор LMS", "LMS emulator")}</strong><p>{e(audit)}</p>
     {tr("Перед заняттям перевірте бал і повторний вхід у вашій LMS.", "Check scoring and re-entry in your target LMS before delivery.")}</aside></section></html>"""
     page = browser.new_page()

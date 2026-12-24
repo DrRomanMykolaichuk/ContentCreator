@@ -1,6 +1,6 @@
 # ContentCreator
 
-**[AI Studio 2.1 · Локальне створення курсів](ai_studio/README.md)** — 61 формат українською й англійською, локальний пошук у документах, `gemma4:latest` як автор, окремий рецензент, виправлення з повторною перевіркою та експорт SCORM 1.2. [Результати пілоту](ai_studio/TESTS.md).
+**[AI Studio 2.2 · Локальне створення курсів](ai_studio/README.md)** — 61 формат двома мовами, автор і рецензент на локальних моделях Ollama. Окремі перевірки фактів, відповідності завдання меті й пояснень. Зміни перевіряються на копії, викладач погоджує фінальну версію перед експортом SCORM 1.2. [Перевірки AI Studio 2.2 і межі застосування](ai_studio/VALIDATION-22.md).
 
 **Studio 1.3 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
 

@@ -1,0 +1,46 @@
+name: Studio checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated test dependencies
+        run: |
+          python -m pip install -r ai_studio/requirements.txt
+          python -m playwright install chromium --only-shell --with-deps
+      - name: Build offline Studio and verify Pages bundle
+        run: |
+          python studio/build.py
+          python studio/build.py --pages
+          git diff --exit-code -- studio.html
+      - name: Check catalog, review, rollback and recorded decisions
+        run: |
+          python -m unittest discover -s tools -p 'test_*.py'
+          python -m unittest discover -s ai_studio -t . -p 'test_*.py'
+          python -m ai_studio.reliability replay
+      - name: Exercise UI and SCORM with controlled responses
+        run: |
+          python -m ai_studio.check_ui
+          python -m ai_studio.reliability.check_ui
+          python -m ai_studio.study22 audit --directory "$RUNNER_TEMP/study22"
+          python -m ai_studio.reliability.check_ui "$RUNNER_TEMP/study22/Readers-22.zip"
+          python -m ai_studio.check_formats
+          python studio/tests/safety.py
+          python studio/tests/day3.py
+          python studio/tests/matrix.py
