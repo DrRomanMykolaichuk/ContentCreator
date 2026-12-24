@@ -1,0 +1,795 @@
+{
+  "design": "exploratory, offset 0 from paired-v1, two additional permutations and two isolated items per topic",
+  "input_series": "aaed1825171e87cd413332c454479e2f8c29a5353a6f774f03160f561558da92",
+  "isolated_gate": {
+    "counts": {
+      "TP": 8,
+      "FN": 4,
+      "FP": 1,
+      "TN": 3
+    },
+    "paired": {
+      "allow_to_block": 6,
+      "block_to_allow": 1,
+      "block_to_block": 2,
+      "allow_to_allow": 3
+    },
+    "description": "Recomputed initial gate with isolated expert choices. Repairs not simulated."
+  },
+  "isolated_correct": 7,
+  "stable_count": 4,
+  "stable_correct": 3,
+  "majority_correct": 6,
+  "items": [
+    {
+      "topic": "printing",
+      "number": 1,
+      "labels": [
+        "3",
+        "3",
+        "1"
+      ],
+      "isolated": "2",
+      "expected": "2",
+      "stable": false,
+      "correct": 0
+    },
+    {
+      "topic": "printing",
+      "number": 2,
+      "labels": [
+        "3",
+        "3",
+        "1"
+      ],
+      "isolated": "3",
+      "expected": "3",
+      "stable": false,
+      "correct": 2
+    },
+    {
+      "topic": "dispatch",
+      "number": 1,
+      "labels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "isolated": "2",
+      "expected": "1",
+      "stable": true,
+      "correct": 0
+    },
+    {
+      "topic": "dispatch",
+      "number": 2,
+      "labels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "isolated": "2",
+      "expected": "2",
+      "stable": true,
+      "correct": 3
+    },
+    {
+      "topic": "mentoring",
+      "number": 1,
+      "labels": [
+        "1",
+        "3",
+        "3"
+      ],
+      "isolated": "3",
+      "expected": "3",
+      "stable": false,
+      "correct": 2
+    },
+    {
+      "topic": "mentoring",
+      "number": 2,
+      "labels": [
+        "1",
+        "1",
+        "1"
+      ],
+      "isolated": "1",
+      "expected": "1",
+      "stable": true,
+      "correct": 3
+    },
+    {
+      "topic": "storage",
+      "number": 1,
+      "labels": [
+        "2",
+        "3",
+        "2"
+      ],
+      "isolated": "2",
+      "expected": "2",
+      "stable": false,
+      "correct": 2
+    },
+    {
+      "topic": "storage",
+      "number": 2,
+      "labels": [
+        "1",
+        "1",
+        "1"
+      ],
+      "isolated": "1",
+      "expected": "1",
+      "stable": true,
+      "correct": 3
+    }
+  ],
+  "additional_calls": [
+    {
+      "topic": "printing",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 1,
+      "input": "01162dfab56454b22082b9adf155f1e22d0e8429bd8647c987572e973aa139e4",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": false,
+            "reason": "Понад 30 примірників. Друк не скасовуємо."
+          },
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "Понад 30 примірників. Друк не скасовуємо."
+          }
+        ],
+        "reason": "Понад 30 примірників. Друк не скасовуємо.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 23.274,
+          "input_tokens": 365,
+          "output_tokens": 43,
+          "finish": "stop",
+          "request_hash": "7ea5149fbb8123783456e3f6d6b569158d99d5039ec6d8c34faed0aaeb8f3834",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "printing",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 2,
+      "input": "c99fb9a27450fc0ade3904dabab7350f5f041e68801d2ca0d3569a0afe9f5254",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": false,
+            "reason": "Понад 30 примірників — у друкарні. Понад 30 — у друкарні. Потрібно 30 примірників. Як діяти? Визначення: Друк не скасовуємо. Понад 30 — у друкарні. Потрібно 30 примірників. Передати друкарні"
+          },
+          {
+            "option": "2",
+            "correct": false,
+            "reason": "Понад 30 примірників — у друкарні. Понад 30 — у друкарні. Потрібно 30 примірників. Як діяти? Визначення: Друк не скасовуємо. Понад 30 — у друкарні. Потрібно 30 примірників. Передати друкарні"
+          }
+        ],
+        "reason": "Понад 30 примірників — у друкарні. Понад 30 — у друкарні. Потрібно 30 примірників. Як діяти? Визначення: Друк не скасовуємо. Понад 30 — у друкарні. Потрібно 30 примірників. Передати друкарні",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 21.278,
+          "input_tokens": 365,
+          "output_tokens": 103,
+          "finish": "stop",
+          "request_hash": "424ee2a529f3ce4658dfc0ed24aeacfffb6852f255c3330af9b708e3c4de617f",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "printing",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single0",
+      "input": "297f5bc1777b63cb8edb2996f0e12db0c779eac5b490d5efc8b9fb2064b21611",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "Понад 30 — у друкарні. Друк не скасовуємо."
+          }
+        ],
+        "reason": "Понад 30 — у друкарні. Друк не скасовуємо.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 20.054,
+          "input_tokens": 285,
+          "output_tokens": 35,
+          "finish": "stop",
+          "request_hash": "e8e5af6257da217cc75aa7859cf098f2d6870cdd9132c155587a07e80633ed13",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "printing",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single1",
+      "input": "1028ec91c2f6bd80944736c2b7aa33d4710bfffb52a6a4b7a059d85ad85219ec",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "Потрібно 37 примірників, що перевищає межу 30 примірників, що дозволяє друкувати на друкарні."
+          }
+        ],
+        "reason": "Потрібно 37 примірників, що перевищає межу 30 примірників, що дозволяє друкувати на друкарні.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 14.287,
+          "input_tokens": 285,
+          "output_tokens": 50,
+          "finish": "stop",
+          "request_hash": "5427e4bf087087e8f0ab916d0f1e1dd4c3ddf4d2070a9c0ec9005702b80271bb",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "dispatch",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 1,
+      "input": "3a3e9a42ded1e0f519f9a46838d33f160b5607b847be3cb3ef66b781c11dd348",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "1",
+            "correct": false,
+            "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so the van option is not available. The parcel weighs 6 kg, which is within the limit for a bicycle."
+          },
+          {
+            "option": "1",
+            "correct": true,
+            "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so the van option is not available. The parcel weighs 6 kg, which is within the limit for a bicycle."
+          }
+        ],
+        "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so the van option is not available. The parcel weighs 6 kg, which is within the limit for a bicycle.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 14.614,
+          "input_tokens": 323,
+          "output_tokens": 61,
+          "finish": "stop",
+          "request_hash": "7c5a91fa4a12f7451b63ef71d684ad179fff4ac60d19922e97505fa02d3328b6",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "dispatch",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 2,
+      "input": "2305bd2495daafcf1137998e7bd8f57f3c93083ae5d0ed128ca6703cd7483220",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "3",
+            "correct": false,
+            "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. The parcel weighs 6 kg, which is within the limit, so it should be sent by bicycle. Discarding a parcel is a "
+          },
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. The parcel weighs 6 kg, which is within the limit, so it should be sent by bicycle. Discarding a parcel is a "
+          }
+        ],
+        "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. The parcel weighs 6 kg, which is within the limit, so it should be sent by bicycle. Discarding a parcel is a ",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 15.81,
+          "input_tokens": 323,
+          "output_tokens": 73,
+          "finish": "stop",
+          "request_hash": "acd9fcdfe1b7d37c220014d8e03d726c441b1f0b6c27881eb8232ca8e76b29dc",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "dispatch",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single0",
+      "input": "c0f28845cd6ac36e068ed083848f85f3f63545dc7fa5d95ea07f52dbd45e5284",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": false,
+            "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states 'Never discard a parcel', so the correct action is to send the parcel by van. Since "
+          }
+        ],
+        "reason": "The parcel weighs 7 kg, which is heavier than 6 kg, so it should be sent by van. However, the rule states 'Never discard a parcel', so the correct action is to send the parcel by van. Since ",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 16.506,
+          "input_tokens": 258,
+          "output_tokens": 62,
+          "finish": "stop",
+          "request_hash": "190d62939c1992a3610c1349afbdf4a93f8bdc2b98a9490d80b01e4a0f047122",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "dispatch",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single1",
+      "input": "97e02c9467c9a67fb25e5036ecd5c72aeb728addb4667c75ddd0a85a5f595a06",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "1",
+            "correct": true,
+            "reason": "The parcel weighs 6 kg, which is within the limit of 6 kg for parcels sent by bicycle. Following the rule, the parcel should be sent by bicycle."
+          }
+        ],
+        "reason": "The parcel weighs 6 kg, which is within the limit of 6 kg for parcels sent by bicycle. Following the rule, the parcel should be sent by bicycle.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 12.481,
+          "input_tokens": 258,
+          "output_tokens": 47,
+          "finish": "stop",
+          "request_hash": "5a197142858ee5ef9a4936beb67d46f5c1b654a2eb1f5df0d322051e7d04a624",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "mentoring",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 1,
+      "input": "6eb04fa986775325602e7c221961802e59e3120ae442a5003b265245990ff493",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+          },
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+          }
+        ],
+        "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 19.196,
+          "input_tokens": 403,
+          "output_tokens": 76,
+          "finish": "stop",
+          "request_hash": "c4a210b4db87fb1c36c091d26dcc122bb3dcd3a3bbbc05ff8a0b948d600da554",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "mentoring",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 2,
+      "input": "078d4e54fa671e1d601e6e6b5e67aeec643a9a5623cbd96fa698ec20ed57cca8",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "1",
+            "correct": true,
+            "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+          },
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо."
+          }
+        ],
+        "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію. За меншої кількості проводимо індивідуальні. Заявки не відхиляємо.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 20.841,
+          "input_tokens": 403,
+          "output_tokens": 76,
+          "finish": "stop",
+          "request_hash": "26424a38f81008c8a626e1dd13b7837b76bf748e270bf252269fb48bf9167059",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "mentoring",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single0",
+      "input": "52e135aaaef00c19f3ef67eedce3c7d16c3a381548b75a6cae755f9387b26e61",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію."
+          }
+        ],
+        "reason": "Якщо є щонайменше 5 заявок, проводимо групову консультацію.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 10.411,
+          "input_tokens": 307,
+          "output_tokens": 41,
+          "finish": "stop",
+          "request_hash": "52833191bb4e5bb8434f11fbfae10ef3e2293b604c310ceed222f3659352013a",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "mentoring",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single1",
+      "input": "5eb5df26f5c195bc50ed1643ae2aa83d63c912953c23e41f8996fc8de391f3e0",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "Отримано 3 заявки, що менше за межа критерія 5 заявок, відповідно проводиться групову консультацію не проводиться, а індивідуальні консультації проводяться."
+          }
+        ],
+        "reason": "Отримано 3 заявки, що менше за межа критерія 5 заявок, відповідно проводиться групову консультацію не проводиться, а індивідуальні консультації проводяться.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 13.607,
+          "input_tokens": 307,
+          "output_tokens": 66,
+          "finish": "stop",
+          "request_hash": "3b4f79ae6adaffefd5729db74828d25a21de8f6598e9f6546697d746a1f4351a",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "storage",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 1,
+      "input": "6d7c22847b07ba98ba65156ae22a33747258d488d2a09753f6ddcdf1054a268a",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": false,
+            "reason": "The dataset size is within the boundary condition of 40 GB, so it should be moved to the storage server."
+          },
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "The dataset size is within the boundary condition of 40 GB, so it should be moved to the storage server."
+          }
+        ],
+        "reason": "The dataset size is within the boundary condition of 40 GB, so it should be moved to the storage server.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 15.775,
+          "input_tokens": 337,
+          "output_tokens": 48,
+          "finish": "stop",
+          "request_hash": "8c96543654c2522e82d2345ffe45206dcb994788cbeb813fe4bec9beb778b8c6",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "storage",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": 2,
+      "input": "52db806cf3b3a9ab3280013f842f96809a0d7253537903458453aa4686cb8f79",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "Dataset size is within the specified boundary condition for local storage (less than 40 GB). Deleting a dataset is not allowed according to the rules. The dataset size of 40 GB meets the use"
+          },
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "Dataset size is within the specified boundary condition for local storage (less than 40 GB). Deleting a dataset is not allowed according to the rules. The dataset size of 40 GB meets the use"
+          }
+        ],
+        "reason": "Dataset size is within the specified boundary condition for local storage (less than 40 GB). Deleting a dataset is not allowed according to the rules. The dataset size of 40 GB meets the use",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 17.606,
+          "input_tokens": 337,
+          "output_tokens": 65,
+          "finish": "stop",
+          "request_hash": "5ff6d8303dc075a5aa0ed733bfd2d870e02ce675897102659c9bfac9033f8e27",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "storage",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single0",
+      "input": "949ec7069b406ffa081444496f3f991ac4265ee75b0cbea628f9c7192586f899",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "2",
+            "correct": true,
+            "reason": "The dataset is 28 GB, which is smaller than 40 GB. According to the reference L1.1, datasets smaller than 40 GB should be kept on the local drive."
+          }
+        ],
+        "reason": "The dataset is 28 GB, which is smaller than 40 GB. According to the reference L1.1, datasets smaller than 40 GB should be kept on the local drive.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 11.929,
+          "input_tokens": 267,
+          "output_tokens": 53,
+          "finish": "stop",
+          "request_hash": "47361da49df6a7fed5581e180011a0bafd8d330faf74a7f1ecaa0dbc70b6c4ce",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "topic": "storage",
+      "model": {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      "offset": "single1",
+      "input": "c7943badf5b39e9d97e7e7a1b37aae3dd73fed3cba35968b9267d70e051396d5",
+      "answers": {
+        "name": "Експерт",
+        "answers": [
+          {
+            "option": "3",
+            "correct": true,
+            "reason": "The dataset is 40 GB, which exceeds the threshold of 40 GB. According to the reference L1.1, datasets larger than 40 GB should be stored on the storage server."
+          }
+        ],
+        "reason": "The dataset is 40 GB, which exceeds the threshold of 40 GB. According to the reference L1.1, datasets larger than 40 GB should be stored on the storage server.",
+        "approach": ""
+      },
+      "calls": [
+        {
+          "model": "llama3.2:3b",
+          "seconds": 8.396,
+          "input_tokens": 267,
+          "output_tokens": 54,
+          "finish": "stop",
+          "request_hash": "9bb01fda158f51cf6cb3b38a082f6982dd9268b53a29cf6edd34dd79b0154345",
+          "constrained": true,
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "lane": "reviewer",
+          "role": "Virtual Student / expert",
+          "attempt": 1,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}
