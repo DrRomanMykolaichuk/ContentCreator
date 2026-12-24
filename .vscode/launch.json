@@ -139,7 +139,7 @@
       "description": "Рецензування 120 синтетичних варіантів",
       "options": [
         {
-          "label": "Відтворити результати й відкрити панель без Ollama",
+          "label": "Відтворити приватний evidence.json без Ollama",
           "value": "replay"
         },
         {

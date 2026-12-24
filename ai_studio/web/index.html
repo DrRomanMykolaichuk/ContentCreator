@@ -60,7 +60,12 @@
   <div class="panel">
     <h2>Незалежна експертиза</h2>
     <p>Передайте кожному експерту лише його файл Reader. У Coordinator.html можна переглянути кожну версію, імпортувати обидва незалежні висновки й обчислити узгодженість оцінок.</p>
-    <a class="download" href="/api/study23/panel" download>Завантажити комплект експертизи</a>
+    <p id="trial-origin"></p>
+    <label>Відтворити звіт із приватного журналу JSON
+      <input type="file" id="trial-log" accept=".json,application/json">
+    </label>
+    <p id="trial-status" aria-live="polite"></p>
+    <a id="trial-kit" hidden class="download" href="/api/study23/panel" download>Завантажити комплект експертизи</a>
   </div>
   <p>Для власного прогону відкрийте у VS Code меню Run and Debug → ContentCreator · AI Studio 2.3 · Рецензування.</p>
 </section>

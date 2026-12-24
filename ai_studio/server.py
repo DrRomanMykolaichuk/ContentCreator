@@ -15,6 +15,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import models as ollama
 from .bridge import engine
 from .formats import ITEMS, compatible
 from .guide import guide
@@ -39,6 +40,7 @@ class Approval(BaseModel):
 
 
 class Edit(BaseModel):
+    reviewer: ModelName | None = None
     revision: str
     course: dict
     refs: list[list[str]] | None = None
@@ -233,26 +235,41 @@ def create_app(home=None, port=PORT):
             raise HTTPException(404)
         return FileResponse(WEB / name)
 
-    evidence = Path(__file__).parent / "study23" / "evidence.json"
+    evidence = store.home / "study23" / "evidence.json"
+    overview = Path(__file__).parent / "study23" / "summary.json"
 
     @app.get("/api/study23")
     def trial():
         from .study23.report import measured
 
-        if not evidence.is_file():
-            raise HTTPException(404, "Журнал серії ще не додано.")
-        return measured(evidence)["summary"]
+        if evidence.is_file():
+            return dict(measured(evidence)["summary"], local=True)
+        return dict(json.loads(overview.read_text(encoding="utf8")), local=False)
 
     @app.get("/api/study23/panel")
     def readers():
-        from .study23.report import measured
+        from .study23.report import replay
+
+        if not evidence.is_file():
+            raise HTTPException(404, "Локальний журнал відсутній.")
+        return reader_zip(replay(evidence))
+
+    @app.post("/api/study23/replay")
+    def replay_local(log: dict):
+        from .study23.report import replay_data
+
+        try:
+            return reader_zip(replay_data(log))
+        except (ValueError, TypeError, IndexError, KeyError, AttributeError) as exc:
+            raise HTTPException(400, "Пошкоджений або несумісний журнал.") from exc
+
+    def reader_zip(trial_result):
+
         from .study22 import samples
         from .reliability.kit import build
 
-        if not evidence.is_file():
-            raise HTTPException(404)
         result = io.BytesIO()
-        build(measured(evidence), result, samples=list(samples()))
+        build(trial_result, result, samples=list(samples()))
         return Response(
             result.getvalue(),
             media_type="application/zip",
@@ -396,6 +413,28 @@ def create_app(home=None, port=PORT):
                     raise HTTPException(
                         400, "Перевірте ідентифікатори опорних уривків."
                     )
+            alternate = None
+            if d.reviewer is not None:
+                if d.course != job["course"] or (
+                    d.refs is not None and d.refs != job["refs"]
+                ):
+                    raise HTTPException(
+                        409,
+                        "Спочатку збережіть зміни. Для порівняння потрібен незмінений курс.",
+                    )
+                if is_cloud(d.reviewer):
+                    raise HTTPException(
+                        400, "Для матеріалів курсу потрібна локальна модель."
+                    )
+                try:
+                    alternate = ollama.identify(d.reviewer)
+                    ollama.assert_pair(job["identity"], alternate)
+                    ollama.assert_pair(job["reviewer"], alternate)
+                except (ValueError, KeyError, httpx.HTTPError) as exc:
+                    raise HTTPException(
+                        400,
+                        "Виберіть іншу локальну модель з відмінними від автора й попереднього рецензента вагами.",
+                    ) from exc
             job.setdefault("history", []).append(
                 {
                     "review": job.pop("review"),
@@ -403,6 +442,10 @@ def create_app(home=None, port=PORT):
                     "refs": job["refs"],
                 }
             )
+            if alternate:
+                job["brief"]["reviewer"] = alternate["model"]
+                job["reviewer"] = alternate
+                job.pop("approved", None)
             if d.refs is not None:
                 job["refs"] = d.refs
             job["course"] = d.course

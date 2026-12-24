@@ -51,6 +51,17 @@ function table(headers,rows){
 }
 function render(){
  app.replaceChildren(node('div','АНАЛІЗ • ДО АВТОМАТИЧНИХ ПРАВОК','over'),node('h1','Зіставлення незалежних оцінок'),node('p','Відкрийте два підсумкові JSON з цієї серії. Координатор бачить контрольну розмітку. Не передавайте цю сторінку рецензентам до завершення роботи.'))
+ const showResultsFirst=data.experiment&&(!inputs.A||!inputs.B)
+ if(showResultsFirst){
+   const go=node('a','Перейти до оцінок експертів A і B ↓')
+   go.href='#human-files'
+   go.style.color='var(--teal)'
+   app.replaceChildren(node('div','AI STUDIO 2.3   /   ЗВІТ КООРДИНАТОРА','over'),node('h1','Рецензування 120 версій'),go)
+   displayStudy()
+   const intro=node('h2','Незалежна експертиза')
+   intro.id='human-files'
+   app.append(intro,node('p','Відкрийте два підсумкові файли JSON. Координатор бачить контрольну розмітку. Передайте рецензентам лише їхні окремі бланки.'))
+ }
  const panels=node('div',undefined,'grid')
  for(const slot of roles){
    const card=node('section')
@@ -59,8 +70,8 @@ function render(){
  }
  app.append(panels)
  if(!inputs.A||!inputs.B){
-    if(data.experiment)displayStudy()
-    else if(data.run)dashboard()
+    if(showResultsFirst)return
+    if(data.run)dashboard()
     else if(data.version==='paired-v2')app.append(node('p','30 тем, 120 версій. Після імпорту обох файлів з’являться значення κ Коена та порівняння з програмними правилами. Оцінок людей ще немає.'))
     return
  }

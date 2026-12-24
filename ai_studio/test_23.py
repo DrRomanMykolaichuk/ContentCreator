@@ -1,6 +1,7 @@
 """Controlled regressions, separate from the real, versioned Ollama series."""
 
 import copy
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +14,7 @@ from .review import PREVIOUS, STUDY, release_ok, review, revision
 from .study22 import base, samples
 from .study23.blind import questions, solve, unique_inputs
 from .study23.pipeline import AUTHOR, REVIEWER, coded, reader
-from .study23.report import paired_interval
+from .study23.report import paired_interval, repeatability
 from .study23.roles import LANES, prompt
 from .test_studio import fake_identity
 
@@ -62,6 +63,36 @@ class Numeric(unittest.TestCase):
 
 
 class Trial(unittest.TestCase):
+    def test_alternate_local_reviewer(self):
+        from .study23 import __main__ as cli
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch("sys.argv", ["tool", "run", "--directory", tmp, "--model", "phi4-mini:latest"]),
+            patch.object(models, "identify", side_effect=fake_identity),
+            patch.object(cli, "solve") as solve_local,
+            patch.object(cli, "initial") as initial,
+            patch.object(cli, "second_pass") as recheck,
+            patch.object(cli, "package", return_value={"summary": {"initial": {}}}),
+            patch("builtins.print"),
+            patch("sys.stderr", new_callable=io.StringIO),
+        ):
+            cli.main()
+            initial.assert_called_once_with(Path(tmp), "phi4-mini:latest")
+            recheck.assert_called_once_with(Path(tmp))
+            self.assertEqual(
+                [c.args[1] for c in solve_local.call_args_list],
+                [AUTHOR, "phi4-mini:latest"],
+            )
+            cli.save(Path(tmp) / "initial.json", {"model": fake_identity(REVIEWER)})
+            with self.assertRaises(SystemExit):
+                cli.main()
+            self.assertEqual(solve_local.call_count, 2)
+            with patch("sys.argv", ["tool", "run", "--model", "gemma4:cloud"]):
+                with self.assertRaises(SystemExit):
+                    cli.main()
+            self.assertEqual(solve_local.call_count, 2)
+
     def test_visibility(self):
         self.assertEqual(len(unique_inputs()), 30)
         self.assertEqual(len(LANES), 10)
@@ -105,6 +136,17 @@ class Trial(unittest.TestCase):
                         "expert",
                     )
             request.assert_not_called()
+
+    def test_repeatability_only_identical_input(self):
+        stats = repeatability({
+            ("facts", "T01", "same"): ["a", "a", "b", "a"],
+            ("facts", "T01", "different"): ["b"],
+            ("facts", "T02", "another"): ["b", "b"],
+            ("expert", "T01", "same"): ["x", "x"],
+        })
+        self.assertEqual(stats["facts"], {"groups": 2, "calls": 6, "varied": 1})
+        self.assertEqual(stats["expert"], {"groups": 1, "calls": 2, "varied": 0})
+        self.assertEqual(stats["critic"]["groups"], 0)
 
     def test_paired_interval(self):
         self.assertEqual(paired_interval([1] * 30), [1.0, 1.0, 1.0])

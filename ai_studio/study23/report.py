@@ -1,5 +1,6 @@
 """Paired descriptive scores, fully offline replay and browser materials."""
 
+import json
 import random
 from collections import Counter
 
@@ -10,7 +11,7 @@ from ..reliability.run import load, save
 from ..study22 import samples
 from .blind import questions
 from .pipeline import AUTHOR, REVIEWER, assess, read_solvers
-from .roles import PROTOCOL
+from .roles import LANES, PROTOCOL
 
 
 def solver_scores(solvers):
@@ -64,7 +65,24 @@ def paired_interval(values):
     return [round(x, 4) for x in (sum(values) / 30, draws[49], draws[1949])]
 
 
-def metrics(rows, solvers):
+def reasons(reports):
+    reasons = Counter()
+    for r in reports:
+        f = r["blocked"]
+        reason = (
+            "both"
+            if f["blind"] and f["critics"]
+            else "blind"
+            if f["blind"]
+            else "critics"
+            if f["critics"]
+            else "neither"
+        )
+        reasons[reason] += 1
+    return {k: reasons[k] for k in ("blind", "critics", "both", "neither")}
+
+
+def metrics(rows, solvers, reviewer=REVIEWER):
     clean = [x for x in rows if x["condition"] == "clean"]
     mutated = [x for x in rows if x["condition"] != "clean"]
     by = {x["topic"]: x for x in clean}
@@ -73,11 +91,11 @@ def metrics(rows, solvers):
     blind = solver_scores(solvers)
     contrasts = {}
     for name, data in blind.items():
-        if name == REVIEWER:
+        if name == reviewer:
             continue
         contrasts[name] = paired_interval(
             [
-                (sum(data["hits"][k]) - sum(blind[REVIEWER]["hits"][k])) / 3
+                (sum(data["hits"][k]) - sum(blind[reviewer]["hits"][k])) / 3
                 for k in sorted(by)
             ]
         )
@@ -96,10 +114,27 @@ def metrics(rows, solvers):
             for k in ["rules", "blind", "critics", "model", "combined"]
         },
         blind=blind,
-        delta_to_llama=contrasts,
+        reviewer=reviewer,
+        delta_to_reviewer=contrasts,
         matched_model_transitions=dict(flips),
+        control_reasons=reasons(clean),
+        recheck_reasons=reasons([x["recheck"] for x in mutated]),
+        code_flags={
+            role: {
+                "controls": sum(r["codes"][role] != "PASS" for r in clean),
+                "rechecked": sum(
+                    r["recheck"]["codes"][role] != "PASS" for r in mutated
+                ),
+                "defective": sum(r["codes"][role] != "PASS" for r in mutated),
+                "at_changed_lesson": sum(
+                    r["codes"][role] == str(r["proposed"][0]["lesson"]) for r in mutated
+                ),
+            }
+            for role in ("facts", "alignment", "feedback", "critic")
+        },
         outcomes={k: counts[k] for k in ("pass", "hold", "restored", "rollback")},
         proposed=candidate_count,
+        exact_proposals=sum(r["proposal_matches"] is True for r in mutated),
         accepted=candidate_count - rejected,
         invalid_pass=sum(x["eligible"] and bool(x["differences"]) for x in rows),
         pending=sum(not x["eligible"] for x in rows),
@@ -116,9 +151,29 @@ def metrics(rows, solvers):
     )
 
 
+def repeatability(groups):
+    """A group counts once, whether the same prompt ran four times or seven."""
+    stats = {}
+    for role in LANES:
+        batches = [
+            answers
+            for (lane, _, _), answers in groups.items()
+            if lane == role and len(answers) >= 2
+        ]
+        stats[role] = dict(
+            groups=len(batches),
+            calls=sum(map(len, batches)),
+            varied=sum(len(set(batch)) > 1 for batch in batches),
+        )
+    return stats
+
+
 def calculate(config, solvers, records, folder=None):
-    rows = assess(config, solvers, records, folder)
-    return dict(config=config, rows=rows, summary=metrics(rows, solvers))
+    repeats = {}
+    rows = assess(config, solvers, records, folder, repeats=repeats)
+    summary = metrics(rows, solvers, config["reviewer"]["model"])
+    summary["repeatability"] = repeatability(repeats)
+    return dict(config=config, rows=rows, summary=summary)
 
 
 def package(folder):
@@ -140,7 +195,10 @@ def package(folder):
     records = {}
     solvers = read_solvers(folder)
     for name in list(solvers):
-        if name not in [AUTHOR, REVIEWER] and len(solvers[name]["answers"]) != 30:
+        if (
+            name not in [AUTHOR, cfg["model"]["model"]]
+            and len(solvers[name]["answers"]) != 30
+        ):
             print("Incomplete optional solver excluded:", name, flush=True)
             del solvers[name]
     result = calculate(config, solvers, records, folder)
@@ -171,7 +229,11 @@ def measured(path):
 
 
 def replay(path):
-    log = load(path)
+    return replay_data(load(path))
+
+
+def replay_data(log):
+    log = dict(log)
     if log.pop("checksum") != fingerprint(log):
         raise ValueError("Evidence changed")
     result = calculate(log["config"], log["solvers"], log["records"])
@@ -186,6 +248,8 @@ def replay(path):
 
 def write_outputs(result, folder):
     folder.mkdir(exist_ok=True, parents=True)
+    # Keep the measured run and the offline replay byte-identical across key orders.
+    result = json.loads(dump(result))
     save(folder / "reviews.json", result)
     build(result, folder / "Readers-23.zip", samples=list(samples()))
     print("120 initial reviews, 90 rechecks", result["summary"]["outcomes"], flush=True)

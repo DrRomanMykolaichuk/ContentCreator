@@ -6,15 +6,14 @@ import webbrowser
 import zipfile
 from pathlib import Path
 
+from pydantic import TypeAdapter
+
 from .. import models
-from ..reliability.run import save
+from ..reliability.run import load, save
 from .blind import solve
 from .pipeline import AUTHOR, COMPARISON, REVIEWER, read_solvers, second_pass
 from .report import package, replay, solver_scores, write_outputs
 from .roles import initial
-
-HERE = Path(__file__).parent
-
 
 def show(folder):
     with zipfile.ZipFile(folder / "Readers-23.zip") as archive:
@@ -35,7 +34,7 @@ def main():
         default=Path(os.getenv("CC_HOME", Path.home() / ".contentcreator-ai"))
         / "study23",
     )
-    parser.add_argument("--evidence", type=Path, default=HERE / "evidence.json")
+    parser.add_argument("--evidence", type=Path)
     parser.add_argument("--model")
     parser.add_argument("--allow-cloud", action="store_true")
     parser.add_argument("--open", action="store_true")
@@ -43,7 +42,10 @@ def main():
     folder = args.directory.expanduser()
     if args.action == "replay":
         # Avoid replacing a live series with the bundled run.
-        result = replay(args.evidence)
+        path = args.evidence or folder / "evidence.json"
+        if not path.is_file():
+            parser.error(f"Додайте приватний журнал {path} або виберіть повний локальний цикл.")
+        result = replay(path)
         folder = folder / "replay"
         write_outputs(result, folder)
     elif args.action == "status":
@@ -77,10 +79,17 @@ def main():
     else:
         if args.action == "run":
             # Separate processes per project are unnecessary. One model fits at a time.
-            models.assert_pair(models.identify(AUTHOR), models.identify(REVIEWER))
-            for model in (AUTHOR, REVIEWER):
+            reviewer = TypeAdapter(models.ModelName).validate_python(args.model or REVIEWER)
+            if models.is_cloud(reviewer):
+                parser.error("A full review requires a local model.")
+            identity = models.identify(reviewer)
+            models.assert_pair(models.identify(AUTHOR), identity)
+            config = folder / "initial.json"
+            if config.exists() and load(config)["model"] != identity:
+                parser.error("Choose a new directory for another reviewer.")
+            for model in (AUTHOR, reviewer):
                 solve(folder, model)
-            initial(folder, REVIEWER)
+            initial(folder, reviewer)
             second_pass(folder)
         result = package(folder)
     print(folder.resolve())

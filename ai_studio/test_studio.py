@@ -41,7 +41,7 @@ def fake_identity(name):
     )
 
 
-def fake_request(model, messages, schema):
+def fake_request(model, messages, schema, *, reviewer="llama3.2:3b"):
     role = messages[0]["content"].split("You are the ")[-1].split(" for a practical")[0]
     ctx = json.loads(messages[1]["content"].split("\nDATA\n", 1)[1])
     if role == "Instructional Designer":
@@ -106,7 +106,7 @@ def fake_request(model, messages, schema):
             ]
         }
     elif role.startswith("Virtual Student / "):
-        assert model == "llama3.2:3b"
+        assert model == reviewer
         assert (
             "instructor_preferences" not in ctx
             and "key" not in ctx
@@ -136,7 +136,7 @@ def fake_request(model, messages, schema):
             remedy="-",
         )
     elif role == "Independent reviewer":
-        assert model == "llama3.2:3b" and not set(ctx) & {
+        assert model == reviewer and not set(ctx) & {
             "profiles",
             "instructor_preferences",
             "calls",
@@ -181,6 +181,45 @@ class Flow(unittest.TestCase):
                 return job
             time.sleep(0.1)
         self.fail("timeout")
+
+    def test_different_reviewer_same_material(self):
+        job = self.post("projects", PILOT.model_dump())
+        base = "projects/" + job["id"] + "/"
+        job = self.post(base + "choose", dict(index=0, **CHOICE))
+        version = job["review"]["revision"]
+        original = dict(course=job["course"], refs=job["refs"], revision=version)
+        for model in [
+            job["identity"]["model"],
+            job["reviewer"]["model"],
+            "gemma4:cloud",
+        ]:
+            self.assertEqual(
+                self.client.post(
+                    "/api/" + base + "edit", json=dict(original, reviewer=model)
+                ).status_code,
+                400,
+            )
+        other = dict(original, reviewer="phi4-mini:latest")
+        changed = copy.deepcopy(other)
+        changed["course"]["lessons"][0]["blocks"][0]["title"] = "Modified title"
+        self.assertEqual(
+            self.client.post("/api/" + base + "edit", json=changed).status_code, 409
+        )
+        with patch(
+            "ai_studio.models.request",
+            side_effect=lambda *args: fake_request(*args, reviewer=other["reviewer"]),
+        ):
+            new = self.post(base + "edit", other)
+        self.assertEqual(new["course"], job["course"])
+        self.assertEqual(new["history"][-1]["review"], job["review"])
+        self.assertEqual(new["review"]["reviewer"]["model"], "phi4-mini:latest")
+        self.assertNotEqual(version, new["review"]["revision"])
+        self.assertEqual(
+            self.client.post(
+                "/api/" + base + "release", json=dict(confirmed=True, revision=version)
+            ).status_code,
+            409,
+        )
 
     def run_flow(self, manual):
         b = PILOT.model_dump()

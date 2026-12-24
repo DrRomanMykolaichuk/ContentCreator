@@ -93,6 +93,8 @@ def materials(results, samples=None):
                 for field in (
                     "blocked",
                     "choice",
+                    "choices",
+                    "proposal_matches",
                     "expert_reason",
                     "critic",
                     "eligible",

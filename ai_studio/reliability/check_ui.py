@@ -84,6 +84,13 @@ def check(archive=None):
             for index in range(n):
                 page.locator("select").select_option(index=index)
             assert page.locator("table").count() >= 3
+            page.get_by_text("Шість профілів без доступу до ключів").click()
+            page.get_by_role("cell", name="Пошук підказок", exact=True).wait_for(
+                timeout=3000
+            )
+            page.get_by_text("Що завадило прийняти правильний матеріал").click()
+            page.get_by_text("Чи змінювалася відповідь на однаковий запит").click()
+            check_width()
         widgets = page.locator("input[type=file]")
         widgets.first.set_input_files(folder / "Studio-B-ratings.json")
         page.locator("#notice").wait_for(state="visible", timeout=3000)
@@ -96,6 +103,18 @@ def check(archive=None):
         report = json.loads(download("Зберегти зведення").read_text(encoding="utf-8"))
         assert report["agree"] == n - 2 and abs(report["kappa"] + 1 / (n - 1)) < 1e-6
         assert len(report["items"]) == n and not errors, errors
+        if page.evaluate("!!data.experiment"):
+            comparisons = report["humanVsSystem"]
+            assert len(comparisons) == 6 and all(x["n"] == 120 for x in comparisons)
+            assert {x["reviewer"] for x in comparisons} == {"A", "B"}
+            assert all(0 <= x["same"] <= 120 for x in comparisons)
+            assert page.locator("select option").count() == 120
+            assert page.evaluate(
+                "binaryAgreement([{x:true}],r=>r.x,r=>r.x).kappa===null"
+            )
+            assert page.evaluate(
+                "binaryAgreement([{x:true},{x:false}],r=>r.x,r=>!r.x).kappa===-1"
+            )
         assert page.locator("details b").count() == 0
         assert page.evaluate('performance.getEntriesByType("resource").length') == 0
         browser.close()

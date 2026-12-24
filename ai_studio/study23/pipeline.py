@@ -64,7 +64,7 @@ def validate_solvers(solvers, reviewer):
     models.assert_pair(solvers[AUTHOR]["config"]["identity"], reviewer)
 
 
-def reader(folder, records, *, offline=False):
+def reader(folder, records, *, offline=False, repeats=None):
     """Never generate an answer here. A missing or incompatible record is an error."""
 
     def response(identity, phase, t, v, j, role):
@@ -104,7 +104,12 @@ def reader(folder, records, *, offline=False):
             or record[3] >= 1440
         ):
             raise ValueError("Stale or truncated cell " + key)
-        return models.parse(models.dump(record[1]), schema)
+        parsed = models.parse(models.dump(record[1]), schema)
+        if repeats is not None:
+            # Exclude phase and condition. Only identical presented inputs count.
+            group = (role, t, models.fingerprint([identity, messages, schema]))
+            repeats.setdefault(group, []).append(models.fingerprint(parsed))
+        return parsed
 
     return response
 
@@ -210,6 +215,12 @@ def evaluate(studio, source, reference, t, v, solvers, reviewer, response):
             combined=bool(report["problems"]),
         )
 
+    def choices_by_profile(report):
+        return {
+            role: [entry["option"] for entry in profile["answers"]]
+            for role, profile in report["profiles"].items()
+        }
+
     expected = questions(reference)
     author = solvers[AUTHOR]["answers"][t]
     if author["input_hash"] != models.fingerprint(stimulus(job)):
@@ -220,6 +231,7 @@ def evaluate(studio, source, reference, t, v, solvers, reviewer, response):
         condition=v,
         blocked=status(initial),
         choice=selected,
+        choices=choices_by_profile(initial),
         author_correct=[
             a == q["options"].splitlines()[int(q["key"]) - 1]
             for q, a in zip(expected, author["answers"], strict=True)
@@ -230,11 +242,17 @@ def evaluate(studio, source, reference, t, v, solvers, reviewer, response):
         recheck=dict(
             blocked=status(candidate),
             codes=candidate["coded"],
+            choices=choices_by_profile(candidate),
             choice=[a["option"] for a in candidate["student"]],
         )
         if candidate
         else None,
         proposed=attempts[0]["changes"] if candidate else [],
+        proposal_matches=(
+            attempts[0]["changes"] == changes(source["course"], reference)
+            if candidate
+            else None
+        ),
         decision="restored"
         if changed and not differences
         else "rollback"
@@ -249,12 +267,12 @@ def evaluate(studio, source, reference, t, v, solvers, reviewer, response):
     )
 
 
-def assess(config, solvers, records, folder=None):
+def assess(config, solvers, records, folder=None, *, repeats=None):
     rows = list(samples())
     if config["protocol"] != PROTOCOL or config["inputs"] != models.fingerprint(rows):
         raise ValueError("Changed cohort or protocol")
     validate_solvers(solvers, config["reviewer"])
-    response = reader(folder, records, offline=folder is None)
+    response = reader(folder, records, offline=folder is None, repeats=repeats)
     with engine() as sdk:
         results = [
             evaluate(sdk, j, c, t, v, solvers, config["reviewer"], response)
