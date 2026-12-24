@@ -21,7 +21,7 @@ from .guide import guide
 from .knowledge import chunks, extract, provenance
 from .models import Brief, ModelName, catalogue, is_cloud, verify_model
 from .pilot import PILOT, benchmark
-from .review import release_ok
+from .review import LEGACY, release_ok, revision
 from .storage import Store
 from .workflow import compose, design, review, revise_id
 
@@ -338,7 +338,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["choice"])
             if "reviewer" not in job:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.1.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.2.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -348,9 +348,13 @@ def create_app(home=None, port=PORT):
             job = get(id, ["blocked", "review"])
             if not job.get("reviewer"):
                 raise HTTPException(
-                    409, "Створіть новий проєкт 2.1 з незалежним рецензентом."
+                    409, "Створіть новий проєкт 2.2 з незалежним рецензентом."
                 )
-            if revise_id(job) != d.revision:
+            prior = job.get("review", {})
+            historic = prior.get("rubric") == LEGACY and d.revision == prior.get(
+                "revision"
+            ) == revision(job, LEGACY)
+            if revise_id(job) != d.revision and not historic:
                 raise HTTPException(409, "Версія змінилася.")
             if not valid_edit(job, d.course):
                 raise HTTPException(400, "Змініть лише непорожні текстові поля блоків.")
@@ -408,7 +412,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["error"])
             if "brief" in job and "reviewer" not in job["brief"]:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.1.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.2.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")

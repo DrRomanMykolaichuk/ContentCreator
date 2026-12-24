@@ -127,6 +127,14 @@ def fake_request(model, messages, schema):
         assert set(ctx) == {"question", "options", "evidence"}
         assert model == "gemma4:latest"
         result = dict(answer="Client trace", reason="The trace will show dispatch.")
+    elif role.startswith("Specialist / "):
+        assert "profiles" not in ctx and "critic" not in ctx
+        result = dict(
+            verdict="PASS",
+            citation="1@" + ctx["lessons"][0]["refs"][0],
+            finding="Source agrees.",
+            remedy="-",
+        )
     elif role == "Independent reviewer":
         assert model == "llama3.2:3b" and not set(ctx) & {
             "profiles",

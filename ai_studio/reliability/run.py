@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from .. import models
 from ..bridge import engine
-from ..review import changes, release_ok, review
+from ..review import LEGACY, _decision, changes, review
 from .cases import benchmark
 
 
@@ -85,12 +85,18 @@ def series(folder):
                 curr = copy.deepcopy(source)
                 curr.update(tags)
                 try:
-                    review(curr, sdk, lambda label: None, repair=phase == "final")
+                    review(
+                        curr,
+                        sdk,
+                        lambda label: None,
+                        repair=phase == "final",
+                        _rubric=LEGACY,
+                    )
                     row = dict(
                         topic=topic,
                         variant=variant,
                         phase=phase,
-                        eligible=release_ok(curr),
+                        eligible=_decision(curr, LEGACY),
                         state=curr["state"],
                         review=curr["review"],
                         calls=curr["calls"],

@@ -47,6 +47,9 @@ def check(archive=None):
 
         for reader in ("A", "B"):
             page.goto((folder / f"Reader-{reader}.html").as_uri())
+            n = page.evaluate("data.order.length")
+            topics = page.evaluate("data.topics.length")
+            assert (topics, n) in [(4, 16), (30, 120)]
             check_width()
             click("Почати")
             click("Далі →")
@@ -57,13 +60,13 @@ def check(archive=None):
             page.locator("input[type=file]").set_input_files(draft)
             page.locator("input[name=q0]").first.wait_for(timeout=3000)
             assert page.locator("input[name=q0]").first.is_checked()
-            for i in range(4):
+            for i in range(topics):
                 page.locator("input[name=q0]").first.check()
                 page.locator("input[name=q1]").last.check()
-                click("Далі →" if i < 3 else "Зафіксувати відповіді")
+                click("Далі →" if i < topics - 1 else "Зафіксувати відповіді")
             check_width()
             assert page.get_by_role("button", name="Назад").is_disabled()
-            for i in range(16):
+            for i in range(n):
                 if i == 0:
                     page.locator("input[value=key]").check()
                     click("Далі →")
@@ -71,14 +74,14 @@ def check(archive=None):
                     page.locator("#note").fill("<b>Контроль</b>")
                 else:
                     page.locator("input[value=pass]").check()
-                click("Далі →" if i < 15 else "Перевірити повноту")
+                click("Далі →" if i < n - 1 else "Перевірити повноту")
             result = download("Завантажити результат")
-            assert len(json.loads(result.read_text(encoding="utf-8"))["ratings"]) == 16
+            assert len(json.loads(result.read_text(encoding="utf-8"))["ratings"]) == n
         page.goto((folder / "Coordinator.html").as_uri())
         check_width()
         if page.locator("select").count():
-            assert page.locator("select option").count() == 16
-            for index in range(16):
+            assert page.locator("select option").count() == n
+            for index in range(n):
                 page.locator("select").select_option(index=index)
             assert page.locator("table").count() >= 3
         widgets = page.locator("input[type=file]")
@@ -86,18 +89,18 @@ def check(archive=None):
         page.locator("#notice").wait_for(state="visible", timeout=3000)
         for i, slot in enumerate(["A", "B"]):
             widgets.nth(i).set_input_files(folder / f"Studio-{slot}-ratings.json")
-            page.get_by_text("Готово · 8 рішень та 16 висновків").nth(i).wait_for(
-                timeout=3000
-            )
+            page.get_by_text(f"Готово · {topics * 2} рішень та {n} висновків").nth(
+                i
+            ).wait_for(timeout=3000)
         check_width()
         report = json.loads(download("Зберегти зведення").read_text(encoding="utf-8"))
-        assert report["agree"] == 14 and abs(report["kappa"] + 1 / 15) < 1e-6
-        assert len(report["items"]) == 16 and not errors, errors
+        assert report["agree"] == n - 2 and abs(report["kappa"] + 1 / (n - 1)) < 1e-6
+        assert len(report["items"]) == n and not errors, errors
         assert page.locator("details b").count() == 0
         assert page.evaluate('performance.getEntriesByType("resource").length') == 0
         browser.close()
         print(
-            "Two test readers, resume, 16 decisions each, rejection of wrong slot, kappa, screen widths and JSON export OK."
+            f"Two test readers, resume, {n} decisions each, rejection of wrong slot, kappa, screen widths and JSON export OK."
         )
 
 

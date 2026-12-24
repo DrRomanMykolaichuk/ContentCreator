@@ -75,6 +75,16 @@ function redTeam(project,lang=project.lang){
  const required=Math.ceil(count*c.pass/100),needed=Math.max(0,required-(count-d1.length))
  if(!errors.length){
    const locked=c.assessment==='decisions'
+   // A choice of two labels is not evidence of selecting a feasible action.
+   const action=/обрати|вибрати|розподілити|максимізувати|choose|select|allocat|maximi[sz]e/i.test(c.goal)
+   const quantitative=/бюджет|вартіст|обмежен|q[- ‑–]?(знач|value)|budget|cost|constraint|capacity/i.test(c.goal)
+   if(count&&action&&quantitative){
+     for(const item of keysForReview){
+       if(/Які два підписи переплутано|Which two labels were switched|Ви редагуєте конспект|You are editing notes/i.test(item.prompt)){
+         stop('alignment',item.id+t('Завдання перевіряє підписи або редактуру. Для вибору дії за обмеженням додайте дві ситуації з даними або виберіть перевірку викладачем.','This checks labelling or editing. Supply two decisions with constraints and data, or select instructor assessment.'))
+       }
+     }
+   }
    if(locked&&(count!==2||d1.length!==2||required!==2))stop('pair',t('Залиште оцінюваними лише два різні D1. Поріг має бути понад 50 %.','Score only two distinct D1 decisions. Set the pass mark above 50%.'))
    if(c.assessment==='external'&&count)stop('external',t('Ручна перевірка потребує режиму практики для всіх елементів.','Instructor review requires all lessons to be practice.'))
    if(count&&d1.length&&needed<d1.length)stop('compensation',t('Помилку в D1 можна компенсувати іншими балами. Змініть поріг або склад заліку.','Other points can offset a wrong case. Adjust scoring or the pass mark.'))

@@ -15,6 +15,7 @@ from .models import (
     verify_model,
 )
 from .quality import workshop_checks
+from .specialists import ROLES, budget_key, contradictions, passed, specialists
 
 PROFILES = {
     "expert": (
@@ -42,13 +43,14 @@ PROFILES = {
         "Look for another defensible choice. Answer unclear if the evidence permits multiple answers.",
     ),
 }
-RUBRIC = "cc.review/2.1"
+LEGACY = "cc.review/2.1"
+RUBRIC = "cc.review/2.2"
 
 
-def revision(job):
+def revision(job, rubric=RUBRIC):
     return fingerprint(
         {k: job[k] for k in ("course", "refs", "selected", "identity", "reviewer")}
-        | {"source": job["brief"]["source"], "rubric": RUBRIC}
+        | {"source": job["brief"]["source"], "rubric": rubric}
     )
 
 
@@ -57,6 +59,11 @@ def visible(b):
 
 
 def release_ok(job):
+    """Only the current rubric can authorize a release, including restored projects."""
+    return _decision(job, RUBRIC)
+
+
+def _decision(job, rubric):
     r = job.get("review", {})
     if not job.get("reviewer") or not job.get("identity"):
         return False
@@ -85,8 +92,9 @@ def release_ok(job):
     ):
         return False
     return (
-        r.get("rubric") == RUBRIC
-        and r.get("revision") == revision(job)
+        r.get("rubric") == rubric
+        and (rubric == LEGACY or passed(r, job))
+        and r.get("revision") == revision(job, rubric)
         and r.get("reviewer") == job["reviewer"]
         and r.get("author") == job["identity"]
         and r.get("problems") == []
@@ -195,13 +203,13 @@ def critique(job, course, docs, publish):
     return verdict
 
 
-def findings(job, studio, publish):
+def findings(job, studio, publish, rubric=RUBRIC):
 
     verify_model(job)
     course = job["course"]
-    rev = revision(job)
+    rev = revision(job, rubric)
     report = {
-        "rubric": RUBRIC,
+        "rubric": rubric,
         "revision": rev,
         "reviewer": job["reviewer"],
         "author": job["identity"],
@@ -244,6 +252,13 @@ def findings(job, studio, publish):
     if len(dump(evidence).encode()) > 13500:
         issue("Скоротіть набір опорних фрагментів для рецензента.")
         return report
+    if rubric == RUBRIC:
+        checks = report["checks"] = list(contradictions(course, proven_key))
+        for item in checks:
+            issue(
+                f"#{item['lesson']}.{item['block']} · {item['reason']}",
+                item["lesson"] - 1,
+            )
     # Only exact, unmodified input can reuse a completed blind attempt after an interruption.
     cache = job.setdefault("attempts", {}).setdefault(rev, {})
     for role in PROFILES:
@@ -256,6 +271,15 @@ def findings(job, studio, publish):
             issue(f"#{i + 1} · Незалежна відповідь {a['option']}. {a['reason']}", i)
     try:
         report["critic"] = critic = critique(job, course, evidence, publish)
+        if rubric == RUBRIC:
+            report["specialists"] = specialists(job, evidence, publish)
+            for role, row in report["specialists"].items():
+                if row["verdict"] != "PASS":
+                    issue(
+                        f"{ROLES[role][0]} · #{row['lesson']} · {row['ref']} · "
+                        f"{row['finding']} {row['remedy']}",
+                        int(row["lesson"]) - 1,
+                    )
     except OverflowError as exc:
         issue(str(exc))
         report["targets"] = []
@@ -322,6 +346,12 @@ def patch(job, report, publish, feedback):
     docs = chunks(job["brief"]["source"])
     scored = [j for j, l in enumerate(proposal["lessons"]) if l["mode"] == "score"]
     blind = dict(zip(scored, report.get("student", [])))
+    if any(
+        row["verdict"] == "UNCERTAIN" for row in report.get("specialists", {}).values()
+    ):
+        raise NeedsInstructor(
+            "Бракує доказів. Уточніть джерело чи завдання перед повторною перевіркою."
+        )
     for i in report["targets"]:
         if not 0 <= i < len(proposal["lessons"]):
             raise ValueError("Unknown lesson")
@@ -330,6 +360,8 @@ def patch(job, report, publish, feedback):
             continue
         b = lesson["blocks"][0]
         key = proven_key(b)
+        if report["rubric"] == RUBRIC:
+            key = key or budget_key(b, proposal["goal"])
         if key and key != b["key"]:
             b["key"] = key
             continue
@@ -368,6 +400,12 @@ def patch(job, report, publish, feedback):
             b["key"] = blind[i]["option"]
             continue
         fields = {}
+        restricted = {
+            f"{c['block']}.{c['field']}"
+            for c in report.get("checks", [])
+            if c["lesson"] == i + 1
+        }
+        feedback_only = report.get("specialists", {}).get("feedback", {})
         for j, block in enumerate(lesson["blocks"]):
             for k in (
                 "title",
@@ -378,6 +416,18 @@ def patch(job, report, publish, feedback):
                 "rows",
                 "question",
             ):
+                if restricted and f"{j + 1}.{k}" not in restricted:
+                    continue
+                if (
+                    feedback_only.get("verdict") == "BLOCK"
+                    and feedback_only["lesson"] == str(i + 1)
+                    and k != "feedback"
+                ):
+                    continue
+                if report["rubric"] == RUBRIC and (
+                    k == "key" or (lesson["mode"] == "score" and k != "feedback")
+                ):
+                    continue
                 if lesson["mode"] == "score" and k in ("key", "options"):
                     continue
                 if k in block and not (block["type"] == "lab" and k == "rows"):
@@ -419,10 +469,10 @@ def patch(job, report, publish, feedback):
     return proposal
 
 
-def review(job, studio, publish, repair=False):
+def review(job, studio, publish, repair=False, *, _rubric=RUBRIC):
     job.pop("approved", None)
     job.pop("review", None)
-    first = findings(job, studio, publish)
+    first = findings(job, studio, publish, _rubric)
     job["review"] = first
     limit = job["brief"].get("repairs", 2) if repair else 0
     feedback = []
@@ -448,16 +498,16 @@ def review(job, studio, publish, repair=False):
             continue
         shadow = {**job, "course": candidate, "lessons": candidate["lessons"]}
         try:
-            result = findings(shadow, studio, publish)
+            result = findings(shadow, studio, publish, _rubric)
         except Exception:
             log["rejected"] = [
                 "Повторну рецензію перервано. Збережено початкову версію."
             ]
             raise
         log["after"] = result
-        if release_ok({**shadow, "review": result}):
+        if _decision({**shadow, "review": result}, _rubric):
             job.update(course=candidate, lessons=candidate["lessons"], review=result)
             log["accepted"] = True
             break
         feedback = log["rejected"] = result["problems"]
-    job["state"] = "review" if release_ok(job) else "blocked"
+    job["state"] = "review" if _decision(job, _rubric) else "blocked"

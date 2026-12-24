@@ -13,8 +13,9 @@ HERE = Path(__file__).parent
 VERSION = "paired-v1"
 
 
-def materials(results):
-    samples = list(benchmark())
+def materials(results, samples=None):
+    extended = samples is not None
+    samples = list(benchmark()) if samples is None else samples
     if results["config"]["inputs"] != fingerprint(samples):
         raise ValueError("Wrong series")
     dataset = fingerprint(samples)[:16]
@@ -46,15 +47,15 @@ def materials(results):
     order = list(projects)
     rng.shuffle(order)
     codes = {key: "R" + f"{i + 1:02}" for i, key in enumerate(order)}
-    common = dict(dataset=dataset, version=VERSION)
-    topics = [t["id"] for t in TOPICS]
+    common = dict(dataset=dataset, version="paired-v2" if extended else VERSION)
+    topics = list(tasks) if extended else [t["id"] for t in TOPICS]
     rng.shuffle(topics)
     variants = list(CONDITIONS)
     rng.shuffle(variants)
-    # Interleave repeated topics; each block has one of every topic and condition.
+    # Interleave topics. Each topic rotates through every condition once.
     sequence = [
-        (topic, variants[(i + row) % 4])
-        for row in range(4)
+        (topic, variants[(i + row) % len(variants)])
+        for row in range(len(variants))
         for i, topic in enumerate(topics)
     ]
     result_map = {(r["topic"], r["condition"]): r for r in results["rows"]}
@@ -129,8 +130,22 @@ def page(template, payload):
     return html.replace("/*PAYLOAD*/", raw)
 
 
-def build(results, archive, probe=None):
-    packets, coordinator = materials(results)
+def build(results, archive, probe=None, *, samples=None):
+    packets, coordinator = materials(results, samples)
+    instructions = (HERE / "instructions.txt").read_text(encoding="utf8")
+    if samples is not None:
+        instructions = (
+            instructions.replace("2.1", "2.2")
+            .replace("8 завдань", "60 завдань")
+            .replace("16 версій", "120 версій")
+            .replace("чотири теми", "тридцять тем")
+            .replace(
+                "блокування AI Studio до виправлень",
+                "блокування програмними правилами 2.2 без моделей",
+            )
+            + "\nПлануйте кілька сеансів. Робіть перерви після кожних 10 тем або 30 версій. "
+            "Зберігайте чернетку перед перервою. Не передавайте відповіді через відкритий репозиторій.\n"
+        )
     if probe:
         if {x["topic"] for x in probe["items"]} != set(coordinator["tasks"]) or len(
             probe["items"]
@@ -146,7 +161,7 @@ def build(results, archive, probe=None):
                 "Reader-" + packet["reader"] + ".html", page("reader.js", packet)
             )
         z.writestr("Coordinator.html", page("coordinator.js", coordinator))
-        z.writestr("START-UK.txt", (HERE / "instructions.txt").read_bytes())
+        z.writestr("START-UK.txt", instructions.encode("utf8"))
 
 
 if __name__ == "__main__":

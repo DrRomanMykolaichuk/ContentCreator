@@ -36,7 +36,7 @@ td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{backgr
 <body>
 <header><nav><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#147862"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>·</span> AI Studio</div><span id="slot"></span></nav></header>
 <main><div id="notice" role="alert"></div><div id="app"></div></main>
-<footer>Парний пілот 01　/　Синтетичні навчальні ситуації　/　Працює локально без підключення до мережі.</footer>
+<footer>Парний пілот　/　Синтетичні навчальні ситуації　/　Працює локально без підключення до мережі.</footer>
 <script>
 'use strict'
 const data=/*PAYLOAD*/
@@ -75,7 +75,7 @@ function pick(label,callback){
     const f=input.files[0]
     if(!f)return
     try{
-      if(f.size>200000)throw Error()
+      if(f.size>600000)throw Error()
       const x=JSON.parse(await f.text())
       if(x.version!==data.version||x.dataset!==data.dataset)throw Error()
       notice.textContent='';callback(x)

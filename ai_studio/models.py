@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import time
 from typing import Annotated, Literal
@@ -114,6 +115,8 @@ def request(model, messages, schema):
     if not cloud:
         payload["format"] = schema
         payload["options"].update(num_ctx=8192, num_batch=128, seed=42)
+        if os.getenv("CC_OLLAMA_MMAP") == "1":
+            payload["options"]["use_mmap"] = True
         payload["keep_alive"] = "10m"
         if model.startswith("gemma4:"):
             payload["think"] = False

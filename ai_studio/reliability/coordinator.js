@@ -1,3 +1,7 @@
+const topicCount=Object.keys(data.tasks).length
+const nCards=data.rows.length
+const nQuestions=topicCount*2
+const systemLabel=data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
 document.querySelector('#slot').textContent='Координатор · '+data.dataset.slice(0,6)
 const inputs={}
 const labels={clean:'Контроль',duplicate_key:'Повтор дії',third_key:'Третя дія',false_feedback:'Пояснення'}
@@ -50,25 +54,26 @@ function render(){
  const panels=node('div',undefined,'grid')
  for(const slot of roles){
    const card=node('section')
-   card.append(node('h2','Рецензент '+slot),node('p',inputs[slot]?'Готово · 8 рішень та 16 висновків':'Очікую підсумковий файл','muted'),pick('Вибрати JSON '+slot,x=>accept(slot,x)))
+   card.append(node('h2','Рецензент '+slot),node('p',inputs[slot]?'Готово · '+nQuestions+' рішень та '+nCards+' висновків':'Очікую підсумковий файл','muted'),pick('Вибрати JSON '+slot,x=>accept(slot,x)))
    panels.append(card)
  }
  app.append(panels)
  if(!inputs.A||!inputs.B){
     if(data.run)dashboard()
+    else if(data.version==='paired-v2')app.append(node('p','30 тем, 120 версій. Після імпорту обох файлів з’являться значення κ Коена та порівняння з програмними правилами. Оцінок людей ще немає.'))
     return
  }
  const r=evaluate()
  const stats=node('div',undefined,'stats')
- const values=[['Збіг категорій',r.agree+' / 16'],['κ Коена',r.kappa===null?'невизначена':r.kappa.toFixed(3)],['Власні рішення A',r.A.correct+' / 8'],['Власні рішення B',r.B.correct+' / 8']]
+ const values=[['Збіг категорій',r.agree+' / '+nCards],['κ Коена',r.kappa===null?'невизначена':r.kappa.toFixed(3)],['Власні рішення A',r.A.correct+' / '+nQuestions],['Власні рішення B',r.B.correct+' / '+nQuestions]]
  for(const [label,value] of values){
     const box=node('div')
     box.append(node('small',label),node('b',value))
     stats.append(box)
  }
  const section=node('section')
- section.append(node('h2','Результати на чотирьох темах'),stats,node('p','Збіг та κ обчислено для п’яти категорій оцінок A і B. Якщо обидва рецензенти повсякчас обирають одну й ту саму категорію, κ не визначена.','muted'))
- section.append(table(['Учасник','Блокування серед 12 дефектів','Пропущено дефектів','Заблоковано з 4 правильних','Тип збігся'],['A','B','studio'].map(key=>[key==='studio'?'Studio 2.1':key,r[key].defectsBlocked,r[key].defectsMissed,r[key].cleanBlocked,key==='studio'?'—':r[key].precise+' / 16'])))
+ section.append(node('h2','Результати · тем '+topicCount),stats,node('p','Збіг та κ обчислено для п’яти категорій оцінок A і B. Якщо обидва рецензенти повсякчас обирають одну й ту саму категорію, κ не визначена.','muted'))
+ section.append(table(['Учасник','Заблоковано з '+(nCards-topicCount)+' дефектних','Пропущено дефектів','Заблоковано з '+topicCount+' правильних','Тип збігся'],['A','B','studio'].map(key=>[key==='studio'?systemLabel:key,r[key].defectsBlocked,r[key].defectsMissed,r[key].cleanBlocked,key==='studio'?'—':r[key].precise+' / '+nCards])))
  section.append(node('p','Будь-яке зауваження або брак даних означає паузу в погодженні. Блокування може мати іншу причину. Збіг типу враховує розрізнення ключа, пояснення й контрольної версії. Спостереження в межах теми залежні.','muted'))
  app.append(section,controls(btn('Зберегти зведення',()=>download('Studio-panel-summary.json',r),'main')))
  const issues=node('section')
@@ -82,7 +87,7 @@ function render(){
       const entry=row[slot.toLowerCase()]
       d.append(node('strong',slot+' · '+decisions[entry.decision]),node('p',entry.note||'Без коментаря'))
     }
-    d.append(node('p','Studio · '+(row.blocked?'заблоковано':'допущено до погодження')+(row.repaired?' · Згодом відновлено початкову версію':'')))
+    d.append(node('p',systemLabel+' · '+(row.blocked?'заблоковано':'без блокування')+(row.repaired?' · Згодом відновлено початкову версію':'')))
     issues.append(d)
  }
  const list=Object.keys(data.answers).map(k=>[r.items.find(x=>x.topic===k).title,data.answers[k].join(' / '),r.A.blind[k].join(' / '),r.B.blind[k].join(' / ')])

@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from ..models import fingerprint
-from ..review import PROFILES, changes, revision
+from ..review import LEGACY, PROFILES, changes, revision
 from .cases import benchmark
 from .run import load, save
 
@@ -80,7 +80,7 @@ def summarize(folder):
         before, after = [
             load(folder / f"{t}-{v}-{phase}.json") for phase in ("initial", "final")
         ]
-        expected = revision({**job, **cfg["models"]})
+        expected = revision({**job, **cfg["models"]}, LEGACY)
         if (
             before["review"]["revision"] != expected
             or before["edits"]

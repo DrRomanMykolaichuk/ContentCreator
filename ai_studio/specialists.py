@@ -1,0 +1,207 @@
+"""Separate evidence, alignment and feedback reviews. No prior verdict in any prompt."""
+
+import re
+from decimal import Decimal
+
+from .knowledge import chunks
+from .models import ask, choice, dump, obj, string
+
+ROLES = {
+    "facts": (
+        "Перевірка фактів",
+        "Compare factual claims and worked examples with the cited evidence. "
+        "Identify invented facts or changed limits. Explicitly hypothetical inputs are allowed.",
+    ),
+    "alignment": (
+        "Відповідність меті",
+        "Compare the outcome and proof with what the learner actually does. "
+        "Could a learner pass without demonstrating the target skill? Reject vocabulary "
+        "matching as sole evidence of solving a quantitative decision. For external "
+        "assessment look for a relevant work product or performance.",
+    ),
+    "feedback": (
+        "Пояснення відповідей",
+        "Verify the explanation of every practice and scored item against the question, "
+        "evidence and correct option. Check boundary cases. A correct key cannot excuse "
+        "false practice feedback. Ignore purely reflective prompts.",
+    ),
+}
+
+
+def specialists(job, evidence, publish):
+    course = job["course"]
+    results = {}
+    legal = {str(i + 1): refs for i, refs in enumerate(job["refs"])}
+    citations = {f"{i}@{ref}": (i, ref) for i, refs in legal.items() for ref in refs}
+    schema = obj(
+        verdict=choice(["PASS", "BLOCK", "UNCERTAIN"]),
+        citation=choice(citations),
+        finding=string(220),
+        remedy=string(180),
+    )
+    for role, (_, task) in ROLES.items():
+        lessons = []
+        for i, lesson in enumerate(course["lessons"], 1):
+            blocks = []
+            for b in lesson["blocks"]:
+                omit = {"media", "image", "starter"}
+                if role == "alignment":
+                    omit.update(("key", "feedback"))
+                blocks.append({k: v for k, v in b.items() if k not in omit})
+            lessons.append(
+                dict(
+                    lesson=str(i),
+                    refs=legal[str(i)],
+                    mode=lesson["mode"],
+                    blocks=blocks,
+                )
+            )
+        data = dict(
+            evidence=evidence,
+            outcome=course["goal"],
+            proof=job["selected"]["proof"],
+            lessons=lessons,
+        )
+        if len(dump(data).encode()) > 22000:
+            raise OverflowError("Завеликий контекст рецензування. Скоротіть матеріал.")
+        result = ask(
+            job,
+            "Specialist / " + role,
+            task + " Select one relevant lesson@source pair from the citation enum. "
+            "Keys are one-based. Give one concise, specific observation and corrective action. "
+            "Use PASS for no conflict, BLOCK for a demonstrated defect, UNCERTAIN for insufficient "
+            "evidence. For PASS give a brief supporting fact and use '-' as remedy.",
+            data,
+            schema,
+            publish,
+            reviewer=True,
+        )
+        result["lesson"], result["ref"] = citations[result.pop("citation")]
+        refs = legal[result["lesson"]]
+        if (
+            result["ref"] not in refs
+            or not result["finding"].strip()
+            or (result["verdict"] != "PASS" and result["remedy"].strip() in ("", "-"))
+        ):
+            result = dict(
+                verdict="UNCERTAIN",
+                lesson=result["lesson"],
+                ref=refs[0],
+                finding="Висновок неповний або посилання не належить вправі.",
+                remedy="Звірте вправу з її джерелом та повторіть перевірку.",
+            )
+        results[role] = {**result, "excerpt": evidence[result["ref"]]}
+    return results
+
+
+def passed(report, job):
+    rows = report.get("specialists", {})
+    if set(rows) != set(ROLES) or report.get("checks") != []:
+        return False
+    evidence = chunks(job["brief"]["source"])
+    for row in rows.values():
+        lesson = row.get("lesson")
+        if not isinstance(lesson, str) or lesson not in {
+            str(i + 1) for i in range(len(job["refs"]))
+        }:
+            return False
+        if (
+            row.get("verdict") != "PASS"
+            or row.get("ref") not in job["refs"][int(lesson) - 1]
+            or not row.get("finding", "").strip()
+            or not row.get("excerpt")
+            or row["excerpt"] != evidence.get(row["ref"])
+        ):
+            return False
+    return True
+
+
+# This grammar is intentionally narrow. Do not infer objectives from arbitrary numbers.
+NUM = r"-?\d{1,9}(?:[.,]\d{1,6})?"
+CANDIDATE = rf"([A-Z])\s*\((\d{{1,9}}),\s*Q\s*=\s*({NUM})\)"
+BUDGET = re.compile(
+    rf"(?:(?:Новий запит|New request)\.\s*)?(?:Бюджет|Budget)\s*[:=]?\s*(\d{{1,9}})\.\s*"
+    rf"(?:Дії|Actions)\s+{CANDIDATE},\s*{CANDIDATE},\s*{CANDIDATE}\.\s*"
+    r"(?:Що вибрати|Which action)\?",
+    re.I,
+)
+
+
+def budget_key(block, goal):
+    """Solve only an unambiguous, explicitly requested max-Q-under-budget task."""
+    if (
+        block["type"] != "single"
+        or not re.search(r"бюджет|budget", goal, re.I)
+        or not re.search(
+            r"(?:найбільш|максимальн|maximum|highest|maximise|maximize)\S*\s+Q\b",
+            goal,
+            re.I,
+        )
+        or re.search(r"мінім|minimum|lowest|\bnot\b|\bне\b", goal, re.I)
+    ):
+        return None
+    match = BUDGET.fullmatch(block["body"].strip())
+    if not match:
+        return None
+    limit, *parts = match.groups()
+    actions = {
+        a.upper(): (int(c), Decimal(q.replace(",", ".")))
+        for a, c, q in zip(parts[::3], parts[1::3], parts[2::3])
+    }
+    options = [
+        re.sub(r"^(Дія|Action)\s+", "", s.strip(), flags=re.I).upper()
+        for s in block["options"].splitlines()
+    ]
+    if len(options) != 3 or len(set(options)) != 3 or set(options) != set(actions):
+        return None
+    feasible = [(q, a) for a, (cost, q) in actions.items() if cost <= int(limit)]
+    if not feasible:
+        return None
+    best = max(feasible)[0]
+    winners = [a for q, a in feasible if q == best]
+    return str(options.index(winners[0]) + 1) if len(winners) == 1 else None
+
+
+def explicit_answer(feedback, options):
+    """Only a clearly labelled final choice, never a bare mention of a distractor."""
+    m = re.search(
+        r"(?:→|\bcorrect answer\s*[:=]|\bправильна відповідь\s*[:=]|"
+        r"requires this action:|потрібно обрати|рішення\s*[:=]|decision\s*[:=])\s*"
+        r"[«\"]?([^»\"\n]+?)[»\"]?[.!]?\s*$",
+        feedback,
+        re.I,
+    )
+    if not m:
+        return None
+    selected = m[1].strip().casefold().rstrip(".!")
+    matches = [
+        str(i)
+        for i, opt in enumerate(options, 1)
+        if opt.strip().casefold().rstrip(".!") == selected
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def contradictions(course, arithmetic):
+    for i, lesson in enumerate(course["lessons"], 1):
+        for j, b in enumerate(lesson["blocks"], 1):
+            if b["type"] != "single":
+                continue
+            expected = arithmetic(b) or budget_key(b, course["goal"])
+            named = explicit_answer(b.get("feedback", ""), b["options"].splitlines())
+            if expected and expected != b["key"]:
+                yield dict(
+                    lesson=i,
+                    block=j,
+                    field="key",
+                    expected=expected,
+                    reason="Ключ суперечить незалежному обчисленню.",
+                )
+            if named and named != (expected or b["key"]):
+                yield dict(
+                    lesson=i,
+                    block=j,
+                    field="feedback",
+                    expected=expected,
+                    reason="Пояснення називає іншу відповідь. Звірте ключ і пояснення.",
+                )
