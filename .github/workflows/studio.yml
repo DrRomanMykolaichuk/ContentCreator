@@ -38,6 +38,8 @@ jobs:
         run: |
           python -m ai_studio.check_ui
           python -m ai_studio.reliability.check_ui
+          python -m ai_studio.study22 audit --directory "$RUNNER_TEMP/study22"
+          python -m ai_studio.reliability.check_ui "$RUNNER_TEMP/study22/Readers-22.zip"
           python -m ai_studio.check_formats
           python studio/tests/safety.py
           python studio/tests/day3.py

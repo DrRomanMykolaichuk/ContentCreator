@@ -365,7 +365,22 @@ def patch(job, report, publish, feedback):
         if key and key != b["key"]:
             b["key"] = key
             continue
+        if (
+            report["rubric"] == RUBRIC
+            and i not in blind
+            and any(
+                c["lesson"] == i + 1 and c["field"] == "feedback" and not c["expected"]
+                for c in report["checks"]
+            )
+        ):
+            raise NeedsInstructor(
+                "Ключ і пояснення суперечать одне одному. Для цієї практичної вправи немає незалежного обчислення. Звірте їх із джерелом."
+            )
         if i in blind and not blind[i]["correct"]:
+            if report["rubric"] == RUBRIC and key:
+                raise NeedsInstructor(
+                    "Сліпа відповідь суперечить обчисленню. Викладач має перевірити умову та ключ."
+                )
             # No prior answer, hints, model comments or old key enter the second solution.
             options = b["options"].splitlines()
             if blind[i]["option"] == "unclear":

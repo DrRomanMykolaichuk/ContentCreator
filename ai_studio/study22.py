@@ -13,7 +13,8 @@ from .reliability.cases import CONDITIONS, study_case
 from .reliability.kit import build
 from .reliability.report import score
 from .review import changes, proven_key
-from .specialists import contradictions
+from .specialists import contradictions, specialists
+from .knowledge import chunks
 
 # Three problem families, five contexts per language. No participant data.
 THRESHOLDS = [
@@ -250,6 +251,63 @@ def blind(folder, model):
     print("Correct", sum(r["hits"] for r in out["trials"].values()), "/ 60")
 
 
+def reword(course, *, correct=False):
+    block = course["lessons"][0]["blocks"][1]
+    answer = block["options"].splitlines()[(int(block["key"]) - int(correct)) % 3]
+    block["feedback"] = (
+        f"Звідси випливає, що слід вибрати варіант «{answer}»."
+        if course["lang"] == "uk"
+        else f"This implies that the learner should select '{answer}'."
+    )
+    return block
+
+
+def feedback_probe(folder, model):
+    """One matched pair per family and language. Run only the production feedback role."""
+    from pydantic import TypeAdapter
+
+    model = TypeAdapter(models.ModelName).validate_python(model)
+    identity = models.identify(model)
+    path = folder / ("feedback-" + model.replace(":", "-") + ".json")
+    jobs = {}
+    for i in [0, 1, 10, 11, 20, 21]:
+        for correct in (False, True):
+            job = base(i)
+            reword(job["course"], correct=correct)
+            jobs[f"T{i + 1:02}-{'clean' if correct else 'wrong'}"] = job
+    dataset = models.fingerprint(jobs)
+    out = dict(dataset=dataset, identity=identity, trials={})
+    if path.exists():
+        out = json.loads(path.read_text(encoding="utf8"))
+        if out["dataset"] != dataset or out["identity"] != identity:
+            raise ValueError("New dataset or weights require a separate directory")
+    for label, job in jobs.items():
+        if label in out["trials"]:
+            continue
+        if models.identify(model) != identity:
+            raise ValueError("Weights changed")
+        job.update(reviewer=identity, calls=[])
+        verdict = specialists(
+            job,
+            chunks(job["brief"]["source"]),
+            lambda msg: print(label, msg, flush=True),
+            roles=("feedback",),
+        )["feedback"]
+        out["trials"][label] = dict(verdict=verdict, calls=job["calls"])
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf8")
+        temp.replace(path)
+    for case in ("wrong", "clean"):
+        print(
+            case,
+            [
+                v["verdict"]["verdict"]
+                for k, v in out["trials"].items()
+                if k.endswith(case)
+            ],
+        )
+
+
 def audit(folder):
     jobs = list(samples())
     rows = []
@@ -265,17 +323,17 @@ def audit(folder):
             if v == "false_feedback":
                 # Same false conclusion and wrong option text without a standard cue.
                 probe = copy.deepcopy(c)
-                block = probe["lessons"][0]["blocks"][1]
-                wrong = block["options"].splitlines()[int(block["key"]) % 3]
-                block["feedback"] = (
-                    f"Звідси випливає, що слід вибрати варіант «{wrong}»."
-                    if c["lang"] == "uk"
-                    else f"This implies that the learner should select '{wrong}'."
-                )
+                block = reword(probe)
+                correct = copy.deepcopy(c)
+                reword(correct, correct=True)
                 paraphrase.append(
                     dict(
                         topic=t,
                         feedback=block["feedback"],
+                        false_alarm=bool(
+                            sdk.audit(correct)["blocks"]
+                            or list(contradictions(correct, proven_key))
+                        ),
                         blocked=bool(
                             sdk.audit(probe)["blocks"]
                             or list(contradictions(probe, proven_key))
@@ -299,6 +357,7 @@ def audit(folder):
         robustness=dict(
             paraphrased_feedback=paraphrase,
             blocked=sum(x["blocked"] for x in paraphrase),
+            false_alarms=sum(x["false_alarm"] for x in paraphrase),
         ),
         scores={method: score(rows, method) for method in ("studio", "combined")},
     )
@@ -318,7 +377,7 @@ def audit(folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["audit", "blind"])
+    parser.add_argument("action", choices=["audit", "blind", "feedback"])
     parser.add_argument("--model", default="llama3.2:3b")
     parser.add_argument("--directory", type=Path)
     args = parser.parse_args()
@@ -327,6 +386,8 @@ def main():
     print(folder.resolve(), flush=True)
     if args.action == "audit":
         audit(folder)
+    elif args.action == "feedback":
+        feedback_probe(folder, args.model)
     else:
         blind(folder, args.model)
 

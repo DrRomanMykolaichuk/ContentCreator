@@ -39,7 +39,10 @@ def main():
         folder = (
             Path(os.getenv("CC_HOME", Path.home() / ".contentcreator-ai")) / "study22"
         )
-        command = ["ai_studio.study22", *sys.argv[2:], "--directory", str(folder)]
+        args = sys.argv[2:]
+        if args == ["blind-gemma"]:
+            args = ["blind", "--model", "gemma4:latest"]
+        command = ["ai_studio.study22", *args, "--directory", str(folder)]
     elif sys.argv[1:2] == ["--reliability"]:
         command = ["ai_studio.reliability", *sys.argv[2:]]
     subprocess.run([PYTHON, "-X", "utf8", "-m", *command], cwd=ROOT, check=True)

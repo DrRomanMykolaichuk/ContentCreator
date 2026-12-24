@@ -28,7 +28,7 @@ ROLES = {
 }
 
 
-def specialists(job, evidence, publish):
+def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
     course = job["course"]
     results = {}
     legal = {str(i + 1): refs for i, refs in enumerate(job["refs"])}
@@ -39,7 +39,8 @@ def specialists(job, evidence, publish):
         finding=string(220),
         remedy=string(180),
     )
-    for role, (_, task) in ROLES.items():
+    for role in roles:
+        _, task = ROLES[role]
         lessons = []
         for i, lesson in enumerate(course["lessons"], 1):
             blocks = []
@@ -166,11 +167,19 @@ def explicit_answer(feedback, options):
     """Only a clearly labelled final choice, never a bare mention of a distractor."""
     m = re.search(
         r"(?:→|\bcorrect answer\s*[:=]|\bправильна відповідь\s*[:=]|"
-        r"requires this action:|потрібно обрати|рішення\s*[:=]|decision\s*[:=])\s*"
-        r"[«\"]?([^»\"\n]+?)[»\"]?[.!]?\s*$",
+        r"requires this action:|потрібно обрати|рішення\s*[:=]|decision\s*[:=]|"
+        r"\bshould\s+(?:select|choose|pick)(?:\s+(?:the\s+)?option)?|"
+        r"\bслід\s+(?:вибрати|обрати)(?:\s+варіант)?)\s*"
+        r"""[«"'“]?([^»"”\n]+?)[»"'”]?[.!]?\s*$""",
         feedback,
         re.I,
     )
+    if m and re.search(
+        r"\b(?:не|ніколи|помилково|not|never|incorrectly|wrong|false|incorrect|avoid)\b",
+        re.split(r"[.!?\n]", feedback[: m.start()])[-1],
+        re.I,
+    ):
+        return None
     if not m:
         return None
     selected = m[1].strip().casefold().rstrip(".!")

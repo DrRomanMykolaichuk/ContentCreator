@@ -260,7 +260,7 @@ function lessonEditor(job,parent){
     const last=job.repairs?.at(-1)
     const rejection=last?.original.revision===review.revision&&last.rejected?.[0]
     if(rejection)results.append(make('p',rejection,'warning'))
-    if(job.brief.repairs&&review.rubric==='cc.review/2.2'&&review.critic&&review.targets?.length&&!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN'))results.append(repair)
+    if(job.brief.repairs&&review.rubric==='cc.review/2.2'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice')&&!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN'))results.append(repair)
   }
   if(job.state==='review'&&review.rubric==='cc.review/2.2'){
     const check=make('label',null,'check')

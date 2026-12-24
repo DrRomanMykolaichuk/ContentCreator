@@ -14,7 +14,8 @@ from .reliability.cases import benchmark
 from .reliability.kit import materials
 from .review import LEGACY, changes, proven_key, release_ok, review, revision
 from .specialists import ROLES, budget_key, contradictions, explicit_answer
-from .study22 import audit, samples
+from .study22 import audit, base, reword, samples
+from .review import NeedsInstructor, RUBRIC, patch as propose
 from .test_21 import sample
 from .test_studio import fake_identity
 
@@ -44,6 +45,46 @@ class Evidence(unittest.TestCase):
         self.assertIsNone(explicit_answer("Incorrect answer: Keep", opts))
         self.assertEqual(explicit_answer("Correct answer: Keep.", opts), "2")
         self.assertIsNone(explicit_answer("Correct answer: Keep or Reduce.", opts))
+
+    def test_alternative_cues(self):
+        for sentence in [
+            "You should not select 'Keep'.",
+            "Не слід обрати варіант «Keep».",
+            "It is incorrect that you should choose Keep.",
+            "Do not choose Keep.",
+        ]:
+            self.assertIsNone(explicit_answer(sentence, ["Keep", "Reduce"]))
+        self.assertEqual(
+            explicit_answer("You should pick “Reduce”.", ["Keep", "Reduce"]), "2"
+        )
+
+    def test_no_feedback_rewrite_without_evidence(self):
+        job = base(1)
+        reword(job["course"])
+        checks = list(contradictions(job["course"], proven_key))
+        report = dict(rubric=RUBRIC, targets=[0], checks=checks)
+        with patch("ai_studio.review.ask") as ask:
+            with self.assertRaises(NeedsInstructor):
+                propose(job, report, lambda _: None, [])
+            ask.assert_not_called()
+
+    def test_repair_restricted_to_conflicting_field(self):
+        job = base(11)
+        reword(job["course"])
+        checks = list(contradictions(job["course"], proven_key))
+        report = dict(
+            rubric=RUBRIC, targets=[0], checks=checks, problems=["wrong feedback"]
+        )
+        target = base(11)["course"]["lessons"][0]["blocks"][1]["feedback"]
+        with patch(
+            "ai_studio.review.ask", return_value=dict(field="2.feedback", value=target)
+        ) as ask:
+            result = propose(job, report, lambda _: None, [])
+            self.assertEqual(
+                ask.call_args.args[4]["properties"]["field"]["enum"], ["2.feedback"]
+            )
+        self.assertEqual(changes(job["course"], result)[0]["field"], "feedback")
+        self.assertEqual(result, base(11)["course"])
 
     def test_old_controls(self):
         rows = [
@@ -96,6 +137,8 @@ class Evidence(unittest.TestCase):
             self.assertEqual(
                 result["scores"]["combined"], dict(TP=90, FP=0, TN=30, FN=0)
             )
+            self.assertEqual(result["robustness"]["blocked"], 30)
+            self.assertEqual(result["robustness"]["false_alarms"], 0)
             with zipfile.ZipFile(folder / "Readers-22.zip") as z:
                 self.assertEqual(len(z.namelist()), 4)
                 self.assertIsNone(z.testzip())
