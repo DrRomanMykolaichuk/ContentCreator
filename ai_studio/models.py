@@ -103,7 +103,7 @@ class TemporaryModelError(ValueError):
     """Transient failure of this local provider. Never route to a different model."""
 
 
-def request(model, messages, schema):
+def request(model, messages, schema, *, compact=False):
     """Use the same textual instructions across providers. Cloud supports plain messages."""
     cloud = is_cloud(model)
     payload = {
@@ -115,6 +115,8 @@ def request(model, messages, schema):
     if not cloud:
         payload["format"] = schema
         payload["options"].update(num_ctx=8192, num_batch=128, seed=42)
+        if compact:
+            payload["options"].update(num_ctx=1536, num_predict=96, num_thread=7)
         if os.getenv("CC_OLLAMA_MMAP") == "1":
             payload["options"]["use_mmap"] = True
         payload["keep_alive"] = "10m"
@@ -126,6 +128,10 @@ def request(model, messages, schema):
         if not cloud and r.status_code in (500, 502, 503, 504):
             raise TemporaryModelError(
                 f"Ollama HTTP {r.status_code} · {model}. Перевірте вільну пам’ять і журнал локальної Ollama."
+            )
+        if cloud and r.status_code in (401, 403):
+            raise ValueError(
+                "Немає доступу до Ollama Cloud. Авторизуйтеся у власній Ollama для хмарного порівняння."
             )
         if not r.is_success:
             raise ValueError(

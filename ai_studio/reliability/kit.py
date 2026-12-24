@@ -84,6 +84,7 @@ def materials(results, samples=None):
         answers=answers,
         tasks=tasks,
         cards=cards,
+        experiment=results.get("summary"),
         run=results.get("counts"),
         paired=results.get("paired"),
         diagnostics={
@@ -97,6 +98,10 @@ def materials(results, samples=None):
                     "eligible",
                     "differences",
                     "edits",
+                    "codes",
+                    "decision",
+                    "recheck",
+                    "proposed",
                     "attempts",
                 )
                 if field in r
@@ -122,10 +127,15 @@ def page(template, payload):
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )
+    script = (HERE / template).read_text(encoding="utf-8")
+    if template == "coordinator.js" and payload.get("experiment"):
+        script += "\n" + (HERE.parent / "study23" / "dashboard.js").read_text(
+            encoding="utf8"
+        )
     html = (
         (HERE / "shell.html")
         .read_text(encoding="utf-8")
-        .replace("/*APPLICATION*/", (HERE / template).read_text(encoding="utf-8"))
+        .replace("/*APPLICATION*/", script)
     )
     return html.replace("/*PAYLOAD*/", raw)
 
@@ -145,6 +155,11 @@ def build(results, archive, probe=None, *, samples=None):
             )
             + "\nПлануйте кілька сеансів. Робіть перерви після кожних 10 тем або 30 версій. "
             "Зберігайте чернетку перед перервою. Не передавайте відповіді через відкритий репозиторій.\n"
+        )
+    if coordinator["experiment"]:
+        instructions = instructions.replace("2.2", "2.3").replace(
+            "програмними правилами 2.3 без моделей",
+            "у повному циклі 2.3 та зіставлення з рішеннями моделей",
         )
     if probe:
         if {x["topic"] for x in probe["items"]} != set(coordinator["tasks"]) or len(

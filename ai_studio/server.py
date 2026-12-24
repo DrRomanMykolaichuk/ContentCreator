@@ -21,7 +21,7 @@ from .guide import guide
 from .knowledge import chunks, extract, provenance
 from .models import Brief, ModelName, catalogue, is_cloud, verify_model
 from .pilot import PILOT, benchmark
-from .review import LEGACY, release_ok, revision
+from .review import LEGACY, PREVIOUS, release_ok, revision
 from .storage import Store
 from .workflow import compose, design, review, revise_id
 
@@ -233,6 +233,34 @@ def create_app(home=None, port=PORT):
             raise HTTPException(404)
         return FileResponse(WEB / name)
 
+    evidence = Path(__file__).parent / "study23" / "evidence.json"
+
+    @app.get("/api/study23")
+    def trial():
+        from .study23.report import measured
+
+        if not evidence.is_file():
+            raise HTTPException(404, "Журнал серії ще не додано.")
+        return measured(evidence)["summary"]
+
+    @app.get("/api/study23/panel")
+    def readers():
+        from .study23.report import measured
+        from .study22 import samples
+        from .reliability.kit import build
+
+        if not evidence.is_file():
+            raise HTTPException(404)
+        result = io.BytesIO()
+        build(measured(evidence), result, samples=list(samples()))
+        return Response(
+            result.getvalue(),
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": 'attachment; filename="AI-Studio-2.3-Expert-Panel-UK.zip"'
+            },
+        )
+
     @app.post("/api/extract")
     async def import_text(request: Request, name: str):
         raw = bytearray()
@@ -338,7 +366,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["choice"])
             if "reviewer" not in job:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.2.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.3.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -348,12 +376,13 @@ def create_app(home=None, port=PORT):
             job = get(id, ["blocked", "review"])
             if not job.get("reviewer"):
                 raise HTTPException(
-                    409, "Створіть новий проєкт 2.2 з незалежним рецензентом."
+                    409, "Створіть новий проєкт 2.3 з незалежним рецензентом."
                 )
             prior = job.get("review", {})
-            historic = prior.get("rubric") == LEGACY and d.revision == prior.get(
-                "revision"
-            ) == revision(job, LEGACY)
+            historic = prior.get("rubric") in (
+                LEGACY,
+                PREVIOUS,
+            ) and d.revision == prior.get("revision") == revision(job, prior["rubric"])
             if revise_id(job) != d.revision and not historic:
                 raise HTTPException(409, "Версія змінилася.")
             if not valid_edit(job, d.course):
@@ -412,7 +441,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["error"])
             if "brief" in job and "reviewer" not in job["brief"]:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.2.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.3.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")

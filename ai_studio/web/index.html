@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.2</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.3</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="series">Дослідження 2.3</button>
   <h3>Останні проєкти</h3><nav id="projects"></nav>
   <div class="local">Дані проєкту зберігаються на цьому комп’ютері.</div>
 </aside>
@@ -50,6 +51,18 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="trial" hidden>
+  <div class="overline">Експеримент 2.3　·　Синтетичні дані</div>
+  <h1>Перевірка 120 версій</h1>
+  <p>У кожній з 30 тем є правильний приклад, дві підміни ключа й одне хибне пояснення. Тут показано зафіксовані результати. Власні курси не входять до вибірки.</p>
+  <div id="trial-results" aria-live="polite"></div>
+  <div class="panel">
+    <h2>Незалежна експертиза</h2>
+    <p>Передайте кожному експерту лише його файл Reader. У Coordinator.html можна переглянути кожну версію, імпортувати обидва незалежні висновки й обчислити узгодженість оцінок.</p>
+    <a class="download" href="/api/study23/panel" download>Завантажити комплект експертизи</a>
+  </div>
+  <p>Для власного прогону відкрийте у VS Code меню Run and Debug → ContentCreator · AI Studio 2.3 · Рецензування.</p>
 </section>
 <section id="benchmark" hidden>
   <div class="overline">ЛАБОРАТОРІЯ МОДЕЛЕЙ</div><h1>Однакове завдання для всіх</h1>

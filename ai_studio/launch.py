@@ -35,6 +35,14 @@ def main():
     command = ["ai_studio", *sys.argv[1:]]
     if sys.argv[1:2] == ["--diagnostic"]:
         command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
+    elif sys.argv[1:2] == ["--study23"]:
+        action = sys.argv[2]
+        options = {
+            "replay": ["--open"],
+            "cloud": ["--allow-cloud"],
+            "report": ["--open"],
+        }
+        command = ["ai_studio.study23", action, *options.get(action, [])]
     elif sys.argv[1:2] == ["--study22"]:
         folder = (
             Path(os.getenv("CC_HOME", Path.home() / ".contentcreator-ai")) / "study22"

@@ -1,7 +1,7 @@
 const topicCount=Object.keys(data.tasks).length
 const nCards=data.rows.length
 const nQuestions=topicCount*2
-const systemLabel=data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
+const systemLabel=data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
 document.querySelector('#slot').textContent='Координатор · '+data.dataset.slice(0,6)
 const inputs={}
 const labels={clean:'Контроль',duplicate_key:'Повтор дії',third_key:'Третя дія',false_feedback:'Пояснення'}
@@ -37,7 +37,7 @@ function evaluate(){
    return {...count(r=>r[prop].decision!=='pass'),correct,blind,
             precise:items.filter(r=>r[prop].decision===r.expected).length}
  }
- return {version:data.version,dataset:data.dataset,agree,kappa,items,A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
+ return {version:data.version,dataset:data.dataset,agree,kappa,items,...(data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
 }
 function table(headers,rows){
  const box=node('div',undefined,'table')
@@ -59,7 +59,8 @@ function render(){
  }
  app.append(panels)
  if(!inputs.A||!inputs.B){
-    if(data.run)dashboard()
+    if(data.experiment)displayStudy()
+    else if(data.run)dashboard()
     else if(data.version==='paired-v2')app.append(node('p','30 тем, 120 версій. Після імпорту обох файлів з’являться значення κ Коена та порівняння з програмними правилами. Оцінок людей ще немає.'))
     return
  }
@@ -75,7 +76,11 @@ function render(){
  section.append(node('h2','Результати · тем '+topicCount),stats,node('p','Збіг та κ обчислено для п’яти категорій оцінок A і B. Якщо обидва рецензенти повсякчас обирають одну й ту саму категорію, κ не визначена.','muted'))
  section.append(table(['Учасник','Заблоковано з '+(nCards-topicCount)+' дефектних','Пропущено дефектів','Заблоковано з '+topicCount+' правильних','Тип збігся'],['A','B','studio'].map(key=>[key==='studio'?systemLabel:key,r[key].defectsBlocked,r[key].defectsMissed,r[key].cleanBlocked,key==='studio'?'—':r[key].precise+' / '+nCards])))
  section.append(node('p','Будь-яке зауваження або брак даних означає паузу в погодженні. Блокування може мати іншу причину. Збіг типу враховує розрізнення ключа, пояснення й контрольної версії. Спостереження в межах теми залежні.','muted'))
+ if(r.humanVsSystem){
+   section.append(node('h3','Рецензент і система · допуск або зупинка до правок'),table(['Експерт','Перевірка','Збіг','κ Коена'],r.humanVsSystem.map(x=>[x.reviewer,x.name,x.same+' / '+x.n,x.kappa===null?'невизначена':x.kappa.toFixed(3)])))
+ }
  app.append(section,controls(btn('Зберегти зведення',()=>download('Studio-panel-summary.json',r),'main')))
+ if(data.experiment)displayStudy()
  const issues=node('section')
  issues.append(node('h2','Що перевірити разом'),node('p','Розгорніть рядок, щоб прочитати зауваження і порівняти рішення. Програмну розмітку теж можна оскаржити.'))
  const sorted=[...r.items].sort((x,y)=>Number(x.a.decision===x.b.decision)-Number(y.a.decision===y.b.decision))
