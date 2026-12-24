@@ -78,18 +78,15 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
             reviewer=True,
         )
         result["lesson"], result["ref"] = citations[result.pop("citation")]
-        refs = legal[result["lesson"]]
-        if (
-            result["ref"] not in refs
-            or not result["finding"].strip()
-            or (result["verdict"] != "PASS" and result["remedy"].strip() in ("", "-"))
+        # Never invent a substitute citation when the reviewer omitted a finding or remedy.
+        if not result["finding"].strip() or (
+            result["verdict"] != "PASS" and result["remedy"].strip() in ("", "-")
         ):
-            result = dict(
+            result.update(
                 verdict="UNCERTAIN",
-                lesson=result["lesson"],
-                ref=refs[0],
-                finding="Висновок неповний або посилання не належить вправі.",
-                remedy="Звірте вправу з її джерелом та повторіть перевірку.",
+                finding=result["finding"].strip()
+                or "Рецензент не надав обґрунтування.",
+                remedy="Висновок неповний. Звірте вправу з її джерелом та повторіть перевірку.",
             )
         results[role] = {**result, "excerpt": evidence[result["ref"]]}
     return results

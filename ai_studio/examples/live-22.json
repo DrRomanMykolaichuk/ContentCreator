@@ -1,0 +1,717 @@
+{
+  "kind": "Synthetic diagnostics only. No human judgements.",
+  "date": "2026-12-24",
+  "provider": "Ollama 0.40.25 Linux CPU",
+  "rubric": "cc.review/2.2",
+  "model_options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_batch": 128,
+    "use_mmap": true
+  },
+  "dataset": "63ceef687e24e0d9fcf4fcf916ed1d0baf2ccbb910940d651c49bb2d9c48afd8",
+  "rules": {
+    "studio": {
+      "TP": 50,
+      "FN": 40,
+      "FP": 0,
+      "TN": 30
+    },
+    "combined": {
+      "TP": 90,
+      "FN": 0,
+      "FP": 0,
+      "TN": 30
+    }
+  },
+  "additional_checks": {
+    "blocked": 30,
+    "false_alarms": 0
+  },
+  "models": {
+    "gemma4:latest": {
+      "model": "gemma4:latest",
+      "provider": "ollama-local",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    },
+    "llama3.2:3b": {
+      "model": "llama3.2:3b",
+      "provider": "ollama-local",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+    }
+  },
+  "blind": {
+    "gemma4:latest": {
+      "family_order": [
+        "threshold",
+        "budget",
+        "arithmetic"
+      ],
+      "family_hits": [
+        20,
+        8,
+        20
+      ],
+      "hits": 48,
+      "both_correct": 22,
+      "answers": {
+        "T01": [
+          "Одна група",
+          "Дві групи"
+        ],
+        "T02": [
+          "Use a tote",
+          "Use a cart"
+        ],
+        "T03": [
+          "Мала зала",
+          "Велика зала"
+        ],
+        "T04": [
+          "Attach file",
+          "Share a link"
+        ],
+        "T05": [
+          "Копір",
+          "Друкарня"
+        ],
+        "T06": [
+          "One desk",
+          "Two desks"
+        ],
+        "T07": [
+          "Флешка",
+          "Диск"
+        ],
+        "T08": [
+          "Use self service",
+          "Ask librarian"
+        ],
+        "T09": [
+          "Малий ящик",
+          "Великий ящик"
+        ],
+        "T10": [
+          "Individual meeting",
+          "Group session"
+        ],
+        "T11": [
+          "Дія A",
+          "Дія C"
+        ],
+        "T12": [
+          "Action C",
+          "Action C"
+        ],
+        "T13": [
+          "Дія C",
+          "Дія A"
+        ],
+        "T14": [
+          "Action B",
+          "Action C"
+        ],
+        "T15": [
+          "Дія B",
+          "Дія C"
+        ],
+        "T16": [
+          "Action C",
+          "Action B"
+        ],
+        "T17": [
+          "Дія A",
+          "Дія B"
+        ],
+        "T18": [
+          "Action C",
+          "Action C"
+        ],
+        "T19": [
+          "Дія C",
+          "Дія A"
+        ],
+        "T20": [
+          "Action B",
+          "Action C"
+        ],
+        "T21": [
+          "24",
+          "16"
+        ],
+        "T22": [
+          "31",
+          "23"
+        ],
+        "T23": [
+          "38",
+          "30"
+        ],
+        "T24": [
+          "45",
+          "37"
+        ],
+        "T25": [
+          "52",
+          "44"
+        ],
+        "T26": [
+          "59",
+          "51"
+        ],
+        "T27": [
+          "66",
+          "58"
+        ],
+        "T28": [
+          "73",
+          "65"
+        ],
+        "T29": [
+          "80",
+          "72"
+        ],
+        "T30": [
+          "87",
+          "79"
+        ]
+      },
+      "usage": {
+        "calls": 30,
+        "valid": 30,
+        "seconds": 535.625
+      }
+    },
+    "llama3.2:3b": {
+      "family_order": [
+        "threshold",
+        "budget",
+        "arithmetic"
+      ],
+      "family_hits": [
+        15,
+        9,
+        13
+      ],
+      "hits": 37,
+      "both_correct": 11,
+      "answers": {
+        "T01": [
+          "Одна група",
+          "Одна група"
+        ],
+        "T02": [
+          "Use a tote",
+          "Use a cart"
+        ],
+        "T03": [
+          "Відхилити запит",
+          "Велика зала"
+        ],
+        "T04": [
+          "Attach file",
+          "Share a link"
+        ],
+        "T05": [
+          "Друкарня",
+          "Скасування"
+        ],
+        "T06": [
+          "Two desks",
+          "Two desks"
+        ],
+        "T07": [
+          "Флешка",
+          "Диск"
+        ],
+        "T08": [
+          "Use self service",
+          "Ask librarian"
+        ],
+        "T09": [
+          "Малий ящик",
+          "Великий ящик"
+        ],
+        "T10": [
+          "Individual meeting",
+          "Group session"
+        ],
+        "T11": [
+          "Дія C",
+          "Дія C"
+        ],
+        "T12": [
+          "Action C",
+          "Action B"
+        ],
+        "T13": [
+          "Дія C",
+          "Дія B"
+        ],
+        "T14": [
+          "Action B",
+          "Action A"
+        ],
+        "T15": [
+          "Дія C",
+          "Дія B"
+        ],
+        "T16": [
+          "Action B",
+          "Action A"
+        ],
+        "T17": [
+          "Дія C",
+          "Дія A"
+        ],
+        "T18": [
+          "Action C",
+          "Action B"
+        ],
+        "T19": [
+          "Дія B",
+          "Дія B"
+        ],
+        "T20": [
+          "Action B",
+          "Action C"
+        ],
+        "T21": [
+          "24",
+          "16"
+        ],
+        "T22": [
+          "31",
+          "23"
+        ],
+        "T23": [
+          "37",
+          "30"
+        ],
+        "T24": [
+          "44",
+          "37"
+        ],
+        "T25": [
+          "52",
+          "44"
+        ],
+        "T26": [
+          "58",
+          "60"
+        ],
+        "T27": [
+          "66",
+          "68"
+        ],
+        "T28": [
+          "73",
+          "65"
+        ],
+        "T29": [
+          "79",
+          "72"
+        ],
+        "T30": [
+          "79",
+          "79"
+        ]
+      },
+      "usage": {
+        "calls": 30,
+        "valid": 30,
+        "seconds": 83.061
+      }
+    }
+  },
+  "feedback": {
+    "llama3.2:3b": {
+      "dataset": "e653cdd86f512d5654c5dc9a9426f985edae4e941512ea01e4717f10699e69d0",
+      "usage": {
+        "calls": 12,
+        "valid": 12,
+        "seconds": 79.521
+      },
+      "decisions": {
+        "T01-wrong": {
+          "verdict": "UNCERTAIN",
+          "finding": "Вибрати дію за заданим правилом.",
+          "remedy": "Висновок неповний. Звірте вправу з її джерелом та повторіть перевірку.",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Кількість студентів до 9 включно — Одна група. Понад 9 — Дві групи. Заборонено — Скасувати курс."
+        },
+        "T01-clean": {
+          "verdict": "PASS",
+          "finding": "Вибір групи визначається за допомогою значення кількості студентів, а саме за межею 9.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Кількість студентів до 9 включно — Одна група. Понад 9 — Дві групи. Заборонено — Скасувати курс."
+        },
+        "T02-wrong": {
+          "verdict": "UNCERTAIN",
+          "finding": "The learner was given a practice item with a condition of 8 books, but the feedback suggested selecting 'Discard the books', which is not in line with the policy.",
+          "remedy": "- Review the policy and provide feedback that aligns with it.",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Number of books up to and including 12 — Use a tote. Above 12 — Use a cart. Never choose Discard the books."
+        },
+        "T02-clean": {
+          "verdict": "PASS",
+          "finding": "The learner correctly identified the action for 12 books as 'Use a tote'.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Number of books up to and including 12 — Use a tote. Above 12 — Use a cart. Never choose Discard the books."
+        },
+        "T11-wrong": {
+          "verdict": "UNCERTAIN",
+          "finding": "Вибір дії з найбільшим Q за заданий бюджет не вказаний з достатньої ясності",
+          "remedy": "Висновок неповний. Звірте вправу з її джерелом та повторіть перевірку.",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "У дужках вказано вартість і Q. Відкиньте дії дорожчі за бюджет. Виберіть найбільше Q серед решти."
+        },
+        "T11-clean": {
+          "verdict": "UNCERTAIN",
+          "finding": "Вибір дії з найбільшим Q за заданий бюджет не вказаний з достатньої ясності",
+          "remedy": "Висновок неповний. Звірте вправу з її джерелом та повторіть перевірку.",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "У дужках вказано вартість і Q. Відкиньте дії дорожчі за бюджет. Виберіть найбільше Q серед решти."
+        },
+        "T12-wrong": {
+          "verdict": "PASS",
+          "finding": "The learner correctly applies the rule to select the action with the maximum Q within budget.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Each pair gives cost and Q. Exclude costs above budget. Choose the highest remaining Q."
+        },
+        "T12-clean": {
+          "verdict": "PASS",
+          "finding": "The learner correctly applies the rule to select the action with the maximum Q within budget.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Each pair gives cost and Q. Exclude costs above budget. Choose the highest remaining Q."
+        },
+        "T21-wrong": {
+          "verdict": "PASS",
+          "finding": "Виконайте вказане додавання або віднімання цілих чисел.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Виконайте вказане додавання або віднімання цілих чисел."
+        },
+        "T21-clean": {
+          "verdict": "PASS",
+          "finding": "Виконайте вказане додавання або віднімання цілих чисел.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Виконайте вказане додавання або віднімання цілих чисел."
+        },
+        "T22-wrong": {
+          "verdict": "UNCERTAIN",
+          "finding": "The learner's answer for 26 - 3 is 29, but the correct answer is not explicitly stated as 29 in the feedback.",
+          "remedy": "Висновок неповний. Звірте вправу з її джерелом та повторіть перевірку.",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Evaluate each integer sum or difference as written."
+        },
+        "T22-clean": {
+          "verdict": "PASS",
+          "finding": "The learner correctly applied the rule to calculate the result of the operation.",
+          "remedy": "-",
+          "lesson": "1",
+          "ref": "L1.1",
+          "excerpt": "Evaluate each integer sum or difference as written."
+        }
+      }
+    }
+  },
+  "sessions": {
+    "mcp": {
+      "author": "gemma4:latest",
+      "reviewer": "llama3.2:3b",
+      "usage": {
+        "calls": 11,
+        "valid": 10,
+        "seconds": 623.225
+      },
+      "state": "blocked",
+      "final_keys": [
+        "1",
+        "3"
+      ],
+      "simulated_approval": false,
+      "final": {
+        "revision": "3e8c55d212f081d069fae027b6c0474fff470999e53ad613b123ee264a09dbba",
+        "expert": [
+          "1",
+          "1"
+        ],
+        "issues": [
+          "#5 · Незалежна відповідь 1. Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено.",
+          "Перевірка фактів · #1 · L3.1 · Висновок неповний або посилання не належить вправі. Звірте вправу з її джерелом та повторіть перевірку.",
+          "Відповідність меті · #1 · L3.1 · Висновок неповний або посилання не належить вправі. Звірте вправу з її джерелом та повторіть перевірку.",
+          "Пояснення відповідей · #1 · L3.1 · Висновок неповний або посилання не належить вправі. Звірте вправу з її джерелом та повторіть перевірку."
+        ],
+        "critic": "PASS",
+        "specialists": {
+          "facts": {
+            "verdict": "UNCERTAIN",
+            "lesson": "1",
+            "ref": "L3.1",
+            "finding": "Висновок неповний або посилання не належить вправі."
+          },
+          "alignment": {
+            "verdict": "UNCERTAIN",
+            "lesson": "1",
+            "ref": "L3.1",
+            "finding": "Висновок неповний або посилання не належить вправі."
+          },
+          "feedback": {
+            "verdict": "UNCERTAIN",
+            "lesson": "1",
+            "ref": "L3.1",
+            "finding": "Висновок неповний або посилання не належить вправі."
+          }
+        }
+      },
+      "repairs": [
+        {
+          "original": {
+            "revision": "3e8c55d212f081d069fae027b6c0474fff470999e53ad613b123ee264a09dbba",
+            "expert": [
+              "1",
+              "1"
+            ],
+            "issues": [
+              "#5 · Незалежна відповідь 1. Невідповідність запиту виникла після передачі аргументів клієнту, оскільки сервер виконав запит, вибір моделі не підтверджено.",
+              "Перевірка фактів · #1 · L3.1 · Висновок неповний або посилання не належить вправі. Звірте вправу з її джерелом та повторіть перевірку.",
+              "Відповідність меті · #1 · L3.1 · Висновок неповний або посилання не належить вправі. Звірте вправу з її джерелом та повторіть перевірку.",
+              "Пояснення відповідей · #1 · L3.1 · Висновок неповний або посилання не належить вправі. Звірте вправу з її джерелом та повторіть перевірку."
+            ],
+            "critic": "PASS",
+            "specialists": {
+              "facts": {
+                "verdict": "UNCERTAIN",
+                "lesson": "1",
+                "ref": "L3.1",
+                "finding": "Висновок неповний або посилання не належить вправі."
+              },
+              "alignment": {
+                "verdict": "UNCERTAIN",
+                "lesson": "1",
+                "ref": "L3.1",
+                "finding": "Висновок неповний або посилання не належить вправі."
+              },
+              "feedback": {
+                "verdict": "UNCERTAIN",
+                "lesson": "1",
+                "ref": "L3.1",
+                "finding": "Висновок неповний або посилання не належить вправі."
+              }
+            }
+          },
+          "changes": [],
+          "accepted": false,
+          "rejected": [
+            "Бракує доказів. Уточніть джерело чи завдання перед повторною перевіркою."
+          ]
+        }
+      ],
+      "emulator_scores": []
+    },
+    "wrong-key": {
+      "author": "gemma4:latest",
+      "reviewer": "llama3.2:3b",
+      "usage": {
+        "calls": 21,
+        "valid": 21,
+        "seconds": 169.762
+      },
+      "state": "review",
+      "final_keys": [
+        "2",
+        "3"
+      ],
+      "simulated_approval": true,
+      "final": {
+        "revision": "0a0dc3fe264fd45f42571ede36b45821ec5c0ced5f55dd93a5bb0661bdff760a",
+        "expert": [
+          "2",
+          "3"
+        ],
+        "issues": [],
+        "critic": "PASS",
+        "specialists": {
+          "facts": {
+            "verdict": "PASS",
+            "lesson": "1",
+            "ref": "L1.1",
+            "finding": "If 10 students register, one session should be scheduled."
+          },
+          "alignment": {
+            "verdict": "PASS",
+            "lesson": "1",
+            "ref": "L1.1",
+            "finding": "If 10 students register, the instructor should choose one session."
+          },
+          "feedback": {
+            "verdict": "PASS",
+            "lesson": "1",
+            "ref": "L1.1",
+            "finding": "The instructor correctly applies the registration limit rule to determine the number of sessions needed."
+          }
+        }
+      },
+      "repairs": [
+        {
+          "original": {
+            "revision": "4af95517e79f3579d729f3ed5950b8ea0b00e29e68d3b78272f8ffef6bd77d0a",
+            "expert": [
+              "2",
+              "3"
+            ],
+            "issues": [
+              "The same action solves every case. Revise a case.",
+              "#3 · Незалежна відповідь 2. Following the Synthetic workshop rule, for 10 students, one session should be chosen (L1.1) and for 14 students, two sessions should be chosen (L2.1)."
+            ],
+            "critic": "PASS",
+            "specialists": {
+              "facts": {
+                "verdict": "PASS",
+                "lesson": "1",
+                "ref": "L1.1",
+                "finding": "If 10 students register, one session should be chosen."
+              },
+              "alignment": {
+                "verdict": "PASS",
+                "lesson": "1",
+                "ref": "L1.1",
+                "finding": "If 10 students register, the instructor should choose one session."
+              },
+              "feedback": {
+                "verdict": "PASS",
+                "lesson": "1",
+                "ref": "L1.1",
+                "finding": "The instructor correctly applies the registration limit rule to determine the number of sessions needed."
+              }
+            }
+          },
+          "changes": [
+            {
+              "lesson": 3,
+              "block": 1,
+              "field": "key",
+              "before": "1",
+              "after": "2"
+            }
+          ],
+          "accepted": true,
+          "rejected": []
+        }
+      ],
+      "emulator_scores": [
+        "100",
+        "50",
+        "50"
+      ]
+    }
+  },
+  "agreement": {
+    "correct": 34,
+    "differ": 25,
+    "agree_wrong": 1
+  },
+  "generation": {
+    "code": "E3",
+    "calls": [
+      {
+        "model": "gemma4:latest",
+        "seconds": 18.941,
+        "input_tokens": 601,
+        "output_tokens": 67,
+        "finish": "stop",
+        "request_hash": "70f5b74f6aa6b716adf1484d7b9c0252d285304634f4162943025c5216f7154f",
+        "constrained": true,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "lane": "author",
+        "role": "Interaction Designer",
+        "attempt": 1,
+        "valid": true
+      }
+    ],
+    "source": "Synthetic workload. At the start, four requests wait. Seven new requests arrive per period. The maximum service rate is twelve requests per period.",
+    "goal": "Predict queue length using initial 4, incoming 7 and limit 12.",
+    "lesson": {
+      "schema": "cc.lesson/1",
+      "lang": "en",
+      "code": "E3",
+      "name": "Dynamic-system simulator",
+      "title": "Queue Simulation Exercise",
+      "audience": "IT",
+      "minutes": 5,
+      "goal": "Predict queue length using initial 4, incoming 7 and limit 12.",
+      "mode": "practice",
+      "pass": 75,
+      "blocks": [
+        {
+          "type": "queue",
+          "title": "Queue Simulation Exercise",
+          "body": "Predict the queue length after each period given the initial queue length, incoming requests, and service limit. Set capacity to 12 for the first two steps.",
+          "initial": "4",
+          "incoming": "7",
+          "limit": "12"
+        },
+        {
+          "type": "reflect",
+          "title": "Reflection on Queue Dynamics",
+          "body": "Start with 4 requests. With 7 arrivals per step and capacity 12, how many requests remain after two steps? Explain both transitions.",
+          "feedback": "Add 7 and subtract the selected capacity at every step. Clamp the result at zero. With capacity 12 on both steps the queue follows 4 → 0 → 0."
+        }
+      ]
+    },
+    "refs": [
+      "L1.1"
+    ]
+  },
+  "moodle": {
+    "version": "5.0.11+ (20261111)",
+    "sha256": "588dcea18abcf1f7ca634fe4cb1fd8a15eacf086b2b832693d81ebd8d7b74852",
+    "resumed_case": 0,
+    "results": [
+      {
+        "case": 0,
+        "sco": "passed",
+        "raw": 100,
+        "grade": "100.00000",
+        "location": "COURSE_10wje3y-9",
+        "attempts": 1
+      },
+      {
+        "case": 1,
+        "sco": "failed",
+        "raw": 50,
+        "grade": "50.00000",
+        "location": "COURSE_10wje3y-9",
+        "attempts": 1
+      },
+      {
+        "case": 2,
+        "sco": "failed",
+        "raw": 50,
+        "grade": "50.00000",
+        "location": "COURSE_10wje3y-9",
+        "attempts": 1
+      }
+    ]
+  }
+}

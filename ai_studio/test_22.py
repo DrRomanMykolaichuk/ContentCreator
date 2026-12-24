@@ -12,10 +12,19 @@ from .bridge import engine
 from .models import fingerprint
 from .reliability.cases import benchmark
 from .reliability.kit import materials
-from .review import LEGACY, changes, proven_key, release_ok, review, revision
+from .review import (
+    LEGACY,
+    RUBRIC,
+    NeedsInstructor,
+    changes,
+    proven_key,
+    release_ok,
+    review,
+    revision,
+    patch as propose,
+)
 from .specialists import ROLES, budget_key, contradictions, explicit_answer
 from .study22 import audit, base, reword, samples
-from .review import NeedsInstructor, RUBRIC, patch as propose
 from .test_21 import sample
 from .test_studio import fake_identity
 
@@ -220,6 +229,55 @@ class Evidence(unittest.TestCase):
         self.assertEqual(
             bad["review"]["specialists"]["feedback"]["verdict"], "UNCERTAIN"
         )
+
+    def test_recorded_blind_answers(self):
+        data = json.loads(
+            (Path(__file__).parent / "examples" / "live-22.json").read_text(
+                encoding="utf8"
+            )
+        )
+        jobs = list(samples())
+        self.assertEqual(fingerprint(jobs), data["dataset"])
+        self.assertEqual(len(data["blind"]), 2)
+        for name, result in data["blind"].items():
+            self.assertEqual(data["models"][name]["provider"], "ollama-local")
+            self.assertEqual(len(result["answers"]), 30)
+            counts = [0, 0, 0]
+            pairs = 0
+            for t, variant, _, course in jobs:
+                if variant != "clean":
+                    continue
+                n = 0
+                for answer, lesson in zip(
+                    result["answers"][t], course["lessons"][1:], strict=True
+                ):
+                    q = lesson["blocks"][0]
+                    opts = q["options"].splitlines()
+                    self.assertIn(answer, [*opts, "unclear"])
+                    n += answer == opts[int(q["key"]) - 1]
+                pairs += n == 2
+                counts[(int(t[1:]) - 1) // 10] += n
+            self.assertEqual(result["family_hits"], counts)
+            self.assertEqual(result["hits"], sum(counts))
+            self.assertEqual(result["both_correct"], pairs)
+
+    def test_shared_blind_mistake_cannot_replace_proven_key(self):
+        # T13: both observed models preferred C. Under budget 7, A dominates C.
+        job = base(12)
+        b = job["course"]["lessons"][1]["blocks"][0]
+        opts = b["options"].splitlines()
+        self.assertEqual(opts[int(budget_key(b, job["course"]["goal"])) - 1], "Дія A")
+        report = dict(
+            rubric=RUBRIC,
+            targets=[1],
+            checks=[],
+            student=[dict(option=str(opts.index("Дія C") + 1), correct=False)],
+        )
+        with patch("ai_studio.review.ask") as ask:
+            with self.assertRaises(NeedsInstructor):
+                propose(job, report, lambda _: None, [])
+            ask.assert_not_called()
+        self.assertEqual(job["course"], base(12)["course"])
 
     def test_stale_release(self):
         j = self.run_case()

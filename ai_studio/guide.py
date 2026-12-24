@@ -20,7 +20,7 @@ def guide(browser, job, tests):
         feedback=tr("Пояснення", "Feedback"),
     )
     notes = "".join(
-        f"<article><strong>{labels[k]} · {e(v['verdict'])} · {e(v['ref'])}</strong>"
+        f"<article><strong>{labels[k]} · {e(v['verdict'])} · #{e(v['lesson'])} · {e(v['ref'])}</strong>"
         f"<p>{e(v['finding'])}</p><small>{e(v['excerpt'])}</small></article>"
         for k, v in review.get("specialists", {}).items()
     )
