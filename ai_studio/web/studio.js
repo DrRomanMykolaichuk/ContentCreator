@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration'])$(id).hidden=id!==name
   if(name!=='job')active=''
 }
 async function api(path,data){
@@ -193,7 +193,8 @@ function lessonEditor(job,parent){
     if(changed||!other.value.trim())throw Error('Виберіть модель для незміненого курсу.')
     await submit('projects/'+job.id+'/edit',{course:job.course,refs:job.refs,revision:review.revision,reviewer:other.value.trim()})
   })
-  const mark=()=>{changed=true;compareReview.disabled=true;repair.disabled=true;approve.checked=false;approve.disabled=true;submitReview.disabled=true;save.className='primary'}
+  const sensitive=[]
+  const mark=()=>{changed=true;for(const el of sensitive)el.disabled=true;compareReview.disabled=true;repair.disabled=true;approve.checked=false;approve.disabled=true;submitReview.disabled=true;save.className='primary'}
   panel.append(make('h2','Зміст і ключі'),make('p',job.plan.reason))
   if(editable){
     const preview=make('a','Завантажити HTML для перегляду')
@@ -229,6 +230,18 @@ function lessonEditor(job,parent){
   parent.append(panel)
   const results=make('div',null,'panel')
   results.append(make('h2','Педагогічна перевірка'))
+  if(review.routing){
+    const actions={
+      fix:'Виправте помилку, яку підтвердила програмна перевірка.',
+      clarify:'Уточніть умову або джерело. Для рішення бракує даних.',
+      inspect:'Звірте зауваження з джерелом або отримайте другу думку.',
+      confirm:'Відповідь моделі суперечить перевіреному ключу. Розв’яжіть спірні завдання самостійно.',
+      review:'Матеріал готовий до погодження викладачем.'
+    }
+    if(review.resolution){
+      results.append(make('strong','Викладач підтвердив обчислення'),make('p',review.resolution.reason),make('small','Початкові зауваження збережено нижче.'))
+    }else results.append(make('p',actions[review.routing.action],'info'))
+  }
   for(const msg of review.problems)results.append(make('p',msg,'warning'))
   if(!review.problems.length)results.append(make('p','Блокувальних зауважень немає.','info'))
   if(review.calculations?.length){
@@ -250,7 +263,7 @@ function lessonEditor(job,parent){
     }
     results.append(make('small','Перевірки виконано однією моделлю в окремих запитах. Уривок показано за посиланням рецензента.'))
   }
-  if(['cc.review/2.1','cc.review/2.2'].includes(review.rubric)&&editable)results.append(make('p','Архівна версія. Натисніть «Повторно перевірити правки» для переходу на 2.3.','warning'))
+  if(['cc.review/2.1','cc.review/2.2','cc.review/2.3'].includes(review.rubric)&&editable)results.append(make('p','Архівна версія. Натисніть «Повторно перевірити правки» для переходу на 2.4.','warning'))
   if(review.profiles){
     results.append(make('strong','Сліпі спроби · '+job.reviewer.model))
     for(const p of Object.values(review.profiles)){
@@ -288,9 +301,27 @@ function lessonEditor(job,parent){
     const last=job.repairs?.at(-1)
     const rejection=last?.original.revision===review.revision&&last.rejected?.[0]
     if(rejection)results.append(make('p',rejection,'warning'))
-    if(job.brief.repairs&&review.rubric==='cc.review/2.3'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='ambiguous'||(x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice'))&&(review.checks?.some(x=>x.expected)||!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN')))results.append(repair)
+    if(job.draft_hash){
+      const open=button('Відкрити виправлену копію як чернетку',()=>submit('projects/'+job.id+'/draft',{revision:review.revision,confirmed:true,review_hash:job.draft_hash}))
+      sensitive.push(open)
+      results.append(make('p','Попередня версія залишиться в історії. Випуск чернетки заблоковано до вирішення зауважень.'),open)
+    }
+    if(review.routing?.action==='confirm'&&job.review_hash){
+      const note=make('textarea')
+      note.placeholder='Обґрунтуйте ключ обчисленням або посиланням на правило'
+      note.setAttribute('aria-label','Обґрунтування викладача')
+      note.maxLength=800
+      for(const d of review.routing.disputes)results.append(make('p','Заняття '+d.lesson+' · вибір моделі '+d.selected+' · розрахунок дає '+d.expected+' ('+d.answer+')'))
+      const resolve=button('Підтвердити ключ і перейти до погодження',async()=>{
+        if(changed||note.value.trim().length<12)throw Error('Введіть обґрунтування від 12 символів для незміненої версії.')
+        await submit('projects/'+job.id+'/resolve',{revision:review.revision,confirmed:true,reason:note.value.trim(),review_hash:job.review_hash})
+      })
+      sensitive.push(resolve,note)
+      results.append(note,resolve)
+    }
+    if(review.routing?.action!=='confirm'&&job.brief.repairs&&review.rubric==='cc.review/2.4'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='ambiguous'||(x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice'))&&(review.checks?.some(x=>x.expected)||!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN')))results.append(repair)
   }
-  if(job.state==='review'&&review.rubric==='cc.review/2.3'){
+  if(job.state==='review'&&review.rubric==='cc.review/2.4'){
     const check=make('label',null,'check')
     approve.onchange=()=>{submitReview.disabled=changed||!approve.checked}
     check.append(approve,document.createTextNode('Звірив факти, ключі та завдання з джерелом. Погоджую цю версію курсу.'))
@@ -314,7 +345,7 @@ function render(job){
   if(job.state==='busy'){
     const panel=make('div',null,'panel')
     panel.append(make('h2',job.step),make('progress'),make('p','Можна перейти до іншого проєкту. Залиште локальну програму запущеною.'))
-    if(job.plan)panel.append(make('strong',job.plan.route.join(' → ')))
+    if(job.plan?.route)panel.append(make('strong',job.plan.route.join(' → ')))
     node.append(panel)
   }
   if(job.state==='error')node.append(make('p',job.error,'warning'),button('Повторити етап',()=>submit('projects/'+job.id+'/retry',{})))
@@ -336,7 +367,7 @@ function render(job){
     const links=make('div',null,'actions')
     for(const name of ['course-SCORM12.zip','course.html','course.json','instructor-kit.zip'])links.append(download(job.id,name))
     card.append(links,disclosure('Протокол перевірки',JSON.stringify(job.tests,null,2)))
-    if(job.review.rubric==='cc.review/2.3')card.append(memoryEditor(job))
+    if(job.review.rubric==='cc.review/2.4')card.append(memoryEditor(job))
     node.append(card)
   }
   if(['blocked','ready','review'].includes(job.state))lessonEditor(job,node)
@@ -351,6 +382,54 @@ async function openJob(id){
   render(job)
   if(job.state==='busy')timer=setTimeout(()=>openJob(id).catch(fail),2300)
   await recent()
+}
+$('paired').onclick=async()=>{
+  show('calibration')
+  const target=$('paired-summary')
+  target.replaceChildren()
+  try{
+    const x=await api('study24')
+    if(!x.baseline)return
+    for(const r of [x.baseline,x.candidate]){
+      const card=make('div',null,'panel')
+      card.append(make('h2',r.reviewer))
+      for(const [label,value,max] of [['Пройшли контрольні версії',r.outcomes.pass,30],['Правки пройшли повторну перевірку',r.outcomes.restored,90]]){
+        const bar=make('progress')
+        bar.max=max;bar.value=value
+        bar.setAttribute('aria-label',label+' · '+r.reviewer)
+        card.append(make('strong',label+' · '+value+' / '+max),bar)
+      }
+      card.append(make('p','Модель пропустила дефектів · '+r.initial.model.FN+' із 90. Після застосування правил · '+r.initial.combined.FN+'.'))
+      card.append(make('p','Потрібне окреме рішення щодо розбіжності з обчисленням · '+(r.controls.confirm+r.candidates.confirm)+'. Такі випадки залишаються непогодженими.'))
+      target.append(card)
+    }
+  }catch(error){fail(error)}
+}
+$('paired-form').onsubmit=async ev=>{
+  ev.preventDefault()
+  const status=$('paired-status'),button=ev.target.querySelector('button')
+  button.disabled=true
+  status.textContent='Відтворюю обидві серії…'
+  try{
+    const read=async id=>{
+      const file=$(id).files[0]
+      if(!file||file.size>5000000)throw Error('Виберіть журнал розміром до 5 МБ.')
+      // Keep the input bytes as text. Parsing and reserializing in JS changes
+      // Python float values such as 1.0, which invalidates the recorded checksum.
+      const text=await file.text()
+      JSON.parse(text)
+      return text
+    }
+    const logs={baseline:await read('base-log'),candidate:await read('new-log')}
+    const r=await fetch('/api/study24/compare',{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify(logs)})
+    if(!r.ok)throw Error('Потрібні цілі журнали однієї серії з різними локальними рецензентами.')
+    const link=make('a','Завантажити результати')
+    const url=URL.createObjectURL(await r.blob())
+    link.href=url;link.download='AI-Studio-2.4-Expert-Panel-UK.zip';link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),60000)
+    status.textContent='Готово. Розпакуйте ZIP і відкрийте Coordinator.html. Експертам передайте тільки окремі бланки.'
+  }catch(error){status.textContent=error instanceof SyntaxError?'Перевірте формат JSON.':error.message}
+  finally{button.disabled=false}
 }
 $('trial-log').onchange=async ev=>{
   const file=ev.target.files[0]

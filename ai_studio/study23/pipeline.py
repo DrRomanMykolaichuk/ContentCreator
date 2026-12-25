@@ -15,6 +15,11 @@ REVIEWER = "llama3.2:3b"
 COMPARISON = "phi4-mini:latest"
 
 
+def partner(reviewer):
+    """Keep the source model separate even when Gemma is assigned to review."""
+    return REVIEWER if reviewer == AUTHOR else AUTHOR
+
+
 def read_solvers(folder):
     files = sorted(folder.glob("solver-*.json"))
     output = {}
@@ -61,7 +66,7 @@ def validate_solvers(solvers, reviewer):
                 raise ValueError("Unverified solver call")
     if solvers[reviewer["model"]]["config"]["identity"] != reviewer:
         raise ValueError("Reviewer changed")
-    models.assert_pair(solvers[AUTHOR]["config"]["identity"], reviewer)
+    models.assert_pair(solvers[partner(reviewer["model"])]["config"]["identity"], reviewer)
 
 
 def reader(folder, records, *, offline=False, repeats=None):
@@ -134,7 +139,9 @@ def coded(response, t, v, phase, job):
 
 def setup(source, solvers, reviewer):
     job = copy.deepcopy(source)
-    job.update(identity=solvers[AUTHOR]["config"]["identity"], reviewer=reviewer)
+    name = partner(reviewer["model"])
+    job.update(identity=solvers[name]["config"]["identity"], reviewer=reviewer)
+    job["brief"].update(model=name, reviewer=reviewer["model"])
     return job
 
 
@@ -167,7 +174,7 @@ def second_pass(folder, workers=1):
     solvers = {
         k: v
         for k, v in read_solvers(folder).items()
-        if k in (AUTHOR, reviewer["model"])
+        if k in (partner(reviewer["model"]), reviewer["model"])
     }
     validate_solvers(solvers, reviewer)
     with engine() as studio:
@@ -222,7 +229,7 @@ def evaluate(studio, source, reference, t, v, solvers, reviewer, response):
         }
 
     expected = questions(reference)
-    author = solvers[AUTHOR]["answers"][t]
+    author = solvers[partner(reviewer["model"])]["answers"][t]
     if author["input_hash"] != models.fingerprint(stimulus(job)):
         raise ValueError("Changed visible question")
     selected = [a["option"] for a in initial["student"]]

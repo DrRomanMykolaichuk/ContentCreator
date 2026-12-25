@@ -10,15 +10,21 @@ function agreementWithPeople(items){
  for (const slot of ['a','b']) {
    for (const [method,name] of [['model','Модель'],['rules','Правила'],['combined','Повна перевірка']]){
      const stat=binaryAgreement(items,r=>r[slot].decision!=='pass',r=>data.diagnostics[r.code].blocked[method])
-     rows.push({reviewer:slot.toUpperCase(),name,...stat})
+     const suffix=data.paired24&&method!=='rules'?' · '+data.paired24.candidate.reviewer:''
+     rows.push({reviewer:slot.toUpperCase(),name:name+suffix,...stat})
+     if(data.paired24&&method!=='rules'){
+       const base=binaryAgreement(items,r=>r[slot].decision!=='pass',r=>data.diagnostics[r.code].baseline.blocked[method])
+       rows.push({reviewer:slot.toUpperCase(),name:name+' · '+data.paired24.baseline.reviewer,...base})
+     }
    }
  }
  return rows
 }
 function displayStudy(){
+ if(data.paired24)pairedDashboard()
  const result=data.experiment, scores=result.blind
  const block=node('section')
- block.append(node('div','AI STUDIO 2.3   /   СИНТЕТИЧНІ ДАНІ','over'),node('h2','Від рецензії до рішення'))
+ block.append(node('div',data.paired24?'ДРУГА СЕРІЯ   /   '+result.reviewer:'AI STUDIO 2.3   /   СИНТЕТИЧНІ ДАНІ','over'),node('h2','Від рецензії до рішення'))
  const stats=node('div',undefined,'stats')
  for(const [label,value] of [['Перевірено версій',nCards],['Перевірено правок',result.proposed],['Правок прийнято',result.accepted],['Потребують розгляду',result.pending]]){
    const box=node('div')
@@ -79,9 +85,10 @@ function displayStudy(){
    const code=pick.value, row=data.rows.find(r=>r.code===code), d=data.diagnostics[code], r=d.recheck
    const task=data.tasks[row.topic]
    view.replaceChildren(node('p',states[d.decision]+' · '+code,'message'+(d.eligible?'':' warn')),node('p',task.rule,'source'))
+   if(data.paired24)pairedDetail(view,d)
    view.append(table(['Вправа','Умова та варіанти','Відповідь у матеріалі','Пояснення'],data.cards[code].items.map((q,i)=>[i+1,q.body+'  ·  '+q.options.map((s,j)=>(j+1)+') '+s).join('   '),q.options[q.selected-1],q.feedback])))
    view.append(node('p','Сліпа спроба експерта ШІ · '+d.choice.join(' / ')+'   —   контрольні ключі · '+data.answers[row.topic].join(' / ')))
-   view.append(table(['Рецензія','Початково','Після правки'],Object.entries(names).map(([key,label])=>[label,decode(d.codes[key]),r?decode(r.codes[key]):'—'])))
+   view.append(table([data.paired24?'Рецензія · '+result.reviewer:'Рецензія','Початково','Після правки'],Object.entries(names).map(([key,label])=>[label,decode(d.codes[key]),r?decode(r.codes[key]):'—'])))
    for (const x of d.proposed){
      view.append(node('p','Вправа '+x.lesson+' · '+(x.field==='key'?'Ключ':'Пояснення')+' · '+x.before+' → '+x.after,'chosen'))
    }

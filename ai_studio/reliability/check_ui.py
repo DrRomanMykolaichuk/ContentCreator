@@ -105,7 +105,11 @@ def check(archive=None):
         assert len(report["items"]) == n and not errors, errors
         if page.evaluate("!!data.experiment"):
             comparisons = report["humanVsSystem"]
-            assert len(comparisons) == 6 and all(x["n"] == 120 for x in comparisons)
+            count = 10 if page.evaluate("!!data.paired24") else 6
+            assert len(comparisons) == count and all(x["n"] == 120 for x in comparisons)
+            if count == 10:
+                assert report["paired24"]["baseline"] != report["paired24"]["candidate"]
+                assert len({x["name"] for x in comparisons}) == 5
             assert {x["reviewer"] for x in comparisons} == {"A", "B"}
             assert all(0 <= x["same"] <= 120 for x in comparisons)
             assert page.locator("select option").count() == 120

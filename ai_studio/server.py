@@ -22,7 +22,9 @@ from .guide import guide
 from .knowledge import chunks, extract, provenance
 from .models import Brief, ModelName, catalogue, is_cloud, verify_model
 from .pilot import PILOT, benchmark
-from .review import LEGACY, PREVIOUS, release_ok, revision
+from .decisions import can_resolve, fingerprint_review
+from .numeric import apply_verified, checks
+from .review import LEGACY, PREVIOUS, PRIOR, RUBRIC, changes, release_ok, revision
 from .storage import Store
 from .workflow import compose, design, review, revise_id
 
@@ -51,6 +53,15 @@ class Release(BaseModel):
     confirmed: bool
 
 
+class Draft(Release):
+    review_hash: str
+
+
+class Resolution(Draft):
+    reason: str = Field(min_length=12, max_length=800)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+
 class Memory(BaseModel):
     rule: str = Field(min_length=6, max_length=300)
     code: str = "all"
@@ -72,7 +83,6 @@ def bundle(job, studio):
         not release_ok(job)
         or job.get("approved") != revise_id(job)
         or job["review"]["revision"] != job["approved"]
-        or job["review"]["problems"]
     ):
         raise ValueError("Потрібне погодження перевіреної версії.")
     c = job["course"]
@@ -190,6 +200,37 @@ def valid_edit(job, course):
         return False
 
 
+def verified_draft(job):
+    """Rebuild only the last proven correction. Never load edited text from the browser."""
+    attempts = job.get("repairs")
+    if not attempts or job["review"].get("rubric") != RUBRIC:
+        return None
+    last = attempts[-1]
+    after = last.get("after")
+    if (
+        not after
+        or last.get("accepted") is not False
+        or last["original"] != job["review"]
+        or job["review"]["revision"] != revise_id(job)
+        or after.get("rubric") != RUBRIC
+        or after.get("checks") != []
+        or after.get("studio", {}).get("blocks") != []
+        or not after.get("problems")
+    ):
+        return None
+    proposal = copy.deepcopy(job["course"])
+    if not apply_verified(proposal, list(checks(job))):
+        return None
+    shadow = {**job, "course": proposal}
+    if (
+        changes(job["course"], proposal) != last.get("changes")
+        or after["revision"] != revise_id(shadow)
+        or list(checks(shadow))
+    ):
+        return None
+    return {"review": after, "course": proposal}
+
+
 def create_app(home=None, port=PORT):
     store = Store(home)
     worker = ThreadPoolExecutor(max_workers=1)
@@ -238,6 +279,27 @@ def create_app(home=None, port=PORT):
     evidence = store.home / "study23" / "evidence.json"
     overview = Path(__file__).parent / "study23" / "summary.json"
 
+    @app.get("/api/study24")
+    def paired_overview():
+        path = Path(__file__).parent / "study24" / "summary.json"
+        return json.loads(path.read_text(encoding="utf8")) if path.is_file() else {}
+
+    @app.post("/api/study24/compare")
+    def paired_panel(logs: dict):
+        from .study24.compare import compare_logs
+
+        try:
+            return reader_zip(
+                compare_logs(
+                    json.loads(logs["baseline"]), json.loads(logs["candidate"])
+                )
+            )
+        except (ValueError, TypeError, IndexError, KeyError, AttributeError) as exc:
+            raise HTTPException(
+                400,
+                "Потрібні цілі журнали однієї серії з різними локальними рецензентами.",
+            ) from exc
+
     @app.get("/api/study23")
     def trial():
         from .study23.report import measured
@@ -270,11 +332,12 @@ def create_app(home=None, port=PORT):
 
         result = io.BytesIO()
         build(trial_result, result, samples=list(samples()))
+        version = "2.4" if trial_result.get("paired24") else "2.3"
         return Response(
             result.getvalue(),
             media_type="application/zip",
             headers={
-                "Content-Disposition": 'attachment; filename="AI-Studio-2.3-Expert-Panel-UK.zip"'
+                "Content-Disposition": f'attachment; filename="AI-Studio-{version}-Expert-Panel-UK.zip"'
             },
         )
 
@@ -325,7 +388,13 @@ def create_app(home=None, port=PORT):
 
     @app.get("/api/projects/{id}")
     def detail(id: str):
-        return get(id)
+        job = get(id)
+        if job.get("review") and job["state"] == "blocked":
+            job["review_hash"] = fingerprint_review(job["review"])
+            draft = verified_draft(job)
+            if draft is not None:
+                job["draft_hash"] = fingerprint_review(draft["review"])
+        return job
 
     def enqueue(job, action):
         job.update(action=action, state="busy", step="У черзі", error="")
@@ -383,7 +452,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["choice"])
             if "reviewer" not in job:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.3.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.4.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -393,12 +462,13 @@ def create_app(home=None, port=PORT):
             job = get(id, ["blocked", "review"])
             if not job.get("reviewer"):
                 raise HTTPException(
-                    409, "Створіть новий проєкт 2.3 з незалежним рецензентом."
+                    409, "Створіть новий проєкт 2.4 з незалежним рецензентом."
                 )
             prior = job.get("review", {})
             historic = prior.get("rubric") in (
                 LEGACY,
                 PREVIOUS,
+                PRIOR,
             ) and d.revision == prior.get("revision") == revision(job, prior["rubric"])
             if revise_id(job) != d.revision and not historic:
                 raise HTTPException(409, "Версія змінилася.")
@@ -464,6 +534,52 @@ def create_app(home=None, port=PORT):
                 raise HTTPException(409, "Перевірте версію і ліміт правок.")
             return enqueue(job, "repair")
 
+    @app.post("/api/projects/{id}/draft")
+    def reopen_draft(id: str, d: Draft):
+        with lock:
+            job = get(id, ["blocked"])
+            draft = verified_draft(job)
+            if (
+                not d.confirmed
+                or d.revision != revise_id(job)
+                or draft is None
+                or d.review_hash != fingerprint_review(draft["review"])
+            ):
+                raise HTTPException(409, "Немає перевіреної правки для цієї версії.")
+            job.setdefault("history", []).append(
+                {
+                    "review": job["review"],
+                    "course": job["course"],
+                    "refs": job["refs"],
+                }
+            )
+            job.update(draft, state="blocked")
+            job["lessons"] = job["course"]["lessons"]
+            job.pop("approved", None)
+            store.put(job)
+            return {"id": id}
+
+    @app.post("/api/projects/{id}/resolve")
+    def resolve(id: str, d: Resolution):
+        with lock:
+            job = get(id, ["blocked"])
+            report = job["review"]
+            if (
+                not d.confirmed
+                or d.revision != revise_id(job)
+                or d.revision != report.get("revision")
+                or d.review_hash != fingerprint_review(report)
+                or not can_resolve(job, report)
+            ):
+                raise HTTPException(409, "Звірте обчислення та актуальну рецензію.")
+            report["resolution"] = d.model_dump()
+            if not release_ok(job):
+                raise HTTPException(409, "Залишилися невирішені зауваження.")
+            job.pop("approved", None)
+            job["state"] = "review"
+            store.put(job)
+            return {"id": id}
+
     @app.post("/api/projects/{id}/release")
     def release(id: str, d: Release):
         with lock:
@@ -473,7 +589,6 @@ def create_app(home=None, port=PORT):
                 or not release_ok(job)
                 or d.revision != revise_id(job)
                 or d.revision != job["review"]["revision"]
-                or job["review"]["problems"]
             ):
                 raise HTTPException(409, "Перевірте й погодьте останню версію.")
             job["approved"] = d.revision
@@ -484,7 +599,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["error"])
             if "brief" in job and "reviewer" not in job["brief"]:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.3.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.4.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")

@@ -85,6 +85,7 @@ def materials(results, samples=None):
         tasks=tasks,
         cards=cards,
         experiment=results.get("summary"),
+        paired24=results.get("paired24"),
         run=results.get("counts"),
         paired=results.get("paired"),
         diagnostics={
@@ -104,6 +105,8 @@ def materials(results, samples=None):
                     "decision",
                     "recheck",
                     "proposed",
+                    "route",
+                    "baseline",
                     "attempts",
                 )
                 if field in r
@@ -134,6 +137,10 @@ def page(template, payload):
         script += "\n" + (HERE.parent / "study23" / "dashboard.js").read_text(
             encoding="utf8"
         )
+    if template == "coordinator.js" and payload.get("paired24"):
+        script += "\n" + (HERE.parent / "study24" / "dashboard.js").read_text(
+            encoding="utf8"
+        )
     html = (
         (HERE / "shell.html")
         .read_text(encoding="utf-8")
@@ -162,6 +169,11 @@ def build(results, archive, probe=None, *, samples=None):
         instructions = instructions.replace("2.2", "2.3").replace(
             "програмними правилами 2.3 без моделей",
             "у повному циклі 2.3 та зіставлення з рішеннями моделей",
+        )
+    if coordinator.get("paired24"):
+        instructions = instructions.replace("2.3", "2.4") + (
+            "\nПанель зіставляє дві перевірені серії. Імпортуйте підсумкові файли "
+            "обох експертів для розрахунку узгодженості з кожною моделлю.\n"
         )
     if probe:
         if {x["topic"] for x in probe["items"]} != set(coordinator["tasks"]) or len(

@@ -1,7 +1,7 @@
 const topicCount=Object.keys(data.tasks).length
 const nCards=data.rows.length
 const nQuestions=topicCount*2
-const systemLabel=data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
+const systemLabel=data.paired24?'AI Studio 2.4':data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
 document.querySelector('#slot').textContent='Координатор · '+data.dataset.slice(0,6)
 const inputs={}
 const labels={clean:'Контроль',duplicate_key:'Повтор дії',third_key:'Третя дія',false_feedback:'Пояснення'}
@@ -37,7 +37,7 @@ function evaluate(){
    return {...count(r=>r[prop].decision!=='pass'),correct,blind,
             precise:items.filter(r=>r[prop].decision===r.expected).length}
  }
- return {version:data.version,dataset:data.dataset,agree,kappa,items,...(data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
+ return {version:data.version,dataset:data.dataset,agree,kappa,items,...(data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),...(data.paired24?{paired24:data.paired24}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
 }
 function table(headers,rows){
  const box=node('div',undefined,'table')
@@ -56,7 +56,7 @@ function render(){
    const go=node('a','Перейти до оцінок експертів A і B ↓')
    go.href='#human-files'
    go.style.color='var(--teal)'
-   app.replaceChildren(node('div','AI STUDIO 2.3   /   ЗВІТ КООРДИНАТОРА','over'),node('h1','Рецензування 120 версій'),go)
+   app.replaceChildren(node('div',data.paired24?'AI STUDIO 2.4   /   ЗВІТ КООРДИНАТОРА':'AI STUDIO 2.3   /   ЗВІТ КООРДИНАТОРА','over'),node('h1','Рецензування 120 версій'),go)
    displayStudy()
    const intro=node('h2','Незалежна експертиза')
    intro.id='human-files'

@@ -35,6 +35,8 @@ def main():
     command = ["ai_studio", *sys.argv[1:]]
     if sys.argv[1:2] == ["--diagnostic"]:
         command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
+    elif sys.argv[1:2] == ["--study24"]:
+        command = ["ai_studio.study24", sys.argv[2], "--open"]
     elif sys.argv[1:2] == ["--study23"]:
         action = sys.argv[2]
         options = {

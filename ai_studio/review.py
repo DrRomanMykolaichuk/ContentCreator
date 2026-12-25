@@ -4,6 +4,7 @@ import copy
 import re
 
 from .knowledge import chunks
+from .decisions import classify, resolved
 from .models import (
     ask,
     assert_pair,
@@ -46,7 +47,8 @@ PROFILES = {
 }
 LEGACY = "cc.review/2.1"
 PREVIOUS = "cc.review/2.2"
-RUBRIC = "cc.review/2.3"
+PRIOR = "cc.review/2.3"
+RUBRIC = "cc.review/2.4"
 STUDY = "cc.review/2.3-coded"
 
 
@@ -88,13 +90,14 @@ def _decision(job, rubric):
     profiles = r.get("profiles", {})
     if set(profiles) != set(PROFILES):
         return False
+    adjudicated = rubric == RUBRIC and resolved(job, r)
     for role, p in profiles.items():
         answers = p.get("answers", [])
         if len(answers) != len(expected) or not p.get("reason"):
             return False
         if not expected and not p.get("approach"):
             return False
-        if role == "expert" and [a.get("option") for a in answers] != expected:
+        if role == "expert" and not adjudicated and [a.get("option") for a in answers] != expected:
             return False
     if rubric == STUDY:
         return (
@@ -120,7 +123,7 @@ def _decision(job, rubric):
         and r.get("revision") == revision(job, rubric)
         and r.get("reviewer") == job["reviewer"]
         and r.get("author") == job["identity"]
-        and r.get("problems") == []
+        and (r.get("problems") == [] or adjudicated)
         and r.get("studio", {}).get("blocks") == []
     )
 
@@ -548,6 +551,8 @@ def review(job, studio, publish, repair=False, *, _rubric=RUBRIC, _panel=None):
     job.pop("review", None)
     first = findings(job, studio, publish, _rubric, _panel)
     job["review"] = first
+    if _rubric == RUBRIC:
+        first["routing"] = classify(job, first)
     limit = job["brief"].get("repairs", 2) if repair else 0
     feedback = []
     for round_id in range(1, limit + 1):
@@ -578,6 +583,8 @@ def review(job, studio, publish, repair=False, *, _rubric=RUBRIC, _panel=None):
                 "Повторну рецензію перервано. Збережено початкову версію."
             ]
             raise
+        if _rubric == RUBRIC:
+            result["routing"] = classify(shadow, result)
         log["after"] = result
         if _decision({**shadow, "review": result}, _rubric):
             job.update(course=candidate, lessons=candidate["lessons"], review=result)

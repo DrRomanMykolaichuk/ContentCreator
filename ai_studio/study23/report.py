@@ -10,7 +10,7 @@ from ..reliability.report import score
 from ..reliability.run import load, save
 from ..study22 import samples
 from .blind import questions
-from .pipeline import AUTHOR, REVIEWER, assess, read_solvers
+from .pipeline import REVIEWER, assess, partner, read_solvers
 from .roles import LANES, PROTOCOL
 
 
@@ -196,7 +196,7 @@ def package(folder):
     solvers = read_solvers(folder)
     for name in list(solvers):
         if (
-            name not in [AUTHOR, cfg["model"]["model"]]
+            name not in [partner(cfg["model"]["model"]), cfg["model"]["model"]]
             and len(solvers[name]["answers"]) != 30
         ):
             print("Incomplete optional solver excluded:", name, flush=True)
