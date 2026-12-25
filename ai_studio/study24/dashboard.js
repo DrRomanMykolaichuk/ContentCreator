@@ -4,7 +4,10 @@ function pairedDashboard(){
  const series=[x.baseline,x.candidate]
  const block=node('section')
  block.append(node('div','30 ТЕМ   /   ПАРНЕ ПОРІВНЯННЯ','over'),node('h2','Що змінилося після заміни рецензента'))
- block.append(table(['Рецензент','Правильні пройшли / 30','Дефекти пропущено / 90','Правки прийнято / 90','Очікують розгляду / 120'],series.map(r=>[
+ const current=x.candidate, previous=x.baseline
+ const accepted=r=>r.outcomes.pass+r.outcomes.restored
+ block.append(node('p','За повної перевірки пройшли '+accepted(current)+' із 120 версій у другій серії та '+accepted(previous)+' у першій. У другій серії '+current.pending+' версій потребують розгляду. Фінальну згоду на випуск дає викладач.','source'))
+ block.append(table(['Рецензент','Контролі пройшли / 30','Дефекти пропущено / 90','Правки прийнято / 90','Очікують розгляду / 120'],series.map(r=>[
    r.reviewer,r.outcomes.pass,r.initial.combined.FN,r.outcomes.restored,r.pending
  ])))
  block.append(node('p','Обидві моделі отримали ті самі 120 версій і 90 правок. У таблиці діють однакові суворі критерії. Направлення до викладача не зараховано як успіх.','muted'))
@@ -25,6 +28,9 @@ function pairedDashboard(){
  view.append(table(['Рецензент','Хибні блокування / 30','Пропущено / 90','Тільки дефект зупинено / 90 пар','Змінні відповіді / групи'],series.map(r=>[
    r.reviewer,r.initial.model.FP,r.initial.model.FN,r.matched['pass-hold']||0,r.varied+' / '+r.groups
  ])))
+ for(const panel of [block,view]){
+   for(const cell of panel.querySelectorAll('td:first-child'))cell.style.whiteSpace='nowrap'
+ }
  app.append(block,view)
 }
 function pairedDetail(view,d){

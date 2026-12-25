@@ -61,6 +61,7 @@ function displayStudy(){
  block.append(table(['Тип завдання','Прийнято правильних із 10','Прийнято правок із 30','Відкатів'],result.by_family.map((g,i)=>[headings[i],g.clean_pass,g.accepted,30-g.accepted])))
  app.append(block)
  const models=node('section')
+ if(data.paired24)models.append(node('p','Довідково наведено окремі розв’язання з журналу другої серії. Вони не є додатковими голосами у рецензії.','muted'))
  models.append(node('h2','Незалежні розв’язання без ключів'),node('p','Один запит на тему містив практичне й два залікові завдання. Мутації не змінювали видимих запитань.'))
  models.append(table(['Модель','Поріг / 30','Бюджет / 30','Арифметика / 30','Разом / 90','Залік / 60'],Object.entries(scores).map(([name,v])=>[name,...v.family,v.total,v.scored])))
  models.append(node('p','Ці спроби слугують для зіставлення моделей. Роль експерта ШІ в повному циклі отримувала лише залікову пару в окремому запиті.','muted'))

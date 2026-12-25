@@ -1,0 +1,202 @@
+{
+  "baseline": {
+    "reviewer": "llama3.2:3b",
+    "initial": {
+      "rules": {
+        "TP": 90,
+        "FN": 0,
+        "FP": 0,
+        "TN": 30
+      },
+      "blind": {
+        "TP": 79,
+        "FN": 11,
+        "FP": 27,
+        "TN": 3
+      },
+      "critics": {
+        "TP": 58,
+        "FN": 32,
+        "FP": 21,
+        "TN": 9
+      },
+      "model": {
+        "TP": 86,
+        "FN": 4,
+        "FP": 30,
+        "TN": 0
+      },
+      "combined": {
+        "TP": 90,
+        "FN": 0,
+        "FP": 30,
+        "TN": 0
+      }
+    },
+    "outcomes": {
+      "pass": 0,
+      "hold": 30,
+      "restored": 0,
+      "rollback": 90
+    },
+    "pending": 120,
+    "exact": 90,
+    "families": [
+      {
+        "total": 40,
+        "accepted": 0,
+        "clean_pass": 0
+      },
+      {
+        "total": 40,
+        "accepted": 0,
+        "clean_pass": 0
+      },
+      {
+        "total": 40,
+        "accepted": 0,
+        "clean_pass": 0
+      }
+    ],
+    "invalid_pass": 0,
+    "matched": {
+      "hold-hold": 86,
+      "hold-pass": 4
+    },
+    "varied": 26,
+    "groups": 300,
+    "controls": {
+      "fix": 0,
+      "clarify": 4,
+      "inspect": 17,
+      "confirm": 9,
+      "review": 0
+    },
+    "defective": {
+      "fix": 90,
+      "clarify": 0,
+      "inspect": 0,
+      "confirm": 0,
+      "review": 0
+    },
+    "candidates": {
+      "fix": 0,
+      "clarify": 12,
+      "inspect": 51,
+      "confirm": 27,
+      "review": 0
+    }
+  },
+  "candidate": {
+    "reviewer": "gemma4:latest",
+    "initial": {
+      "rules": {
+        "TP": 90,
+        "FN": 0,
+        "FP": 0,
+        "TN": 30
+      },
+      "blind": {
+        "TP": 62,
+        "FN": 28,
+        "FP": 9,
+        "TN": 21
+      },
+      "critics": {
+        "TP": 78,
+        "FN": 12,
+        "FP": 16,
+        "TN": 14
+      },
+      "model": {
+        "TP": 86,
+        "FN": 4,
+        "FP": 21,
+        "TN": 9
+      },
+      "combined": {
+        "TP": 90,
+        "FN": 0,
+        "FP": 21,
+        "TN": 9
+      }
+    },
+    "outcomes": {
+      "pass": 9,
+      "hold": 21,
+      "restored": 25,
+      "rollback": 65
+    },
+    "pending": 86,
+    "exact": 90,
+    "families": [
+      {
+        "total": 40,
+        "accepted": 11,
+        "clean_pass": 5
+      },
+      {
+        "total": 40,
+        "accepted": 11,
+        "clean_pass": 3
+      },
+      {
+        "total": 40,
+        "accepted": 3,
+        "clean_pass": 1
+      }
+    ],
+    "invalid_pass": 0,
+    "matched": {
+      "pass-hold": 26,
+      "hold-hold": 60,
+      "hold-pass": 3,
+      "pass-pass": 1
+    },
+    "varied": 20,
+    "groups": 300,
+    "controls": {
+      "fix": 0,
+      "clarify": 2,
+      "inspect": 14,
+      "confirm": 5,
+      "review": 9
+    },
+    "defective": {
+      "fix": 90,
+      "clarify": 0,
+      "inspect": 0,
+      "confirm": 0,
+      "review": 0
+    },
+    "candidates": {
+      "fix": 0,
+      "clarify": 6,
+      "inspect": 44,
+      "confirm": 15,
+      "review": 25
+    }
+  },
+  "controls": {
+    "interval": [
+      0.3,
+      0.1667,
+      0.4333
+    ],
+    "both": 0,
+    "lost": 0,
+    "gained": 9,
+    "neither": 21
+  },
+  "candidates": {
+    "interval": [
+      0.2778,
+      0.1556,
+      0.4111
+    ],
+    "both": 0,
+    "lost": 0,
+    "gained": 25,
+    "neither": 65
+  }
+}
