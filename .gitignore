@@ -5,3 +5,14 @@ __pycache__/
 .env
 *.sqlite3*
 .ruff_cache/
+# Keep local experiments and expert submissions out of public commits.
+evidence.json
+reviews.json
+comparison.json
+solver-*.json
+Studio-*-ratings.json
+Studio-panel-summary.json
+Readers-*.zip
+Coordinator.html
+**/calls/initial-*.json
+**/calls/recheck-*.json

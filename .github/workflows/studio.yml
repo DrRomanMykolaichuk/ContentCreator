@@ -36,7 +36,7 @@ jobs:
           python -m ai_studio.reliability replay
       - name: Exercise UI and SCORM with controlled responses
         run: |
-          python -m ai_studio.check_ui
+          python -m ai_studio.study23.check_offline
           python -m ai_studio.reliability.check_ui
           python -m ai_studio.study22 audit --directory "$RUNNER_TEMP/study22"
           python -m ai_studio.reliability.check_ui "$RUNNER_TEMP/study22/Readers-22.zip"

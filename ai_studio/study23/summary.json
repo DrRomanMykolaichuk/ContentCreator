@@ -1,0 +1,201 @@
+{
+  "accepted": 0,
+  "blind": {
+    "gemma4:latest": {
+      "both": 23,
+      "family": [
+        30,
+        12,
+        30
+      ],
+      "scored": 49,
+      "total": 72
+    },
+    "llama3.2:3b": {
+      "both": 6,
+      "family": [
+        9,
+        17,
+        8
+      ],
+      "scored": 23,
+      "total": 34
+    },
+    "phi4-mini:latest": {
+      "both": 8,
+      "family": [
+        22,
+        6,
+        18
+      ],
+      "scored": 28,
+      "total": 46
+    }
+  },
+  "by_family": [
+    {
+      "accepted": 0,
+      "clean_pass": 0,
+      "total": 40
+    },
+    {
+      "accepted": 0,
+      "clean_pass": 0,
+      "total": 40
+    },
+    {
+      "accepted": 0,
+      "clean_pass": 0,
+      "total": 40
+    }
+  ],
+  "code_flags": {
+    "alignment": {
+      "at_changed_lesson": 9,
+      "controls": 14,
+      "defective": 39,
+      "rechecked": 40
+    },
+    "critic": {
+      "at_changed_lesson": 8,
+      "controls": 13,
+      "defective": 28,
+      "rechecked": 33
+    },
+    "facts": {
+      "at_changed_lesson": 5,
+      "controls": 5,
+      "defective": 13,
+      "rechecked": 15
+    },
+    "feedback": {
+      "at_changed_lesson": 10,
+      "controls": 11,
+      "defective": 30,
+      "rechecked": 34
+    }
+  },
+  "control_reasons": {
+    "blind": 9,
+    "both": 18,
+    "critics": 3,
+    "neither": 0
+  },
+  "delta_to_reviewer": {
+    "gemma4:latest": [
+      0.4222,
+      0.2889,
+      0.5444
+    ],
+    "phi4-mini:latest": [
+      0.1333,
+      -0.0222,
+      0.2889
+    ]
+  },
+  "exact_proposals": 90,
+  "initial": {
+    "blind": {
+      "FN": 11,
+      "FP": 27,
+      "TN": 3,
+      "TP": 79
+    },
+    "combined": {
+      "FN": 0,
+      "FP": 30,
+      "TN": 0,
+      "TP": 90
+    },
+    "critics": {
+      "FN": 32,
+      "FP": 21,
+      "TN": 9,
+      "TP": 58
+    },
+    "model": {
+      "FN": 4,
+      "FP": 30,
+      "TN": 0,
+      "TP": 86
+    },
+    "rules": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 30,
+      "TP": 90
+    }
+  },
+  "invalid_pass": 0,
+  "matched_model_transitions": {
+    "hold-hold": 86,
+    "hold-pass": 4
+  },
+  "outcomes": {
+    "hold": 30,
+    "pass": 0,
+    "restored": 0,
+    "rollback": 90
+  },
+  "pending": 120,
+  "proposed": 90,
+  "recheck_reasons": {
+    "blind": 27,
+    "both": 54,
+    "critics": 9,
+    "neither": 0
+  },
+  "repeatability": {
+    "alignment": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 3
+    },
+    "critic": {
+      "calls": 120,
+      "groups": 30,
+      "varied": 5
+    },
+    "expert": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 0
+    },
+    "facts": {
+      "calls": 120,
+      "groups": 30,
+      "varied": 0
+    },
+    "feedback": {
+      "calls": 120,
+      "groups": 30,
+      "varied": 3
+    },
+    "misconception": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 3
+    },
+    "novice": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 2
+    },
+    "shortcut": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 3
+    },
+    "skeptic": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 2
+    },
+    "typical": {
+      "calls": 210,
+      "groups": 30,
+      "varied": 5
+    }
+  },
+  "reviewer": "llama3.2:3b"
+}

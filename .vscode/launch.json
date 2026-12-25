@@ -11,6 +11,19 @@
       "subProcess": false
     },
     {
+      "name": "ContentCreator · AI Studio 2.3 · Рецензування",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ai_studio/launch.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false,
+      "args": [
+        "--study23",
+        "${input:study23}"
+      ]
+    },
+    {
       "name": "ContentCreator · Перевірити AI Studio з Ollama",
       "type": "debugpy",
       "request": "launch",
@@ -117,6 +130,37 @@
         {
           "label": "Перевірка пояснень у Llama 3.2 3B на шести парах",
           "value": "feedback"
+        }
+      ]
+    },
+    {
+      "id": "study23",
+      "type": "pickString",
+      "description": "Рецензування 120 синтетичних варіантів",
+      "options": [
+        {
+          "label": "Відтворити приватний evidence.json без Ollama",
+          "value": "replay"
+        },
+        {
+          "label": "Розпочати або продовжити повний локальний цикл",
+          "value": "run"
+        },
+        {
+          "label": "Стан виконання серії",
+          "value": "status"
+        },
+        {
+          "label": "Додаткові 90 відповідей локальної Phi-4 Mini",
+          "value": "blind"
+        },
+        {
+          "label": "Дозволяю надіслати лише 30 синтетичних наборів у Gemma 4 через Ollama Cloud",
+          "value": "cloud"
+        },
+        {
+          "label": "Зібрати оновлену панель з власної серії",
+          "value": "report"
         }
       ]
     }

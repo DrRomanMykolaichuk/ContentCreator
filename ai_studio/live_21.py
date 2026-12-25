@@ -164,7 +164,7 @@ def exercises(sdk, only=None):
 
 
 def show_summary(case, data):
-    print("AI Studio 2.2 · тестовий запуск ·", case)
+    print("AI Studio 2.3 · тестовий запуск ·", case)
     if case == "rag":
         for entry in data["results"]:
             print("✓" if entry["hit"] else "×", entry["source"], entry["top"])

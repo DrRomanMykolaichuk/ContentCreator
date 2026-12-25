@@ -15,7 +15,8 @@ from .models import (
     verify_model,
 )
 from .quality import workshop_checks
-from .specialists import ROLES, budget_key, contradictions, passed, specialists
+from .specialists import ROLES, passed, specialists
+from .numeric import apply_verified, calculations, checks as numeric_checks
 
 PROFILES = {
     "expert": (
@@ -44,7 +45,9 @@ PROFILES = {
     ),
 }
 LEGACY = "cc.review/2.1"
-RUBRIC = "cc.review/2.2"
+PREVIOUS = "cc.review/2.2"
+RUBRIC = "cc.review/2.3"
+STUDY = "cc.review/2.3-coded"
 
 
 def revision(job, rubric=RUBRIC):
@@ -60,7 +63,14 @@ def visible(b):
 
 def release_ok(job):
     """Only the current rubric can authorize a release, including restored projects."""
-    return _decision(job, RUBRIC)
+    if not _decision(job, RUBRIC):
+        return False
+    try:
+        return job["review"].get("calculations") == calculations(job) and not list(
+            numeric_checks(job)
+        )
+    except (IndexError, KeyError, ValueError, TypeError):
+        return False
 
 
 def _decision(job, rubric):
@@ -86,6 +96,19 @@ def _decision(job, rubric):
             return False
         if role == "expert" and [a.get("option") for a in answers] != expected:
             return False
+    if rubric == STUDY:
+        return (
+            r.get("rubric") == STUDY
+            and r.get("revision") == revision(job, STUDY)
+            and r.get("author") == job["identity"]
+            and r.get("reviewer") == job["reviewer"]
+            and r.get("problems") == []
+            and r.get("checks") == []
+            and r.get("studio", {}).get("blocks") == []
+            and r.get("coded") == dict.fromkeys([*ROLES, "critic"], "PASS")
+            and r.get("calculations") == calculations(job)
+            and not list(numeric_checks(job))
+        )
     if not all(
         r.get("critic", {}).get(k) == "PASS"
         for k in ("accuracy", "assessment", "design", "verdict")
@@ -203,9 +226,13 @@ def critique(job, course, docs, publish):
     return verdict
 
 
-def findings(job, studio, publish, rubric=RUBRIC):
-
-    verify_model(job)
+def findings(job, studio, publish, rubric=RUBRIC, panel=None):
+    if rubric == STUDY:
+        if panel is None:
+            raise ValueError("Missing coded panel")
+        assert_pair(job["identity"], job["reviewer"])
+    else:
+        verify_model(job)
     course = job["course"]
     rev = revision(job, rubric)
     report = {
@@ -252,13 +279,28 @@ def findings(job, studio, publish, rubric=RUBRIC):
     if len(dump(evidence).encode()) > 13500:
         issue("Скоротіть набір опорних фрагментів для рецензента.")
         return report
-    if rubric == RUBRIC:
-        checks = report["checks"] = list(contradictions(course, proven_key))
+    if rubric in (RUBRIC, STUDY):
+        report["calculations"] = calculations(job)
+        checks = report["checks"] = list(numeric_checks(job))
         for item in checks:
             issue(
                 f"#{item['lesson']}.{item['block']} · {item['reason']}",
                 item["lesson"] - 1,
             )
+    if rubric == STUDY:
+        # The controlled trial has one cited rule and three bounded decisions.
+        # Coded panels never authorize publication via release_ok.
+        report.update(panel(job))
+        report["student"] = report["profiles"]["expert"]["answers"]
+        for i, a in zip(graded, report["student"], strict=True):
+            if not a["correct"]:
+                issue(f"#{i + 1} · blind: {a['option']}", i)
+        for role, answer in report["coded"].items():
+            if answer != "PASS":
+                issue(
+                    f"{role} · {answer}", int(answer) - 1 if answer.isdigit() else None
+                )
+        return report
     # Only exact, unmodified input can reuse a completed blind attempt after an interruption.
     cache = job.setdefault("attempts", {}).setdefault(rev, {})
     for role in PROFILES:
@@ -346,6 +388,15 @@ def patch(job, report, publish, feedback):
     docs = chunks(job["brief"]["source"])
     scored = [j for j, l in enumerate(proposal["lessons"]) if l["mode"] == "score"]
     blind = dict(zip(scored, report.get("student", [])))
+    if any(x["field"] == "ambiguous" for x in report.get("checks", [])):
+        raise NeedsInstructor("Для цієї умови потрібне рішення викладача.")
+    if report["rubric"] in (RUBRIC, STUDY) and report.get("calculations"):
+        if apply_verified(proposal, report.get("checks", [])):
+            return proposal
+        if report["rubric"] == STUDY:
+            raise NeedsInstructor(
+                "Немає обчислюваної суперечності. Збережено оригінал."
+            )
     if any(
         row["verdict"] == "UNCERTAIN" for row in report.get("specialists", {}).values()
     ):
@@ -359,9 +410,17 @@ def patch(job, report, publish, feedback):
         if len(lesson["blocks"]) == 0:
             continue
         b = lesson["blocks"][0]
-        key = proven_key(b)
-        if report["rubric"] == RUBRIC:
-            key = key or budget_key(b, proposal["goal"])
+        if report["rubric"] == LEGACY:
+            key = proven_key(b)
+        else:
+            key = next(
+                (
+                    r["expected"]
+                    for r in calculations(job)
+                    if r["lesson"] == i + 1 and r["block"] == 1
+                ),
+                None,
+            )
         if key and key != b["key"]:
             b["key"] = key
             continue
@@ -484,10 +543,10 @@ def patch(job, report, publish, feedback):
     return proposal
 
 
-def review(job, studio, publish, repair=False, *, _rubric=RUBRIC):
+def review(job, studio, publish, repair=False, *, _rubric=RUBRIC, _panel=None):
     job.pop("approved", None)
     job.pop("review", None)
-    first = findings(job, studio, publish, _rubric)
+    first = findings(job, studio, publish, _rubric, _panel)
     job["review"] = first
     limit = job["brief"].get("repairs", 2) if repair else 0
     feedback = []
@@ -513,7 +572,7 @@ def review(job, studio, publish, repair=False, *, _rubric=RUBRIC):
             continue
         shadow = {**job, "course": candidate, "lessons": candidate["lessons"]}
         try:
-            result = findings(shadow, studio, publish, _rubric)
+            result = findings(shadow, studio, publish, _rubric, _panel)
         except Exception:
             log["rejected"] = [
                 "Повторну рецензію перервано. Збережено початкову версію."
@@ -525,4 +584,7 @@ def review(job, studio, publish, repair=False, *, _rubric=RUBRIC):
             log["accepted"] = True
             break
         feedback = log["rejected"] = result["problems"]
+        # A deterministic edit would produce exactly the same candidate again.
+        if _rubric == STUDY or any(c.get("expected") for c in first.get("checks", [])):
+            break
     job["state"] = "review" if _decision(job, _rubric) else "blocked"

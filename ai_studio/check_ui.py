@@ -1,6 +1,7 @@
 """Exercise UI on loopback with deterministic model replies, real HTTP and Chromium."""
 
 import os
+import zipfile
 import tempfile
 import threading
 import time
@@ -70,7 +71,20 @@ def run():
                 check.wait_for(timeout=40000)
                 assert p.locator("#job .primary").is_disabled()
                 for label in ["Факти", "Відповідність меті", "Пояснення"]:
-                    p.get_by_text(label+" · Без зауважень", exact=False).first.wait_for()
+                    p.get_by_text(
+                        label + " · Без зауважень", exact=False
+                    ).first.wait_for()
+                p.get_by_text("Друга думка без зміни курсу").click()
+                p.get_by_label("Інша локальна модель").fill("phi4-mini:latest")
+                with patch(
+                    "ai_studio.models.request",
+                    side_effect=lambda *args: fake_request(*args, reviewer="phi4-mini:latest"),
+                ):
+                    p.get_by_text("Рецензувати іншою моделлю").click()
+                    p.get_by_text("Попередня рецензія · llama3.2:3b").wait_for(
+                        timeout=40000
+                    )
+                assert not check.is_checked() and p.locator("#job .primary").is_disabled()
                 check.check()
                 assert p.locator("#job .primary").is_enabled()
                 for width in (375, 1310):
@@ -94,6 +108,24 @@ def run():
                 p.get_by_text("Пам’ять між курсами").click()
                 p.get_by_text("Видалити правило").click()
                 p.locator("#rules button").wait_for(state="detached")
+                p.click("#series")
+                p.get_by_text("Сліпі відповіді моделей", exact=True).wait_for(
+                    timeout=8000
+                )
+                assert p.locator("#trial progress").count() >= 2
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                assert p.locator("#trial-kit").is_hidden()
+                p.set_input_files(
+                    "#trial-log",
+                    dict(name="bad.json", mimeType="application/json", buffer=b"{}"),
+                )
+                p.get_by_text("Перевірте файл журналу", exact=False).wait_for()
+                if os.getenv("CC_TEST_EVIDENCE"):
+                    with p.expect_download(timeout=45000) as expert:
+                        p.set_input_files("#trial-log", os.environ["CC_TEST_EVIDENCE"])
+                    with zipfile.ZipFile(expert.value.path()) as z:
+                        assert "Coordinator.html" in z.namelist()
+                        assert len(z.namelist()) == 4 and z.testzip() is None
                 p.click("#compare")
                 p.check("#cloud")
                 assert p.is_visible("#remote")
