@@ -26,6 +26,7 @@ from .study29.protocol import (
     CHECKER,
     NAMES,
     ORDER,
+    ROLES,
     SLOTS,
     apply_edit,
     calibration,
@@ -248,6 +249,8 @@ class SpecialistTest(unittest.TestCase):
         self.assertEqual({k: v["calls"] for k, v in s["cost"].items()}, COUNTS)
         self.assertEqual(s["per_model"][AUTHOR["model"]]["calls"], 120)
         self.assertEqual(s["per_model"][CHECKER["model"]]["calls"], 1170)
+        self.assertEqual(s["diagnostics"]["stages"]["all"], [120, 90, 90, 90, 90, 90])
+        self.assertEqual(s["diagnostics"]["stages"]["control"], [30, 0, 0, 0, 0, 0])
         self.assertEqual(s["all"]["passed"], 120)
         self.assertEqual(s["all"]["candidate_targeted"], 90)
         self.assertEqual(s["all"]["candidate_control"], 0)
@@ -410,6 +413,8 @@ class SpecialistTest(unittest.TestCase):
                 page.goto((Path(tmp) / "Review-29.html").as_uri())
                 self.assertFalse(page.evaluate("window.bad"))
                 self.assertEqual(page.locator("#row option").count(), 120)
+                page.click("#sequence summary")
+                self.assertEqual(page.locator("#stages tr").count(), 6)
                 page.select_option("#filter", "target")
                 self.assertEqual(page.locator("#row option").count(), 90)
                 page.select_option("#kind", "FALSE")
@@ -433,3 +438,44 @@ class SpecialistTest(unittest.TestCase):
                 self.assertFalse(errors)
             finally:
                 browser.close()
+
+    def test_published_summary(self):
+        s = live.published()
+        self.assertEqual(s["measured"]["calls"], sum(COUNTS.values()))
+        self.assertNotIn("records", s)
+        self.assertNotIn("rows", s)
+        self.assertEqual(s["config"], config())
+        self.assertEqual({k: v["calls"] for k, v in s["cost"].items()}, COUNTS)
+        for role in ROLES:
+            assigned = s["fit"]["selected"][role]
+            points = s["fit"]["metrics"][role]
+            self.assertEqual(assigned, max(NAMES, key=lambda n: points[n]["points"]))
+        for score in s["scores"].values():
+            table = score["confusion"]
+            self.assertEqual(set(table), set(LABELS))
+            self.assertTrue(
+                all(sum(counts.values()) == 30 for counts in table.values())
+            )
+            exact = sum(table[k].get(k, 0) for k in LABELS)
+            self.assertEqual(score["exact"], exact)
+            self.assertEqual(score["false_holds"], 30 - table["OK"].get("OK", 0))
+            self.assertEqual(score["diagnosed"], exact - table["OK"].get("OK", 0))
+            self.assertEqual(score["stopped"], score["both_hold"] + score["new"])
+            self.assertEqual(
+                score["accepted"], score["stopped"] >= 86 and score["false_holds"] <= 3
+            )
+        for stats in [s["all"], s["changed"], *s["revisions"].values()]:
+            self.assertEqual(stats["total"], sum(stats["routes"].values()))
+            self.assertEqual(stats["total"], sum(stats["guards"].values()))
+            self.assertEqual(stats["total"], sum(stats["fields"].values()))
+            self.assertEqual(
+                stats["candidates"],
+                stats["candidate_targeted"]
+                + stats["candidate_wrong_field"]
+                + stats["candidate_control"],
+            )
+            self.assertLessEqual(stats["candidates"], stats["passed"])
+            self.assertLessEqual(
+                stats["passed"],
+                min(stats["stable"], stats["primary"], stats["independent"]),
+            )

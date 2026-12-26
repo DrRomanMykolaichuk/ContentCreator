@@ -78,6 +78,11 @@ footer{padding:10px 0 30px}
 <h2>Доля кожної пропозиції</h2>
 <div class="scroll"><table><thead><tr><th>Тип версії</th><th>Зберегти оригінал</th><th>Уточнити</th><th>Відхилити правку</th><th>Кандидат</th><th>З них у потрібному полі</th></tr></thead><tbody id="routes"></tbody></table></div>
 <p class="caption">За початкового OK або невизначеності правка лишається пробною. Щоб стати кандидатом, потрібні конкретний діагноз, новий текст, допуск обох рецензентів і правильний вибір незалежного перевіряльника в обох порядках. Успіх цього тесту не доводить правильності тексту.</p>
+<details id="sequence"><summary>На якому кроці відхилено пропозиції?</summary>
+<p>Кожен рядок додає одну вимогу до попередньої. Три праві стовпчики ділять усі пропозиції за тим, якого поля торкнувся редактор та чи було втручання.</p>
+<div class="scroll"><table><thead><tr><th>Після перевірки</th><th>Усі</th><th>Потрібне поле</th><th>Інше поле</th><th>Контроль</th></tr></thead><tbody id="stages"></tbody></table></div>
+<p id="order" class="caption"></p><p id="copy" class="caption"></p>
+</details>
 <details><summary>Моделі, токени й час запитів</summary>
 <div class="scroll"><table><thead><tr><th>Модель</th><th>Запити</th><th>Повтори</th><th>Вхідні токени</th><th>Вихідні токени</th><th>Секунди</th></tr></thead><tbody id="cost"></tbody></table></div><p id="timing"></p></details>
 </section>

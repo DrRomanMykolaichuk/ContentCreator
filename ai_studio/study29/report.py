@@ -117,6 +117,45 @@ def roles(rows):
     return result
 
 
+def diagnostics(rows):
+    """Descriptive checks after collection. Never feed back into decisions."""
+    controls = {r["topic"]: r for r in rows if r["truth"] == "OK"}
+    subsets = {
+        "all": rows,
+        "control": list(controls.values()),
+        "field": [r for r in rows if r["right_field"]],
+        "other": [r for r in rows if r["truth"] != "OK" and not r["right_field"]],
+    }
+    stages = {}
+    for label, items in subsets.items():
+        concrete = [r for r in items if r["decision"] in ROLES.values()]
+        valid = [r for r in concrete if r["result"]["guard"] == "ok"]
+        primary = [r for r in valid if r["result"]["primary"] == "OK"]
+        second = [r for r in primary if r["result"]["independent"] == "OK"]
+        final = [r for r in second if r["result"]["stable"]]
+        if final != [r for r in items if r["result"]["route"] == "candidate"]:
+            raise ValueError("Inconsistent candidate count")
+        stages[label] = [
+            len(v) for v in (items, concrete, valid, primary, second, final)
+        ]
+    return {
+        "stages": stages,
+        "unchanged": sum(r["task"] == r["changed"] for r in rows),
+        "verbatim_control": sum(
+            r["truth"] != "OK" and r["changed"] == controls[r["topic"]]["task"]
+            for r in rows
+        ),
+        "over_12_words": sum(len(r["edit"]["text"].split()) > 12 for r in rows),
+        "both_controls": sum(
+            r["independent"]["forward"] == r["independent"]["reverse"] == "BOTH"
+            for r in controls.values()
+        ),
+        "both_revisions": sum(
+            r["second"]["forward"] == r["second"]["reverse"] == "BOTH" for r in rows
+        ),
+    }
+
+
 def compute(records):
     session = Session(records=records)
     run = execute(session)
@@ -153,6 +192,7 @@ def compute(records):
         "cost": by_stage,
         "scores": {name: initial(rows, name) for name in METHODS},
         "roles": roles(rows),
+        "diagnostics": diagnostics(rows),
         "contrast": {name: contrast(rows, name) for name in METHODS[:-1]},
         "order": {
             "controls": sum(consistent(r["task"], r["independent"]) for r in clean),

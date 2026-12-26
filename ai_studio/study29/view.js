@@ -65,6 +65,12 @@ for(const [kind,label] of Object.entries(types)){
   tr($('routes'),[label,...Object.keys(routes).map(k=>a.routes[k]||0),kind==='OK'?'—':a.candidate_targeted])
   $('kind').add(new Option(label,kind))
 }
+const diag=s.diagnostics
+for(const [i,label] of ['Усі пропозиції','Є конкретне зауваження','Пройдено технічну перевірку','Вибрані ролі дали OK','Незалежно отримано OK','Підтверджено ключ у двох порядках'].entries()){
+  tr($('stages'),[label,...['all','field','other','control'].map(k=>diag.stages[k][i])],i===5?'active':'')
+}
+$('order').textContent='На 30 початкових контролях незалежний рецензент підтвердив ключ у двох порядках у '+s.order.controls+' випадках. Двічі вибрав обидві альтернативи у '+diag.both_controls+' контрольних і '+s.order.both+' із 30 неоднозначних версій. Після редагування двічі обрав обидві у '+diag.both_revisions+' зі 120 випадків.'
+$('copy').textContent='Без змін залишилось '+diag.unchanged+' текстів. Повний збіг відредагованої версії з контрольним текстом у групі · '+diag.verbatim_control+' із 90. Понад 12 слів у пропозиції · '+diag.over_12_words+' зі 120. Прохання до редактора про довжину перевірено окремо, воно не входило до критеріїв відбору.'
 for(const [name,x] of Object.entries(s.per_model)){
   tr($('cost'),[name,fmt(x.calls),x.retries,fmt(x.input_tokens),fmt(x.output_tokens),fmt(x.seconds)])
 }
