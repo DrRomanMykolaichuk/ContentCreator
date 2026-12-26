@@ -35,6 +35,8 @@ def main():
     command = ["ai_studio", *sys.argv[1:]]
     if sys.argv[1:2] == ["--diagnostic"]:
         command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
+    elif sys.argv[1:2] == ["--study29"]:
+        command = ["ai_studio.study29", sys.argv[2], "--open"]
     elif sys.argv[1:2] == ["--study28"]:
         command = ["ai_studio.study28", sys.argv[2], "--open"]
     elif sys.argv[1:2] == ["--study27"]:

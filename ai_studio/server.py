@@ -38,6 +38,12 @@ from .review import (
 from .storage import Store
 from .study27.live import Card, diagnose
 from .study28.live import ReviewCard, diagnose as verify_card
+from .study29.live import (
+    Card as Card29,
+    Search as Search29,
+    diagnose as diagnose29,
+    overview as overview29,
+)
 from .workflow import compose, design, review, revise_id
 
 WEB = Path(__file__).parent / "web"
@@ -303,6 +309,46 @@ def create_app(home=None, port=PORT):
 
     evidence = store.home / "study23" / "evidence.json"
     overview = Path(__file__).parent / "study23" / "summary.json"
+
+    @app.get("/api/study29")
+    def specialist_overview():
+        return overview29()
+
+    @app.post("/api/study29/diagnose")
+    def specialist_card(card: Card29 | Search29):
+        try:
+            return diagnose29(card)
+        except httpx.HTTPError as exc:
+            raise HTTPException(
+                503, "Перевірте доступність Ollama та локальних моделей."
+            ) from exc
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(400, str(exc)[:280]) from exc
+
+    @app.post("/api/study29/replay")
+    def replay_specialists(log: dict):
+        from .study29.kit import page
+        from .study29.report import replay
+
+        try:
+            report = page(replay(json.loads(log["evidence"])))
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            AttributeError,
+            OverflowError,
+            RecursionError,
+        ) as exc:
+            raise HTTPException(
+                400, "Перевірте цілісність журналу та відповідність протоколу 2.9."
+            ) from exc
+        return Response(
+            report,
+            media_type="text/html",
+            headers={"Content-Disposition": 'attachment; filename="Review-29.html"'},
+        )
 
     @app.get("/api/study28")
     def evidence_overview():
@@ -640,7 +686,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["choice"])
             if "reviewer" not in job:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.8.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.9.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -650,7 +696,7 @@ def create_app(home=None, port=PORT):
             job = get(id, ["blocked", "review"])
             if not job.get("reviewer"):
                 raise HTTPException(
-                    409, "Створіть новий проєкт 2.8 з незалежним рецензентом."
+                    409, "Створіть новий проєкт 2.9 з незалежним рецензентом."
                 )
             prior = job.get("review", {})
             historic = prior.get("rubric") in (
@@ -797,7 +843,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["error"])
             if "brief" in job and "reviewer" not in job["brief"]:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.8.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.9.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")
