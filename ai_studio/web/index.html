@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.8</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.9</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="special29">Рецензія і правка 2.9</button>
   <button id="evidence28">Докази й стійкість 2.8</button>
   <button id="pedagogy">Педагогічна перевірка 2.7</button>
   <button id="arbitrate">Арбітраж 2.6</button>
@@ -63,6 +64,45 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot29" hidden>
+  <div class="overline">AI Studio 2.9 · 48 калібрувальних і 120 контрольних версій</div>
+  <h1>Рецензія та правка на копії</h1>
+  <p>Знайдіть правило, перевірте обидві відповіді та пояснення. Редактор запропонує одну зміну. Інша модель перевірить копію без доступу до попередніх рішень.</p>
+  <div id="overview29"></div>
+  <details class="panel"><summary>Відтворити приватний звіт без Ollama</summary>
+    <form id="replay29">
+      <label>Журнал evidence.json серії 2.9<input type="file" accept=".json" id="log29" required></label>
+      <button type="submit">Відтворити локально</button>
+      <p id="status29" role="status"></p>
+    </form>
+  </details>
+  <h2>Перевірити завдання</h2>
+  <form class="panel" id="card29">
+    <div class="cols29">
+      <label>Приклад<select id="example29"><option value="">Власне завдання</option></select></label>
+      <label>Мова матеріалу<select id="lang29"><option value="uk">Українська</option><option value="en">English</option></select></label>
+    </div>
+    <label>Правила для пошуку, кожне з нового рядка<textarea id="refs29" rows="5" required></textarea></label>
+    <small>Введіть від 2 до 60 коротких фрагментів. Для пошуку потрібен лише текст запитання.</small>
+    <label>Запитання<textarea id="question29" rows="2" maxlength="460" required></textarea></label>
+    <div class="cols29">
+      <label>Відповідь A<input id="a29" required maxlength="460"></label>
+      <label>Відповідь B<input id="b29" required maxlength="460"></label>
+    </div>
+    <label>Ключ<select id="key29"><option>A</option><option>B</option></select></label>
+    <label>Пояснення<textarea id="why29" rows="2" required maxlength="460"></textarea></label>
+    <label>Режим<select id="mode29">
+      <option value="find">Знайти правило без Ollama</option>
+      <option value="review">Отримати дві рецензії · 10 запитів</option>
+      <option value="revise">Запропонувати правку й перевірити копію · 21 запит</option>
+    </select></label>
+    <p class="hint29">Пробна правка не змінює курс або ключ. Повний цикл може тривати кілька хвилин через завантаження моделей.</p>
+    <div class="actions"><button class="primary" type="submit">Виконати</button><button id="clear29" type="reset">Очистити</button></div>
+    <p id="progress29" role="status"></p>
+  </form>
+  <div id="output29" aria-live="polite"></div>
+  <p>Щоб запустити власну серію, у VS Code виберіть Run and Debug → ContentCreator · AI Studio 2.9 · Рецензії та правки 120 версій.</p>
 </section>
 <section id="pilot28" hidden>
   <div class="overline">AI Studio 2.8 · Перевірка з опорою на джерела</div>

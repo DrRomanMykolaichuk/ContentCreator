@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Studio 2.9 · Рецензії та правки</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#172f41;--muted:#52697a;--line:#dae4e8;--accent:#076854;--bg:#f2f6f7;--error:#99421c;--mist:#e3f2eb;--warm:#fff0e3}
+*{box-sizing:border-box}body,h1,h2,h3,p,blockquote{margin:0}
+body{background:var(--bg);font-variant-numeric:tabular-nums}
+main,.head{max-width:1210px;margin:auto;padding:26px clamp(14px,4vw,44px)}
+header{background:#133147;color:white}.head{padding-block:16px;font-size:.9rem}.brand{font-weight:680}.brand b{color:#113949;background:#acf0da;border-radius:5px;padding:5px 8px;margin-right:9px}
+a{color:inherit;text-underline-offset:4px}.line,.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.13;letter-spacing:-.04em;margin:9px 0 14px}
+h2{font-size:1.3rem;line-height:1.3;letter-spacing:-.02em;margin:1px 0 10px}
+h3{font-size:1rem;margin-bottom:7px}
+p,small{font-size:.91rem;color:var(--muted)}p+p,.caption{margin-top:10px}
+.caption,small{font-size:.84rem}.lead{max-width:900px;font-size:1rem}
+.tag{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;font-weight:740;color:var(--accent)}
+.status{background:var(--mist);color:#0b5d50;border-left:4px solid currentColor;border-radius:5px;padding:13px 15px;font-size:.93rem;margin:16px 0;font-weight:600}
+.warn{background:var(--warm);color:var(--error)}.ok{color:var(--accent)}
+.metrics,.split,.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.metric{background:white;border:1px solid var(--line);padding:clamp(14px,2.3vw,25px);border-radius:14px;min-width:0}
+.card,footer,.split{margin-top:18px}.split{grid-template-columns:repeat(2,minmax(0,1fr))}.split .card{margin-top:0}
+.metric{padding:17px;display:flex;flex-direction:column}.metric b{font-size:.9rem}.big{font-size:2.15rem;font-weight:720;letter-spacing:-.04em;line-height:1.15;padding:11px 0 6px;margin-top:auto}
+.big span{font-size:1.15rem;font-weight:500;color:var(--muted)}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:right}td,th{padding:10px 9px;border-bottom:1px solid var(--line);line-height:1.35}
+th{font-size:.79rem;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+td{white-space:nowrap}tr.active{background:var(--mist);font-weight:650}summary{font-size:.93rem;font-weight:670;cursor:pointer;color:var(--accent)}details{margin-top:15px}details p{margin-top:9px}
+.bar{height:10px;background:#e2eaee;border-radius:6px;overflow:hidden;margin:7px 0 12px;display:flex}.bar span{background:#12866e}.bar .miss{background:#85a7be}.bar .uncertain{background:#e1a35d}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.8rem;margin:12px 0 15px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--c);border-radius:2px;margin-right:5px}
+.reason{font-size:.89rem}.reason+.reason{margin-top:15px}
+.filters{grid-template-columns:1fr 1.3fr 1fr;gap:12px;margin-block:17px 12px}
+input,select,button{max-width:100%;min-width:0;padding:10px;border-radius:8px;background:white;border:1px solid #a9bbc5;color:#183c50;font:inherit;font-size:.89rem;font-weight:500}
+select,button{cursor:pointer}button{font-weight:650}button:hover{background:var(--mist)}button:disabled{opacity:.4;cursor:default}
+label{display:grid;gap:5px;min-width:0;font-weight:620;font-size:.82rem;color:var(--muted)}
+:focus-visible{outline:3px solid #5587ab;outline-offset:2px}#row{flex:1;min-width:130px}
+#card{margin-top:22px;overflow-wrap:anywhere}#card h2{margin-block:12px}#card p{margin:8px 0}
+blockquote,.revision{background:#eef5f7;padding:14px 16px;font-size:.94rem;margin:12px 0;border-radius:8px;white-space:pre-wrap}
+blockquote{background:#eaf6f1;border-inline-start:3px solid #209274}.revision.changed{background:#ffefe1;border-inline-start:3px solid #bf672f}
+#card .split{margin:0;gap:12px}#card .split>*{min-width:0}#card .split .revision{margin:6px 0}
+footer{padding:10px 0 30px}
+@media(max-width:820px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.split,.filters{grid-template-columns:minmax(0,1fr)}.metric{padding:13px}.big{font-size:1.85rem}.big span{font-size:.96rem}.card{padding:15px}#row{flex-basis:100%}.head{font-size:.83rem}}
+@media print{body{background:white}.filters,button,.head a{display:none}main{padding:0}.card{break-inside:avoid}.scroll{overflow:visible}td,th{padding:5px;font-size:.73rem}}
+</style>
+</head>
+<body>
+<header><div class="head"><span class="brand"><b>CC</b> ContentCreator / AI Studio 2.9</span><a href="#inspect">Переглянути 120 рецензій ↓</a></div></header>
+<main>
+<div class="line"><span class="tag">Локальний експеримент · чотири моделі Ollama</span><small id="volume"></small></div>
+<h1>Що змінює автоматична правка?</h1>
+<p class="lead">Моделі відкалібровано на 48 окремих версіях. У контрольній серії перевірено 30 нових завдань із чотирма версіями кожного. Для всіх створено й повторно перевірено пробні правки. Еталон задано внесеними змінами. Людської експертизи не було.</p>
+<div id="status" class="status"></div>
+<div class="metrics" id="metrics"></div>
+<section class="card">
+<div class="tag">01 · Первинна перевірка</div>
+<h2>Чи вдалося відрізнити помилку від контролю?</h2>
+<div class="scroll"><table><thead><tr><th>Рецензент</th><th>Зупинено<br>з 90</th><th>Хибні зупинки<br>з 30</th><th>Точна причина<br>з 90</th><th>Точні рішення<br>зі 120</th><th>Невизначено<br>зі 120</th><th>Нові зупинки<br>з 90 пар</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="caption">Нова зупинка означає, що контроль пройшов, а змінена версія цього ж завдання отримала зауваження або невизначене рішення. Невизначеність зупиняє картку і не зараховується як точний діагноз.</p>
+<details><summary>Вибір спеціалістів за результатами калібрування</summary>
+<div class="scroll"><table><thead><tr><th>Роль</th><th>Gemma 4</th><th>Mistral 7B</th><th>Вибрана модель</th><th>На нових 120</th></tr></thead><tbody id="fit"></tbody></table></div>
+<p class="caption">Для кожної ролі порівнюється середнє чутливості й специфічності до відповідного дефекту. Калібрування виконано раніше, ніж контрольний експеримент. Кожна роль має 12 позитивних і 36 негативних прикладів для добору.</p>
+<p id="search"></p></details>
+</section>
+<section class="split">
+<div class="card"><div class="tag">02 · Внесені зміни</div>
+<h2>Точність за типом помилки</h2>
+<div class="legend"><span style="--c:#12866e">Точно</span><span style="--c:#85a7be">Інша причина</span><span style="--c:#e1a35d">Невизначено</span><span style="--c:#e2eaee">Пропуск</span></div>
+<div id="diagnoses"></div><p id="pairs" class="caption"></p></div>
+<div class="card"><div class="tag">03 · Після редагування</div>
+<h2>Що пройшло обидві перевірки?</h2>
+<div class="scroll"><table><thead><tr><th>Показник</th><th>Змінені<br>з 90</th><th>Контроль<br>з 30</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p id="risks" class="caption"></p></div>
+</section>
+<section class="card">
+<div class="tag">04 · Рішення щодо копії</div>
+<h2>Доля кожної пропозиції</h2>
+<div class="scroll"><table><thead><tr><th>Тип версії</th><th>Зберегти оригінал</th><th>Уточнити</th><th>Відхилити правку</th><th>Кандидат</th><th>З них у потрібному полі</th></tr></thead><tbody id="routes"></tbody></table></div>
+<p class="caption">За початкового OK або невизначеності правка лишається пробною. Щоб стати кандидатом, потрібні конкретний діагноз, новий текст, допуск обох рецензентів і правильний вибір незалежного перевіряльника в обох порядках. Успіх цього тесту не доводить правильності тексту.</p>
+<details><summary>Моделі, токени й час запитів</summary>
+<div class="scroll"><table><thead><tr><th>Модель</th><th>Запити</th><th>Повтори</th><th>Вхідні токени</th><th>Вихідні токени</th><th>Секунди</th></tr></thead><tbody id="cost"></tbody></table></div><p id="timing"></p></details>
+</section>
+<section class="card" id="inspect">
+<div class="line"><div class="tag">05 · Перегляд рецензій</div><b id="count"></b></div>
+<h2>Зіставте вихідне завдання та правку</h2>
+<div class="filters">
+<label>Внесена зміна<select id="kind"><option value="">Усі типи</option></select></label>
+<label>Рішення або помилка<select id="filter"><option value="">Усі рішення</option><option value="exact">Точна категорія</option><option value="miss">Пропущено дефект</option><option value="blocked">Хибно зупинено контроль</option><option value="unsure">Невизначено</option><option value="wrong">Змінено інше поле</option><option value="keep">Зберегти початковий текст</option><option value="hold">Залишити на уточнення</option><option value="rollback">Відхилити правку</option><option value="candidate">Кандидат на заміну</option><option value="target">Кандидат у потрібному полі</option><option value="risky">Кандидат із ризиком</option></select></label>
+<label>Код або текст<input type="search" id="term" placeholder="T01, поріг, stack…"></label>
+</div>
+<div class="line"><button id="prev" aria-label="Попередня версія">←</button><select id="row" aria-label="Виберіть версію"></select><button id="next" aria-label="Наступна версія">→</button><button id="reset">Скинути</button></div>
+<div id="card" aria-live="polite"></div>
+</section>
+<footer><p>Початкові сценарії синтетичні. Запити про однакові альтернативи та їхній порядок спільні лише в межах групи до редагування. Кожну відредаговану копію перевірено заново. Ця автономна панель працює без мережі та не змінює курс.</p><p id="version"></p></footer>
+</main>
+<script type="application/json" id="data">__RESULT__</script>
+<script>__SCRIPT__</script>
+</body></html>

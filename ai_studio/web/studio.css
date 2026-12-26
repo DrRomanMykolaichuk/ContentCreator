@@ -32,3 +32,14 @@ label{display:block;font-weight:600;font-size:14px;margin-top:15px}input,select,
 #pilot28 #out28{overflow-wrap:anywhere}#pilot28 blockquote{margin:6px 0 21px;padding:14px;border-inline-start:3px solid var(--teal);background:#f3f7f5;font-size:.95rem;white-space:pre-wrap}
 #pilot28 small{display:block;margin-block:8px}#pilot28 .panel{min-width:0}#pilot28 select{max-width:100%}
 @media(max-width:660px){#pilot28 .cols28{grid-template-columns:minmax(0,1fr)}#pilot28 .panel{padding:14px}}
+#pilot29{min-width:0;overflow-wrap:anywhere}
+#pilot29 .cols29,#pilot29 .summary29{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pilot29 .summary29{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 14px}
+#pilot29 .summary29 b{display:block;margin-top:auto;font-size:1.45rem;color:var(--teal);font-variant-numeric:tabular-nums}
+#pilot29 :is(.cols29,.summary29) .panel{padding:16px;margin:0;display:flex;flex-direction:column}
+#pilot29 :is(.cols29,.summary29)>*{min-width:0}
+#pilot29 small,#pilot29 .hint29{font-size:.86rem;color:var(--muted);display:block;margin-block:6px 10px}
+#pilot29 .panel select{max-width:100%}#pilot29 blockquote{background:#e6f1ed;border-left:3px solid var(--teal);margin:8px 0 18px;padding:14px}
+#pilot29 .actions{margin-top:18px}#output29 .cols29{margin-bottom:16px}#pilot29 #progress29{margin-bottom:0}
+@media(max-width:810px){#pilot29 .summary29{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#pilot29 .cols29{grid-template-columns:minmax(0,1fr);gap:4px}#pilot29 .panel{padding:15px}}
