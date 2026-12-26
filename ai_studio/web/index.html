@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.3</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.4</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="paired">Порівняння 2.4</button>
   <button id="series">Дослідження 2.3</button>
   <h3>Останні проєкти</h3><nav id="projects"></nav>
   <div class="local">Дані проєкту зберігаються на цьому комп’ютері.</div>
@@ -51,6 +52,21 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="calibration" hidden>
+  <div class="overline">AI Studio 2.4　·　Синтетичні дані</div>
+  <h1>Рецензенти на тих самих завданнях</h1>
+  <p>Дві серії на 30 темах. Кожна містить 120 початкових версій і 90 повторних перевірок правок. Критерії допуску однакові.</p>
+  <div id="paired-summary" aria-live="polite"></div>
+  <form id="paired-form" class="panel">
+    <h2>Зіставити власні журнали</h2>
+    <p>Виберіть два файли evidence.json з різних прогонів. Програма відтворить рішення на цьому комп’ютері та збере архів із панеллю координатора й бланками A і B.</p>
+    <label>Базова серія<input type="file" id="base-log" required accept=".json,application/json"></label>
+    <label>Повторна серія<input type="file" id="new-log" required accept=".json,application/json"></label>
+    <button class="primary">Перевірити й завантажити ZIP</button>
+    <p id="paired-status" aria-live="polite"></p>
+  </form>
+  <p>Запустити серію можна через Run and Debug → ContentCreator · AI Studio 2.4 · Порівняння рецензентів.</p>
 </section>
 <section id="trial" hidden>
   <div class="overline">Експеримент 2.3　·　Синтетичні дані</div>

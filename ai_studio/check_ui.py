@@ -11,7 +11,10 @@ from unittest.mock import patch
 import uvicorn
 from playwright.sync_api import sync_playwright
 
+from .bridge import engine
 from .server import create_app
+from .storage import Store
+from .test_24 import fixture
 from .test_studio import fake_identity, fake_request
 
 
@@ -23,6 +26,10 @@ def run():
         patch("ai_studio.models.request", side_effect=fake_request),
         patch("ai_studio.server.catalogue", return_value={"gemma4:latest": {}}),
     ):
+        with engine() as studio:
+            disputed = fixture(studio, defect=True)
+            disputed["brief"]["idea"] = "Контрольна суперечка"
+            Store(tmp).put(disputed)
         app = create_app(tmp, port)
         server = uvicorn.Server(
             uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error")
@@ -78,13 +85,17 @@ def run():
                 p.get_by_label("Інша локальна модель").fill("phi4-mini:latest")
                 with patch(
                     "ai_studio.models.request",
-                    side_effect=lambda *args: fake_request(*args, reviewer="phi4-mini:latest"),
+                    side_effect=lambda *args: fake_request(
+                        *args, reviewer="phi4-mini:latest"
+                    ),
                 ):
                     p.get_by_text("Рецензувати іншою моделлю").click()
                     p.get_by_text("Попередня рецензія · llama3.2:3b").wait_for(
                         timeout=40000
                     )
-                assert not check.is_checked() and p.locator("#job .primary").is_disabled()
+                assert (
+                    not check.is_checked() and p.locator("#job .primary").is_disabled()
+                )
                 check.check()
                 assert p.locator("#job .primary").is_enabled()
                 for width in (375, 1310):
@@ -126,6 +137,28 @@ def run():
                     with zipfile.ZipFile(expert.value.path()) as z:
                         assert "Coordinator.html" in z.namelist()
                         assert len(z.namelist()) == 4 and z.testzip() is None
+                p.click("#paired")
+                if os.getenv("CC_TEST_COMPARISON"):
+                    p.set_input_files("#base-log", os.environ["CC_TEST_EVIDENCE"])
+                    p.set_input_files("#new-log", os.environ["CC_TEST_COMPARISON"])
+                    with p.expect_download(timeout=80000) as paired:
+                        p.click("#paired-form button")
+                    with zipfile.ZipFile(paired.value.path()) as z:
+                        assert "ДРУГА СЕРІЯ" in z.read("Coordinator.html").decode()
+                        assert b"paired24" not in z.read("Reader-A.html")
+                        assert b"paired24" not in z.read("Reader-B.html")
+                p.get_by_text("Контрольна суперечка", exact=False).first.click()
+                p.get_by_text("Відкрити виправлену копію", exact=False).click()
+                p.get_by_label("Обґрунтування викладача").fill(
+                    "20 плюс 4 дорівнює 24, правильна друга відповідь."
+                )
+                p.get_by_text("Підтвердити ключ і перейти", exact=False).click()
+                p.get_by_text("Викладач підтвердив обчислення").wait_for()
+                assert p.locator("#job .primary").is_disabled()
+                p.locator("#job input[type=checkbox]").check()
+                p.locator("#job .primary").click()
+                p.wait_for_selector("#job .actions a", timeout=40000)
+                assert not p.is_visible("#alert")
                 p.click("#compare")
                 p.check("#cloud")
                 assert p.is_visible("#remote")

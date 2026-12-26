@@ -24,6 +24,9 @@ def guide(browser, job, tests):
         f"<p>{e(v['finding'])}</p><small>{e(v['excerpt'])}</small></article>"
         for k, v in review.get("specialists", {}).items()
     )
+    if review.get("resolution"):
+        heading = tr("Обґрунтування викладача", "Instructor rationale")
+        notes += f"<article><strong>{heading}</strong><p>{e(review['resolution']['reason'])}</p></article>"
     minutes = 0
     route = []
     for l in c["lessons"]:
