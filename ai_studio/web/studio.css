@@ -23,3 +23,12 @@ label{display:block;font-weight:600;font-size:14px;margin-top:15px}input,select,
 #pilot27 .scroll27{overflow-x:auto;margin:18px 0}#pilot27 table{font-size:.88rem;width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}#pilot27 th,#pilot27 td{padding:10px;border-bottom:1px solid var(--line)}#pilot27 tr:last-child{background:#e1ede6;font-weight:700}#pilot27 th:first-child,#pilot27 td:first-child{text-align:left}#pilot27 :is(td,th){min-width:6em}#pilot27 .grid>*{min-width:0;overflow-wrap:anywhere}#pilot27 p{margin-bottom:14px}#pilot27 .actions{margin-top:15px}#pilot27 select{max-width:100%}
 #pilot27 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#summary27 progress{width:100%;accent-color:var(--teal)}#summary27 .panel:nth-child(2) progress{accent-color:#b04829}#pilot27 #decisions27 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:570px){#pilot27 .grid{grid-template-columns:minmax(0,1fr)}#pilot27 .panel{padding:16px}}
+#pilot28 .cols28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pilot28 .cols28 .panel{margin:0;padding:18px}
+#pilot28 .cols28>*{min-width:0}#pilot28 :is(p,details,.cols28,h2){margin-block:14px}
+#pilot28 .scroll28{overflow:auto;max-width:100%}
+#pilot28 table{font-size:.88rem;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;width:100%}
+#pilot28 :is(td,th){text-align:right;padding:12px 9px;border-bottom:1px solid var(--line);min-width:6em}#pilot28 :is(td,th):first-child{text-align:left}
+#pilot28 #out28{overflow-wrap:anywhere}#pilot28 blockquote{margin:6px 0 21px;padding:14px;border-inline-start:3px solid var(--teal);background:#f3f7f5;font-size:.95rem;white-space:pre-wrap}
+#pilot28 small{display:block;margin-block:8px}#pilot28 .panel{min-width:0}#pilot28 select{max-width:100%}
+@media(max-width:660px){#pilot28 .cols28{grid-template-columns:minmax(0,1fr)}#pilot28 .panel{padding:14px}}

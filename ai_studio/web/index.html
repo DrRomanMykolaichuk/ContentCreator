@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.7</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.8</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="evidence28">Докази й стійкість 2.8</button>
   <button id="pedagogy">Педагогічна перевірка 2.7</button>
   <button id="arbitrate">Арбітраж 2.6</button>
   <button id="adaptive">Рецензування 2.5</button>
@@ -62,6 +63,44 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot28" hidden>
+  <div class="overline">AI Studio 2.8 · Перевірка з опорою на джерела</div>
+  <h1>Чому саме ця відповідь?</h1>
+  <p>Чотири локальні моделі, 30 нових завдань і 120 версій. Для кожної альтернативи та пояснення модель окремо вибирає джерело. Два додаткові запити перевіряють, чи змінюється вибір після перестановки A та B.</p>
+  <div id="metrics28"></div>
+  <details class="panel">
+    <summary>Відтворити журнал і переглянути кожне рішення</summary>
+    <form id="replay28">
+      <label>Файл evidence.json серії 2.8<input type="file" accept=".json" id="log28" required></label>
+      <button type="submit">Відтворити локально</button>
+      <p id="status28" role="status"></p>
+    </form>
+  </details>
+  <h2>Перевірити завдання</h2>
+  <p>Виберіть приклад або введіть два фрагменти. Один описує цільове завдання, інший дає змогу виявити правдиве, але недоречне пояснення. Цю перевірку не враховано в дозволі на експорт SCORM.</p>
+  <form class="panel" id="card28">
+    <div class="cols28">
+      <label>Приклад<select id="example28"><option value="">Власне запитання</option></select></label>
+      <label>Локальна перевірка<select id="model28"></select></label>
+    </div>
+    <div class="cols28">
+      <div><label>Назва джерела 1<input id="name281" maxlength="48" required></label>
+      <label>Фрагмент 1<textarea id="ref281" rows="4" maxlength="900" required></textarea></label></div>
+      <div><label>Назва джерела 2<input id="name282" maxlength="48" required></label>
+      <label>Фрагмент 2<textarea id="ref282" rows="4" maxlength="900" required></textarea></label></div>
+    </div>
+    <label>Цільове джерело<select id="focus28"><option value="1">1</option><option value="2">2</option></select></label>
+    <label>Запитання<textarea id="question28" rows="2" maxlength="900" required></textarea></label>
+    <div class="cols28"><label>Відповідь A<input id="answer28a" maxlength="900" required></label><label>Відповідь B<input id="answer28b" maxlength="900" required></label></div>
+    <label>Правильна відповідь<select id="key28"><option>A</option><option>B</option></select></label>
+    <label>Пояснення<textarea id="why28" rows="3" maxlength="900" required></textarea></label>
+    <small>Кожна модель отримує п’ять запитів без ключа. Перестановка виконується автоматично. Дані обробляються на цьому комп’ютері.</small>
+    <div class="actions"><button class="primary">Перевірити з джерелами</button><button type="reset" id="reset28">Очистити</button></div>
+    <p role="status" id="run28"></p>
+  </form>
+  <div id="out28" aria-live="polite"></div>
+  <p>Для повної серії виберіть Run and Debug → ContentCreator · AI Studio 2.8 · Докази і стійкість 120 версій.</p>
 </section>
 <section id="pilot27" hidden>
   <div class="overline">AI Studio 2.7 · MCP і вибір моделей</div>
