@@ -11,6 +11,7 @@ from ..decisions import route
 from ..numeric import calculations, checks
 from ..reliability.kit import materials, page
 from ..reliability.run import load, save
+from ..review import changes
 from ..study22 import base
 from ..study23.blind import questions
 from .calls import PROTOCOL, SAMPLING, calibration, token, validate
@@ -87,6 +88,12 @@ def summarize(rows):
     bad = [x for x in rows if x["condition"] != "clean"]
     # Three independently repaired versions converge to one unique document per topic.
     distinct = {x["topic"]: x["recheck"] for x in bad}
+    if len(distinct) * 3 != len(bad) or any(
+        x["recheck"] != distinct[x["topic"]] for x in bad
+    ):
+        raise ValueError(
+            "Corrected versions no longer share a single decision per topic"
+        )
     return {
         "clean": sum(x["eligible"] for x in good),
         "blocked": sum(x["blocked"]["combined"] for x in bad),
@@ -120,6 +127,8 @@ def compute(records):
     decisions = {k: {} for k in schemes}
     refs = {(t, v): c for t, v, _, c in samples()}
     audited = {}
+    proposals = {}
+    originals = {(t, v): j["course"] for t, v, j, _ in samples()}
     with engine() as studio:
         for phase, t, v, job in scenarios():
             family = (
@@ -128,6 +137,10 @@ def compute(records):
                 else FAMILIES[(int(t[1:]) - 1) // 4]
             )
             course_hash = models.fingerprint(job["course"])
+            if phase == "recheck":
+                proposals[t, v] = changes(originals[t, v], job["course"])
+                if len(proposals[t, v]) != 1:
+                    raise ValueError("Expected one corrected field")
             if course_hash not in audited:
                 audited[course_hash] = studio.audit(job["course"])["blocks"]
             for name, scheme in schemes.items():
@@ -158,6 +171,7 @@ def compute(records):
                     condition=v,
                     eligible=passed,
                     exact=final["exact"],
+                    proposed=proposals.get((t, v), []),
                     recheck=recheck,
                     restored=bool(recheck and passed),
                 )
@@ -173,6 +187,23 @@ def compute(records):
                 for i, family in enumerate(FAMILIES)
             },
         )
+    # Pair unique topics, not the three identical repaired copies.
+    contrasts = {}
+    for name in identities:
+        tables = {}
+        for outcome, condition in (("control", "clean"), ("repair", "duplicate_key")):
+            pairs = [
+                (a["eligible"], b["eligible"])
+                for a, b in zip(by_scheme["adaptive"], by_scheme[name], strict=True)
+                if a["condition"] == condition
+            ]
+            tables[outcome] = {
+                "both": sum(a and b for a, b in pairs),
+                "only_adaptive": sum(a and not b for a, b in pairs),
+                "only_fixed": sum(b and not a for a, b in pairs),
+                "neither": sum(not a and not b for a, b in pairs),
+            }
+        contrasts[name] = tables
     probes = {}
     for name, identity in identities.items():
         hits = []
@@ -191,6 +222,7 @@ def compute(records):
         "retries": sum(x["retries"] for x in records.values()),
         "per_model": counts,
         "assignments": assignments,
+        "contrasts": contrasts,
         "probes": probes,
         "scores": scores,
     }

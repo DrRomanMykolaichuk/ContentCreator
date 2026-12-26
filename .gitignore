@@ -18,3 +18,5 @@ Coordinator.html
 **/calls/recheck-*.json
 **/calls/*.json
 Studio-25-*.json
+**/assisted/*.json
+first-step.json

@@ -255,7 +255,8 @@ function lessonEditor(job,parent){
     const method={group:'Дії в дужках і добуток',total:'Сума та поріг',net:'Бюджет за вирахуванням резерву',expression:'Точна арифметика',limit:'Правило межі',budget:'Найбільше допустиме Q'}
     results.append(make('strong','Незалежні обчислення · '+review.calculations.length))
     for(const row of review.calculations){
-      results.append(make('p','#'+row.lesson+'.'+row.block+' · '+method[row.method]+' · '+row.answer+' · '+row.refs.join(', ')))
+      const step=row.reduced?'Після першої дії · '+row.reduced+'\n':''
+      results.append(make('p','#'+row.lesson+'.'+row.block+' · '+method[row.method]+'\n'+step+'Відповідь · '+row.answer+' · '+row.refs.join(', ')))
     }
   }
   if(review.specialists){

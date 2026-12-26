@@ -24,9 +24,9 @@ function display25(){
    block.append(node('small',label),node('b',number))
    stats.append(block)
  }
- heading('Правильні пройшли',adaptive.clean+' / 12')
+ heading('Допущено контрольних',adaptive.clean+' / 12')
  heading('Дефекти зупинено',adaptive.blocked+' / 36')
- heading('Пройшли після правки',adaptive.corrected+' / 36')
+ heading('Допущено після правки',adaptive.corrected+' / 36')
  heading('На розгляді',adaptive.pending+' / 48')
  head.append(node('div','AI STUDIO 2.5  /  ПІЛОТ НА 12 НОВИХ ТЕМАХ','over'),
    node('h2','Адаптивний добір рецензентів'),stats,
@@ -45,6 +45,17 @@ function display25(){
     const f=adaptive.families[id]
     return [title,f.clean,f.blocked,f.distinct_passed]
  })))
+ const pairs=node('details')
+ const paired=[]
+ for(const [name,stages] of Object.entries(report.contrasts)){
+   for(const [stage,counts] of Object.entries(stages)){
+      paired.push([label25(name),stage==='control'?'Контроль':'Правка',counts.both,counts.only_adaptive,counts.only_fixed,counts.neither])
+   }
+ }
+ pairs.append(node('summary','Де адаптивний добір змінив рішення'),
+   node('p','У кожному рядку зіставлено 12 тих самих тем. Кожна тема дає один результат для контролю та один для унікального виправленого тексту.'),
+   table(['Фіксована модель','Версія','Пройшла обидві перевірки','Лише адаптивну','Лише фіксовану','Жодну'],paired))
+ head.append(pairs)
  const allocation=node('details')
  allocation.append(node('summary','Хто перевіряв кожен тип завдань'),table(['Роль',...Object.values(families)],Object.entries(roles).map(([id,title])=>[title,...Object.keys(families).map(f=>label25(report.assignments[f][id]))])),
   node('p','Окремий тест на попередніх 30 темах слугував для добору експерта. Результати нового тесту не змінювали розподілу ролей.'))
@@ -59,7 +70,7 @@ function display25(){
     const final=d.recheck||d
     const source=node('div',undefined,'source')
     source.append(node('strong','Правило'),node('div',task.rule))
-    view.replaceChildren(source,node('h3','Подана версія'))
+    view.replaceChildren(node('p',row.code+' · '+row.title+' · '+labels[row.condition],'muted'),source,node('h3','Подана версія'))
     for(const [i,item] of items.entries()){
        const accordion=node('details')
        accordion.open=row.condition==='false_feedback'?i===0:row.condition==='third_key'?i===2:i===1
@@ -68,6 +79,10 @@ function display25(){
        item.options.forEach((s,j)=>list.append(node('li',s+(j+1===item.selected?' · поданий ключ':''))))
        accordion.append(list,node('p',item.feedback))
        view.append(accordion)
+    }
+    for(const change of d.proposed){
+       const label=change.field==='feedback'?'Висновок у поясненні':'Ключ заліку '+(change.lesson-1)
+       view.append(node('h3','Правка на копії'),node('p',label+' · '+change.before+' → '+change.after,'chosen'))
     }
     view.append(table(['Залік','Еталон','Подано','Сліпий вибір','Після правки · сліпий вибір'],[0,1].map(i=>[i+1,key[i],items[i+1].selected,d.choice[i],d.recheck?.choice[i]??'—'])))
     const verdict=x=>x==='PASS'?'Без зауважень':x==='UNCERTAIN'?'Брак даних':['','Практика','Залік 1','Залік 2'][Number(x)]

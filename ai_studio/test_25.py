@@ -52,6 +52,40 @@ class Scenarios(unittest.TestCase):
             q["body"] = body
             self.assertEqual(len(calculations(job)), 2)
 
+    def test_index_is_not_the_answer(self):
+        from .specialists import submitted
+
+        block = {"type": "single", "key": "2", "options": "12\n20\n32"}
+        visible = submitted(block)
+        self.assertEqual(visible["submitted_answer"], "20")
+        self.assertNotIn("key", visible)
+        self.assertEqual(block["key"], "2")
+        for bad in ("0", "-1", "4"):
+            with self.assertRaises(ValueError):
+                submitted(dict(block, key=bad))
+
+    def test_shown_step_preserves_answer_without_using_hidden_information(self):
+        from .study25.scaffold import simplify, tasks
+
+        self.assertEqual(len(list(tasks())), 24)
+        for topic, _, job, _ in samples():
+            ref = example(int(topic[1:]) - 1)
+            for index in (1, 2):
+                short = simplify(job, index)
+                self.assertEqual(
+                    blind(short, index), blind(simplify(ref, index), index)
+                )
+                proof = calculations(job)[index]
+                self.assertEqual(
+                    proof["reduced"], questions(short["course"])[index]["body"]
+                )
+                alternative = next(
+                    p for p in calculations(short) if p["lesson"] == index + 1
+                )
+                self.assertEqual(
+                    alternative["expected"], questions(ref["course"])[index]["key"]
+                )
+
     def test_blind_calls_invariant_across_hidden_edits(self):
         for t, _, j, _ in samples():
             clean = example(int(t[1:]) - 1)
@@ -159,6 +193,20 @@ class Adaptive(unittest.TestCase):
             )
             context = json.loads(messages[1]["content"].split("\nDATA\n", 1)[1])
             observed.append((role, model, context))
+            if role.startswith("Specialist /") or role == "Independent reviewer":
+                for lesson in context["lessons"]:
+                    for block in lesson["blocks"]:
+                        if block["type"] == "single":
+                            self.assertNotIn("key", block)
+                            if role == "Specialist / alignment":
+                                self.assertNotIn("submitted_answer", block)
+                            else:
+                                self.assertIn(
+                                    block["submitted_answer"],
+                                    block["options"].splitlines(),
+                                )
+                for proof in context.get("computed_answers", []):
+                    self.assertNotIn("expected", proof)
             if role == "Virtual Student / expert":
                 task = context["task"]
                 self.assertEqual(set(context), {"task", "references"})

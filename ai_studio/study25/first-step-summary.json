@@ -1,0 +1,65 @@
+{
+  "probe": "first-step/1",
+  "valid": 48,
+  "scores": {
+    "gemma4:latest": {
+      "limit": {
+        "before": 4,
+        "after": 8,
+        "questions": 8,
+        "both": 0,
+        "gained": 4,
+        "lost": 0,
+        "neither": 0
+      },
+      "budget": {
+        "before": 1,
+        "after": 3,
+        "questions": 8,
+        "both": 0,
+        "gained": 1,
+        "lost": 0,
+        "neither": 3
+      },
+      "expression": {
+        "before": 7,
+        "after": 7,
+        "questions": 8,
+        "both": 2,
+        "gained": 1,
+        "lost": 1,
+        "neither": 0
+      }
+    },
+    "llama3.2:3b": {
+      "limit": {
+        "before": 5,
+        "after": 4,
+        "questions": 8,
+        "both": 1,
+        "gained": 1,
+        "lost": 0,
+        "neither": 2
+      },
+      "budget": {
+        "before": 2,
+        "after": 4,
+        "questions": 8,
+        "both": 1,
+        "gained": 0,
+        "lost": 0,
+        "neither": 3
+      },
+      "expression": {
+        "before": 3,
+        "after": 6,
+        "questions": 8,
+        "both": 1,
+        "gained": 2,
+        "lost": 0,
+        "neither": 1
+      }
+    }
+  },
+  "retries": 0
+}

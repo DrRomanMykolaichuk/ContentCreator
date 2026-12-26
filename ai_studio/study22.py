@@ -291,7 +291,7 @@ def feedback_probe(folder, model):
             job,
             chunks(job["brief"]["source"]),
             lambda msg: print(label, msg, flush=True),
-            roles=("feedback",),
+            roles=("feedback",), current=False,
         )["feedback"]
         out["trials"][label] = dict(verdict=verdict, calls=job["calls"])
         temp = path.with_suffix(".tmp")

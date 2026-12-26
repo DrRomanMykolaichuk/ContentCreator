@@ -70,8 +70,16 @@ function render(){
    app.append(intro,node('p','Відкрийте два підсумкові файли JSON. Координатор бачить контрольну розмітку. Передайте рецензентам лише їхні окремі бланки.'))
  }
  if(data.study25&&(!inputs.A||!inputs.B)){
+    const go=node('a','Перейти до бланків A і B ↓')
+    go.href='#reader-results'
+    go.style.color='var(--teal)'
+    app.replaceChildren(node('div','AI STUDIO 2.5  /  ПАНЕЛЬ КООРДИНАТОРА','over'),
+      node('h1','Перевірка 48 версій мікрокурсів'),
+      node('p','Тут видно еталони та висновки моделей. Передайте кожному рецензенту тільки його власний бланк.'),go)
     display25()
-    app.append(node('h2','Висновки експертів A і B'),node('p','Для цієї серії потрібні окремі бланки на 48 версій.'))
+    const heading=node('h2','Висновки експертів A і B')
+    heading.id='reader-results'
+    app.append(heading,node('p','Для цієї серії потрібні окремі бланки на 48 версій.'))
  }
  const panels=node('div',undefined,'grid')
  for(const slot of roles){

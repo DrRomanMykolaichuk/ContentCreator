@@ -93,6 +93,7 @@ def calculations(job):
                             lesson=i,
                             block=j,
                             method=kind or method,
+                            **({"reduced": normalized["body"]} if reduction else {}),
                             expected=key,
                             answer=q["options"].splitlines()[int(key) - 1],
                             refs=refs,
