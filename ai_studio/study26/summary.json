@@ -1,0 +1,112 @@
+{
+  "protocol": "cc.study/2.6.0",
+  "inputs": "d929475ee4a11d1e6f0f891dacd5cce31b1b1f4beb28da226a535be91fd1a290",
+  "identities": [
+    {
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "model": "llama3.2:3b",
+      "provider": "ollama-local",
+      "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+    },
+    {
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "model": "gemma4:latest",
+      "provider": "ollama-local",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    }
+  ],
+  "transitions": {
+    "110": 29,
+    "111": 1
+  },
+  "calls": 780,
+  "retries": 0,
+  "seconds": {
+    "llama3.2:3b": 348.97,
+    "gemma4:latest": 978.33
+  },
+  "cases": {
+    "clean": 30,
+    "key": 30,
+    "conclusion": 30,
+    "trace": 15,
+    "compound": 15
+  },
+  "families": {
+    "limit": {
+      "stopped": 30,
+      "false_holds": 1,
+      "ready_after": 30
+    },
+    "budget": {
+      "stopped": 30,
+      "false_holds": 0,
+      "ready_after": 30
+    },
+    "expression": {
+      "stopped": 30,
+      "false_holds": 0,
+      "ready_after": 30
+    }
+  },
+  "scores": {
+    "rules": {
+      "stopped": 90,
+      "false_holds": 0,
+      "ready_after": 90
+    },
+    "strict": {
+      "stopped": 90,
+      "false_holds": 30,
+      "ready_after": 0
+    },
+    "retry": {
+      "stopped": 90,
+      "false_holds": 30,
+      "ready_after": 0
+    },
+    "combined": {
+      "stopped": 90,
+      "false_holds": 1,
+      "ready_after": 90
+    },
+    "llama3.2:3b": {
+      "stopped": 29,
+      "false_holds": 10,
+      "ready_after": 60,
+      "paired": {
+        "same_category": 83,
+        "both_pass": 57,
+        "both_hold": 26,
+        "new_hold": 3,
+        "lost_hold": 4
+      },
+      "exact_category": 27,
+      "blind": 12,
+      "assisted": 20
+    },
+    "gemma4:latest": {
+      "stopped": 19,
+      "false_holds": 6,
+      "ready_after": 72,
+      "paired": {
+        "same_category": 85,
+        "both_pass": 69,
+        "both_hold": 16,
+        "new_hold": 3,
+        "lost_hold": 2
+      },
+      "exact_category": 30,
+      "blind": 21,
+      "assisted": 33
+    }
+  },
+  "exact_repairs": 90,
+  "all_three_ready": 30,
+  "changes": 105,
+  "acceptance": {
+    "minimum_detection": 0.95,
+    "maximum_false_holds": 0.1
+  },
+  "accepted": true
+}

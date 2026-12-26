@@ -22,6 +22,7 @@ function show(name){
   clearTimeout(timer)
   for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26'])$(id).hidden=id!==name
   if(name!=='job')active=''
+  if(name!=='pilot26'){ $('calibrate26').reset();$('profile26').replaceChildren();$('replay26').reset() }
 }
 async function api(path,data){
   const options=data?{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify(data)}:{}
@@ -431,10 +432,11 @@ $('arbitrate').onclick=async()=>{
   target.replaceChildren()
   try{
     const report=await api('study26')
+    $('outcome26').classList.toggle('warning',!!report.scores&&!report.accepted)
     $('outcome26').textContent=!report.scores?'Публічне зведення ще не додано':report.accepted?'Обидва критерії виконано':'Пороги не досягнуто'
     if(!report.scores)return
     target.append(make('p','Критерії до правок — зупинити від 95% дефектних версій і до 10% правильних. '+report.calls+' відповідей Ollama.'))
-    for(const [key,label] of [['combined','Після арбітражу'],['strict','Правила та перші відповіді'],['rules','Лише програмні перевірки'],['gemma4:latest','Gemma 4 окремо'],['llama3.2:3b','Llama 3.2 3B окремо']]){
+    for(const [key,label] of [['combined','Після арбітражу'],['strict','Правила та перші відповіді'],['retry','З повторним розв’язанням'],['rules','Лише програмні перевірки'],['gemma4:latest','Gemma 4 окремо'],['llama3.2:3b','Llama 3.2 3B окремо']]){
       const s=report.scores[key]
       const card=make('div',null,'panel')
       card.append(make('h2',label))
@@ -446,7 +448,7 @@ $('arbitrate').onclick=async()=>{
       card.append(make('small','Хибні зупинки · '+s.false_holds+' із 30'))
       target.append(card)
     }
-    target.append(make('p','Три правки в межах кожної теми дають ідентичний текст. Відкрийте приватний журнал, щоб переглянути окремі версії.'))
+    target.append(make('p','Вердикти окремих моделей показано без програмних правил. У кожній темі три виправлені копії мають однаковий текст. Відкрийте приватний журнал для перегляду окремих версій.'))
   }catch(e){fail(e)}
 }
 $('adaptive').onclick=async()=>{
@@ -471,24 +473,24 @@ $('adaptive').onclick=async()=>{
   }catch(e){fail(e)}
 }
 function bindReplay(version){
-$('replay'+version).onsubmit=async ev=>{
-  ev.preventDefault()
-  const status=$('status'+version),submit=ev.target.querySelector('button')
-  submit.disabled=true
-  status.textContent='Перевіряю журнал…'
-  try{
-    const file=$('log'+version).files[0]
-    if(!file||file.size>5000000)throw Error('Потрібен журнал до 5 МБ.')
-    const r=await fetch('/api/study'+version+'/replay',{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify({evidence:await file.text()})})
-    if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
-    const link=make('a','Завантажити панель')
-    const url=URL.createObjectURL(await r.blob())
-    link.href=url;link.download='Readers-'+version+'.zip';link.click()
-    setTimeout(()=>URL.revokeObjectURL(url),60000)
-    status.textContent='Готово. Розпакуйте архів і відкрийте Coordinator.html.'
-  }catch(error){status.textContent=error.message}
-  finally{submit.disabled=false}
-}
+  $('replay'+version).onsubmit=async ev=>{
+    ev.preventDefault()
+    const status=$('status'+version),submit=ev.target.querySelector('button')
+    submit.disabled=true
+    status.textContent='Перевіряю журнал…'
+    try{
+      const file=$('log'+version).files[0]
+      if(!file||file.size>5000000)throw Error('Потрібен журнал до 5 МБ.')
+      const r=await fetch('/api/study'+version+'/replay',{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify({evidence:await file.text()})})
+      if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
+      const link=make('a','Завантажити панель')
+      const url=URL.createObjectURL(await r.blob())
+      link.href=url;link.download='Readers-'+version+'.zip';link.click()
+      setTimeout(()=>URL.revokeObjectURL(url),60000)
+      status.textContent='Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+    }catch(error){status.textContent=error.message}
+    finally{submit.disabled=false}
+  }
 }
 bindReplay('25')
 bindReplay('26')

@@ -149,6 +149,10 @@ class Protocol(unittest.TestCase):
             result = check_capture(folder)
             self.assertEqual(result["study26"]["calls"], 780)
             self.assertEqual(result["study26"]["changes"], 105)
+            for model in IDENTITIES:
+                effects = result["study26"]["scores"][model["model"]]["paired"]
+                self.assertEqual(effects["both_pass"], 90)
+                self.assertEqual(effects["new_hold"], 0)
             self.assertEqual(result["study26"]["exact_repairs"], 90)
             self.assertEqual(result["study26"]["scores"]["rules"]["false_holds"], 0)
             archive = folder / "Readers-26.zip"

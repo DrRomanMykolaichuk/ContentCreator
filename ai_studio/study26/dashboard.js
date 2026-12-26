@@ -38,6 +38,11 @@ function display26(){
     const r=s.scores[k]
     return [methods[k],r.blind,r.assisted,r.exact_category]
   })),node('p','Сліпі спроби включають практику. У повторній спробі перший крок виконує програма, а порядок варіантів змінено. Всього зареєстровано '+s.calls+' відповідей Ollama.'))
+  section.append(node('h3','Чи реагує модель саме на внесену зміну?'),
+    table(['Модель','Нова зупинка','Обидві пройшли','Обидві зупинені','Зупинка зникла'],names.map(k=>{
+      const pairs=s.scores[k].paired
+      return [methods[k],pairs.new_hold,pairs.both_pass,pairs.both_hold,pairs.lost_hold]
+    })),node('p','Кожну змінену версію зіставлено з контрольною тієї самої теми. Нова зупинка означає, що модель схвалила контроль і висловила зауваження після зміни. Усі 90 пар утворено з 30 тем.','muted'))
   app.append(section)
   const panel=node('section')
   const selector=node('select')
@@ -49,6 +54,13 @@ function display26(){
   const cases=[...data.rows].sort((a,b)=>a.topic.localeCompare(b.topic)||a.condition.localeCompare(b.condition))
   for(const row of cases)selector.add(new Option(row.code+' · '+row.title+' · '+labels[row.condition],row.code))
   const focus=cases.find(r=>r.condition==='clean'&&r.blocked)||cases.find(r=>r.condition==='compound')
+  const exceptions=cases.filter(r=>r.condition==='clean'?r.blocked:!r.repaired)
+  const links=node('div',undefined,'actions')
+  for(const row of exceptions){
+    links.append(btn(row.code,()=>{selector.value=row.code;view()}))
+  }
+  if(exceptions.length>0)panel.insertBefore(node('p','Потребують додаткового розгляду після всіх перевірок'),target)
+  panel.insertBefore(links,target)
   selector.value=focus.code
   function view(){
     const code=selector.value, d=data.diagnostics[code], c=data.cards[code]
@@ -64,6 +76,8 @@ function display26(){
         })))
     }
     judgments('До правок',d)
+    if(d.blocked.rules)target.append(node('p','Спрацювала програмна перевірка. Перегляньте конфліктні поля нижче.','source'))
+    else if(d.route==='inspect')target.append(node('p','Потрібне рішення викладача. Зіставте обидва вердикти з джерелом.','source'))
     target.append(node('p','Номери варіантів подано в початковому порядку. Знак «?» означає брак однозначної відповіді.','muted'))
     for(const [i,item] of c.items.entries()){
       const changes=d.proposed.filter(p=>p.lesson===i+1)

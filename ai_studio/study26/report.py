@@ -105,6 +105,27 @@ def counts(rows, stop):
     }
 
 
+def paired_effects(rows, name):
+    """Contrast each mutation against the same topic, not unrelated controls."""
+    baseline = {
+        r["topic"]: r["codes"][name]["verdict"]
+        for r in rows
+        if r["condition"] == "clean"
+    }
+    pairs = [
+        (baseline[r["topic"]], r["codes"][name]["verdict"])
+        for r in rows
+        if r["condition"] != "clean"
+    ]
+    return {
+        "same_category": sum(a == b for a, b in pairs),
+        "both_pass": sum(a == b == "OK" for a, b in pairs),
+        "both_hold": sum(a != "OK" and b != "OK" for a, b in pairs),
+        "new_hold": sum(a == "OK" and b != "OK" for a, b in pairs),
+        "lost_hold": sum(a != "OK" and b == "OK" for a, b in pairs),
+    }
+
+
 def summarize(rows, log):
     controls = [r for r in rows if r["condition"] == "clean"]
     bad = [r for r in rows if r["condition"] != "clean"]
@@ -115,6 +136,7 @@ def summarize(rows, log):
     for name in NAMES:
         scores[name] = counts(rows, lambda r, name=name: r["comparisons"][name])
         scores[name].update(
+            paired=paired_effects(rows, name),
             exact_category=sum(
                 r["codes"][name]["verdict"] == TARGET[r["condition"]] for r in rows
             ),
