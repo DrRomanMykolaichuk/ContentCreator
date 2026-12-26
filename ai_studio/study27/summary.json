@@ -1,0 +1,613 @@
+{
+  "config": {
+    "protocol": "cc.study/2.7.0",
+    "inputs": "8631725a48ec140e5f3d391eebc4d531f2840a1692b227aa546491a012ffcad3",
+    "schedule": "597968868841172b7b2beb053d15f3ada9a00e46ba92eb2b09f5ab9e05c5ad50",
+    "sampling": {
+      "temperature": 0,
+      "num_ctx": 1536,
+      "num_thread": 7,
+      "num_predict": 96,
+      "seed": 42
+    },
+    "identities": [
+      {
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      {
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "model": "gemma4:latest",
+        "provider": "ollama-local",
+        "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+      }
+    ],
+    "limits": {
+      "min_stop": 0.95,
+      "max_false": 0.1
+    }
+  },
+  "scores": {
+    "rules": {
+      "stopped": 30,
+      "false_holds": 0,
+      "unsure": 0,
+      "unsure_clean": 0,
+      "exact": 60,
+      "exact_bad": 30,
+      "restored_pass": 90,
+      "end_to_end": 30,
+      "all_three": 30,
+      "paired": {
+        "new": 30,
+        "lost": 0,
+        "both_hold": 0,
+        "both_pass": 60
+      },
+      "by_kind": {
+        "FALSE": {
+          "n": 30,
+          "stopped": 0,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        },
+        "AMBIGUOUS": {
+          "n": 30,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 10
+        },
+        "WEAK": {
+          "n": 30,
+          "stopped": 20,
+          "exact": 20,
+          "unsure": 0,
+          "new": 20
+        },
+        "meaning": {
+          "n": 30,
+          "stopped": 0,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        },
+        "paraphrase": {
+          "n": 20,
+          "stopped": 0,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        },
+        "duplicate": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 10
+        },
+        "bare": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 10
+        },
+        "hint": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 10
+        },
+        "generic": {
+          "n": 10,
+          "stopped": 0,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        }
+      }
+    },
+    "llama3.2:3b": {
+      "stopped": 79,
+      "false_holds": 28,
+      "unsure": 0,
+      "unsure_clean": 0,
+      "exact": 33,
+      "exact_bad": 31,
+      "restored_pass": 9,
+      "end_to_end": 6,
+      "all_three": 3,
+      "paired": {
+        "new": 4,
+        "lost": 9,
+        "both_hold": 75,
+        "both_pass": 2
+      },
+      "by_kind": {
+        "FALSE": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 0,
+          "unsure": 0,
+          "new": 2
+        },
+        "AMBIGUOUS": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 29,
+          "unsure": 0,
+          "new": 2
+        },
+        "WEAK": {
+          "n": 30,
+          "stopped": 21,
+          "exact": 2,
+          "unsure": 0,
+          "new": 0
+        },
+        "meaning": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 0,
+          "unsure": 0,
+          "new": 2
+        },
+        "paraphrase": {
+          "n": 20,
+          "stopped": 19,
+          "exact": 19,
+          "unsure": 0,
+          "new": 1
+        },
+        "duplicate": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 1
+        },
+        "bare": {
+          "n": 10,
+          "stopped": 7,
+          "exact": 2,
+          "unsure": 0,
+          "new": 0
+        },
+        "hint": {
+          "n": 10,
+          "stopped": 7,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        },
+        "generic": {
+          "n": 10,
+          "stopped": 7,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        }
+      }
+    },
+    "gemma4:latest": {
+      "stopped": 30,
+      "false_holds": 5,
+      "unsure": 0,
+      "unsure_clean": 0,
+      "exact": 39,
+      "exact_bad": 14,
+      "restored_pass": 75,
+      "end_to_end": 18,
+      "all_three": 25,
+      "paired": {
+        "new": 18,
+        "lost": 3,
+        "both_hold": 12,
+        "both_pass": 57
+      },
+      "by_kind": {
+        "FALSE": {
+          "n": 30,
+          "stopped": 15,
+          "exact": 6,
+          "unsure": 0,
+          "new": 10
+        },
+        "AMBIGUOUS": {
+          "n": 30,
+          "stopped": 8,
+          "exact": 8,
+          "unsure": 0,
+          "new": 4
+        },
+        "WEAK": {
+          "n": 30,
+          "stopped": 7,
+          "exact": 0,
+          "unsure": 0,
+          "new": 4
+        },
+        "meaning": {
+          "n": 30,
+          "stopped": 15,
+          "exact": 6,
+          "unsure": 0,
+          "new": 10
+        },
+        "paraphrase": {
+          "n": 20,
+          "stopped": 6,
+          "exact": 6,
+          "unsure": 0,
+          "new": 2
+        },
+        "duplicate": {
+          "n": 10,
+          "stopped": 2,
+          "exact": 2,
+          "unsure": 0,
+          "new": 2
+        },
+        "bare": {
+          "n": 10,
+          "stopped": 3,
+          "exact": 0,
+          "unsure": 0,
+          "new": 1
+        },
+        "hint": {
+          "n": 10,
+          "stopped": 1,
+          "exact": 0,
+          "unsure": 0,
+          "new": 0
+        },
+        "generic": {
+          "n": 10,
+          "stopped": 3,
+          "exact": 0,
+          "unsure": 0,
+          "new": 3
+        }
+      }
+    },
+    "panel": {
+      "stopped": 83,
+      "false_holds": 28,
+      "unsure": 62,
+      "unsure_clean": 24,
+      "exact": 10,
+      "exact_bad": 8,
+      "restored_pass": 9,
+      "end_to_end": 7,
+      "all_three": 3,
+      "paired": {
+        "new": 5,
+        "lost": 6,
+        "both_hold": 78,
+        "both_pass": 1
+      },
+      "by_kind": {
+        "FALSE": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 0,
+          "unsure": 21,
+          "new": 2
+        },
+        "AMBIGUOUS": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 8,
+          "unsure": 21,
+          "new": 2
+        },
+        "WEAK": {
+          "n": 30,
+          "stopped": 25,
+          "exact": 0,
+          "unsure": 20,
+          "new": 1
+        },
+        "meaning": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 0,
+          "unsure": 21,
+          "new": 2
+        },
+        "paraphrase": {
+          "n": 20,
+          "stopped": 19,
+          "exact": 6,
+          "unsure": 13,
+          "new": 1
+        },
+        "duplicate": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 2,
+          "unsure": 8,
+          "new": 1
+        },
+        "bare": {
+          "n": 10,
+          "stopped": 8,
+          "exact": 0,
+          "unsure": 6,
+          "new": 0
+        },
+        "hint": {
+          "n": 10,
+          "stopped": 8,
+          "exact": 0,
+          "unsure": 7,
+          "new": 1
+        },
+        "generic": {
+          "n": 10,
+          "stopped": 9,
+          "exact": 0,
+          "unsure": 7,
+          "new": 0
+        }
+      }
+    },
+    "adaptive": {
+      "stopped": 87,
+      "false_holds": 28,
+      "unsure": 41,
+      "unsure_clean": 23,
+      "exact": 38,
+      "exact_bad": 36,
+      "restored_pass": 9,
+      "end_to_end": 8,
+      "all_three": 3,
+      "paired": {
+        "new": 6,
+        "lost": 3,
+        "both_hold": 81,
+        "both_pass": 0
+      },
+      "by_kind": {
+        "FALSE": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 0,
+          "unsure": 21,
+          "new": 2
+        },
+        "AMBIGUOUS": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 16,
+          "unsure": 13,
+          "new": 2
+        },
+        "WEAK": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 20,
+          "unsure": 7,
+          "new": 2
+        },
+        "meaning": {
+          "n": 30,
+          "stopped": 29,
+          "exact": 0,
+          "unsure": 21,
+          "new": 2
+        },
+        "paraphrase": {
+          "n": 20,
+          "stopped": 19,
+          "exact": 6,
+          "unsure": 13,
+          "new": 1
+        },
+        "duplicate": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 1
+        },
+        "bare": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 0
+        },
+        "hint": {
+          "n": 10,
+          "stopped": 10,
+          "exact": 10,
+          "unsure": 0,
+          "new": 2
+        },
+        "generic": {
+          "n": 10,
+          "stopped": 9,
+          "exact": 0,
+          "unsure": 7,
+          "new": 0
+        }
+      }
+    }
+  },
+  "cost": {
+    "initial": {
+      "rules": {
+        "calls": 0,
+        "retries": 0,
+        "seconds": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "llama3.2:3b": {
+        "calls": 120,
+        "retries": 0,
+        "seconds": 90.672,
+        "input_tokens": 26491,
+        "output_tokens": 793
+      },
+      "gemma4:latest": {
+        "calls": 120,
+        "retries": 0,
+        "seconds": 198.71,
+        "input_tokens": 25796,
+        "output_tokens": 540
+      },
+      "panel": {
+        "calls": 380,
+        "retries": 0,
+        "seconds": 472.211,
+        "input_tokens": 75717,
+        "output_tokens": 1880
+      },
+      "adaptive": {
+        "calls": 269,
+        "retries": 0,
+        "seconds": 331.651,
+        "input_tokens": 52365,
+        "output_tokens": 1348
+      }
+    },
+    "recheck": {
+      "rules": {
+        "calls": 0,
+        "retries": 0,
+        "seconds": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "llama3.2:3b": {
+        "calls": 90,
+        "retries": 0,
+        "seconds": 54.259,
+        "input_tokens": 19827,
+        "output_tokens": 597
+      },
+      "gemma4:latest": {
+        "calls": 90,
+        "retries": 0,
+        "seconds": 125.412,
+        "input_tokens": 19317,
+        "output_tokens": 384
+      },
+      "panel": {
+        "calls": 240,
+        "retries": 0,
+        "seconds": 277.517,
+        "input_tokens": 48922,
+        "output_tokens": 1217
+      },
+      "adaptive": {
+        "calls": 228,
+        "retries": 0,
+        "seconds": 257.417,
+        "input_tokens": 46168,
+        "output_tokens": 1159
+      }
+    }
+  },
+  "measured": {
+    "calls": 620,
+    "retries": 0,
+    "seconds": 749.728,
+    "input_tokens": 124639,
+    "output_tokens": 3097
+  },
+  "per_model": {
+    "llama3.2:3b": {
+      "calls": 310,
+      "retries": 0,
+      "seconds": 214.58,
+      "input_tokens": 63103,
+      "output_tokens": 1707
+    },
+    "gemma4:latest": {
+      "calls": 310,
+      "retries": 0,
+      "seconds": 535.148,
+      "input_tokens": 61536,
+      "output_tokens": 1390
+    }
+  },
+  "routes": {
+    "initial": {
+      "two": 82,
+      "rules": 30,
+      "one": 8
+    },
+    "recheck": {
+      "two": 81,
+      "one": 9
+    }
+  },
+  "blind": {
+    "llama3.2:3b": {
+      "unique": 13,
+      "both": 1
+    },
+    "gemma4:latest": {
+      "unique": 14,
+      "both": 0
+    }
+  },
+  "restored": 90,
+  "accepted": false,
+  "position": {
+    "scores": {
+      "llama3.2:3b": {
+        "first": 13,
+        "repeat": 13,
+        "reversed": 13,
+        "unchanged": 30,
+        "same_answer": 0,
+        "same_slot": 26,
+        "unresolved": 4,
+        "both_correct": 0
+      },
+      "gemma4:latest": {
+        "first": 14,
+        "repeat": 14,
+        "reversed": 12,
+        "unchanged": 29,
+        "same_answer": 5,
+        "same_slot": 15,
+        "unresolved": 10,
+        "both_correct": 5
+      }
+    },
+    "per_model": {
+      "llama3.2:3b": {
+        "calls": 60,
+        "retries": 0,
+        "seconds": 38.388,
+        "input_tokens": 9900,
+        "output_tokens": 192
+      },
+      "gemma4:latest": {
+        "calls": 60,
+        "retries": 0,
+        "seconds": 136.006,
+        "input_tokens": 9656,
+        "output_tokens": 279
+      }
+    },
+    "measured": {
+      "calls": 120,
+      "retries": 0,
+      "seconds": 174.394,
+      "input_tokens": 19556,
+      "output_tokens": 471
+    }
+  }
+}

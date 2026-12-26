@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.6</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.7</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="pedagogy">Педагогічна перевірка 2.7</button>
   <button id="arbitrate">Арбітраж 2.6</button>
   <button id="adaptive">Рецензування 2.5</button>
   <button id="paired">Порівняння 2.4</button>
@@ -61,6 +62,36 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot27" hidden>
+  <div class="overline">AI Studio 2.7 · MCP і вибір моделей</div>
+  <h1>Що помічають рецензенти?</h1>
+  <p>30 завдань і 120 версій. До фрагментів з чотирьох курсів додано контрольні завдання й три типи помилок. Еталон визначено під час створення варіантів. Людських оцінок немає.</p>
+  <div id="summary27"></div>
+  <details class="panel">
+    <summary>Відтворити всі 120 рішень без Ollama</summary>
+    <form id="replay27">
+      <label>Журнал evidence.json серії 2.7<input type="file" accept=".json" id="log27" required></label>
+      <button type="submit">Завантажити інтерактивний звіт</button>
+      <p id="status27" role="status"></p>
+    </form>
+  </details>
+  <h2>Перевірити власне завдання</h2>
+  <p>Два варіанти, одна правильна відповідь. Змініть один елемент і порівняйте рішення до та після зміни. Перевірка працює локально. Вона не змінює курс і не надає дозволу на експорт.</p>
+  <form id="task27" class="panel">
+    <label>Взяти приклад<select id="example27"><option value="">Власне завдання</option></select></label>
+    <label>Фрагмент джерела<textarea name="source" rows="4" maxlength="900" required></textarea></label>
+    <label>Запитання<textarea name="stem" rows="2" maxlength="900" required></textarea></label>
+    <div class="grid"><label>Варіант A<input name="a" maxlength="900" required></label>
+    <label>Варіант B<input name="b" maxlength="900" required></label></div>
+    <label>Ключ<select name="key"><option>A</option><option>B</option></select></label>
+    <label>Пояснення<textarea name="feedback" rows="3" maxlength="900" required></textarea></label>
+    <small>Спочатку перевіряємо правила. Далі за потреби звертаємося до локальних Llama 3.2 і Gemma 4. Кожна отримує запитання без ключа, потім текст із поясненням.</small>
+    <div class="actions"><button class="primary">Перевірити завдання</button><button type="button" id="flip27">Поміняти A і B місцями</button><button type="button" id="clear27">Очистити</button></div>
+    <p id="run27" role="status"></p>
+  </form>
+  <div class="grid" id="decisions27"></div>
+  <p>Повний запуск у VS Code через Run and Debug → ContentCreator · AI Studio 2.7 · Педагогічна перевірка 120 версій.</p>
 </section>
 <section id="pilot26" hidden>
   <div class="overline">AI Studio 2.6　·　30 нових тем українською й англійською</div>

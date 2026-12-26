@@ -20,3 +20,6 @@ label{display:block;font-weight:600;font-size:14px;margin-top:15px}input,select,
 #pilot26 details{margin-top:20px}
 #profile26 h3{margin-top:18px}
 @media(max-width:660px){#summary26{grid-template-columns:1fr}#summary26 h2{min-height:0}}
+#pilot27 .scroll27{overflow-x:auto;margin:18px 0}#pilot27 table{font-size:.88rem;width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}#pilot27 th,#pilot27 td{padding:10px;border-bottom:1px solid var(--line)}#pilot27 tr:last-child{background:#e1ede6;font-weight:700}#pilot27 th:first-child,#pilot27 td:first-child{text-align:left}#pilot27 :is(td,th){min-width:6em}#pilot27 .grid>*{min-width:0;overflow-wrap:anywhere}#pilot27 p{margin-bottom:14px}#pilot27 .actions{margin-top:15px}#pilot27 select{max-width:100%}
+#pilot27 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#summary27 progress{width:100%;accent-color:var(--teal)}#summary27 .panel:nth-child(2) progress{accent-color:#b04829}#pilot27 #decisions27 pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:570px){#pilot27 .grid{grid-template-columns:minmax(0,1fr)}#pilot27 .panel{padding:16px}}
