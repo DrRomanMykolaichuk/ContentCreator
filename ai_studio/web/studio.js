@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25'])$(id).hidden=id!==name
   if(name!=='job')active=''
 }
 async function api(path,data){
@@ -57,6 +57,12 @@ $('compare').onclick=()=>{show('benchmark');recent().catch(fail)}
 $('example').onclick=()=>{
   if(pilot)loadBrief(pilot)
 }
+function syncRouting(){
+  const automatic=$('routing').value!=='manual'
+  $('create').elements.reviewer.disabled=automatic
+  $('routing-note').hidden=!automatic
+}
+$('routing').onchange=syncRouting
 function loadBrief(brief){
   $('create').reset()
   $('mediaPanel').open=false
@@ -68,6 +74,7 @@ function loadBrief(brief){
     if(f.type==='checkbox')f.checked=v
     else f.value=v
   }
+  syncRouting()
 }
 $('file').onchange=async ev=>{
   const src=$('create').elements.source
@@ -245,7 +252,7 @@ function lessonEditor(job,parent){
   for(const msg of review.problems)results.append(make('p',msg,'warning'))
   if(!review.problems.length)results.append(make('p','Блокувальних зауважень немає.','info'))
   if(review.calculations?.length){
-    const method={expression:'Точна арифметика',limit:'Правило межі',budget:'Найбільше допустиме Q'}
+    const method={group:'Дії в дужках і добуток',total:'Сума та поріг',net:'Бюджет за вирахуванням резерву',expression:'Точна арифметика',limit:'Правило межі',budget:'Найбільше допустиме Q'}
     results.append(make('strong','Незалежні обчислення · '+review.calculations.length))
     for(const row of review.calculations){
       results.append(make('p','#'+row.lesson+'.'+row.block+' · '+method[row.method]+' · '+row.answer+' · '+row.refs.join(', ')))
@@ -254,18 +261,18 @@ function lessonEditor(job,parent){
   if(review.specialists){
     const labels={facts:'Факти',alignment:'Відповідність меті',feedback:'Пояснення'}
     const decision={PASS:'Без зауважень',BLOCK:'Виявлено проблему',UNCERTAIN:'Потрібне уточнення'}
-    results.append(make('strong','Три окремі перевірки · '+job.reviewer.model))
+    results.append(make('strong','Три окремі перевірки'))
     for(const [id,r] of Object.entries(review.specialists)){
-      const details=disclosure(labels[id]+' · '+decision[r.verdict]+' · вправа '+r.lesson,
+      const details=disclosure(labels[id]+' · '+decision[r.verdict]+' · вправа '+r.lesson+' · '+(review.panel?.roles[id].model||job.reviewer.model),
         [r.finding,r.remedy==='-'?'':'Рекомендація · '+r.remedy,r.ref+' · '+r.excerpt].filter(Boolean).join('\n'))
       details.open=r.verdict!=='PASS'
       results.append(details)
     }
-    results.append(make('small','Перевірки виконано однією моделлю в окремих запитах. Уривок показано за посиланням рецензента.'))
+    results.append(make('small','Кожна роль отримує окремий запит. Уривок показано за посиланням рецензента.'))
   }
-  if(['cc.review/2.1','cc.review/2.2','cc.review/2.3'].includes(review.rubric)&&editable)results.append(make('p','Архівна версія. Натисніть «Повторно перевірити правки» для переходу на 2.4.','warning'))
+  if(['cc.review/2.1','cc.review/2.2','cc.review/2.3','cc.review/2.4'].includes(review.rubric)&&editable)results.append(make('p','Архівна версія. Натисніть «Повторно перевірити правки» для переходу на 2.5.','warning'))
   if(review.profiles){
-    results.append(make('strong','Сліпі спроби · '+job.reviewer.model))
+    results.append(make('strong','Сліпі спроби · '+(review.panel?.roles.expert.model||job.reviewer.model)))
     for(const p of Object.values(review.profiles)){
       const a=p.answers.map(r=>r.option+(r.correct?' ✓':' ×')).join(' / ')
       results.append(disclosure(p.name+' · '+(a||'Практична робота'),[p.approach,p.reason].filter(Boolean).join('\n')))
@@ -319,9 +326,9 @@ function lessonEditor(job,parent){
       sensitive.push(resolve,note)
       results.append(note,resolve)
     }
-    if(review.routing?.action!=='confirm'&&job.brief.repairs&&review.rubric==='cc.review/2.4'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='ambiguous'||(x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice'))&&(review.checks?.some(x=>x.expected)||!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN')))results.append(repair)
+    if(review.routing?.action!=='confirm'&&job.brief.repairs&&review.rubric==='cc.review/2.5'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='ambiguous'||(x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice'))&&(review.checks?.some(x=>x.expected)||!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN')))results.append(repair)
   }
-  if(job.state==='review'&&review.rubric==='cc.review/2.4'){
+  if(job.state==='review'&&review.rubric==='cc.review/2.5'){
     const check=make('label',null,'check')
     approve.onchange=()=>{submitReview.disabled=changed||!approve.checked}
     check.append(approve,document.createTextNode('Звірив факти, ключі та завдання з джерелом. Погоджую цю версію курсу.'))
@@ -367,7 +374,7 @@ function render(job){
     const links=make('div',null,'actions')
     for(const name of ['course-SCORM12.zip','course.html','course.json','instructor-kit.zip'])links.append(download(job.id,name))
     card.append(links,disclosure('Протокол перевірки',JSON.stringify(job.tests,null,2)))
-    if(job.review.rubric==='cc.review/2.4')card.append(memoryEditor(job))
+    if(job.review.rubric==='cc.review/2.5')card.append(memoryEditor(job))
     node.append(card)
   }
   if(['blocked','ready','review'].includes(job.state))lessonEditor(job,node)
@@ -382,6 +389,45 @@ async function openJob(id){
   render(job)
   if(job.state==='busy')timer=setTimeout(()=>openJob(id).catch(fail),2300)
   await recent()
+}
+$('adaptive').onclick=async()=>{
+  show('pilot25')
+  const target=$('summary25')
+  target.replaceChildren()
+  try{
+    const report=await api('study25')
+    if(!report.scores)return
+    for(const key of ['adaptive','gemma4:latest','llama3.2:3b']){
+      const s=report.scores[key]
+      const card=make('div',null,'panel')
+      card.append(make('h2',key==='adaptive'?'Адаптивний добір':key))
+      for(const [title,n,total] of [['Правильні версії пройшли',s.clean,12],['Дефекти зупинено',s.blocked,36],['Виправлені копії пройшли',s.corrected,36]]){
+        const bar=make('progress')
+        bar.max=total;bar.value=n;bar.setAttribute('aria-label',title+' · '+key)
+        card.append(make('strong',title+' · '+n+' / '+total),bar)
+      }
+      card.append(make('small','До погодження пройшли '+s.distinct_passed+' із 12 різних виправлених текстів. Для кожної теми три правки дали однаковий текст.'))
+      target.append(card)
+    }
+  }catch(e){fail(e)}
+}
+$('replay25').onsubmit=async ev=>{
+  ev.preventDefault()
+  const status=$('status25'),submit=ev.target.querySelector('button')
+  submit.disabled=true
+  status.textContent='Перевіряю журнал…'
+  try{
+    const file=$('log25').files[0]
+    if(!file||file.size>5000000)throw Error('Потрібен журнал до 5 МБ.')
+    const r=await fetch('/api/study25/replay',{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify({evidence:await file.text()})})
+    if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії 2.5.')
+    const link=make('a','Завантажити панель')
+    const url=URL.createObjectURL(await r.blob())
+    link.href=url;link.download='Readers-25.zip';link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),60000)
+    status.textContent='Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+  }catch(error){status.textContent=error.message}
+  finally{submit.disabled=false}
 }
 $('paired').onclick=async()=>{
   show('calibration')

@@ -49,7 +49,7 @@ def check(archive=None):
             page.goto((folder / f"Reader-{reader}.html").as_uri())
             n = page.evaluate("data.order.length")
             topics = page.evaluate("data.topics.length")
-            assert (topics, n) in [(4, 16), (30, 120)]
+            assert (topics, n) in [(4, 16), (30, 120), (12, 48)]
             check_width()
             click("Почати")
             click("Далі →")
@@ -84,6 +84,11 @@ def check(archive=None):
             for index in range(n):
                 page.locator("select").select_option(index=index)
             assert page.locator("table").count() >= 3
+            if n == 48:
+                page.get_by_text("Хто перевіряв кожен тип завдань").click()
+                assert page.locator("table").count() >= 5
+                check_width()
+        if n == 120 and page.locator("select").count():
             page.get_by_text("Шість профілів без доступу до ключів").click()
             page.get_by_role("cell", name="Пошук підказок", exact=True).wait_for(
                 timeout=3000
@@ -91,11 +96,12 @@ def check(archive=None):
             page.get_by_text("Що завадило прийняти правильний матеріал").click()
             page.get_by_text("Чи змінювалася відповідь на однаковий запит").click()
             check_width()
+        prefix = "Studio-25-" if n == 48 else "Studio-"
         widgets = page.locator("input[type=file]")
-        widgets.first.set_input_files(folder / "Studio-B-ratings.json")
+        widgets.first.set_input_files(folder / (prefix + "B-ratings.json"))
         page.locator("#notice").wait_for(state="visible", timeout=3000)
         for i, slot in enumerate(["A", "B"]):
-            widgets.nth(i).set_input_files(folder / f"Studio-{slot}-ratings.json")
+            widgets.nth(i).set_input_files(folder / f"{prefix}{slot}-ratings.json")
             page.get_by_text(f"Готово · {topics * 2} рішень та {n} висновків").nth(
                 i
             ).wait_for(timeout=3000)
@@ -103,6 +109,10 @@ def check(archive=None):
         report = json.loads(download("Зберегти зведення").read_text(encoding="utf-8"))
         assert report["agree"] == n - 2 and abs(report["kappa"] + 1 / (n - 1)) < 1e-6
         assert len(report["items"]) == n and not errors, errors
+        if n == 48:
+            assert len(report["humanVsSystem"]) == 8
+            assert all(x["n"] == 48 for x in report["humanVsSystem"])
+            assert report["study25"]["valid"] == 704
         if page.evaluate("!!data.experiment"):
             comparisons = report["humanVsSystem"]
             count = 10 if page.evaluate("!!data.paired24") else 6

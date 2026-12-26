@@ -4,6 +4,7 @@ import re
 from fractions import Fraction
 
 from .knowledge import chunks
+from .multistep import reduce_question, bounded
 from .specialists import budget_key, explicit_answer
 
 NUMBER = r"[+-]?\d{1,9}(?:[.,]\d{1,6})?"
@@ -79,17 +80,19 @@ def calculations(job):
         for j, q in enumerate(lesson["blocks"], 1):
             if q["type"] != "single":
                 continue
+            reduction = reduce_question(q, passages)
+            kind, normalized = reduction or (None, q)
             for method, key in (
-                ("expression", exact_key(q)),
-                ("budget", budget_key(q, job["course"]["goal"])),
-                ("limit", limit_key(q, passages)),
+                ("expression", exact_key(normalized)),
+                ("budget", budget_key(normalized, job["course"]["goal"])),
+                ("limit", limit_key(normalized, passages)),
             ):
                 if key:
                     rows.append(
                         dict(
                             lesson=i,
                             block=j,
-                            method=method,
+                            method=kind or method,
                             expected=key,
                             answer=q["options"].splitlines()[int(key) - 1],
                             refs=refs,
@@ -108,11 +111,14 @@ def checks(job):
             proof = proofs.get((i, j), {})
             expected = proof.get("expected")
             named = explicit_answer(q.get("feedback", ""), q["options"].splitlines())
-            if (
-                not expected
-                and EXPRESSION.fullmatch(q["body"].strip())
-                and all(
-                    re.fullmatch(NUMBER, x.strip()) for x in q["options"].splitlines()
+            if not expected and (
+                bounded(q["body"])
+                or (
+                    EXPRESSION.fullmatch(q["body"].strip())
+                    and all(
+                        re.fullmatch(NUMBER, x.strip())
+                        for x in q["options"].splitlines()
+                    )
                 )
             ):
                 yield dict(

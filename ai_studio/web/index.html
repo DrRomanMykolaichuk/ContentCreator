@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.4</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.5</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="adaptive">Рецензування 2.5</button>
   <button id="paired">Порівняння 2.4</button>
   <button id="series">Дослідження 2.3</button>
   <h3>Останні проєкти</h3><nav id="projects"></nav>
@@ -37,6 +38,13 @@
       <label>Пошук у джерелах<select name="retrieval"><option value="tfidf">TF-IDF · за словами</option><option value="embeddinggemma:latest">EmbeddingGemma + TF-IDF</option></select></label>
       <label>Автовиправлення<select name="repairs"><option value="2">До двох спроб</option><option value="1">Одна спроба</option><option value="0">Тільки рецензія</option></select></label>
     </div>
+    <label>Добір рецензентів<select name="routing" id="routing">
+      <option value="manual">Вручну · один незалежний рецензент</option>
+      <option value="limit">Адаптивно · порогове правило</option>
+      <option value="budget">Адаптивно · максимальне Q за бюджетом</option>
+      <option value="expression">Адаптивно · арифметика</option>
+    </select></label>
+    <p id="routing-note" class="info" hidden>Для п’яти ролей Studio добере з установлених Gemma 4 та Llama 3.2 3B моделі з перевіреними вагами. Автор виключений. Доступна одна незалежна модель може виконувати кілька ролей. Профіль обирайте за змістом курсу.</p>
     <small>Потрібні дві локальні моделі з різними вагами. Автоправки набувають чинності лише після повторної перевірки.</small>
     <datalist id="models"></datalist>
     <div class="line"><strong>Джерело</strong><label class="upload">Додати документи або ZIP<input id="file" type="file" multiple accept=".txt,.md,.pdf,.docx,.zip,.py,.sql,.js,.ts,.ipynb,.java,.cpp,.rst,.c,.h" hidden></label></div>
@@ -52,6 +60,20 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot25" hidden>
+  <div class="overline">AI Studio 2.5　·　12 нових синтетичних тем</div>
+  <h1>Як рецензенти перевіряють задачі у два кроки</h1>
+  <p>Порівнюємо ті самі 48 версій. До початку перевірки для кожної ролі обрано локальну модель за результатами попередніх тем. Сліпий експерт отримує по одному завданню без ключа.</p>
+  <div id="summary25" aria-live="polite"></div>
+  <form id="replay25" class="panel">
+    <h2>Відтворити приватний журнал</h2>
+    <p>Виберіть evidence.json серії 2.5. Перевірка відбувається на цьому комп’ютері. В архіві будуть панель координатора і два окремі бланки.</p>
+    <label>Журнал Ollama<input type="file" id="log25" required accept=".json,application/json"></label>
+    <button class="primary">Відтворити й завантажити ZIP</button>
+    <p id="status25" aria-live="polite"></p>
+  </form>
+  <p>Запуск у VS Code через Run and Debug → ContentCreator · AI Studio 2.5 · Адаптивне рецензування.</p>
 </section>
 <section id="calibration" hidden>
   <div class="overline">AI Studio 2.4　·　Синтетичні дані</div>

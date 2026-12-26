@@ -36,7 +36,14 @@ def design(job, publish, store=None):
     b = job["brief"]
     publish("Ollama")
     job["identity"] = models.identify(b["model"])
-    job["reviewer"] = models.identify(b["reviewer"])
+    if b.get("routing", "manual") != "manual":
+        from .study25.router import assign
+
+        job["panel"] = assign(job["identity"], b["routing"])
+        job["reviewer"] = job["panel"]["roles"]["critic"]
+        b["reviewer"] = job["reviewer"]["model"]
+    else:
+        job["reviewer"] = models.identify(b["reviewer"])
     assert_pair(job["identity"], job["reviewer"])
     publish("Researcher")
     job["sources"] = project_search(job, store, [b["idea"]])[0]

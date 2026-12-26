@@ -63,6 +63,10 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
             proof=job["selected"]["proof"],
             lessons=lessons,
         )
+        if "panel" in job and role != "alignment":
+            from .numeric import calculations
+
+            data["computed_answers"] = calculations(job)
         if len(dump(data).encode()) > 22000:
             raise OverflowError("Завеликий контекст рецензування. Скоротіть матеріал.")
         result = ask(
@@ -75,7 +79,7 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
             data,
             schema,
             publish,
-            reviewer=True,
+            reviewer=role,
         )
         result["lesson"], result["ref"] = citations[result.pop("citation")]
         # Never invent a substitute citation when the reviewer omitted a finding or remedy.

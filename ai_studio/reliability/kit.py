@@ -106,6 +106,7 @@ def materials(results, samples=None):
                     "recheck",
                     "proposed",
                     "route",
+                    "comparisons",
                     "baseline",
                     "attempts",
                 )
@@ -141,6 +142,8 @@ def page(template, payload):
         script += "\n" + (HERE.parent / "study24" / "dashboard.js").read_text(
             encoding="utf8"
         )
+    if template == "coordinator.js" and payload.get("study25"):
+        script += "\n" + (HERE.parent/"study25"/"dashboard.js").read_text(encoding="utf8")
     html = (
         (HERE / "shell.html")
         .read_text(encoding="utf-8")

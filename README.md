@@ -1,6 +1,6 @@
 # ContentCreator
 
-**[AI Studio 2.4 · Локальне створення курсів](ai_studio/README.md)** — 61 формат двома мовами, автор і рецензент на локальних моделях Ollama. Окремі перевірки фактів, відповідності завдання меті й пояснень. Зміни перевіряються на копії, викладач погоджує фінальну версію перед експортом SCORM 1.2. [Порівняння рецензентів на 120 версіях](ai_studio/study24/README.md) · [Результати 2.4](ai_studio/study24/RESULTS.md) · [Базова серія 2.3](ai_studio/study23/RESULTS.md).
+**[AI Studio 2.5 · Локальне створення курсів](ai_studio/README.md)** — 61 формат двома мовами, автор і рецензент на локальних моделях Ollama. Окремі перевірки фактів, відповідності завдання меті й пояснень. Зміни перевіряються на копії, викладач погоджує фінальну версію перед експортом SCORM 1.2. [Адаптивне рецензування та нові завдання](ai_studio/study25/README.md) · [Порівняння рецензентів на 120 версіях](ai_studio/study24/README.md) · [Результати 2.4](ai_studio/study24/RESULTS.md) · [Базова серія 2.3](ai_studio/study23/RESULTS.md).
 
 **Studio 1.3 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
 

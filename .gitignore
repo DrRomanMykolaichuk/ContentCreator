@@ -16,3 +16,5 @@ Readers-*.zip
 Coordinator.html
 **/calls/initial-*.json
 **/calls/recheck-*.json
+**/calls/*.json
+Studio-25-*.json

@@ -8,6 +8,7 @@ from .decisions import classify, resolved
 from .models import (
     ask,
     assert_pair,
+    check_panel,
     choice,
     dump,
     fingerprint,
@@ -48,7 +49,8 @@ PROFILES = {
 LEGACY = "cc.review/2.1"
 PREVIOUS = "cc.review/2.2"
 PRIOR = "cc.review/2.3"
-RUBRIC = "cc.review/2.4"
+V24 = "cc.review/2.4"
+RUBRIC = "cc.review/2.5"
 STUDY = "cc.review/2.3-coded"
 
 
@@ -56,6 +58,7 @@ def revision(job, rubric=RUBRIC):
     return fingerprint(
         {k: job[k] for k in ("course", "refs", "selected", "identity", "reviewer")}
         | {"source": job["brief"]["source"], "rubric": rubric}
+        | ({"panel": job["panel"]} if "panel" in job else {})
     )
 
 
@@ -81,8 +84,11 @@ def _decision(job, rubric):
         return False
 
     try:
+        check_panel(job)
+        if r.get("panel") != job.get("panel"):
+            return False
         assert_pair(job["identity"], job["reviewer"])
-    except (KeyError, ValueError):
+    except (KeyError, ValueError, TypeError, AttributeError):
         return False
     expected = [
         l["blocks"][0]["key"] for l in job["course"]["lessons"] if l["mode"] == "score"
@@ -97,7 +103,11 @@ def _decision(job, rubric):
             return False
         if not expected and not p.get("approach"):
             return False
-        if role == "expert" and not adjudicated and [a.get("option") for a in answers] != expected:
+        if (
+            role == "expert"
+            and not adjudicated
+            and [a.get("option") for a in answers] != expected
+        ):
             return False
     if rubric == STUDY:
         return (
@@ -149,6 +159,37 @@ def profile(job, course, docs, profile_id, publish):
             for b in course["lessons"][-1]["blocks"]
         ]
         fields["approach"] = string(190)
+    if graded and profile_id == "expert" and "panel" in job:
+        # Each blind problem gets a new context and only its own cited passages.
+        answers = []
+        cited = [
+            refs
+            for lesson, refs in zip(course["lessons"], job["refs"], strict=True)
+            if lesson["mode"] == "score"
+        ]
+        for q, refs, task in zip(graded, cited, prompts.values(), strict=True):
+            result = ask(
+                job,
+                "Virtual Student / expert",
+                style
+                + " Solve this problem alone. Return the exact option text or unclear. Explain briefly.",
+                {"task": task, "references": {r: docs[r] for r in refs}},
+                obj(answer=choice(task["options"] + ["unclear"]), reason=string(190)),
+                publish,
+                reviewer="expert",
+            )
+            opts = q["options"].splitlines()
+            value = result["answer"]
+            pos = str(opts.index(value) + 1) if value in opts else "unclear"
+            answers.append(
+                dict(option=pos, correct=pos == q["key"], reason=result["reason"])
+            )
+        return dict(
+            name=label,
+            answers=answers,
+            reason=" / ".join(a["reason"] for a in answers),
+            approach="",
+        )
     context = {"tasks": prompts}
     if profile_id in ["expert", "skeptic"]:
         context["references"] = docs
@@ -167,7 +208,7 @@ def profile(job, course, docs, profile_id, publish):
         context,
         schema,
         publish,
-        reviewer=True,
+        reviewer="expert",
     )
     answers = []
     for j, b in enumerate(graded):
@@ -201,6 +242,8 @@ def critique(job, course, docs, publish):
         "evidence": docs,
         "lessons": items,
     }
+    if "panel" in job:
+        data["computed_answers"] = calculations(job)
     if len(dump(data).encode()) > 22000:
         raise OverflowError(
             "Контекст рецензента перевищено. Скоротіть блоки або кількість опорних фрагментів."
@@ -247,6 +290,9 @@ def findings(job, studio, publish, rubric=RUBRIC, panel=None):
         "problems": [],
         "targets": [],
     }
+
+    if "panel" in job:
+        report["panel"] = copy.deepcopy(job["panel"])
 
     def issue(message, index=None):
         report["problems"].append(message)
