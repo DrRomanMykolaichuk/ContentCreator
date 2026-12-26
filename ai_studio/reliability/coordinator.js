@@ -1,13 +1,14 @@
 const topicCount=Object.keys(data.tasks).length
 const nCards=data.rows.length
 const nQuestions=topicCount*2
-const systemLabel=data.study25?'AI Studio 2.5':data.paired24?'AI Studio 2.4':data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
+const systemLabel=paired26?'AI Studio 2.6':data.study25?'AI Studio 2.5':data.paired24?'AI Studio 2.4':data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
 document.querySelector('#slot').textContent='Координатор · '+data.dataset.slice(0,6)
 const inputs={}
 const labels={clean:'Контроль',duplicate_key:'Повтор дії',third_key:'Третя дія',false_feedback:'Пояснення'}
 if(data.study25)Object.assign(labels,{duplicate_key:'Ключ заліку 1',third_key:'Ключ заліку 2'})
 const roles=['A','B']
-const expected=t=>t==='clean'?'pass':t==='false_feedback'?'feedback':'key'
+if(paired26)Object.assign(labels,decisions)
+const expected=t=>paired26?(t==='clean'?'pass':t):t==='clean'?'pass':t==='false_feedback'?'feedback':'key'
 function accept(slot,x){
  if(!x||x.reader!==slot||x.complete!==true||!equalKeys(x.ratings,data.rows.map(r=>r.code))||
     !equalKeys(x.blind,Object.keys(data.answers))||!Object.values(x.blind).every(validBlind)||
@@ -44,7 +45,7 @@ function evaluate(){
    return {...count(r=>r[prop].decision!=='pass'),correct,blind,
             precise:items.filter(r=>r[prop].decision===r.expected).length}
  }
- return {version:data.version,dataset:data.dataset,agree,kappa,items,...(data.study25?{humanVsSystem:agreement25(items),study25:data.study25}:data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),...(data.paired24?{paired24:data.paired24}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
+ return {version:data.version,dataset:data.dataset,agree,kappa,items,...(paired26?{humanVsSystem:agreement26(items),study26:data.study26}:data.study25?{humanVsSystem:agreement25(items),study25:data.study25}:data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),...(data.paired24?{paired24:data.paired24}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
 }
 function table(headers,rows){
  const box=node('div',undefined,'table')
@@ -81,6 +82,15 @@ function render(){
     heading.id='reader-results'
     app.append(heading,node('p','Для цієї серії потрібні окремі бланки на 48 версій.'))
  }
+ if(paired26&&(!inputs.A||!inputs.B)){
+   app.replaceChildren(node('div','AI STUDIO 2.6　/　КООРДИНАТОР','over'),node('h1','Рецензування 120 версій'))
+   const go=node('a','Перейти до бланків A і B ↓')
+   go.href='#experts';app.append(go)
+   display26()
+   const h=node('h2','Незалежна експертиза')
+   h.id='experts'
+   app.append(h,node('p','Передайте кожному рецензенту тільки його бланк. Завантажте обидва підсумкові JSON цієї серії.'))
+ }
  const panels=node('div',undefined,'grid')
  for(const slot of roles){
    const card=node('section')
@@ -103,15 +113,16 @@ function render(){
     stats.append(box)
  }
  const section=node('section')
- section.append(node('h2','Результати · тем '+topicCount),stats,node('p','Збіг та κ обчислено для п’яти категорій оцінок A і B. Якщо обидва рецензенти повсякчас обирають одну й ту саму категорію, κ не визначена.','muted'))
+ section.append(node('h2','Результати · тем '+topicCount),stats,node('p','Збіг та κ обчислено для '+Object.keys(decisions).length+' категорій оцінок A і B. Якщо обидва рецензенти повсякчас обирають одну й ту саму категорію, κ не визначена.','muted'))
  section.append(table(['Учасник','Заблоковано з '+(nCards-topicCount)+' дефектних','Пропущено дефектів','Заблоковано з '+topicCount+' правильних','Тип збігся'],['A','B','studio'].map(key=>[key==='studio'?systemLabel:key,r[key].defectsBlocked,r[key].defectsMissed,r[key].cleanBlocked,key==='studio'?'—':r[key].precise+' / '+nCards])))
- section.append(node('p','Будь-яке зауваження або брак даних означає паузу в погодженні. Блокування може мати іншу причину. Збіг типу враховує розрізнення ключа, пояснення й контрольної версії. Спостереження в межах теми залежні.','muted'))
+ section.append(node('p','Будь-яке зауваження або брак даних означає паузу в погодженні. Блокування може мати іншу причину. Збіг типу означає однакову категорію в оцінці й еталоні. Спостереження в межах теми залежні.','muted'))
  if(r.humanVsSystem){
    section.append(node('h3','Рецензент і система · допуск або зупинка до правок'),table(['Експерт','Перевірка','Збіг','κ Коена'],r.humanVsSystem.map(x=>[x.reviewer,x.name,x.same+' / '+x.n,x.kappa===null?'невизначена':x.kappa.toFixed(3)])))
  }
- app.append(section,controls(btn('Зберегти зведення',()=>download(data.study25?'Studio-25-panel-summary.json':'Studio-panel-summary.json',r),'main')))
+ app.append(section,controls(btn('Зберегти зведення',()=>download(paired26?'Studio-26-panel-summary.json':data.study25?'Studio-25-panel-summary.json':'Studio-panel-summary.json',r),'main')))
  if(data.experiment)displayStudy()
  if(data.study25)display25()
+ if(paired26)display26()
  const issues=node('section')
  issues.append(node('h2','Що перевірити разом'),node('p','Розгорніть рядок, щоб прочитати зауваження і порівняти рішення. Програмну розмітку теж можна оскаржити.'))
  const sorted=[...r.items].sort((x,y)=>Number(x.a.decision===x.b.decision)-Number(y.a.decision===y.b.decision))

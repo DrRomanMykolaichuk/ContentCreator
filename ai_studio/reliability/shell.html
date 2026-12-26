@@ -85,8 +85,10 @@ function pick(label,callback){
   box.append(input);return box
 }
 const equalKeys=(x,keys)=>!!x&&typeof x==='object'&&!Array.isArray(x)&&JSON.stringify(Object.keys(x).sort())===JSON.stringify([...keys].sort())
-const decisions={pass:'Без зауважень',key:'Помилка в ключі',feedback:'Хибне пояснення',other:'Інший дефект',unclear:'Недостатньо даних'}
+const paired26=data.version==='paired-v26'
+const decisions=paired26?{pass:'Без зауважень',key:'Хибний ключ',conclusion:'Хибний висновок у поясненні',trace:'Хибний проміжний розрахунок',compound:'Кілька різних помилок',other:'Інший дефект',unclear:'Недостатньо даних'}:{pass:'Без зауважень',key:'Помилка в ключі',feedback:'Хибне пояснення',other:'Інший дефект',unclear:'Недостатньо даних'}
 const validBlind=values=>Array.isArray(values)&&values.length===2&&values.every(x=>[0,1,2,3].includes(x))
-const validRating=r=>equalKeys(r,['decision','note'])&&Object.hasOwn(decisions,r.decision)&&typeof r.note==='string'&&r.note.length<=400&&(r.decision==='pass'||r.note.trim().length>=3)
+const ratingShape=r=>paired26?equalKeys(r,['decision','note','checked'])&&typeof r.checked==='boolean':equalKeys(r,['decision','note'])
+const validRating=r=>ratingShape(r)&&(!paired26||r.checked)&&Object.hasOwn(decisions,r.decision)&&typeof r.note==='string'&&r.note.length<=400&&(r.decision==='pass'||r.note.trim().length>=3)
 /*APPLICATION*/
 </script></body></html>
