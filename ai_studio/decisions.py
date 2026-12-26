@@ -76,7 +76,7 @@ def fingerprint_review(report):
 def can_resolve(job, report):
     """Recompute proofs. An unknown, missing, moved or unrelated issue is never waived."""
     if (
-        report.get("rubric") != "cc.review/2.5"
+        report.get("rubric") != "cc.review/2.6"
         or report.get("routing", {}).get("action") != "confirm"
         or report.get("routing") != classify(job, report)
         or report.get("calculations") != calculations(job)

@@ -11,6 +11,16 @@
       "subProcess": false
     },
     {
+      "name": "ContentCreator · AI Studio 2.6 · Арбітраж 120 версій",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ai_studio/launch.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false,
+      "args": ["--study26", "${input:study26}"]
+    },
+    {
       "name": "ContentCreator · AI Studio 2.5 · Адаптивне рецензування",
       "type": "debugpy",
       "request": "launch",
@@ -154,6 +164,16 @@
           "label": "Перевірка пояснень у Llama 3.2 3B на шести парах",
           "value": "feedback"
         }
+      ]
+    },
+    {
+      "id": "study26",
+      "type": "pickString",
+      "description": "Арбітраж серії 2.6",
+      "options": [
+        { "label": "Відтворити журнал і відкрити панель без моделей", "value": "replay" },
+        { "label": "Перевірити стан серії", "value": "status" },
+        { "label": "Запустити або продовжити вимірювання з локальними моделями", "value": "run" }
       ]
     },
     {

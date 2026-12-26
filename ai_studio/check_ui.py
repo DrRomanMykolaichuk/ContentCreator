@@ -57,6 +57,16 @@ def run():
                 assert p.locator("#routing-note").is_visible()
                 p.select_option("#routing", "manual")
                 assert p.locator("[name=reviewer]").is_enabled()
+                p.click("#arbitrate")
+                assert p.locator("#pilot26").is_visible()
+                if trial26 := os.getenv("CC_TEST_STUDY26"):
+                    p.set_input_files("#log26", trial26)
+                    with p.expect_download(timeout=45000) as archive26:
+                        p.locator("#replay26 button").click()
+                    with zipfile.ZipFile(archive26.value.path()) as z:
+                        assert len(z.namelist()) == 4 and z.testzip() is None
+                        assert b'"diagnostics":' not in z.read("Reader-A.html")
+                        assert b'"study26":' in z.read("Coordinator.html")
                 p.click("#adaptive")
                 assert p.locator("#pilot25").is_visible()
                 if trial25 := os.getenv("CC_TEST_STUDY25"):

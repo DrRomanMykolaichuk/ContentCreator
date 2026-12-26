@@ -47,6 +47,7 @@ def check(archive=None):
 
         for reader in ("A", "B"):
             page.goto((folder / f"Reader-{reader}.html").as_uri())
+            v26 = page.evaluate("paired26")
             n = page.evaluate("data.order.length")
             topics = page.evaluate("data.topics.length")
             assert (topics, n) in [(4, 16), (30, 120), (12, 48)]
@@ -67,6 +68,11 @@ def check(archive=None):
             check_width()
             assert page.get_by_role("button", name="Назад").is_disabled()
             for i in range(n):
+                if v26:
+                    if i == 0:
+                        click("Далі →")
+                        assert "висновків" in page.locator("#notice").inner_text()
+                    page.locator("input[type=checkbox]").check()
                 if i == 0:
                     page.locator("input[value=key]").check()
                     click("Далі →")
@@ -88,7 +94,7 @@ def check(archive=None):
                 page.get_by_text("Хто перевіряв кожен тип завдань").click()
                 assert page.locator("table").count() >= 5
                 check_width()
-        if n == 120 and page.locator("select").count():
+        if not v26 and n == 120 and page.locator("select").count():
             page.get_by_text("Шість профілів без доступу до ключів").click()
             page.get_by_role("cell", name="Пошук підказок", exact=True).wait_for(
                 timeout=3000
@@ -96,7 +102,7 @@ def check(archive=None):
             page.get_by_text("Що завадило прийняти правильний матеріал").click()
             page.get_by_text("Чи змінювалася відповідь на однаковий запит").click()
             check_width()
-        prefix = "Studio-25-" if n == 48 else "Studio-"
+        prefix = "Studio-26-" if v26 else "Studio-25-" if n == 48 else "Studio-"
         widgets = page.locator("input[type=file]")
         widgets.first.set_input_files(folder / (prefix + "B-ratings.json"))
         page.locator("#notice").wait_for(state="visible", timeout=3000)
@@ -113,6 +119,10 @@ def check(archive=None):
             assert len(report["humanVsSystem"]) == 8
             assert all(x["n"] == 48 for x in report["humanVsSystem"])
             assert report["study25"]["valid"] == 704
+        if v26:
+            assert len(report["humanVsSystem"]) == 10
+            assert report["study26"]["calls"] == 780
+            assert all(row[k]["checked"] for row in report["items"] for k in ["a","b"])
         if page.evaluate("!!data.experiment"):
             comparisons = report["humanVsSystem"]
             count = 10 if page.evaluate("!!data.paired24") else 6

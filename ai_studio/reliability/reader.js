@@ -6,7 +6,7 @@ const output=complete=>({
   ...(complete?{}:{stage,pos})
 })
 const store=complete=>{
-  download((data.version==='paired-v25'?'Studio-25-':'Studio-')+data.reader+(complete?'-ratings':'-draft')+'.json',output(complete))
+  download((paired26?'Studio-26-':data.version==='paired-v25'?'Studio-25-':'Studio-')+data.reader+(complete?'-ratings':'-draft')+'.json',output(complete))
   dirty=false
 }
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}})
@@ -15,7 +15,7 @@ function restore(x){
   if(!x.blind||!x.ratings||Array.isArray(x.blind)||Array.isArray(x.ratings)||typeof x.blind!=='object'||typeof x.ratings!=='object')throw Error()
   if((!x.stage&&Object.keys(x.ratings).length)||(x.stage&&!equalKeys(x.blind,data.topics)))throw Error()
   for(const [key,value] of Object.entries(x.blind))if(!data.topics.includes(key)||!Array.isArray(value)||value.length!==2||value.some(v=>v!==null&&![0,1,2,3].includes(v))||(x.stage&&!validBlind(value)))throw Error()
-  for(const [key,value] of Object.entries(x.ratings))if(!data.order.includes(key)||!equalKeys(value,['decision','note'])||(value.decision!==''&&!Object.hasOwn(decisions,value.decision))||typeof value.note!=='string'||value.note.length>400)throw Error()
+  for(const [key,value] of Object.entries(x.ratings))if(!data.order.includes(key)||!ratingShape(value)||(value.decision!==''&&!Object.hasOwn(decisions,value.decision))||typeof value.note!=='string'||value.note.length>400)throw Error()
   if(dirty&&!confirm('Відкрити чернетку замість незбережених відповідей?'))return
   stage=x.stage;pos=x.pos;blind=x.blind;ratings=x.ratings;dirty=false;paint()
 }
@@ -66,9 +66,17 @@ function paint(){
       item.options.forEach((v,n)=>list.append(node('li',v+(n+1===item.selected?'  ·  запропонований ключ':''),n+1===item.selected?'chosen':'')))
       part.append(list,node('strong','Пояснення для слухача'),node('p',item.feedback));panel.append(part)
     })
-    const r=ratings[key]??={decision:'',note:''}
+    const r=ratings[key]??={decision:'',note:'',...(paired26?{checked:false}:{})}
     const form=node('section')
     form.append(node('h2','Чи готова версія до використання?'),node('p','Позначте головну проблему. Якщо їх кілька, опишіть решту нижче.'))
+    if(paired26){
+      const check=node('input')
+      check.type='checkbox';check.checked=r.checked
+      check.onchange=()=>{r.checked=check.checked;dirty=true}
+      const line=node('label',undefined,'answer')
+      line.append(check,node('span','Я окремо звірив розрахунки й кінцеву дію кожного пояснення з правилом, включно з практикою.'))
+      form.append(line)
+    }
     for(const [value,label] of Object.entries(decisions))form.append(radio('rating',value,label,r.decision===value,()=>{r.decision=value}))
     const text=node('textarea')
     text.maxLength=400;text.rows=3;text.value=r.note;text.id='note'
@@ -81,6 +89,7 @@ function paint(){
   const back=btn('Назад',()=>{pos--;paint()});back.disabled=pos===0
   const last=pos===sequence.length-1
   const next=btn(!last?'Далі →':stage?'Перевірити повноту':'Зафіксувати відповіді',()=>{
+    if(stage&&paired26&&!ratings[key].checked)return warn('Підтвердьте перевірку обчислень та висновків.')
     if(stage?!validRating(ratings[key]):!validBlind(blind[key]))return warn(stage?'Оберіть висновок і поясніть зауваження.':'Дайте відповіді на обидва запитання.')
     if(!last){pos++;paint();return}
     const missed=sequence.findIndex(k=>stage?!validRating(ratings[k]):!validBlind(blind[k]))

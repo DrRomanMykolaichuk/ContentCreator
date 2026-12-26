@@ -13,7 +13,7 @@ HERE = Path(__file__).parent
 VERSION = "paired-v1"
 
 
-def materials(results, samples=None):
+def materials(results, samples=None, *, paired26=False):
     extended = samples is not None
     samples = list(benchmark()) if samples is None else samples
     if results["config"]["inputs"] != fingerprint(samples):
@@ -58,6 +58,15 @@ def materials(results, samples=None):
         for row in range(len(variants))
         for i, topic in enumerate(topics)
     ]
+    if paired26:
+        # Balance positions without assuming the same fourth condition in every topic.
+        rows = {t: [v for a, v in projects if a == t] for t in topics}
+        if not all(len(variants)==4 for variants in rows.values()):
+            raise ValueError("Expected four matched variants per topic")
+        for variants in rows.values():
+            rng.shuffle(variants)
+        sequence = [(t,rows[t][i]) for i in range(4) for t in topics]
+        common["version"] = "paired-v26"
     result_map = {(r["topic"], r["condition"]): r for r in results["rows"]}
     if set(result_map) != set(codes) or len(results["rows"]) != len(codes):
         raise ValueError("Incomplete results")
@@ -144,6 +153,8 @@ def page(template, payload):
         )
     if template == "coordinator.js" and payload.get("study25"):
         script += "\n" + (HERE.parent/"study25"/"dashboard.js").read_text(encoding="utf8")
+    if template == "coordinator.js" and payload.get("study26"):
+        script += "\n" + (HERE.parent/"study26"/"dashboard.js").read_text(encoding="utf8")
     html = (
         (HERE / "shell.html")
         .read_text(encoding="utf-8")

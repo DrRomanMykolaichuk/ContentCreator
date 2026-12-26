@@ -18,7 +18,13 @@ from .models import (
 )
 from .quality import workshop_checks
 from .specialists import ROLES, passed, specialists, submitted, computed_answers
-from .numeric import apply_verified, calculations, checks as numeric_checks
+from .numeric import (
+    apply_verified,
+    calculations,
+    checks as numeric_checks,
+    explanation_audit,
+)
+from .second_reading import retry_disputes
 
 PROFILES = {
     "expert": (
@@ -50,7 +56,8 @@ LEGACY = "cc.review/2.1"
 PREVIOUS = "cc.review/2.2"
 PRIOR = "cc.review/2.3"
 V24 = "cc.review/2.4"
-RUBRIC = "cc.review/2.5"
+V25 = "cc.review/2.5"
+RUBRIC = "cc.review/2.6"
 STUDY = "cc.review/2.3-coded"
 
 
@@ -71,8 +78,10 @@ def release_ok(job):
     if not _decision(job, RUBRIC):
         return False
     try:
-        return job["review"].get("calculations") == calculations(job) and not list(
-            numeric_checks(job)
+        return (
+            job["review"].get("calculations") == calculations(job)
+            and job["review"].get("explanations") == list(explanation_audit(job))
+            and not list(numeric_checks(job))
         )
     except (IndexError, KeyError, ValueError, TypeError):
         return False
@@ -369,6 +378,9 @@ def findings(job, studio, publish, rubric=RUBRIC, panel=None):
     for i, a in zip(graded, report["student"], strict=True):
         if not a["correct"]:
             issue(f"#{i + 1} · Незалежна відповідь {a['option']}. {a['reason']}", i)
+    if rubric == RUBRIC:
+        report["explanations"] = list(explanation_audit(job))
+        report["second_readings"] = retry_disputes(job, report, docs, publish)
     try:
         report["critic"] = critic = critique(
             job, course, evidence, publish, current=rubric == RUBRIC

@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26'])$(id).hidden=id!==name
   if(name!=='job')active=''
 }
 async function api(path,data){
@@ -188,7 +188,10 @@ function lessonEditor(job,parent){
   let changed=false
   const approve=make('input')
   approve.type='checkbox'
-  const submitReview=button('Погодити й перевірити SCORM →',()=>submit('projects/'+job.id+'/release',{confirmed:approve.checked,revision:review.revision}),'primary')
+  const steps=make('input')
+  steps.type='checkbox'
+  const needsSteps=review.explanations?.some(x=>x.step)
+  const submitReview=button('Погодити й перевірити SCORM →',()=>submit('projects/'+job.id+'/release',{confirmed:approve.checked,explanations_checked:steps.checked,revision:review.revision}),'primary')
   submitReview.disabled=true
   const save=button('Повторно перевірити правки',()=>submit('projects/'+job.id+'/edit',{course:job.course,refs:job.refs,revision:review.revision}))
   const repair=button('Спробувати виправити зауваження',()=>submit('projects/'+job.id+'/repair',{revision:review.revision,confirmed:true}))
@@ -201,7 +204,7 @@ function lessonEditor(job,parent){
     await submit('projects/'+job.id+'/edit',{course:job.course,refs:job.refs,revision:review.revision,reviewer:other.value.trim()})
   })
   const sensitive=[]
-  const mark=()=>{changed=true;for(const el of sensitive)el.disabled=true;compareReview.disabled=true;repair.disabled=true;approve.checked=false;approve.disabled=true;submitReview.disabled=true;save.className='primary'}
+  const mark=()=>{changed=true;for(const el of sensitive)el.disabled=true;compareReview.disabled=true;repair.disabled=true;approve.checked=false;approve.disabled=true;steps.checked=false;steps.disabled=true;submitReview.disabled=true;save.className='primary'}
   panel.append(make('h2','Зміст і ключі'),make('p',job.plan.reason))
   if(editable){
     const preview=make('a','Завантажити HTML для перегляду')
@@ -259,6 +262,16 @@ function lessonEditor(job,parent){
       results.append(make('p','#'+row.lesson+'.'+row.block+' · '+method[row.method]+'\n'+step+'Відповідь · '+row.answer+' · '+row.refs.join(', ')))
     }
   }
+  if(needsSteps){
+    results.append(make('strong','Перевірка обчислень і висновків'))
+    for(const row of review.explanations.filter(x=>x.step)){
+      results.append(make('p','#'+row.lesson+'.'+row.block+' · '+row.step+' → '+row.answer+' · '+(row.complete?'Збіг ключа, розрахунку й висновку':'Звірте пояснення з правилом'),row.complete?'':'warning'))
+    }
+  }
+  for(const row of review.second_readings||[]){
+    results.append(make('strong','Повторне розв’язання · вправа '+row.lesson),make('p',row.body+' · '+row.reason),
+      make('p','Початкова відповідь '+row.initial+' → повторна '+row.option+'. '+(row.matches?'Збіг з обчисленням.':'Перевірте розбіжність.')+' Остаточне рішення за викладачем.'))
+  }
   if(review.specialists){
     const labels={facts:'Факти',alignment:'Відповідність меті',feedback:'Пояснення'}
     const decision={PASS:'Без зауважень',BLOCK:'Виявлено проблему',UNCERTAIN:'Потрібне уточнення'}
@@ -271,7 +284,7 @@ function lessonEditor(job,parent){
     }
     results.append(make('small','Кожна роль отримує окремий запит. Уривок показано за посиланням рецензента.'))
   }
-  if(['cc.review/2.1','cc.review/2.2','cc.review/2.3','cc.review/2.4'].includes(review.rubric)&&editable)results.append(make('p','Архівна версія. Натисніть «Повторно перевірити правки» для переходу на 2.5.','warning'))
+  if(['cc.review/2.1','cc.review/2.2','cc.review/2.3','cc.review/2.4','cc.review/2.5'].includes(review.rubric)&&editable)results.append(make('p','Архівна версія. Натисніть «Повторно перевірити правки» для переходу на 2.6.','warning'))
   if(review.profiles){
     results.append(make('strong','Сліпі спроби · '+(review.panel?.roles.expert.model||job.reviewer.model)))
     for(const p of Object.values(review.profiles)){
@@ -327,11 +340,16 @@ function lessonEditor(job,parent){
       sensitive.push(resolve,note)
       results.append(note,resolve)
     }
-    if(review.routing?.action!=='confirm'&&job.brief.repairs&&review.rubric==='cc.review/2.5'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='ambiguous'||(x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice'))&&(review.checks?.some(x=>x.expected)||!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN')))results.append(repair)
+    if(review.routing?.action!=='confirm'&&job.brief.repairs&&review.rubric==='cc.review/2.6'&&review.critic&&review.targets?.length&&!review.checks?.some(x=>x.field==='ambiguous'||(x.field==='feedback'&&!x.expected&&job.course.lessons[x.lesson-1]?.mode==='practice'))&&(review.checks?.some(x=>x.expected)||!Object.values(review.specialists||{}).some(r=>r.verdict==='UNCERTAIN')))results.append(repair)
   }
-  if(job.state==='review'&&review.rubric==='cc.review/2.5'){
+  if(job.state==='review'&&review.rubric==='cc.review/2.6'){
     const check=make('label',null,'check')
-    approve.onchange=()=>{submitReview.disabled=changed||!approve.checked}
+    if(needsSteps){
+      const verify=make('label',null,'check')
+      verify.append(steps,document.createTextNode('Окремо перевірив проміжні обчислення й висновки у поясненнях, включно з практикою.'))
+      results.append(verify)
+    }
+    steps.onchange=approve.onchange=()=>{submitReview.disabled=changed||!approve.checked||(needsSteps&&!steps.checked)}
     check.append(approve,document.createTextNode('Звірив факти, ключі та завдання з джерелом. Погоджую цю версію курсу.'))
     results.append(check,submitReview)
   }
@@ -375,7 +393,7 @@ function render(job){
     const links=make('div',null,'actions')
     for(const name of ['course-SCORM12.zip','course.html','course.json','instructor-kit.zip'])links.append(download(job.id,name))
     card.append(links,disclosure('Протокол перевірки',JSON.stringify(job.tests,null,2)))
-    if(job.review.rubric==='cc.review/2.5')card.append(memoryEditor(job))
+    if(job.review.rubric==='cc.review/2.6')card.append(memoryEditor(job))
     node.append(card)
   }
   if(['blocked','ready','review'].includes(job.state))lessonEditor(job,node)
@@ -390,6 +408,46 @@ async function openJob(id){
   render(job)
   if(job.state==='busy')timer=setTimeout(()=>openJob(id).catch(fail),2300)
   await recent()
+}
+$('calibrate26').onsubmit=async ev=>{
+  ev.preventDefault()
+  const out=$('profile26')
+  out.replaceChildren()
+  try{
+    const file=$('prior26').files[0]
+    if(!file||file.size>600000)throw Error('Оберіть зведення серії 2.5 до 600 КБ.')
+    const r=await api('study26/calibrate',{panel:await file.text()})
+    out.append(make('h3',r.compatible?'Критерії збігаються з профілем 2.6':'Потрібне окреме калібрування. Профіль 2.6 не змінено.'))
+    for(const [k,name] of Object.entries({blind:'Самостійне розв’язання',pass:'Контрольні версії',key:'Хибні ключі',feedback:'Хибні пояснення'})){
+      out.append(make('p',name+' · точні оцінки A і B відповідно '+r.correct.A[k]+' та '+r.correct.B[k]+' з '+r.totals[k]))
+    }
+    if(r.policy.double_conclusion)out.append(make('p','Спільний пропуск у поясненні. Потрібна окрема перевірка висновку.'))
+    if(r.policy.second_blind)out.append(make('p','Є розбіжності в самостійному розв’язанні. Повторіть спірні завдання зі зміненим порядком варіантів.'))
+  }catch(e){out.textContent=e.message}
+}
+$('arbitrate').onclick=async()=>{
+  show('pilot26')
+  const target=$('summary26')
+  target.replaceChildren()
+  try{
+    const report=await api('study26')
+    $('outcome26').textContent=!report.scores?'Публічне зведення ще не додано':report.accepted?'Обидва критерії виконано':'Пороги не досягнуто'
+    if(!report.scores)return
+    target.append(make('p','Критерії до правок — зупинити від 95% дефектних версій і до 10% правильних. '+report.calls+' відповідей Ollama.'))
+    for(const [key,label] of [['combined','Після арбітражу'],['strict','Правила та перші відповіді'],['rules','Лише програмні перевірки'],['gemma4:latest','Gemma 4 окремо'],['llama3.2:3b','Llama 3.2 3B окремо']]){
+      const s=report.scores[key]
+      const card=make('div',null,'panel')
+      card.append(make('h2',label))
+      for(const [title,n,total] of [['Зупинено дефектних',s.stopped,90],['Правильних передано на погодження',30-s.false_holds,30],['Пройшли після виправлення',s.ready_after,90]]){
+        const bar=make('progress')
+        bar.max=total;bar.value=n;bar.setAttribute('aria-label',title+' · '+label)
+        card.append(make('strong',title+' · '+n+' / '+total),bar)
+      }
+      card.append(make('small','Хибні зупинки · '+s.false_holds+' із 30'))
+      target.append(card)
+    }
+    target.append(make('p','Три правки в межах кожної теми дають ідентичний текст. Відкрийте приватний журнал, щоб переглянути окремі версії.'))
+  }catch(e){fail(e)}
 }
 $('adaptive').onclick=async()=>{
   show('pilot25')
@@ -412,24 +470,28 @@ $('adaptive').onclick=async()=>{
     }
   }catch(e){fail(e)}
 }
-$('replay25').onsubmit=async ev=>{
+function bindReplay(version){
+$('replay'+version).onsubmit=async ev=>{
   ev.preventDefault()
-  const status=$('status25'),submit=ev.target.querySelector('button')
+  const status=$('status'+version),submit=ev.target.querySelector('button')
   submit.disabled=true
   status.textContent='Перевіряю журнал…'
   try{
-    const file=$('log25').files[0]
+    const file=$('log'+version).files[0]
     if(!file||file.size>5000000)throw Error('Потрібен журнал до 5 МБ.')
-    const r=await fetch('/api/study25/replay',{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify({evidence:await file.text()})})
-    if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії 2.5.')
+    const r=await fetch('/api/study'+version+'/replay',{method:'POST',headers:{'Content-Type':'application/json','X-CC-Studio':'1'},body:JSON.stringify({evidence:await file.text()})})
+    if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
     const link=make('a','Завантажити панель')
     const url=URL.createObjectURL(await r.blob())
-    link.href=url;link.download='Readers-25.zip';link.click()
+    link.href=url;link.download='Readers-'+version+'.zip';link.click()
     setTimeout(()=>URL.revokeObjectURL(url),60000)
     status.textContent='Готово. Розпакуйте архів і відкрийте Coordinator.html.'
   }catch(error){status.textContent=error.message}
   finally{submit.disabled=false}
 }
+}
+bindReplay('25')
+bindReplay('26')
 $('paired').onclick=async()=>{
   show('calibration')
   const target=$('paired-summary')

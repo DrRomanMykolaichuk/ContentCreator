@@ -4,6 +4,7 @@ import re
 from decimal import Decimal
 
 from .knowledge import chunks
+from .study26.calibration import POLICY
 from .models import ask, choice, dump, obj, string
 
 ROLES = {
@@ -92,6 +93,11 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES), current=True):
             if current
             else "Keys are one-based. Give one concise, specific observation and corrective action. "
         )
+        if role == "feedback" and POLICY["double_conclusion"]:
+            instruction += (
+                "Check intermediate arithmetic and the last action separately. "
+                "Recompute the action from the stated rule even when the sum is correct. "
+            )
         result = ask(
             job,
             "Specialist / " + role,

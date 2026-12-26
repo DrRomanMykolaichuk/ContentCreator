@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.5</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 2.6</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="arbitrate">Арбітраж 2.6</button>
   <button id="adaptive">Рецензування 2.5</button>
   <button id="paired">Порівняння 2.4</button>
   <button id="series">Дослідження 2.3</button>
@@ -60,6 +61,30 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot26" hidden>
+  <div class="overline">AI Studio 2.6　·　30 нових тем українською й англійською</div>
+  <h1>Арбітраж 120 версій</h1>
+  <p>Дві моделі Ollama оцінюють кожну версію. За розбіжності система повторно звіряє ключ, обчислення та висновок. У редакторі рішення про експорт залишається за викладачем.</p>
+  <p id="outcome26" class="tag"></p>
+  <div id="summary26" aria-live="polite"></div>
+  <details class="panel">
+    <summary>Калібрування за протоколами 2.5</summary>
+    <p>За бажанням звірте критерії з підсумковим файлом координатора. Обробка відбувається локально, без запису відповідей і коментарів у базу проєктів.</p>
+    <form id="calibrate26">
+      <label>Зведення 2.5<input type="file" id="prior26" required accept=".json,application/json"></label>
+      <button>Звірити критерії</button>
+      <div id="profile26" aria-live="polite"></div>
+    </form>
+  </details>
+  <form id="replay26" class="panel">
+    <h2>Відтворити приватний журнал</h2>
+    <p>Виберіть evidence.json серії 2.6. Перевірка відбувається на цьому комп’ютері. В архіві будуть панель координатора і два окремі бланки.</p>
+    <label>Журнал Ollama<input type="file" id="log26" required accept=".json,application/json"></label>
+    <button class="primary">Відтворити й завантажити ZIP</button>
+    <p id="status26" aria-live="polite"></p>
+  </form>
+  <p>Запуск у VS Code через Run and Debug → ContentCreator · AI Studio 2.6 · Арбітраж 120 версій.</p>
 </section>
 <section id="pilot25" hidden>
   <div class="overline">AI Studio 2.5　·　12 нових синтетичних тем</div>

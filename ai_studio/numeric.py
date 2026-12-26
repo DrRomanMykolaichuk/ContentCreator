@@ -4,6 +4,7 @@ import re
 from fractions import Fraction
 
 from .knowledge import chunks
+from .explanation import inspect
 from .multistep import reduce_question, bounded
 from .specialists import budget_key, explicit_answer
 
@@ -103,7 +104,27 @@ def calculations(job):
     return rows
 
 
+def explanation_audit(job):
+    docs = chunks(job["brief"]["source"])
+    for proof in calculations(job):
+        i, j = proof["lesson"], proof["block"]
+        q = job["course"]["lessons"][i - 1]["blocks"][j - 1]
+        result = inspect(q, proof, [docs[r] for r in proof["refs"]])
+        yield dict(lesson=i, block=j, answer=proof["answer"], **result)
+
+
 def checks(job):
+    for row in explanation_audit(job):
+        if row["observed"] and row["step"] != row["observed"]:
+            yield dict(
+                lesson=row["lesson"],
+                block=row["block"],
+                field="feedback",
+                expected=row["step"],
+                observed=row["observed"],
+                reason="Проміжний розрахунок суперечить умові. Очікується "
+                + row["step"],
+            )
     proofs = {(x["lesson"], x["block"]): x for x in calculations(job)}
     for i, lesson in enumerate(job["course"]["lessons"], 1):
         for j, q in enumerate(lesson["blocks"], 1):
@@ -170,6 +191,12 @@ def apply_verified(course, issues):
             continue
         q = course["lessons"][issue["lesson"] - 1]["blocks"][issue["block"] - 1]
         field = issue["field"]
+        if field == "feedback" and issue.get("observed"):
+            original = q[field]
+            if original.startswith(issue["observed"] + ". "):
+                q[field] = issue["expected"] + original[len(issue["observed"]) :]
+                edits += 1
+            continue
         value = (
             issue["expected"]
             if field == "key"
