@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Studio 2.8 · Докази й стійкість</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#152d3b;--muted:#4f6876;--blue:#275f85;--teal:#006b58;--orange:#974519;--line:#d5e1e4;background:#f4f7f8}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,blockquote{margin:0}
+header{background:#102f41;color:#eef9ff}.top,main{max-width:1200px;margin:auto;padding:26px clamp(15px,3.8vw,46px)}.top,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top{padding-block:16px;font-size:.9rem}.brand{font-weight:680}.brand b{font-size:.83rem;background:#afe5dc;color:#123641;padding:5px 8px;border-radius:6px;margin-right:10px}.top a{color:white;text-decoration:none;border-bottom:1px solid #70bbae}
+h1{font-size:clamp(1.8rem,4.1vw,2.75rem);line-height:1.1;letter-spacing:-.045em;max-width:900px;margin:9px 0 16px}h2{font-size:clamp(1.1rem,2.3vw,1.36rem);line-height:1.27;letter-spacing:-.015em;margin:3px 0 11px}h3{font-size:1.04rem;margin-bottom:6px}.intro{max-width:860px;font-size:1rem}
+p,small{color:var(--muted);font-size:.9rem}p+p{margin-top:9px}.kicker{font-size:.72rem;font-weight:750;color:var(--teal);letter-spacing:.12em;text-transform:uppercase}.caption{color:var(--muted);font-size:.83rem;margin-top:12px}
+.card,.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2.4vw,26px);min-width:0}
+.tile{padding:17px}.tile strong{font-size:.9rem}.num{display:block;font-weight:700;font-size:2.03rem;line-height:1.12;margin:9px 0 6px;letter-spacing:-.035em}.num span{font-size:1.1rem;font-weight:500;color:var(--muted)}
+section,footer{margin-top:20px}.grid,.two,.filters{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two>*{min-width:0}.filters{grid-template-columns:1fr 1fr 1.1fr;margin:17px 0 12px}
+.alert{background:#e1f2ed;color:#095e51;border-left:4px solid currentColor;padding:12px 15px;border-radius:5px;margin:14px 0;font-weight:550;font-size:.93rem}.bad{color:#8f411c;background:#fcefe4}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.89rem}td,th{font-variant-numeric:tabular-nums;text-align:right;padding:10px 8px;vertical-align:middle;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}td{white-space:nowrap}th{font-size:.8rem;color:var(--muted);font-weight:600}tr.active{background:#e6f3ef;font-weight:650}td.warn{color:var(--orange)}
+button,select,input{background:white;border:1px solid #adbec7;border-radius:8px;font:inherit;font-size:.91rem;padding:10px;color:inherit;max-width:100%;min-width:0}
+button,summary{cursor:pointer;font-weight:650}button:hover{background:#e5f1eb}button:disabled{opacity:.45;cursor:default}label{display:grid;gap:5px;font-weight:600;font-size:.8rem;color:var(--muted);min-width:0}select,input{font-weight:500;color:#193b51}
+:focus-visible{outline:3px solid #5b95d2;outline-offset:2px}
+#method{font-weight:700;color:var(--teal)}#row{flex:1;min-width:140px}details{margin-top:16px}summary{color:var(--teal);font-size:.89rem}details p{margin-top:10px}
+.metric{font-size:.9rem;margin:14px 0 3px}.track{display:flex;height:11px;border-radius:7px;background:#e3eaee;overflow:hidden}.track span{display:block;background:#1b8774}.track .other{background:#75a2c2}.track .unsure{background:#da9042}
+.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:14px}.legend span:before{content:'';background:var(--color);display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px}
+.cardlet{background:#f0f5f7;border-radius:9px;padding:15px;margin:12px 0}.cardlet p{margin-top:4px}.edit{background:#fdf2e6;border-inline-start:3px solid #d38842}
+#item{overflow-wrap:anywhere;margin-top:22px}#item h3{font-size:1.16rem}#item h2{margin-top:20px}.citation{padding:13px 16px;margin:10px 0;border-inline-start:3px solid #208679;background:#f0f8f5;white-space:pre-wrap;border-radius:6px;font-size:.92rem}.citation.bad{background:#fcefe4;border-color:#a84e2a}
+#item p{margin-block:7px}.crumb{font-size:.79rem;color:var(--blue);font-weight:680}.labels{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.labels span{font-size:.83rem;padding:5px 10px;border-radius:6px;background:#e6eff7}.labels .bad{background:#fbead9}.rule{margin-block:10px;border-top:1px solid var(--line);padding-top:13px}footer{padding-block:12px}
+@media(max-width:840px){.two,.filters{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:12px}.tile small{font-size:.81rem}.num{font-size:1.75rem}#row{flex-basis:100%}.top{gap:8px}.card{padding:15px}}
+@media print{body{background:white}main{padding:5px}.card,.tile{break-inside:avoid}td,th{font-size:10px;padding:5px}.scroll{overflow:visible}button,.filters,.top a{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top"><span class="brand"><b>CC</b> ContentCreator / AI Studio 2.8</span><a href="#cases">Перейти до 120 версій ↓</a></div></header>
+<main>
+<div class="kicker">Машинне рецензування · 30 завдань · 4 моделі</div>
+<h1>Чи підтверджує джерело відповідь?</h1>
+<p class="intro">Кожну альтернативу й пояснення перевірено окремо. Моделі також обирали відповідь без ключа двічі, у протилежному порядку. Еталон визначено за внесеними змінами. Людських оцінок немає.</p>
+<section class="line"><label>Рішення для аналізу<select id="method"></select></label><p id="totals"></p></section>
+<div id="notice" class="alert" role="status"></div>
+<div class="grid" id="kpis"></div>
+<section class="card">
+<h2>Якість рецензування до відновлення</h2>
+<div class="scroll"><table><thead><tr><th>Процедура</th><th>Зупинено<br>з 90</th><th>Хибні<br>з 30</th><th>Причина<br>з 90</th><th>Точні рішення<br>зі 120</th><th>Без висновку<br>зі 120</th><th>Нові зупинки<br>з 90 пар</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="caption">Для спільного рішення потрібні щонайменше три однакові голоси. Зупинки включають невизначені рішення. Нова зупинка виникає, коли контроль пройшов, а змінена версія цього ж завдання була зупинена.</p>
+</section>
+<section class="two">
+<div class="card"><h2>Як визначено причину</h2>
+<div class="legend"><span style="--color:#1b8774">Точно</span><span style="--color:#75a2c2">Інша причина</span><span style="--color:#da9042">Невизначено</span><span style="--color:#e3eaee">Пропуск</span></div>
+<div id="dist"></div><p id="pairing" class="caption"></p></div>
+<div class="card"><h2>Що дала перевірка порядку</h2>
+<p>Перший стовпчик показує рішення за самими твердженнями та джерелами. Другий додає вимогу правильного вибору за обох розташувань відповідей для допуску.</p>
+<div class="scroll"><table><thead><tr><th>Показник</th><th>До</th><th>Після</th></tr></thead><tbody id="gate"></tbody></table></div><p class="caption" id="recovery"></p></div>
+</section>
+<section class="card">
+<h2>Стійкість і робота з джерелами</h2>
+<div class="scroll"><table><thead><tr><th>Модель</th><th>Правильно в обох порядках<br>з 30</th><th>Та сама літера<br>з 30</th><th>Розпізнано дві правильні<br>з 30</th><th>Є посилання<br>з 360</th><th>Узгоджена роль<br>з 360</th><th>Точна оцінка з джерелом<br>з 360</th></tr></thead><tbody id="grounding"></tbody></table></div>
+<p class="caption">Однакова літера після перестановки позначає іншу відповідь. Для кожної версії є три оцінки тверджень. Збіг ролі джерела означає, що модель вибрала основний фрагмент для підтримки або заперечення й додатковий для стороннього твердження. Правильність тлумачення враховано в останньому стовпчику.</p>
+<details><summary>Виклики, токени та тривалість</summary>
+<div class="scroll"><table><thead><tr><th>Модель</th><th>Викликів</th><th>Вхідні токени</th><th>Вихідні токени</th><th>Секунди</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p id="speed"></p></details>
+</section>
+<section id="cases" class="card">
+<div class="line"><h2>Перевірити конкретне рішення</h2><strong id="count"></strong></div>
+<p id="mode"></p>
+<div class="filters">
+<label>Тип втручання<select id="kind"><option value="">Усі версії</option></select></label>
+<label>Результат<select id="state"><option value="">Усі рішення</option><option value="hit">Точна категорія</option><option value="miss">Пропущено дефект</option><option value="blocked">Хибно зупинено</option><option value="unknown">Невизначено</option><option value="wrong">Інша причина</option><option value="gate">Зміна після перевірки порядку</option><option value="new">Нова зупинка у парі</option></select></label>
+<label>Код, формат або текст<input type="search" id="find" placeholder="Наприклад, V09 або quiz"></label>
+</div>
+<div class="line"><button id="prev" aria-label="Попередня картка">←</button><select id="row" aria-label="Картка"></select><button id="next" aria-label="Наступна картка">→</button><button id="reset">Скинути</button></div>
+<div id="item" aria-live="polite"></div>
+</section>
+<footer>
+<p>Джерела взято з інструкцій до форматів ContentCreator. Запитання й зміни створено для цієї серії. У межах одного завдання контроль порівнюється з трьома змінами. Відновлення повертає збережений текст, тому 90 копій мають 30 різних оригіналів. Дослід не перевіряє результатів навчання.</p>
+<p id="signature"></p>
+</footer>
+</main>
+<script id="raw" type="application/json">__REPORT__</script>
+<script>__VIEW__</script>
+</body></html>

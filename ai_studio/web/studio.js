@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28'])$(id).hidden=id!==name
   if(name!=='job')active=''
   if(name!=='pilot26'){ $('calibrate26').reset();$('profile26').replaceChildren();$('replay26').reset() }
 }
@@ -485,9 +485,9 @@ function bindReplay(version){
       if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
       const link=make('a','Завантажити панель')
       const url=URL.createObjectURL(await r.blob())
-      link.href=url;link.download=version==='27'?'Review-27.html':'Readers-'+version+'.zip';link.click()
+      link.href=url;link.download=['27','28'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
       setTimeout(()=>URL.revokeObjectURL(url),60000)
-      status.textContent=version==='27'?'Відтворено. Відкрийте Review-27.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+      status.textContent=['27','28'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
     }catch(error){status.textContent=error.message}
     finally{submit.disabled=false}
   }
@@ -495,6 +495,121 @@ function bindReplay(version){
 bindReplay('25')
 bindReplay('26')
 bindReplay('27')
+bindReplay('28')
+const status28={OK:'Без зауважень',FALSE:'Змістова суперечність',AMBIGUOUS:'Дві правильні відповіді',WEAK:'Пояснення про іншу тему',UNSURE:'Недостатньо узгоджених доказів'}
+const advice28={
+  OK:'Звірте цитати з поясненням. Модель могла помилитися навіть за однакового вибору в обох порядках.',
+  FALSE:'Порівняйте ключ і пояснення з основним фрагментом. Перевірте, чи збережені умови й послідовність дій.',
+  AMBIGUOUS:'Перевірте, чи можна обґрунтувати кожну відповідь. Якщо обидві доречні, уточніть запитання або змініть дистрактор.',
+  WEAK:'Перевірте, чи пояснення обґрунтовує саме вибір у цьому завданні. Сформулюйте його за цільовим джерелом.',
+  UNSURE:'Перегляньте невідповідності цитат і вибір після перестановки. За невизначеності немає підстав автоматично змінювати ключ.'
+}
+const stance28={S:'Підтримано',C:'Суперечить джерелу',R:'Інша тема',U:'Без підтвердження'}
+const choices28={A:'A',B:'B',BOTH:'обидві',NONE:'жодна',U:'невідомо'}
+function loadCard28(t){
+  for(const i of [1,2]){
+    $('name28'+i).value=t?.sources[i-1].name??''
+    $('ref28'+i).value=t?.sources[i-1].text??''
+  }
+  $('focus28').value=t&&t.sources[1].name===t.focus?'2':'1'
+  $('question28').value=t?.question??''
+  $('answer28a').value=t?.options[0]??''
+  $('answer28b').value=t?.options[1]??''
+  $('key28').value=t?.key??'A'
+  $('why28').value=t?.feedback??''
+}
+function summary28(s,names){
+  const root=$('metrics28')
+  root.replaceChildren()
+  if(!s.scores)return
+  const m=s.scores.panel
+  root.append(make('p',m.accepted?'Критерії серії виконано.':'Не всі критерії виконано. Для автоматичного допуску результат непридатний.',m.accepted?'tag':'warning'))
+  const grid=make('div',null,'cols28')
+  for(const [label,n,total,note] of [['Зупинено змінених',m.stopped,90,'З них невизначених '+m.uncertain],['Хибні зупинки',m.false_holds,30,'Допустимо до трьох'],['Точно названо причину',m.diagnosed,90,'Збіг із внесеною зміною'],['Пройшли після відновлення',m.after_pass,90,'Копії повернуто до тексту оригіналу']]){
+    const card=make('div',null,'panel')
+    card.append(make('strong',label+' · '+n+' / '+total),make('small',note))
+    grid.append(card)
+  }
+  root.append(grid,make('h2','Рішення моделей'))
+  const box=make('div',null,'scroll28'),tbl=make('table')
+  const row=(tag,values)=>{const tr=make('tr');for(const value of values)tr.append(make(tag,value));tbl.append(tr)}
+  row('th',['Модель','Точна причина з 90','Хибні з 30','Обидва порядки правильно з 30','Рішення з правильним джерелом і тлумаченням з 360'])
+  for(const n of names){
+    const v=s.scores[n],c=s.checks[n]
+    row('td',[n,v.diagnosed,v.false_holds,c.stable_correct,c.exact_codes])
+  }
+  box.append(tbl)
+  root.append(box,make('p','Кожна версія дає три оцінки тверджень. Однакові твердження в межах завдання можуть використовувати спільну відповідь. Для спільного рішення потрібні три однакові голоси із чотирьох. Інші випадки залишаються невизначеними.'),
+   make('p','У серії виконано '+s.measured.calls+' викликів. За скороченим маршрутом четверта модель не вплинула б на рішення для '+s.early.before+' із 120 початкових версій. Людських оцінок немає.'))
+}
+$('evidence28').onclick=async()=>{
+  show('pilot28')
+  try{
+    const {summary,names,examples}=await api('study28')
+    summary28(summary,names)
+    const example=$('example28')
+    if(example.options.length===1){
+      for(const name of names)$('model28').add(new Option(name,name))
+      $('model28').add(new Option('Усі чотири моделі','panel'))
+      $('model28').add(new Option('Скорочений маршрут','adaptive'))
+      examples.forEach((r,i)=>example.add(new Option(r.id+' · '+r.task.focus,String(i))))
+      example.onchange=()=>loadCard28(examples[example.value]?.task)
+    }
+  }catch(e){fail(e)}
+}
+$('card28').onreset=()=>{
+  $('out28').replaceChildren()
+  $('run28').textContent=''
+}
+function findings28(card,data){
+  const entry=make('article',null,'panel')
+  entry.append(make('h3',card.question),make('h2',status28[data.result]),make('p',advice28[data.result]),
+    make('small','Джерело · '+card.focus+' · Ключ '+card.key))
+  for(const [name,r] of Object.entries(data.readers)){
+    const box=make('details')
+    box.open=true
+    box.append(make('summary',name+' · '+status28[r.result]))
+    const back={A:'B',B:'A'}[r.codes[3]]??r.codes[3]
+    box.append(make('p','За самими твердженнями · '+status28[r.grounded]+'.'))
+    box.append(make('p','Початковий вибір · '+choices28[r.codes[2]]+'. Після перестановки в початкових позначеннях · '+choices28[back]+'. '+(r.both_correct?'Ключ підтверджено в обох порядках.':'Стійкий збіг із ключем відсутній.')))
+    for(const [i,title] of ['A','B','Пояснення'].entries()){
+      const ref=r.citations[i]
+      box.append(make('strong',title+' · '+stance28[r.checked[i]]),make('p',i===2?card.feedback:card.options[i]))
+      if(ref){
+        const q=make('blockquote',ref.quote)
+        q.append(make('small',ref.source+(ref.matches?'':' · Посилання не відповідає ролі джерела.')))
+        box.append(q)
+      }else box.append(make('small','Модель не вказала джерело.'))
+    }
+    entry.append(box)
+  }
+  entry.append(make('small',data.usage.calls+' викл. · '+data.usage.seconds+' с · '+(data.usage.input_tokens+data.usage.output_tokens)+' токенів'),
+    button('Відновити цю спробу',()=>{
+      $('example28').value=''
+      loadCard28(card)
+      $('model28').value=card.profile
+      $('card28').scrollIntoView()
+    }))
+  const out=$('out28')
+  out.prepend(entry)
+  if(out.children.length>2)out.lastChild.remove()
+}
+form('card28',async()=>{
+  const sources=[1,2].map(i=>({name:$('name28'+i).value.trim(),text:$('ref28'+i).value.trim()}))
+  const card={profile:$('model28').value,sources,focus:sources[Number($('focus28').value)-1].name,
+    options:[$('answer28a').value,$('answer28b').value],question:$('question28').value,key:$('key28').value,feedback:$('why28').value}
+  const controls=Array.from($('card28').elements).filter(e=>!e.disabled)
+  controls.forEach(e=>e.disabled=true)
+  const status=$('run28')
+  status.textContent='Звіряю твердження з джерелами та перевіряю обидва порядки…'
+  try{
+    const data=await api('study28/diagnose',card)
+    findings28(card,data)
+    status.textContent='Готово. Остання спроба показана першою. Цитати відтворено за номерами, тлумачення може бути помилковим.'
+  }catch(e){status.textContent=e.message}
+  finally{controls.forEach(e=>e.disabled=false)}
+})
+
 const verdict27={OK:'Зауважень немає',AMBIGUOUS:'Неоднозначність',FALSE:'Змістова помилка',WEAK:'Методичний недолік',UNSURE:'Не визначено'}
 const routes27={rules:'Програмне правило',one:'Llama 3.2',two:'Llama 3.2 і Gemma 4'}
 const advice27={OK:'Звірте пояснення з джерелом. Рішення автоматичне й може пропустити помилку.',AMBIGUOUS:'Перевірте, чи обидві відповіді можна обґрунтувати. Замініть другу правильно сформульовану відповідь правдоподібною хибною.',FALSE:'Зіставте ключ та кожне твердження пояснення з фрагментом джерела.',WEAK:'Приберіть підказку з умови та поясніть правило, за яким обирають відповідь.',UNSURE:'Процедура не дала однозначного висновку. Уточніть умову або джерело.'}
@@ -645,7 +760,7 @@ $('paired-form').onsubmit=async ev=>{
     const url=URL.createObjectURL(await r.blob())
     link.href=url;link.download='AI-Studio-2.4-Expert-Panel-UK.zip';link.click()
     setTimeout(()=>URL.revokeObjectURL(url),60000)
-    status.textContent=version==='27'?'Відтворено. Відкрийте Review-27.html у браузері.':'Готово. Розпакуйте ZIP і відкрийте Coordinator.html. Експертам передайте тільки окремі бланки.'
+    status.textContent='Готово. Розпакуйте ZIP і відкрийте Coordinator.html. Експертам передайте тільки окремі бланки.'
   }catch(error){status.textContent=error instanceof SyntaxError?'Перевірте формат JSON.':error.message}
   finally{button.disabled=false}
 }
