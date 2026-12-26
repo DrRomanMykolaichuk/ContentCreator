@@ -28,7 +28,26 @@ ROLES = {
 }
 
 
-def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
+def submitted(block):
+    """A one-based option index is not an answer value. Keep the stored key private."""
+    if block.get("type") != "single" or "key" not in block:
+        return block
+    options = block["options"].splitlines()
+    key = block["key"]
+    if key not in {str(i) for i in range(1, len(options) + 1)}:
+        raise ValueError("Хибний номер варіанта відповіді.")
+    return {k: v for k, v in block.items() if k != "key"} | {
+        "submitted_answer": options[int(key) - 1]
+    }
+
+
+def computed_answers(job):
+    from .numeric import calculations
+
+    return [{k: p[k] for k in ("lesson", "block", "answer")} for p in calculations(job)]
+
+
+def specialists(job, evidence, publish, *, roles=tuple(ROLES), current=True):
     course = job["course"]
     results = {}
     legal = {str(i + 1): refs for i, refs in enumerate(job["refs"])}
@@ -48,7 +67,8 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
                 omit = {"media", "image", "starter"}
                 if role == "alignment":
                     omit.update(("key", "feedback"))
-                blocks.append({k: v for k, v in b.items() if k not in omit})
+                block = {k: v for k, v in b.items() if k not in omit}
+                blocks.append(submitted(block) if current else block)
             lessons.append(
                 dict(
                     lesson=str(i),
@@ -63,19 +83,27 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES)):
             proof=job["selected"]["proof"],
             lessons=lessons,
         )
+        if "panel" in job and role != "alignment":
+            data["computed_answers"] = computed_answers(job)
         if len(dump(data).encode()) > 22000:
             raise OverflowError("Завеликий контекст рецензування. Скоротіть матеріал.")
+        instruction = (
+            "For single choice, submitted_answer is the proposed option text. Give one concise observation and corrective action. "
+            if current
+            else "Keys are one-based. Give one concise, specific observation and corrective action. "
+        )
         result = ask(
             job,
             "Specialist / " + role,
-            task + " Select one relevant lesson@source pair from the citation enum. "
-            "Keys are one-based. Give one concise, specific observation and corrective action. "
-            "Use PASS for no conflict, BLOCK for a demonstrated defect, UNCERTAIN for insufficient "
+            task
+            + " Select one relevant lesson@source pair from the citation enum. "
+            + instruction
+            + "Use PASS for no conflict, BLOCK for a demonstrated defect, UNCERTAIN for insufficient "
             "evidence. For PASS give a brief supporting fact and use '-' as remedy.",
             data,
             schema,
             publish,
-            reviewer=True,
+            reviewer=role,
         )
         result["lesson"], result["ref"] = citations[result.pop("citation")]
         # Never invent a substitute citation when the reviewer omitted a finding or remedy.

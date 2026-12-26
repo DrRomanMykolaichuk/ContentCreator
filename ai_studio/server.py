@@ -24,7 +24,7 @@ from .models import Brief, ModelName, catalogue, is_cloud, verify_model
 from .pilot import PILOT, benchmark
 from .decisions import can_resolve, fingerprint_review
 from .numeric import apply_verified, checks
-from .review import LEGACY, PREVIOUS, PRIOR, RUBRIC, changes, release_ok, revision
+from .review import LEGACY, PREVIOUS, PRIOR, V24, RUBRIC, changes, release_ok, revision
 from .storage import Store
 from .workflow import compose, design, review, revise_id
 
@@ -279,6 +279,29 @@ def create_app(home=None, port=PORT):
     evidence = store.home / "study23" / "evidence.json"
     overview = Path(__file__).parent / "study23" / "summary.json"
 
+    @app.get("/api/study25")
+    def adaptive_overview():
+        path = Path(__file__).parent / "study25" / "summary.json"
+        return json.loads(path.read_text(encoding="utf8")) if path.is_file() else {}
+
+    @app.post("/api/study25/replay")
+    def adaptive_panel(log: dict):
+        from .study25.report import replay, write_kit
+
+        try:
+            result = replay(json.loads(log["evidence"]))
+        except (ValueError, TypeError, IndexError, KeyError, AttributeError) as exc:
+            raise HTTPException(
+                400, "Потрібен цілісний журнал експерименту 2.5."
+            ) from exc
+        archive = io.BytesIO()
+        write_kit(result, archive)
+        return Response(
+            archive.getvalue(),
+            media_type="application/zip",
+            headers={"Content-Disposition": 'attachment; filename="Readers-25.zip"'},
+        )
+
     @app.get("/api/study24")
     def paired_overview():
         path = Path(__file__).parent / "study24" / "summary.json"
@@ -406,7 +429,7 @@ def create_app(home=None, port=PORT):
     def new(b: Brief):
         if is_cloud(b.model) or is_cloud(b.reviewer):
             raise HTTPException(400, "Для курсу виберіть локальну модель.")
-        if b.model == b.reviewer:
+        if b.routing == "manual" and b.model == b.reviewer:
             raise HTTPException(400, "Потрібні різні моделі.")
         brief = b.model_dump()
         try:
@@ -452,7 +475,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["choice"])
             if "reviewer" not in job:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.4.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.5.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -462,13 +485,14 @@ def create_app(home=None, port=PORT):
             job = get(id, ["blocked", "review"])
             if not job.get("reviewer"):
                 raise HTTPException(
-                    409, "Створіть новий проєкт 2.4 з незалежним рецензентом."
+                    409, "Створіть новий проєкт 2.5 з незалежним рецензентом."
                 )
             prior = job.get("review", {})
             historic = prior.get("rubric") in (
                 LEGACY,
                 PREVIOUS,
                 PRIOR,
+                V24,
             ) and d.revision == prior.get("revision") == revision(job, prior["rubric"])
             if revise_id(job) != d.revision and not historic:
                 raise HTTPException(409, "Версія змінилася.")
@@ -500,6 +524,8 @@ def create_app(home=None, port=PORT):
                     alternate = ollama.identify(d.reviewer)
                     ollama.assert_pair(job["identity"], alternate)
                     ollama.assert_pair(job["reviewer"], alternate)
+                    for person in job.get("panel", {}).get("roles", {}).values():
+                        ollama.assert_pair(person, alternate)
                 except (ValueError, KeyError, httpx.HTTPError) as exc:
                     raise HTTPException(
                         400,
@@ -513,6 +539,8 @@ def create_app(home=None, port=PORT):
                 }
             )
             if alternate:
+                job.pop("panel", None)
+                job["brief"]["routing"] = "manual"
                 job["brief"]["reviewer"] = alternate["model"]
                 job["reviewer"] = alternate
                 job.pop("approved", None)
@@ -599,7 +627,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["error"])
             if "brief" in job and "reviewer" not in job["brief"]:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.4.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.5.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")

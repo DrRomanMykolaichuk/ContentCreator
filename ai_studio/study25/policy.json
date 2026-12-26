@@ -1,0 +1,64 @@
+[
+  {
+    "identity": {
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "model": "gemma4:latest",
+      "provider": "ollama-local",
+      "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+    },
+    "scores": {
+      "limit": {
+        "expert": 1.0,
+        "alignment": 0.8,
+        "facts": 0.85,
+        "feedback": 0.75,
+        "critic": 0.633333
+      },
+      "budget": {
+        "expert": 0.0,
+        "alignment": 0.8,
+        "facts": 0.4,
+        "feedback": 0.416667,
+        "critic": 0.466667
+      },
+      "expression": {
+        "expert": 0.9,
+        "alignment": 0.3,
+        "facts": 0.366667,
+        "feedback": 0.333333,
+        "critic": 0.333333
+      }
+    }
+  },
+  {
+    "identity": {
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "model": "llama3.2:3b",
+      "provider": "ollama-local",
+      "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+    },
+    "scores": {
+      "limit": {
+        "expert": 0.5,
+        "alignment": 0.5,
+        "facts": 0.5,
+        "feedback": 0.316667,
+        "critic": 0.383333
+      },
+      "budget": {
+        "expert": 0.1,
+        "alignment": 1.0,
+        "facts": 0.5,
+        "feedback": 0.466667,
+        "critic": 0.266667
+      },
+      "expression": {
+        "expert": 0.3,
+        "alignment": 0.1,
+        "facts": 0.333333,
+        "feedback": 0.333333,
+        "critic": 0.333333
+      }
+    }
+  }
+]

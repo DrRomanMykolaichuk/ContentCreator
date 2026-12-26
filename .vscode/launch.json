@@ -11,6 +11,16 @@
       "subProcess": false
     },
     {
+      "name": "ContentCreator · AI Studio 2.5 · Адаптивне рецензування",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ai_studio/launch.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false,
+      "args": ["--study25", "${input:study25}"]
+    },
+    {
       "name": "ContentCreator · AI Studio 2.4 · Порівняння рецензентів",
       "type": "debugpy",
       "request": "launch",
@@ -144,6 +154,16 @@
           "label": "Перевірка пояснень у Llama 3.2 3B на шести парах",
           "value": "feedback"
         }
+      ]
+    },
+    {
+      "id": "study25",
+      "type": "pickString",
+      "description": "Адаптивна серія 2.5",
+      "options": [
+        { "label": "Відтворити журнал і відкрити панель без моделей", "value": "replay" },
+        { "label": "Перевірити стан серії", "value": "status" },
+        { "label": "Запустити або продовжити вимірювання з локальними моделями", "value": "run" }
       ]
     },
     {

@@ -1,10 +1,11 @@
 const topicCount=Object.keys(data.tasks).length
 const nCards=data.rows.length
 const nQuestions=topicCount*2
-const systemLabel=data.paired24?'AI Studio 2.4':data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
+const systemLabel=data.study25?'AI Studio 2.5':data.paired24?'AI Studio 2.4':data.experiment?'AI Studio 2.3':data.version==='paired-v2'?'Програмні правила 2.2':'Studio 2.1'
 document.querySelector('#slot').textContent='Координатор · '+data.dataset.slice(0,6)
 const inputs={}
 const labels={clean:'Контроль',duplicate_key:'Повтор дії',third_key:'Третя дія',false_feedback:'Пояснення'}
+if(data.study25)Object.assign(labels,{duplicate_key:'Ключ заліку 1',third_key:'Ключ заліку 2'})
 const roles=['A','B']
 const expected=t=>t==='clean'?'pass':t==='false_feedback'?'feedback':'key'
 function accept(slot,x){
@@ -13,6 +14,12 @@ function accept(slot,x){
     !Object.values(x.ratings).every(validRating))throw Error('Incomplete panel')
  inputs[slot]=x
  render()
+}
+function binaryAgreement(rows,left,right){
+ const n=rows.length, a=rows.filter(left).length, b=rows.filter(right).length
+ const same=rows.filter(row=>left(row)===right(row)).length
+ const chance=(a*b+(n-a)*(n-b))/(n*n)
+ return {n,same,kappa:chance===1?null:(same/n-chance)/(1-chance)}
 }
 function evaluate(){
  const items=data.rows.map(row=>{
@@ -37,7 +44,7 @@ function evaluate(){
    return {...count(r=>r[prop].decision!=='pass'),correct,blind,
             precise:items.filter(r=>r[prop].decision===r.expected).length}
  }
- return {version:data.version,dataset:data.dataset,agree,kappa,items,...(data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),...(data.paired24?{paired24:data.paired24}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
+ return {version:data.version,dataset:data.dataset,agree,kappa,items,...(data.study25?{humanVsSystem:agreement25(items),study25:data.study25}:data.experiment?{humanVsSystem:agreementWithPeople(items)}:{}),...(data.paired24?{paired24:data.paired24}:{}),A:human('A'),B:human('B'),studio:count(r=>r.blocked)}
 }
 function table(headers,rows){
  const box=node('div',undefined,'table')
@@ -61,6 +68,18 @@ function render(){
    const intro=node('h2','Незалежна експертиза')
    intro.id='human-files'
    app.append(intro,node('p','Відкрийте два підсумкові файли JSON. Координатор бачить контрольну розмітку. Передайте рецензентам лише їхні окремі бланки.'))
+ }
+ if(data.study25&&(!inputs.A||!inputs.B)){
+    const go=node('a','Перейти до бланків A і B ↓')
+    go.href='#reader-results'
+    go.style.color='var(--teal)'
+    app.replaceChildren(node('div','AI STUDIO 2.5  /  ПАНЕЛЬ КООРДИНАТОРА','over'),
+      node('h1','Перевірка 48 версій мікрокурсів'),
+      node('p','Тут видно еталони та висновки моделей. Передайте кожному рецензенту тільки його власний бланк.'),go)
+    display25()
+    const heading=node('h2','Висновки експертів A і B')
+    heading.id='reader-results'
+    app.append(heading,node('p','Для цієї серії потрібні окремі бланки на 48 версій.'))
  }
  const panels=node('div',undefined,'grid')
  for(const slot of roles){
@@ -90,8 +109,9 @@ function render(){
  if(r.humanVsSystem){
    section.append(node('h3','Рецензент і система · допуск або зупинка до правок'),table(['Експерт','Перевірка','Збіг','κ Коена'],r.humanVsSystem.map(x=>[x.reviewer,x.name,x.same+' / '+x.n,x.kappa===null?'невизначена':x.kappa.toFixed(3)])))
  }
- app.append(section,controls(btn('Зберегти зведення',()=>download('Studio-panel-summary.json',r),'main')))
+ app.append(section,controls(btn('Зберегти зведення',()=>download(data.study25?'Studio-25-panel-summary.json':'Studio-panel-summary.json',r),'main')))
  if(data.experiment)displayStudy()
+ if(data.study25)display25()
  const issues=node('section')
  issues.append(node('h2','Що перевірити разом'),node('p','Розгорніть рядок, щоб прочитати зауваження і порівняти рішення. Програмну розмітку теж можна оскаржити.'))
  const sorted=[...r.items].sort((x,y)=>Number(x.a.decision===x.b.decision)-Number(y.a.decision===y.b.decision))
@@ -103,7 +123,7 @@ function render(){
       const entry=row[slot.toLowerCase()]
       d.append(node('strong',slot+' · '+decisions[entry.decision]),node('p',entry.note||'Без коментаря'))
     }
-    d.append(node('p',systemLabel+' · '+(row.blocked?'заблоковано':'без блокування')+(row.repaired?' · Згодом відновлено початкову версію':'')))
+    d.append(node('p',systemLabel+' · '+(row.blocked?'заблоковано':'без блокування')+(row.repaired?' · Правку прийнято після повторної перевірки':'')))
     issues.append(d)
  }
  const list=Object.keys(data.answers).map(k=>[r.items.find(x=>x.topic===k).title,data.answers[k].join(' / '),r.A.blind[k].join(' / '),r.B.blind[k].join(' / ')])

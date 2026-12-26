@@ -52,6 +52,21 @@ def run():
                 p.get_by_text("1 лок.", exact=False).wait_for()
                 assert p.locator("#focus option").count() == 62
                 assert p.input_value("[name=reviewer]") == "llama3.2:3b"
+                p.select_option("#routing", "budget")
+                assert p.locator("[name=reviewer]").is_disabled()
+                assert p.locator("#routing-note").is_visible()
+                p.select_option("#routing", "manual")
+                assert p.locator("[name=reviewer]").is_enabled()
+                p.click("#adaptive")
+                assert p.locator("#pilot25").is_visible()
+                if trial25 := os.getenv("CC_TEST_STUDY25"):
+                    p.set_input_files("#log25", trial25)
+                    with p.expect_download(timeout=30000) as archive25:
+                        p.locator("#replay25 button").click()
+                    with zipfile.ZipFile(archive25.value.path()) as z:
+                        assert len(z.namelist()) == 4 and z.testzip() is None
+                        assert b"adaptive" not in z.read("Reader-A.html")
+                p.click("#fresh")
                 p.set_input_files(
                     "#file",
                     dict(

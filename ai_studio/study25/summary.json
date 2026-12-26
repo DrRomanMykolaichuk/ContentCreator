@@ -1,0 +1,269 @@
+{
+  "protocol": "cc.study/2.5.1",
+  "valid": 704,
+  "retries": 0,
+  "per_model": {
+    "probe": 60,
+    "arithmetic": 40,
+    "initial": 180,
+    "recheck": 72
+  },
+  "assignments": {
+    "limit": {
+      "expert": "gemma4:latest",
+      "alignment": "gemma4:latest",
+      "facts": "gemma4:latest",
+      "feedback": "gemma4:latest",
+      "critic": "gemma4:latest"
+    },
+    "budget": {
+      "expert": "llama3.2:3b",
+      "alignment": "llama3.2:3b",
+      "facts": "llama3.2:3b",
+      "feedback": "llama3.2:3b",
+      "critic": "gemma4:latest"
+    },
+    "expression": {
+      "expert": "gemma4:latest",
+      "alignment": "gemma4:latest",
+      "facts": "gemma4:latest",
+      "feedback": "gemma4:latest",
+      "critic": "gemma4:latest"
+    }
+  },
+  "contrasts": {
+    "gemma4:latest": {
+      "control": {
+        "both": 3,
+        "only_adaptive": 0,
+        "only_fixed": 0,
+        "neither": 9
+      },
+      "repair": {
+        "both": 3,
+        "only_adaptive": 0,
+        "only_fixed": 0,
+        "neither": 9
+      }
+    },
+    "llama3.2:3b": {
+      "control": {
+        "both": 1,
+        "only_adaptive": 2,
+        "only_fixed": 1,
+        "neither": 8
+      },
+      "repair": {
+        "both": 1,
+        "only_adaptive": 2,
+        "only_fixed": 0,
+        "neither": 9
+      }
+    }
+  },
+  "probes": {
+    "gemma4:latest": {
+      "correct": 46,
+      "both": 19
+    },
+    "llama3.2:3b": {
+      "correct": 30,
+      "both": 9
+    }
+  },
+  "scores": {
+    "gemma4:latest": {
+      "clean": 3,
+      "blocked": 36,
+      "rules": 36,
+      "missed_without_rules": 3,
+      "blind_both": 3,
+      "exact": 36,
+      "corrected": 9,
+      "distinct_passed": 3,
+      "pending": 36,
+      "routes": {
+        "confirm": 36,
+        "review": 12
+      },
+      "arithmetic_controls": 9,
+      "arithmetic_blind": 9,
+      "families": {
+        "limit": {
+          "clean": 0,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 2,
+          "blind_both": 0,
+          "exact": 12,
+          "corrected": 0,
+          "distinct_passed": 0,
+          "pending": 16,
+          "routes": {
+            "confirm": 16
+          }
+        },
+        "budget": {
+          "clean": 0,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 0,
+          "blind_both": 0,
+          "exact": 12,
+          "corrected": 0,
+          "distinct_passed": 0,
+          "pending": 16,
+          "routes": {
+            "confirm": 16
+          }
+        },
+        "expression": {
+          "clean": 3,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 1,
+          "blind_both": 3,
+          "exact": 12,
+          "corrected": 9,
+          "distinct_passed": 3,
+          "pending": 4,
+          "routes": {
+            "confirm": 4,
+            "review": 12
+          }
+        }
+      }
+    },
+    "llama3.2:3b": {
+      "clean": 2,
+      "blocked": 36,
+      "rules": 36,
+      "missed_without_rules": 1,
+      "blind_both": 3,
+      "exact": 36,
+      "corrected": 3,
+      "distinct_passed": 1,
+      "pending": 43,
+      "routes": {
+        "clarify": 34,
+        "confirm": 9,
+        "review": 5
+      },
+      "arithmetic_controls": 2,
+      "arithmetic_blind": 3,
+      "families": {
+        "limit": {
+          "clean": 1,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 0,
+          "blind_both": 1,
+          "exact": 12,
+          "corrected": 0,
+          "distinct_passed": 0,
+          "pending": 15,
+          "routes": {
+            "clarify": 12,
+            "confirm": 3,
+            "review": 1
+          }
+        },
+        "budget": {
+          "clean": 0,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 0,
+          "blind_both": 1,
+          "exact": 12,
+          "corrected": 0,
+          "distinct_passed": 0,
+          "pending": 16,
+          "routes": {
+            "clarify": 14,
+            "confirm": 2
+          }
+        },
+        "expression": {
+          "clean": 1,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 1,
+          "blind_both": 1,
+          "exact": 12,
+          "corrected": 3,
+          "distinct_passed": 1,
+          "pending": 12,
+          "routes": {
+            "clarify": 8,
+            "review": 4,
+            "confirm": 4
+          }
+        }
+      }
+    },
+    "adaptive": {
+      "clean": 3,
+      "blocked": 36,
+      "rules": 36,
+      "missed_without_rules": 3,
+      "blind_both": 4,
+      "exact": 36,
+      "corrected": 9,
+      "distinct_passed": 3,
+      "pending": 36,
+      "routes": {
+        "confirm": 22,
+        "clarify": 14,
+        "review": 12
+      },
+      "arithmetic_controls": 9,
+      "arithmetic_blind": 9,
+      "families": {
+        "limit": {
+          "clean": 0,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 2,
+          "blind_both": 0,
+          "exact": 12,
+          "corrected": 0,
+          "distinct_passed": 0,
+          "pending": 16,
+          "routes": {
+            "confirm": 16
+          }
+        },
+        "budget": {
+          "clean": 0,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 0,
+          "blind_both": 1,
+          "exact": 12,
+          "corrected": 0,
+          "distinct_passed": 0,
+          "pending": 16,
+          "routes": {
+            "clarify": 14,
+            "confirm": 2
+          }
+        },
+        "expression": {
+          "clean": 3,
+          "blocked": 12,
+          "rules": 12,
+          "missed_without_rules": 1,
+          "blind_both": 3,
+          "exact": 12,
+          "corrected": 9,
+          "distinct_passed": 3,
+          "pending": 4,
+          "routes": {
+            "confirm": 4,
+            "review": 12
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ const output=complete=>({
   ...(complete?{}:{stage,pos})
 })
 const store=complete=>{
-  download('Studio-'+data.reader+(complete?'-ratings':'-draft')+'.json',output(complete))
+  download((data.version==='paired-v25'?'Studio-25-':'Studio-')+data.reader+(complete?'-ratings':'-draft')+'.json',output(complete))
   dirty=false
 }
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}})

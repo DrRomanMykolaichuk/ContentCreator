@@ -30,6 +30,7 @@ class Brief(BaseModel):
     lang: Literal["uk", "en"] = "uk"
     model: ModelName = DEFAULT
     manual: bool = False
+    routing: Literal["manual", "limit", "budget", "expression"] = "manual"
     reviewer: ModelName = "llama3.2:3b"
     retrieval: Literal["tfidf", "embeddinggemma:latest"] = "tfidf"
     focus: str = Field(default="auto", max_length=5)
@@ -190,6 +191,10 @@ def ask(job, role, task, context, schema, publish, check=None, *, reviewer=False
     """One bounded retry. Retain prompts and model diagnostics only in the private workspace."""
     base = messages(role, job["brief"]["lang"], task, context, schema)
     target = job["reviewer" if reviewer else "identity"]
+    if reviewer and "panel" in job:
+        lane = reviewer if isinstance(reviewer, str) else "critic"
+        target = job["panel"]["roles"][lane]
+        assert_pair(job["identity"], target)
     problem = ""
     for attempt in range(2):
         publish(role + (" · повтор" if attempt else ""))
@@ -246,7 +251,34 @@ def assert_pair(a, r):
         raise ValueError("Виберіть дві локальні моделі з різними перевіреними вагами.")
 
 
+def check_panel(job):
+    family = job["brief"].get("routing", "manual")
+    panel = job.get("panel")
+    if family == "manual" and panel is None:
+        return
+    if (
+        not panel
+        or family not in {"expression", "budget", "limit"}
+        or panel["family"] != family
+        or set(panel["roles"]) != {"expert", "facts", "alignment", "feedback", "critic"}
+        or panel["roles"]["critic"] != job["reviewer"]
+    ):
+        raise ValueError("Неповний склад рецензентів.")
+    from .study25.router import policy
+
+    calibrated = [row["identity"] for row in policy()]
+    for identity in panel["roles"].values():
+        if identity not in calibrated:
+            raise ValueError("Склад рецензентів змінився.")
+        assert_pair(job["identity"], identity)
+
+
 def verify_model(job):
+    check_panel(job)
+    extra = {m["model"]: m for m in job.get("panel", {}).get("roles", {}).values()}
+    for name, identity in extra.items():
+        if identify(name) != identity:
+            raise ValueError("Ваги рецензента змінилися.")
     assert_pair(job["identity"], job["reviewer"])
     if (
         identify(job["brief"]["model"]) != job["identity"]

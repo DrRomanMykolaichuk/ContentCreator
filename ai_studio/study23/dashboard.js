@@ -1,10 +1,4 @@
 // Single-file coordinator. Human ratings never enter the versioned evidence.
-function binaryAgreement(rows,left,right){
- const n=rows.length, a=rows.filter(left).length, b=rows.filter(right).length
- const same=rows.filter(row=>left(row)===right(row)).length
- const chance=(a*b+(n-a)*(n-b))/(n*n)
- return {n,same,kappa:chance===1?null:(same/n-chance)/(1-chance)}
-}
 function agreementWithPeople(items){
  const rows=[]
  for (const slot of ['a','b']) {
