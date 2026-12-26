@@ -36,6 +36,7 @@ from .review import (
     revision,
 )
 from .storage import Store
+from .study27.live import Card, diagnose
 from .workflow import compose, design, review, revise_id
 
 WEB = Path(__file__).parent / "web"
@@ -302,6 +303,57 @@ def create_app(home=None, port=PORT):
     evidence = store.home / "study23" / "evidence.json"
     overview = Path(__file__).parent / "study23" / "summary.json"
 
+    @app.get("/api/study27")
+    def pedagogy():
+        from .study27.cases import anchors
+
+        path = Path(__file__).parent / "study27" / "summary.json"
+        return {
+            "summary": json.loads(path.read_text(encoding="utf8"))
+            if path.is_file()
+            else {},
+            "examples": [
+                dict(title=info["id"] + " · " + info["title"], task=task)
+                for info, task, _, _ in anchors()
+            ],
+        }
+
+    @app.post("/api/study27/diagnose")
+    def inspect_card(card: Card):
+        try:
+            return diagnose(card)
+        except httpx.HTTPError as exc:
+            raise HTTPException(
+                503, "Локальна Ollama недоступна. Перевірте службу й моделі."
+            ) from exc
+        except (ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(400, str(exc)[:280]) from exc
+
+    @app.post("/api/study27/replay")
+    def replay_pedagogy(log: dict):
+        from .study27.report import replay
+        from .study27.kit import page
+
+        try:
+            report = page(replay(json.loads(log["evidence"])))
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            AttributeError,
+            OverflowError,
+            RecursionError,
+        ) as exc:
+            raise HTTPException(
+                400, "Потрібен повний незмінений журнал серії 2.7."
+            ) from exc
+        return Response(
+            report,
+            media_type="text/html",
+            headers={"Content-Disposition": 'attachment; filename="Review-27.html"'},
+        )
+
     @app.get("/api/study26")
     def arbitration_overview():
         path = Path(__file__).parent / "study26" / "summary.json"
@@ -533,7 +585,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["choice"])
             if "reviewer" not in job:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.6.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.7.")
             job.update(selected=d.model_dump(exclude={"index"}), selection=d.index)
             return enqueue(job, "compose")
 
@@ -543,7 +595,7 @@ def create_app(home=None, port=PORT):
             job = get(id, ["blocked", "review"])
             if not job.get("reviewer"):
                 raise HTTPException(
-                    409, "Створіть новий проєкт 2.6 з незалежним рецензентом."
+                    409, "Створіть новий проєкт 2.7 з незалежним рецензентом."
                 )
             prior = job.get("review", {})
             historic = prior.get("rubric") in (
@@ -690,7 +742,7 @@ def create_app(home=None, port=PORT):
         with lock:
             job = get(id, ["error"])
             if "brief" in job and "reviewer" not in job["brief"]:
-                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.6.")
+                raise HTTPException(409, "Відкрийте джерело в новому проєкті 2.7.")
             return enqueue(job, job["action"])
 
     @app.get("/api/projects/{id}/preview")

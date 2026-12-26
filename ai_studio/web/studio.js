@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27'])$(id).hidden=id!==name
   if(name!=='job')active=''
   if(name!=='pilot26'){ $('calibrate26').reset();$('profile26').replaceChildren();$('replay26').reset() }
 }
@@ -485,15 +485,122 @@ function bindReplay(version){
       if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
       const link=make('a','Завантажити панель')
       const url=URL.createObjectURL(await r.blob())
-      link.href=url;link.download='Readers-'+version+'.zip';link.click()
+      link.href=url;link.download=version==='27'?'Review-27.html':'Readers-'+version+'.zip';link.click()
       setTimeout(()=>URL.revokeObjectURL(url),60000)
-      status.textContent='Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+      status.textContent=version==='27'?'Відтворено. Відкрийте Review-27.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
     }catch(error){status.textContent=error.message}
     finally{submit.disabled=false}
   }
 }
 bindReplay('25')
 bindReplay('26')
+bindReplay('27')
+const verdict27={OK:'Зауважень немає',AMBIGUOUS:'Неоднозначність',FALSE:'Змістова помилка',WEAK:'Методичний недолік',UNSURE:'Не визначено'}
+const routes27={rules:'Програмне правило',one:'Llama 3.2',two:'Llama 3.2 і Gemma 4'}
+const advice27={OK:'Звірте пояснення з джерелом. Рішення автоматичне й може пропустити помилку.',AMBIGUOUS:'Перевірте, чи обидві відповіді можна обґрунтувати. Замініть другу правильно сформульовану відповідь правдоподібною хибною.',FALSE:'Зіставте ключ та кожне твердження пояснення з фрагментом джерела.',WEAK:'Приберіть підказку з умови та поясніть правило, за яким обирають відповідь.',UNSURE:'Процедура не дала однозначного висновку. Уточніть умову або джерело.'}
+$('pedagogy').onclick=async()=>{
+  show('pilot27')
+  const target=$('summary27')
+  try{
+    const {summary:s,examples}=await api('study27')
+    const menu=$('example27')
+    if(menu.options.length===1){
+      examples.forEach((e,i)=>menu.add(new Option(e.title,String(i))))
+      menu.onchange=()=>{
+        const f=$('task27').elements
+        const t=examples[menu.value]?.task
+        for(const k of ['stem','source','key','feedback'])f[k].value=t?.[k]??(k==='key'?'A':'')
+        f.a.value=t?.options[0]??''
+        f.b.value=t?.options[1]??''
+      }
+    }
+    target.replaceChildren()
+    if(!s.scores)return
+    const m=s.scores.adaptive
+    const unmet=[]
+    if(m.false_holds/30>s.config.limits.max_false)unmet.push('Забагато хибних зупинок.')
+    if(m.stopped/90<s.config.limits.min_stop)unmet.push('Замало зупинок змінених версій.')
+    target.append(make('p',s.accepted?'Обидва критерії виконано':unmet.join(' ')+' Використовуйте як допоміжну перевірку.',s.accepted?'tag':'warning'))
+    const metrics=make('div',null,'grid')
+    for(const [l,n,total,bound] of [['Зупинено змінених',m.stopped,90,'Ціль ≥ 95%'],['Хибні зупинки',m.false_holds,30,'Ціль ≤ 10%'],['Правильно названо дефект',m.exact_bad,90,'Без невизначених рішень'],['Пройшли після відновлення',m.restored_pass,90,'Відновлено з історії']]){
+      const block=make('div',null,'panel')
+      const bar=make('progress')
+      bar.max=total;bar.value=n;bar.setAttribute('aria-label',l)
+      block.append(make('strong',l+' · '+n+' / '+total),bar,make('small',bound))
+      metrics.append(block)
+    }
+    target.append(metrics,make('p','Зупинка охоплює і невизначені відповіді. Серед змінених версій таких '+m.unsure+'. Після внесення дефекту рішення змінилося з пропуску на зупинку в '+m.paired.new+' із 90 пар.'))
+    const breakdown=make('div',null,'panel')
+    breakdown.append(make('h2','Чи правильно названо причину?'))
+    for(const [k,label] of [['FALSE','Змістова помилка'],['AMBIGUOUS','Неоднозначність'],['WEAK','Методичний недолік']]){
+      const group=m.by_kind[k]
+      breakdown.append(make('p',label+' · точно '+group.exact+' з '+group.n+' · зупинено '+group.stopped+' · невизначено '+group.unsure))
+    }
+    target.append(breakdown)
+    const tbl=make('table')
+    const row=(vals,cell)=>{const tr=make('tr');for(const v of vals)tr.append(make(cell,v));tbl.append(tr)}
+    row(['Перевірка','Зупинено з 90','Хибні з 30','Точна категорія зі 120','Запити'], 'th')
+    for(const [k,label] of [['rules','Правила'],['llama3.2:3b','Llama 3.2'],['gemma4:latest','Gemma 4'],['panel','Обидві моделі'],['adaptive','Адаптивна']]){
+      const v=s.scores[k]
+      row([label,v.stopped,v.false_holds,v.exact,s.cost.initial[k].calls],'td')
+    }
+    const box=make('div',null,'scroll27')
+    box.append(tbl)
+    target.append(box,make('p','У таблиці враховано запити первинного етапу. Для окремих моделей показано лише рецензії з ключем. Адаптивний маршрут розраховано з тих самих відповідей. У повній серії разом із повторами виконано '+s.measured.calls+' викликів Ollama.'))
+    if(s.position){
+      const probe=make('details',null,'panel')
+      probe.append(make('summary','Додаткова перевірка порядку відповідей · '+s.position.measured.calls+' запитів'))
+      for(const [name,g] of Object.entries(s.position.scores)){
+        probe.append(make('p',name+' · правильний вибір в обох порядках '+g.both_correct+' / 30. Після перестановки обрано той самий зміст у '+g.same_answer+' парах, ту саму літеру — у '+g.same_slot+', без однозначного вибору — '+g.unresolved+'.'))
+      }
+      target.append(probe)
+    }
+  }catch(e){fail(e)}
+}
+$('flip27').onclick=()=>{
+  const {a,b,key}=$('task27').elements
+  const saved=a.value
+  a.value=b.value
+  b.value=saved
+  key.value=key.value==='A'?'B':'A'
+  $('run27').textContent='Порядок і ключ змінено. Перевірте посилання на літери в умові й поясненні перед запуском.'
+}
+$('clear27').onclick=()=>{
+  $('task27').reset()
+  $('decisions27').replaceChildren()
+  $('run27').textContent=''
+}
+form('task27',async()=>{
+  const data=Object.fromEntries(new FormData($('task27')))
+  const {a,b,...rest}=data
+  const status=$('run27')
+  status.textContent='Перевіряю…'
+  const controls=Array.from($('task27').elements).filter(el=>!el.disabled)
+  controls.forEach(el=>el.disabled=true)
+  try{
+    const r=await api('study27/diagnose',{...rest,options:[a,b]})
+    const box=make('div',null,'panel')
+    box.append(make('h3',routes27[r.stage]),make('h2',verdict27[r.label]),make('p',advice27[r.label]))
+    for(const [name,[choice,label]] of Object.entries(r.votes)){
+      box.append(make('p',name+' · без ключа '+choice+' · '+verdict27[label]))
+    }
+    box.append(disclosure('Переглянути запитання',data.stem+'\nA · '+a+'\nB · '+b+'\nКлюч · '+data.key+'\n'+data.feedback+'\n'+data.source),
+      make('small',r.usage.calls+' викл. · '+r.usage.seconds+' с · '+(r.usage.input_tokens+r.usage.output_tokens)+' токенів'))
+    box.append(button('Відновити цей текст у формі',()=>{
+      const f=$('task27').elements
+      $('example27').value=''
+      for(const [k,v] of Object.entries(data))f[k].value=v
+      status.textContent='Відновлено копію. Для нового рішення повторіть перевірку.'
+      $('task27').scrollIntoView()
+    }))
+    const logs=$('decisions27')
+    logs.prepend(box)
+    if(logs.children.length>2)logs.lastChild.remove()
+    status.textContent='Показано до двох останніх результатів. Перший — найновіший.'
+  }catch(e){status.textContent=e.message}
+  finally{controls.forEach(el=>el.disabled=false)}
+})
+
 $('paired').onclick=async()=>{
   show('calibration')
   const target=$('paired-summary')
@@ -538,7 +645,7 @@ $('paired-form').onsubmit=async ev=>{
     const url=URL.createObjectURL(await r.blob())
     link.href=url;link.download='AI-Studio-2.4-Expert-Panel-UK.zip';link.click()
     setTimeout(()=>URL.revokeObjectURL(url),60000)
-    status.textContent='Готово. Розпакуйте ZIP і відкрийте Coordinator.html. Експертам передайте тільки окремі бланки.'
+    status.textContent=version==='27'?'Відтворено. Відкрийте Review-27.html у браузері.':'Готово. Розпакуйте ZIP і відкрийте Coordinator.html. Експертам передайте тільки окремі бланки.'
   }catch(error){status.textContent=error instanceof SyntaxError?'Перевірте формат JSON.':error.message}
   finally{button.disabled=false}
 }
