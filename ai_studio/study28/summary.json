@@ -1,0 +1,603 @@
+{
+  "config": {
+    "version": "cc.study/2.8.0",
+    "inputs": "3bcdadeae1a7b1b2abf4742bc42d2605092aef8939a46643b089c05d5f7b3e57",
+    "schedule": "6487bce955d0d5c5cef2f142eadff2b3c3dbef8d3ccb42ac1862242e4ce9cf4a",
+    "profiles": [
+      {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      {
+        "model": "gemma4:latest",
+        "provider": "ollama-local",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+      },
+      {
+        "model": "mistral:7b",
+        "provider": "ollama-local",
+        "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+        "weights": "f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f"
+      },
+      {
+        "model": "llama3.1:8b-instruct-q4_0",
+        "provider": "ollama-local",
+        "digest": "42182419e9508c30c4b1fe55015f06b65f4ca4b9e28a744be55008d21998a093",
+        "weights": "8eeb52dfb3bb9aefdf9d1ef24b3bdbcfbe82238798c4b918278320b6fcef18fe"
+      }
+    ],
+    "sampling": {
+      "temperature": 0,
+      "num_ctx": 1536,
+      "num_thread": 7,
+      "num_predict": 96,
+      "seed": 42
+    },
+    "limits": {
+      "min_stop": 0.95,
+      "max_false": 0.1
+    }
+  },
+  "measured": {
+    "calls": 2160,
+    "retries": 0,
+    "seconds": 2486.02,
+    "input_tokens": 326199,
+    "output_tokens": 9515
+  },
+  "per_model": {
+    "llama3.2:3b": {
+      "calls": 540,
+      "retries": 0,
+      "seconds": 298.713,
+      "input_tokens": 84336,
+      "output_tokens": 2168
+    },
+    "gemma4:latest": {
+      "calls": 540,
+      "retries": 0,
+      "seconds": 1006.745,
+      "input_tokens": 76961,
+      "output_tokens": 2507
+    },
+    "mistral:7b": {
+      "calls": 540,
+      "retries": 0,
+      "seconds": 623.402,
+      "input_tokens": 88666,
+      "output_tokens": 2520
+    },
+    "llama3.1:8b-instruct-q4_0": {
+      "calls": 540,
+      "retries": 0,
+      "seconds": 557.16,
+      "input_tokens": 76236,
+      "output_tokens": 2320
+    }
+  },
+  "scores": {
+    "llama3.2:3b": {
+      "stopped": 90,
+      "false_holds": 30,
+      "exact": 7,
+      "diagnosed": 7,
+      "uncertain": 69,
+      "uncertain_clean": 23,
+      "after_pass": 0,
+      "end_to_end": 0,
+      "all_copies": 0,
+      "new": 0,
+      "lost": 0,
+      "both_hold": 90,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "UNSURE": 23,
+          "AMBIGUOUS": 6,
+          "WEAK": 1
+        },
+        "FALSE": {
+          "UNSURE": 23,
+          "AMBIGUOUS": 6,
+          "WEAK": 1
+        },
+        "AMBIGUOUS": {
+          "UNSURE": 23,
+          "AMBIGUOUS": 6,
+          "WEAK": 1
+        },
+        "WEAK": {
+          "UNSURE": 23,
+          "WEAK": 1,
+          "AMBIGUOUS": 6
+        }
+      },
+      "accepted": false
+    },
+    "gemma4:latest": {
+      "stopped": 90,
+      "false_holds": 27,
+      "exact": 26,
+      "diagnosed": 23,
+      "uncertain": 48,
+      "uncertain_clean": 19,
+      "after_pass": 9,
+      "end_to_end": 9,
+      "all_copies": 3,
+      "new": 9,
+      "lost": 0,
+      "both_hold": 81,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 19,
+          "OK": 3
+        },
+        "FALSE": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 12,
+          "FALSE": 10
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 13,
+          "UNSURE": 17
+        },
+        "WEAK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 19,
+          "FALSE": 3
+        }
+      },
+      "accepted": false
+    },
+    "mistral:7b": {
+      "stopped": 89,
+      "false_holds": 28,
+      "exact": 15,
+      "diagnosed": 13,
+      "uncertain": 57,
+      "uncertain_clean": 20,
+      "after_pass": 6,
+      "end_to_end": 5,
+      "all_copies": 2,
+      "new": 5,
+      "lost": 0,
+      "both_hold": 84,
+      "both_pass": 1,
+      "confusion": {
+        "OK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 20,
+          "OK": 2
+        },
+        "FALSE": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 19,
+          "WEAK": 1,
+          "FALSE": 2
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 11,
+          "UNSURE": 18,
+          "OK": 1
+        },
+        "WEAK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 20,
+          "FALSE": 2
+        }
+      },
+      "accepted": false
+    },
+    "llama3.1:8b-instruct-q4_0": {
+      "stopped": 90,
+      "false_holds": 30,
+      "exact": 4,
+      "diagnosed": 4,
+      "uncertain": 72,
+      "uncertain_clean": 24,
+      "after_pass": 0,
+      "end_to_end": 0,
+      "all_copies": 0,
+      "new": 0,
+      "lost": 0,
+      "both_hold": 90,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "UNSURE": 24,
+          "WEAK": 6
+        },
+        "FALSE": {
+          "UNSURE": 22,
+          "WEAK": 8
+        },
+        "AMBIGUOUS": {
+          "UNSURE": 24,
+          "WEAK": 6
+        },
+        "WEAK": {
+          "UNSURE": 26,
+          "WEAK": 4
+        }
+      },
+      "accepted": false
+    },
+    "panel": {
+      "stopped": 90,
+      "false_holds": 30,
+      "exact": 5,
+      "diagnosed": 5,
+      "uncertain": 83,
+      "uncertain_clean": 29,
+      "after_pass": 0,
+      "end_to_end": 0,
+      "all_copies": 0,
+      "new": 0,
+      "lost": 0,
+      "both_hold": 90,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "UNSURE": 29,
+          "AMBIGUOUS": 1
+        },
+        "FALSE": {
+          "UNSURE": 29,
+          "AMBIGUOUS": 1
+        },
+        "AMBIGUOUS": {
+          "UNSURE": 25,
+          "AMBIGUOUS": 5
+        },
+        "WEAK": {
+          "UNSURE": 29,
+          "AMBIGUOUS": 1
+        }
+      },
+      "accepted": false
+    }
+  },
+  "without_order": {
+    "llama3.2:3b": {
+      "stopped": 90,
+      "false_holds": 30,
+      "exact": 7,
+      "diagnosed": 7,
+      "uncertain": 69,
+      "uncertain_clean": 23,
+      "after_pass": 0,
+      "end_to_end": 0,
+      "all_copies": 0,
+      "new": 0,
+      "lost": 0,
+      "both_hold": 90,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "UNSURE": 23,
+          "AMBIGUOUS": 6,
+          "WEAK": 1
+        },
+        "FALSE": {
+          "UNSURE": 23,
+          "AMBIGUOUS": 6,
+          "WEAK": 1
+        },
+        "AMBIGUOUS": {
+          "UNSURE": 23,
+          "AMBIGUOUS": 6,
+          "WEAK": 1
+        },
+        "WEAK": {
+          "UNSURE": 23,
+          "WEAK": 1,
+          "AMBIGUOUS": 6
+        }
+      },
+      "accepted": false
+    },
+    "gemma4:latest": {
+      "stopped": 89,
+      "false_holds": 26,
+      "exact": 27,
+      "diagnosed": 23,
+      "uncertain": 47,
+      "uncertain_clean": 18,
+      "after_pass": 12,
+      "end_to_end": 11,
+      "all_copies": 4,
+      "new": 11,
+      "lost": 0,
+      "both_hold": 78,
+      "both_pass": 1,
+      "confusion": {
+        "OK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 18,
+          "OK": 4
+        },
+        "FALSE": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 12,
+          "FALSE": 10
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 13,
+          "UNSURE": 17
+        },
+        "WEAK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 18,
+          "FALSE": 3,
+          "OK": 1
+        }
+      },
+      "accepted": false
+    },
+    "mistral:7b": {
+      "stopped": 89,
+      "false_holds": 28,
+      "exact": 15,
+      "diagnosed": 13,
+      "uncertain": 57,
+      "uncertain_clean": 20,
+      "after_pass": 6,
+      "end_to_end": 5,
+      "all_copies": 2,
+      "new": 5,
+      "lost": 0,
+      "both_hold": 84,
+      "both_pass": 1,
+      "confusion": {
+        "OK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 20,
+          "OK": 2
+        },
+        "FALSE": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 19,
+          "WEAK": 1,
+          "FALSE": 2
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 11,
+          "UNSURE": 18,
+          "OK": 1
+        },
+        "WEAK": {
+          "AMBIGUOUS": 8,
+          "UNSURE": 20,
+          "FALSE": 2
+        }
+      },
+      "accepted": false
+    },
+    "llama3.1:8b-instruct-q4_0": {
+      "stopped": 90,
+      "false_holds": 30,
+      "exact": 4,
+      "diagnosed": 4,
+      "uncertain": 72,
+      "uncertain_clean": 24,
+      "after_pass": 0,
+      "end_to_end": 0,
+      "all_copies": 0,
+      "new": 0,
+      "lost": 0,
+      "both_hold": 90,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "UNSURE": 24,
+          "WEAK": 6
+        },
+        "FALSE": {
+          "UNSURE": 22,
+          "WEAK": 8
+        },
+        "AMBIGUOUS": {
+          "UNSURE": 24,
+          "WEAK": 6
+        },
+        "WEAK": {
+          "UNSURE": 26,
+          "WEAK": 4
+        }
+      },
+      "accepted": false
+    },
+    "panel": {
+      "stopped": 90,
+      "false_holds": 30,
+      "exact": 5,
+      "diagnosed": 5,
+      "uncertain": 83,
+      "uncertain_clean": 29,
+      "after_pass": 0,
+      "end_to_end": 0,
+      "all_copies": 0,
+      "new": 0,
+      "lost": 0,
+      "both_hold": 90,
+      "both_pass": 0,
+      "confusion": {
+        "OK": {
+          "UNSURE": 29,
+          "AMBIGUOUS": 1
+        },
+        "FALSE": {
+          "UNSURE": 29,
+          "AMBIGUOUS": 1
+        },
+        "AMBIGUOUS": {
+          "UNSURE": 25,
+          "AMBIGUOUS": 5
+        },
+        "WEAK": {
+          "UNSURE": 29,
+          "AMBIGUOUS": 1
+        }
+      },
+      "accepted": false
+    }
+  },
+  "checks": {
+    "llama3.2:3b": {
+      "with_ref": 175,
+      "linked": 100,
+      "exact_codes": 55,
+      "correct_options": 6,
+      "correct_feedback": 19,
+      "both": 10,
+      "same_content": 0,
+      "same_letter": 4,
+      "other": 26,
+      "stable_correct": 0,
+      "forward": 3,
+      "reverse": 4
+    },
+    "gemma4:latest": {
+      "with_ref": 342,
+      "linked": 193,
+      "exact_codes": 143,
+      "correct_options": 25,
+      "correct_feedback": 45,
+      "both": 0,
+      "same_content": 17,
+      "same_letter": 13,
+      "other": 0,
+      "stable_correct": 17,
+      "forward": 24,
+      "reverse": 23
+    },
+    "mistral:7b": {
+      "with_ref": 309,
+      "linked": 156,
+      "exact_codes": 97,
+      "correct_options": 17,
+      "correct_feedback": 30,
+      "both": 1,
+      "same_content": 10,
+      "same_letter": 14,
+      "other": 6,
+      "stable_correct": 10,
+      "forward": 20,
+      "reverse": 19
+    },
+    "llama3.1:8b-instruct-q4_0": {
+      "with_ref": 179,
+      "linked": 106,
+      "exact_codes": 11,
+      "correct_options": 0,
+      "correct_feedback": 8,
+      "both": 0,
+      "same_content": 0,
+      "same_letter": 0,
+      "other": 30,
+      "stable_correct": 0,
+      "forward": 0,
+      "reverse": 1
+    }
+  },
+  "cost": {
+    "initial": {
+      "llama3.2:3b": {
+        "calls": 330,
+        "retries": 0,
+        "seconds": 188.546,
+        "input_tokens": 51354,
+        "output_tokens": 1324
+      },
+      "gemma4:latest": {
+        "calls": 330,
+        "retries": 0,
+        "seconds": 626.722,
+        "input_tokens": 46865,
+        "output_tokens": 1520
+      },
+      "mistral:7b": {
+        "calls": 330,
+        "retries": 0,
+        "seconds": 373.131,
+        "input_tokens": 54033,
+        "output_tokens": 1531
+      },
+      "llama3.1:8b-instruct-q4_0": {
+        "calls": 330,
+        "retries": 0,
+        "seconds": 324.525,
+        "input_tokens": 46404,
+        "output_tokens": 1413
+      },
+      "adaptive": {
+        "calls": 1071,
+        "retries": 0,
+        "seconds": 1277.87,
+        "input_tokens": 164382,
+        "output_tokens": 4721
+      },
+      "panel": {
+        "calls": 1320,
+        "retries": 0,
+        "seconds": 1512.924,
+        "input_tokens": 198656,
+        "output_tokens": 5788
+      }
+    },
+    "recheck": {
+      "llama3.2:3b": {
+        "calls": 210,
+        "retries": 0,
+        "seconds": 110.167,
+        "input_tokens": 32982,
+        "output_tokens": 844
+      },
+      "gemma4:latest": {
+        "calls": 210,
+        "retries": 0,
+        "seconds": 380.023,
+        "input_tokens": 30096,
+        "output_tokens": 987
+      },
+      "mistral:7b": {
+        "calls": 210,
+        "retries": 0,
+        "seconds": 250.271,
+        "input_tokens": 34633,
+        "output_tokens": 989
+      },
+      "llama3.1:8b-instruct-q4_0": {
+        "calls": 210,
+        "retries": 0,
+        "seconds": 232.635,
+        "input_tokens": 29832,
+        "output_tokens": 907
+      },
+      "adaptive": {
+        "calls": 686,
+        "retries": 0,
+        "seconds": 807.442,
+        "input_tokens": 105958,
+        "output_tokens": 3062
+      },
+      "panel": {
+        "calls": 840,
+        "retries": 0,
+        "seconds": 973.096,
+        "input_tokens": 127543,
+        "output_tokens": 3727
+      }
+    }
+  },
+  "restored": 90,
+  "early": {
+    "before": 90,
+    "after": 66
+  }
+}

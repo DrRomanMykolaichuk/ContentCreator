@@ -19,6 +19,7 @@ from .reliability.run import load
 from .server import create_app
 from .study27.cases import samples as old
 from .study28.cases import LABELS, restore, samples
+from .study28.contrast import compare
 from .study28.kit import write
 from .study28.live import ReviewCard, diagnose
 from .study28.protocol import (
@@ -204,6 +205,63 @@ class GroundedTest(unittest.TestCase):
             self.assertEqual(checks["stable_correct"], 30)
             self.assertEqual(checks["both"], 30)
             self.assertEqual(checks["exact_codes"], 360)
+
+    def test_public_measurements(self):
+        summary = load(Path(__file__).parent / "study28" / "summary.json")
+        self.assertEqual(summary["config"], config())
+        self.assertNotIn("records", summary)
+        self.assertEqual(summary["measured"]["calls"], 2160)
+        self.assertEqual(summary["restored"], 90)
+        for stage, total in [("initial", 1320), ("recheck", 840)]:
+            cost = summary["cost"][stage]
+            self.assertEqual(cost["panel"]["calls"], total)
+            self.assertLessEqual(cost["adaptive"]["calls"], total)
+            self.assertGreaterEqual(cost["adaptive"]["calls"], total * 3 // 4)
+            self.assertTrue(all(cost[n]["calls"] == total // 4 for n in NAMES))
+        for step in ("scores", "without_order"):
+            self.assertEqual(set(summary[step]), {*NAMES, "panel"})
+            for score in summary[step].values():
+                table = score["confusion"]
+                self.assertEqual(set(table), set(LABELS))
+                for row in table.values():
+                    self.assertEqual(sum(row.values()), 30)
+                exact = sum(table[k].get(k, 0) for k in LABELS)
+                self.assertEqual(exact, score["exact"])
+                self.assertEqual(exact - table["OK"].get("OK", 0), score["diagnosed"])
+                self.assertEqual(30 - table["OK"].get("OK", 0), score["false_holds"])
+                self.assertEqual(score["stopped"], score["new"] + score["both_hold"])
+                self.assertEqual(
+                    score["accepted"],
+                    score["false_holds"] <= 3 and score["stopped"] >= 86,
+                )
+        for name in NAMES:
+            counts = summary["checks"][name]
+            self.assertLessEqual(counts["exact_codes"], counts["linked"])
+            self.assertLessEqual(counts["linked"], counts["with_ref"])
+            self.assertLessEqual(counts["with_ref"], 360)
+            self.assertEqual(
+                sum(counts[k] for k in ("same_content", "same_letter", "other")), 30
+            )
+
+    def test_paired_contrasts(self):
+        rows = [
+            {
+                "code": r["code"],
+                "topic": r["topic"],
+                "expected": r["truth"],
+                **{
+                    n + "_verdict": "UNSURE" if i == 0 else r["truth"]
+                    for i, n in enumerate(NAMES)
+                },
+            }
+            for r in samples()
+        ]
+        first, _, same, _ = compare(reversed(rows))
+        self.assertEqual((first["more"], first["low"], first["high"]), (30, 120, 120))
+        self.assertEqual((same["same"], same["difference"], same["high"]), (30, 0, 0))
+        for bad in [rows[:-1], rows + rows[:1], [{**rows[0], "expected": "unknown"}]]:
+            with self.assertRaises(ValueError):
+                compare(bad)
 
     def test_bad_records(self):
         data = raw_data()
