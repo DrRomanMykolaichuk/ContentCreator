@@ -44,6 +44,7 @@ from .study29.live import (
     diagnose as diagnose29,
     overview as overview29,
 )
+from .study30 import live as study30
 from .workflow import compose, design, review, revise_id
 
 WEB = Path(__file__).parent / "web"
@@ -310,14 +311,9 @@ def create_app(home=None, port=PORT):
     evidence = store.home / "study23" / "evidence.json"
     overview = Path(__file__).parent / "study23" / "summary.json"
 
-    @app.get("/api/study29")
-    def specialist_overview():
-        return overview29()
-
-    @app.post("/api/study29/diagnose")
-    def specialist_card(card: Card29 | Search29):
+    def local_diagnosis(diagnose_card, card):
         try:
-            return diagnose29(card)
+            return diagnose_card(card)
         except httpx.HTTPError as exc:
             raise HTTPException(
                 503, "Перевірте доступність Ollama та локальних моделей."
@@ -325,11 +321,7 @@ def create_app(home=None, port=PORT):
         except (KeyError, TypeError, ValueError) as exc:
             raise HTTPException(400, str(exc)[:280]) from exc
 
-    @app.post("/api/study29/replay")
-    def replay_specialists(log: dict):
-        from .study29.kit import page
-        from .study29.report import replay
-
+    def review_download(log, version, replay, page):
         try:
             report = page(replay(json.loads(log["evidence"])))
         except (
@@ -342,13 +334,44 @@ def create_app(home=None, port=PORT):
             RecursionError,
         ) as exc:
             raise HTTPException(
-                400, "Перевірте цілісність журналу та відповідність протоколу 2.9."
+                400, f"Перевірте цілісність журналу та відповідність протоколу {version}."
             ) from exc
+        number = version.replace(".", "")
         return Response(
             report,
             media_type="text/html",
-            headers={"Content-Disposition": 'attachment; filename="Review-29.html"'},
+            headers={"Content-Disposition": f'attachment; filename="Review-{number}.html"'},
         )
+
+    @app.get("/api/study30")
+    def adaptive_overview():
+        return study30.overview()
+
+    @app.post("/api/study30/diagnose")
+    def adaptive_card(card: Card29 | Search29):
+        return local_diagnosis(study30.diagnose, card)
+
+    @app.post("/api/study30/replay")
+    def replay_adaptive(log: dict):
+        from .study30.kit import page
+        from .study30.report import replay
+
+        return review_download(log, "3.0", replay, page)
+
+    @app.get("/api/study29")
+    def specialist_overview():
+        return overview29()
+
+    @app.post("/api/study29/diagnose")
+    def specialist_card(card: Card29 | Search29):
+        return local_diagnosis(diagnose29, card)
+
+    @app.post("/api/study29/replay")
+    def replay_specialists(log: dict):
+        from .study29.kit import page
+        from .study29.report import replay
+
+        return review_download(log, "2.9", replay, page)
 
     @app.get("/api/study28")
     def evidence_overview():
