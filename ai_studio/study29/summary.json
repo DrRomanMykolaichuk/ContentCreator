@@ -1,0 +1,590 @@
+{
+  "config": {
+    "version": "cc.study/2.9.0",
+    "profiles": [
+      {
+        "model": "gemma4:latest",
+        "provider": "ollama-local",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+      },
+      {
+        "model": "mistral:7b",
+        "provider": "ollama-local",
+        "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+        "weights": "f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f"
+      },
+      {
+        "model": "llama3.1:8b-instruct-q4_0",
+        "provider": "ollama-local",
+        "digest": "42182419e9508c30c4b1fe55015f06b65f4ca4b9e28a744be55008d21998a093",
+        "weights": "8eeb52dfb3bb9aefdf9d1ef24b3bdbcfbe82238798c4b918278320b6fcef18fe"
+      },
+      {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      }
+    ],
+    "sampling": {
+      "temperature": 0,
+      "num_ctx": 1536,
+      "num_thread": 7,
+      "num_predict": 96,
+      "seed": 42
+    },
+    "calibration": "5475b2273be123fab00b585399758432f90d32c1cd4feab94f02fac0f16f9ae6",
+    "assessment": "3fce8795c16e12f1b5c6cfffe28f0866a27c1dad4c1fc17a2f11a3fd84a75cda",
+    "limits": {
+      "min_stop": 0.95,
+      "max_false": 0.1
+    }
+  },
+  "fit": {
+    "selected": {
+      "options": "gemma4:latest",
+      "facts": "gemma4:latest",
+      "focus": "gemma4:latest"
+    },
+    "metrics": {
+      "options": {
+        "gemma4:latest": {
+          "tp": 12,
+          "tn": 36,
+          "points": 72
+        },
+        "mistral:7b": {
+          "tp": 12,
+          "tn": 36,
+          "points": 72
+        }
+      },
+      "facts": {
+        "gemma4:latest": {
+          "tp": 2,
+          "tn": 36,
+          "points": 42
+        },
+        "mistral:7b": {
+          "tp": 0,
+          "tn": 36,
+          "points": 36
+        }
+      },
+      "focus": {
+        "gemma4:latest": {
+          "tp": 11,
+          "tn": 18,
+          "points": 51
+        },
+        "mistral:7b": {
+          "tp": 7,
+          "tn": 22,
+          "points": 43
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "calibration": 12,
+    "assessment": 30
+  },
+  "measured": {
+    "calls": 2694,
+    "retries": 0,
+    "seconds": 2736.604,
+    "input_tokens": 259966,
+    "output_tokens": 14242
+  },
+  "per_model": {
+    "gemma4:latest": {
+      "calls": 942,
+      "retries": 0,
+      "seconds": 1052.967,
+      "input_tokens": 77340,
+      "output_tokens": 3768
+    },
+    "mistral:7b": {
+      "calls": 462,
+      "retries": 0,
+      "seconds": 467.447,
+      "input_tokens": 41943,
+      "output_tokens": 2024
+    },
+    "llama3.1:8b-instruct-q4_0": {
+      "calls": 120,
+      "retries": 0,
+      "seconds": 649.383,
+      "input_tokens": 20739,
+      "output_tokens": 3797
+    },
+    "llama3.2:3b": {
+      "calls": 1170,
+      "retries": 0,
+      "seconds": 566.807,
+      "input_tokens": 119944,
+      "output_tokens": 4653
+    }
+  },
+  "cost": {
+    "calibration": {
+      "calls": 264,
+      "retries": 0,
+      "seconds": 292.424,
+      "input_tokens": 21540,
+      "output_tokens": 1107
+    },
+    "initial": {
+      "calls": 1110,
+      "retries": 0,
+      "seconds": 932.714,
+      "input_tokens": 102285,
+      "output_tokens": 4564
+    },
+    "writer": {
+      "calls": 120,
+      "retries": 0,
+      "seconds": 649.383,
+      "input_tokens": 20739,
+      "output_tokens": 3797
+    },
+    "repeat": {
+      "calls": 1200,
+      "retries": 0,
+      "seconds": 862.083,
+      "input_tokens": 115402,
+      "output_tokens": 4774
+    }
+  },
+  "scores": {
+    "gemma4:latest": {
+      "stopped": 83,
+      "false_holds": 19,
+      "confusion": {
+        "OK": {
+          "WEAK": 18,
+          "OK": 11,
+          "UNSURE": 1
+        },
+        "FALSE": {
+          "WEAK": 21,
+          "OK": 5,
+          "FALSE": 4
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 28,
+          "WEAK": 1,
+          "UNSURE": 1
+        },
+        "WEAK": {
+          "WEAK": 28,
+          "OK": 2
+        }
+      },
+      "diagnosed": 60,
+      "exact": 71,
+      "unsure": 2,
+      "new": 27,
+      "lost": 1,
+      "both_pass": 6,
+      "both_hold": 56,
+      "accepted": false
+    },
+    "mistral:7b": {
+      "stopped": 67,
+      "false_holds": 18,
+      "confusion": {
+        "OK": {
+          "OK": 12,
+          "AMBIGUOUS": 4,
+          "WEAK": 14
+        },
+        "FALSE": {
+          "OK": 11,
+          "AMBIGUOUS": 4,
+          "WEAK": 15
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 28,
+          "WEAK": 2
+        },
+        "WEAK": {
+          "OK": 12,
+          "AMBIGUOUS": 4,
+          "WEAK": 14
+        }
+      },
+      "diagnosed": 42,
+      "exact": 54,
+      "unsure": 0,
+      "new": 15,
+      "lost": 2,
+      "both_pass": 21,
+      "both_hold": 52,
+      "accepted": false
+    },
+    "independent": {
+      "stopped": 71,
+      "false_holds": 20,
+      "confusion": {
+        "OK": {
+          "WEAK": 15,
+          "OK": 10,
+          "FALSE": 1,
+          "UNSURE": 3,
+          "AMBIGUOUS": 1
+        },
+        "FALSE": {
+          "WEAK": 15,
+          "OK": 11,
+          "UNSURE": 3,
+          "AMBIGUOUS": 1
+        },
+        "AMBIGUOUS": {
+          "WEAK": 15,
+          "AMBIGUOUS": 12,
+          "UNSURE": 3
+        },
+        "WEAK": {
+          "WEAK": 17,
+          "FALSE": 2,
+          "UNSURE": 2,
+          "OK": 8,
+          "AMBIGUOUS": 1
+        }
+      },
+      "diagnosed": 29,
+      "exact": 39,
+      "unsure": 11,
+      "new": 12,
+      "lost": 1,
+      "both_pass": 18,
+      "both_hold": 59,
+      "accepted": false
+    },
+    "selected": {
+      "stopped": 83,
+      "false_holds": 19,
+      "confusion": {
+        "OK": {
+          "WEAK": 18,
+          "OK": 11,
+          "UNSURE": 1
+        },
+        "FALSE": {
+          "WEAK": 21,
+          "OK": 5,
+          "FALSE": 4
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 28,
+          "WEAK": 1,
+          "UNSURE": 1
+        },
+        "WEAK": {
+          "WEAK": 28,
+          "OK": 2
+        }
+      },
+      "diagnosed": 60,
+      "exact": 71,
+      "unsure": 2,
+      "new": 27,
+      "lost": 1,
+      "both_pass": 6,
+      "both_hold": 56,
+      "accepted": false
+    }
+  },
+  "roles": {
+    "options": {
+      "gemma4:latest": {
+        "tp": 28,
+        "tn": 90,
+        "points": 174
+      },
+      "mistral:7b": {
+        "tp": 28,
+        "tn": 78,
+        "points": 162
+      },
+      "independent": {
+        "tp": 12,
+        "tn": 87,
+        "points": 123
+      },
+      "selected": {
+        "tp": 28,
+        "tn": 90,
+        "points": 174
+      }
+    },
+    "facts": {
+      "gemma4:latest": {
+        "tp": 4,
+        "tn": 90,
+        "points": 102
+      },
+      "mistral:7b": {
+        "tp": 0,
+        "tn": 90,
+        "points": 90
+      },
+      "independent": {
+        "tp": 2,
+        "tn": 84,
+        "points": 90
+      },
+      "selected": {
+        "tp": 4,
+        "tn": 90,
+        "points": 102
+      }
+    },
+    "focus": {
+      "gemma4:latest": {
+        "tp": 28,
+        "tn": 34,
+        "points": 118
+      },
+      "mistral:7b": {
+        "tp": 14,
+        "tn": 46,
+        "points": 88
+      },
+      "independent": {
+        "tp": 17,
+        "tn": 45,
+        "points": 96
+      },
+      "selected": {
+        "tp": 28,
+        "tn": 34,
+        "points": 118
+      }
+    }
+  },
+  "diagnostics": {
+    "stages": {
+      "all": [
+        120,
+        100,
+        100,
+        37,
+        18,
+        0
+      ],
+      "control": [
+        30,
+        18,
+        18,
+        3,
+        1,
+        0
+      ],
+      "field": [
+        84,
+        81,
+        81,
+        34,
+        17,
+        0
+      ],
+      "other": [
+        6,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "unchanged": 1,
+    "verbatim_control": 1,
+    "over_12_words": 9,
+    "both_controls": 22,
+    "both_revisions": 83
+  },
+  "contrast": {
+    "gemma4:latest": {
+      "more": 0,
+      "same": 30,
+      "fewer": 0,
+      "difference": 0,
+      "low": 0,
+      "high": 0
+    },
+    "mistral:7b": {
+      "more": 14,
+      "same": 15,
+      "fewer": 1,
+      "difference": 17,
+      "low": 9,
+      "high": 25
+    },
+    "independent": {
+      "more": 25,
+      "same": 5,
+      "fewer": 0,
+      "difference": 32,
+      "low": 25,
+      "high": 40
+    }
+  },
+  "order": {
+    "controls": 0,
+    "both": 23
+  },
+  "revisions": {
+    "OK": {
+      "total": 30,
+      "fields": {
+        "feedback": 27,
+        "distractor": 3
+      },
+      "guards": {
+        "ok": 29,
+        "copy": 1
+      },
+      "routes": {
+        "rollback": 18,
+        "keep": 11,
+        "hold": 1
+      },
+      "primary": 13,
+      "independent": 9,
+      "stable": 0,
+      "passed": 0,
+      "targeted": 0,
+      "candidates": 0,
+      "candidate_targeted": 0,
+      "candidate_control": 0,
+      "candidate_wrong_field": 0,
+      "candidate_exact": 0
+    },
+    "FALSE": {
+      "total": 30,
+      "fields": {
+        "feedback": 27,
+        "distractor": 3
+      },
+      "guards": {
+        "ok": 30
+      },
+      "routes": {
+        "rollback": 25,
+        "keep": 5
+      },
+      "primary": 15,
+      "independent": 11,
+      "stable": 0,
+      "passed": 0,
+      "targeted": 27,
+      "candidates": 0,
+      "candidate_targeted": 0,
+      "candidate_control": 0,
+      "candidate_wrong_field": 0,
+      "candidate_exact": 0
+    },
+    "AMBIGUOUS": {
+      "total": 30,
+      "fields": {
+        "distractor": 28,
+        "feedback": 2
+      },
+      "guards": {
+        "ok": 30
+      },
+      "routes": {
+        "rollback": 29,
+        "hold": 1
+      },
+      "primary": 9,
+      "independent": 7,
+      "stable": 0,
+      "passed": 0,
+      "targeted": 28,
+      "candidates": 0,
+      "candidate_targeted": 0,
+      "candidate_control": 0,
+      "candidate_wrong_field": 0,
+      "candidate_exact": 0
+    },
+    "WEAK": {
+      "total": 30,
+      "fields": {
+        "feedback": 29,
+        "distractor": 1
+      },
+      "guards": {
+        "ok": 30
+      },
+      "routes": {
+        "rollback": 28,
+        "keep": 2
+      },
+      "primary": 17,
+      "independent": 9,
+      "stable": 0,
+      "passed": 0,
+      "targeted": 29,
+      "candidates": 0,
+      "candidate_targeted": 0,
+      "candidate_control": 0,
+      "candidate_wrong_field": 0,
+      "candidate_exact": 0
+    }
+  },
+  "changed": {
+    "total": 90,
+    "fields": {
+      "feedback": 58,
+      "distractor": 32
+    },
+    "guards": {
+      "ok": 90
+    },
+    "routes": {
+      "rollback": 82,
+      "keep": 7,
+      "hold": 1
+    },
+    "primary": 41,
+    "independent": 27,
+    "stable": 0,
+    "passed": 0,
+    "targeted": 84,
+    "candidates": 0,
+    "candidate_targeted": 0,
+    "candidate_control": 0,
+    "candidate_wrong_field": 0,
+    "candidate_exact": 0
+  },
+  "all": {
+    "total": 120,
+    "fields": {
+      "feedback": 85,
+      "distractor": 35
+    },
+    "guards": {
+      "ok": 119,
+      "copy": 1
+    },
+    "routes": {
+      "rollback": 100,
+      "keep": 18,
+      "hold": 2
+    },
+    "primary": 54,
+    "independent": 36,
+    "stable": 0,
+    "passed": 0,
+    "targeted": 84,
+    "candidates": 0,
+    "candidate_targeted": 0,
+    "candidate_control": 0,
+    "candidate_wrong_field": 0,
+    "candidate_exact": 0
+  }
+}
