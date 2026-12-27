@@ -36,12 +36,12 @@ def retrieve(question, sources):
 
 
 def bank(split):
-    count, seed, prefix = SPLITS[split]
+    return make_bank(HERE / (split + ".txt"), *SPLITS[split])
+
+
+def make_bank(path, count, seed, prefix):
     rng = Random(seed)
-    data = [
-        line.split("|")
-        for line in (HERE / (split + ".txt")).read_text(encoding="utf8").splitlines()
-    ]
+    data = [line.split("|") for line in path.read_text(encoding="utf8").splitlines()]
     if len(data) != count or len({r[1] for r in data}) != count:
         raise ValueError("Incomplete or duplicate source")
     sources = [{"title": r[1], "text": r[2]} for r in data]

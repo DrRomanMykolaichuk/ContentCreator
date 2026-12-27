@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28','pilot29'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28','pilot29','pilot30'])$(id).hidden=id!==name
   if(name!=='job')active=''
   if(name!=='pilot26'){ $('calibrate26').reset();$('profile26').replaceChildren();$('replay26').reset() }
 }
@@ -485,9 +485,9 @@ function bindReplay(version){
       if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
       const link=make('a','Завантажити панель')
       const url=URL.createObjectURL(await r.blob())
-      link.href=url;link.download=['27','28','29'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
+      link.href=url;link.download=['27','28','29','30'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
       setTimeout(()=>URL.revokeObjectURL(url),60000)
-      status.textContent=['27','28','29'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+      status.textContent=['27','28','29','30'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
     }catch(error){status.textContent=error.message}
     finally{submit.disabled=false}
   }
@@ -497,12 +497,12 @@ bindReplay('26')
 bindReplay('27')
 bindReplay('28')
 bindReplay('29')
+bindReplay('30')
 const verdict29={OK:'Без зауважень',FALSE:'Суперечність',WEAK:'Стороннє пояснення',AMBIGUOUS:'Дві правильні відповіді',UNSURE:'Потрібне уточнення'}
 const route29={keep:'Зберегти початковий текст',hold:'Залишити на уточнення',candidate:'Кандидат на заміну',rollback:'Відхилити правку'}
 const names29={options:'Перевірка альтернатив',facts:'Пошук суперечності',focus:'Перевірка теми'}
 const codes29={YES:'так',NO:'ні',A:'A',B:'B',BOTH:'обидві',NEITHER:'жодна'}
 const guard29={language:'Перевірте мову тексту.',copy:'Скопійовано наявний текст.',duplicate:'Відповіді збігаються.',invalid:'Текст має технічний недолік.',ok:'Технічну перевірку пройдено.'}
-let examples29,bank29
 function headline29(s){
   const v=s.scores.selected,d=$('overview29')
   const grid=make('div',null,'summary29')
@@ -521,38 +521,6 @@ function headline29(s){
   d.replaceChildren(grid,make('p', (v.accepted?'Обидва пороги виконано. ':'Критерії приймання не виконано. ')+
     'Потрібно зупинити принаймні 86 змінених і щонайбільше 3 контрольні версії. Пропозиції моделей не дають дозволу на експорт SCORM.',v.accepted?'info':'warning'),detail)
 }
-function load29(t){
-  $('refs29').value=t?bank29.join('\n'):''
-  $('lang29').value=t?.lang||'uk'
-  $('question29').value=t?.question||''
-  $('a29').value=t?.options[0]||''
-  $('b29').value=t?.options[1]||''
-  $('key29').value=t?.key||'A'
-  $('why29').value=t?.feedback||''
-  $('output29').replaceChildren()
-  $('progress29').textContent=''
-}
-$('special29').onclick=async()=>{
-  show('pilot29')
-  try{
-    if(examples29)return
-    const data=await api('study29')
-    headline29(data.summary)
-    examples29=data.examples
-    bank29=data.sources
-    const picker=$('example29')
-    for(const r of examples29)picker.add(new Option(r.code+' · '+r.task.question,r.code))
-    picker.onchange=()=>load29(examples29.find(r=>r.code===picker.value)?.task)
-    picker.value=examples29[0].code
-    picker.onchange()
-  }catch(e){fail(e)}
-}
-function mode29(){
-  for(const k of ['a29','b29','why29'])$(k).required=$('mode29').value!=='find'
-}
-$('mode29').onchange=mode29
-mode29()
-$('card29').onreset=()=>{setTimeout(mode29,0);$('output29').replaceChildren();$('progress29').textContent=''}
 function render29(d){
   const root=$('output29')
   root.replaceChildren()
@@ -588,23 +556,126 @@ function render29(d){
   }
   root.append(grid,make('small',d.usage.calls+' запитів · '+d.usage.seconds+' с · '+(d.usage.input_tokens+d.usage.output_tokens)+' токенів'))
 }
-form('card29', async()=>{
-  const input={sources:$('refs29').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
-    question:$('question29').value,lang:$('lang29').value,key:$('key29').value,
-    options:[$('a29').value,$('b29').value],feedback:$('why29').value,mode:$('mode29').value}
-  if(input.mode==='find')for(const k of ['lang','key','options','feedback'])delete input[k]
-  const controls=Array.from($('card29').elements).filter(e=>!e.disabled)
-  controls.forEach(e=>e.disabled=true)
-  const status=$('progress29')
-  $('output29').replaceChildren()
-  status.textContent=input.mode==='find'?'Шукаю правило…':'Перевіряю завдання на локальних моделях…'
-  try{
-    const d=await api('study29/diagnose',input)
-    render29(d)
-    status.textContent='Готово. Результат нижче.'
-  }catch(e){status.textContent=e.message}
-  finally{controls.forEach(e=>e.disabled=false)}
-})
+function headline30(s){
+  const root=$('overview30'),v=s.scores.decision,old=s.scores.baseline
+  const grid=make('div',null,'summary29')
+  for(const [label,key,max] of [['Зупинено дефектних','stopped',90],['Хибні зупинки','false_holds',30],['Точна причина','diagnosed',90],['Точне рішення','exact',120]]){
+    const tile=make('div',null,'panel')
+    tile.append(make('small',label),make('b',v[key]+' / '+max),make('small','У 2.9 · '+old[key]+' / '+max))
+    grid.append(tile)
+  }
+  const panel=make('details')
+  panel.append(make('summary','Калібрування арбітра та результати правок'))
+  panel.append(make('p','Мінімум для допуску — 10/12 із однією правильною відповіддю, 9/12 із двома, 24/36 тверджень.'))
+  for(const [model,c] of Object.entries(s.fit.scores)){
+    panel.append(make('p',model+' · '+c.unique+'/12 · '+c.double+'/12 · '+c.claims+'/36 · '+(c.failed.length?'відхилено':'допущено')))
+  }
+  const r=s.repairs
+  panel.append(make('p','Спроб редагування — '+r.written+' для '+r.edited+' карток. Із них кандидатів на заміну — '+(r.routes.candidate||0)+'. Кандидатів на контрольних картках — '+r.controls_advanced+'.'))
+  const status=(v.accepted?'Виконано три умови первинної перевірки. ':'Виконано не всі умови первинної перевірки. ')+
+    'Ціль — від 86 зупинених дефектів і 77 точних причин із 90, до 3 хибних зупинок із 30. '+(s.fit.selected?'Арбітр — '+s.fit.selected+'.':'Немає допущеного арбітра.')
+  const joint=s.scores.panel
+  const outcome='Спільне рішення · зупинено '+joint.stopped+' із 90 дефектних і '+joint.false_holds+' із 30 контрольних версій. '+(joint.accepted?'Усі три умови виконано.':'Система не пройшла всі три пороги. Заміна тексту в курсі залишається ручною.')
+  root.replaceChildren(grid,make('p',status,v.accepted?'info':'warning'),make('p',outcome,joint.accepted?'info':'warning'),panel)
+}
+
+function render30(d){
+  const root=$('output30')
+  root.replaceChildren(make('h2','Знайдене правило'),make('blockquote',d.evidence.text))
+  if(!d.evidence.unique){
+    root.append(make('p','Кілька джерел отримали найвищий бал. Уточніть запитання.','warning'))
+    return
+  }
+  if(!d.decision)return
+  const verdict={...verdict29,WEAK:'Немає підтвердження за темою'}
+  const word={TRUE:'Підтверджено',FALSE:'Суперечність',UNRELATED:'Немає підстав',YES:'Так',NO:'Ні'}
+  function evidence(item){
+    const box=make('details')
+    box.append(make('summary','Як моделі оцінили текст'))
+    for(const [model,answers] of Object.entries(item.votes)){
+      box.append(make('h3',model))
+      const pieces=item.task.feedback.split(/(?<=[.!?;])\s+|[\r\n]+/u).filter(x=>x.trim())
+      for(const [key,value] of Object.entries(answers)){
+        const text=key.startsWith('option')?item.task.options[+key.slice(6)]:pieces[+key.slice(5)]
+        box.append(make('p',text+' — '+word[value]))
+      }
+    }
+    return box
+  }
+  const grid=make('div',null,'cols29')
+  for(const [version,kind] of [['2.9',d.baseline],['3.0',d.decision]]){
+    const tile=make('div',null,'panel')
+    tile.append(make('small','Первинне рішення '+version),make('h3',verdict[kind]))
+    grid.append(tile)
+  }
+  root.append(grid,make('p',d.selected?'Арбітр · '+d.selected+' — '+verdict[d.independent]:'Арбітр не пройшов калібрування.'),evidence(d))
+  for(const [i,a] of d.attempts.entries()){
+    const box=make('div',null,'panel')
+    box.append(make('small','Спроба '+(i+1)+' · '+(a.field==='feedback'?'Пояснення':'Неключова відповідь')),make('h3',a.text))
+    const checks={...guard29,repeated:'Повтор попередньої спроби.',multiple:'Кілька речень замість одного.'}
+    box.append(make('p',checks[a.guard]),make('p','Основне рішення · '+(verdict[a.primary]||'—')+' / Арбітр · '+(verdict[a.independent]||'—')))
+    if(Object.keys(a.votes).length)box.append(evidence(a))
+    root.append(box)
+  }
+  if(d.route)root.append(make('p',route29[d.route]+'. Початкову картку збережено. Експорт SCORM не змінено.',d.route==='hold'||d.route==='rollback'?'warning':'info'))
+  root.append(make('small','Запитів · '+d.usage.calls+' · '+d.usage.seconds.toFixed(1)+' с'))
+}
+
+function bindReview(version,headline,render){
+  const field=name=>$(name+version)
+  let examples
+  function clear(){
+    field('output').replaceChildren()
+    field('progress').textContent=''
+  }
+  field('special').onclick=async()=>{
+    show('pilot'+version)
+    if(examples)return
+    try{
+      const data=await api('study'+version)
+      headline(data.summary)
+      examples=data.examples
+      const picker=field('example')
+      for(const r of examples)picker.add(new Option(r.code+' · '+r.task.question,r.code))
+      picker.onchange=()=>{
+        const t=examples.find(r=>r.code===picker.value)?.task
+        field('refs').value=t?data.sources.join('\n'):''
+        field('lang').value=t?.lang||'uk'
+        field('question').value=t?.question||''
+        field('a').value=t?.options[0]||''
+        field('b').value=t?.options[1]||''
+        field('key').value=t?.key||'A'
+        field('why').value=t?.feedback||''
+        clear()
+      }
+      picker.value=examples[0].code
+      picker.onchange()
+    }catch(e){fail(e)}
+  }
+  const mode=()=>{for(const k of ['a','b','why'])field(k).required=field('mode').value!=='find'}
+  field('mode').onchange=mode
+  mode()
+  field('card').onreset=()=>{setTimeout(mode,0);clear()}
+  field('card').oninput=clear
+  form('card'+version,async()=>{
+    const input={sources:field('refs').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
+      question:field('question').value,mode:field('mode').value}
+    if(input.mode!=='find')Object.assign(input,{lang:field('lang').value,key:field('key').value,
+      options:[field('a').value,field('b').value],feedback:field('why').value})
+    const controls=Array.from(field('card').elements).filter(e=>!e.disabled)
+    controls.forEach(e=>e.disabled=true)
+    const status=field('progress')
+    clear()
+    status.textContent=input.mode==='find'?'Шукаю правило…':'Перевіряю завдання на локальних моделях…'
+    try{
+      render(await api('study'+version+'/diagnose',input))
+      status.textContent='Готово. Результат нижче.'
+    }catch(e){status.textContent=e.message}
+    finally{controls.forEach(e=>e.disabled=false)}
+  })
+}
+bindReview('29',headline29,render29)
+bindReview('30',headline30,render30)
 const status28={OK:'Без зауважень',FALSE:'Змістова суперечність',AMBIGUOUS:'Дві правильні відповіді',WEAK:'Пояснення про іншу тему',UNSURE:'Недостатньо узгоджених доказів'}
 const advice28={
   OK:'Звірте цитати з поясненням. Модель могла помилитися навіть за однакового вибору в обох порядках.',

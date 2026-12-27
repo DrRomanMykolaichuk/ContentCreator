@@ -1,0 +1,568 @@
+{
+  "config": {
+    "version": "cc.study/3.0.0",
+    "sampling": {
+      "temperature": 0,
+      "num_ctx": 1536,
+      "num_thread": 7,
+      "num_predict": 96,
+      "seed": 42
+    },
+    "profiles": [
+      {
+        "model": "gemma4:latest",
+        "provider": "ollama-local",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "weights": "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+      },
+      {
+        "model": "mistral:7b",
+        "provider": "ollama-local",
+        "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+        "weights": "f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f"
+      },
+      {
+        "model": "llama3.2:3b",
+        "provider": "ollama-local",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "weights": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+      },
+      {
+        "model": "llama3.1:8b-instruct-q4_0",
+        "provider": "ollama-local",
+        "digest": "42182419e9508c30c4b1fe55015f06b65f4ca4b9e28a744be55008d21998a093",
+        "weights": "8eeb52dfb3bb9aefdf9d1ef24b3bdbcfbe82238798c4b918278320b6fcef18fe"
+      }
+    ],
+    "baseline": {
+      "options": "gemma4:latest",
+      "facts": "gemma4:latest",
+      "focus": "gemma4:latest"
+    },
+    "limits": {
+      "unique": 10,
+      "double": 9,
+      "claims": 24,
+      "stop": 86,
+      "false": 3,
+      "exact": 77
+    },
+    "rounds": 3,
+    "calibration": "5475b2273be123fab00b585399758432f90d32c1cd4feab94f02fac0f16f9ae6",
+    "assessment": "1534569559c57eb8e303162199ea8430f40490ed8c76a315562e7ea8538b20fb"
+  },
+  "journal": "4660830de73873d8fdbd2087f290d178ac20482daa412b182da0773e79a8bc47",
+  "fit": {
+    "scores": {
+      "mistral:7b": {
+        "unique": 12,
+        "double": 12,
+        "claims": 29,
+        "failed": [],
+        "points": 101
+      },
+      "llama3.2:3b": {
+        "unique": 5,
+        "double": 6,
+        "claims": 18,
+        "failed": [
+          "unique",
+          "double",
+          "claims"
+        ],
+        "points": 51
+      }
+    },
+    "selected": "mistral:7b"
+  },
+  "assignments": 2426,
+  "usage": {
+    "calls": 1712,
+    "retries": 0,
+    "seconds": 1834.857,
+    "input_tokens": 185236,
+    "output_tokens": 9538
+  },
+  "stages": {
+    "calibrate": {
+      "calls": 144,
+      "retries": 0,
+      "seconds": 97.936,
+      "input_tokens": 16977,
+      "output_tokens": 617
+    },
+    "baseline": {
+      "calls": 270,
+      "retries": 0,
+      "seconds": 247.155,
+      "input_tokens": 21210,
+      "output_tokens": 1080
+    },
+    "initial": {
+      "calls": 360,
+      "retries": 0,
+      "seconds": 348.313,
+      "input_tokens": 40336,
+      "output_tokens": 1542
+    },
+    "write1": {
+      "calls": 89,
+      "retries": 0,
+      "seconds": 212.393,
+      "input_tokens": 12585,
+      "output_tokens": 1867
+    },
+    "recheck1": {
+      "calls": 534,
+      "retries": 0,
+      "seconds": 493.855,
+      "input_tokens": 56794,
+      "output_tokens": 2243
+    },
+    "write2": {
+      "calls": 25,
+      "retries": 0,
+      "seconds": 78.85,
+      "input_tokens": 4396,
+      "output_tokens": 567
+    },
+    "recheck2": {
+      "calls": 150,
+      "retries": 0,
+      "seconds": 158.768,
+      "input_tokens": 16245,
+      "output_tokens": 639
+    },
+    "write3": {
+      "calls": 20,
+      "retries": 0,
+      "seconds": 62.711,
+      "input_tokens": 3600,
+      "output_tokens": 471
+    },
+    "recheck3": {
+      "calls": 120,
+      "retries": 0,
+      "seconds": 134.876,
+      "input_tokens": 13093,
+      "output_tokens": 512
+    }
+  },
+  "models": {
+    "gemma4:latest": {
+      "calls": 852,
+      "retries": 0,
+      "seconds": 865.85,
+      "input_tokens": 80746,
+      "output_tokens": 3421
+    },
+    "mistral:7b": {
+      "calls": 654,
+      "retries": 0,
+      "seconds": 585.83,
+      "input_tokens": 75288,
+      "output_tokens": 2919
+    },
+    "llama3.2:3b": {
+      "calls": 72,
+      "retries": 0,
+      "seconds": 29.223,
+      "input_tokens": 8621,
+      "output_tokens": 293
+    },
+    "llama3.1:8b-instruct-q4_0": {
+      "calls": 134,
+      "retries": 0,
+      "seconds": 353.954,
+      "input_tokens": 20581,
+      "output_tokens": 2905
+    }
+  },
+  "retrieved": 30,
+  "scores": {
+    "baseline": {
+      "stopped": 77,
+      "false_holds": 16,
+      "confusion": {
+        "OK": {
+          "OK": 14,
+          "WEAK": 16
+        },
+        "FALSE": {
+          "OK": 10,
+          "WEAK": 14,
+          "FALSE": 6
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 29,
+          "WEAK": 1
+        },
+        "WEAK": {
+          "WEAK": 27,
+          "OK": 3
+        }
+      },
+      "diagnosed": 62,
+      "exact": 76,
+      "unsure": 0,
+      "new": 32,
+      "lost": 3,
+      "both_pass": 10,
+      "both_hold": 45,
+      "accepted": false
+    },
+    "decision": {
+      "stopped": 88,
+      "false_holds": 1,
+      "confusion": {
+        "OK": {
+          "OK": 29,
+          "FALSE": 1
+        },
+        "FALSE": {
+          "FALSE": 29,
+          "OK": 1
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 29,
+          "OK": 1
+        },
+        "WEAK": {
+          "FALSE": 6,
+          "WEAK": 24
+        }
+      },
+      "diagnosed": 82,
+      "exact": 111,
+      "unsure": 0,
+      "new": 85,
+      "lost": 0,
+      "both_pass": 2,
+      "both_hold": 3,
+      "accepted": true
+    },
+    "panel": {
+      "stopped": 90,
+      "false_holds": 6,
+      "confusion": {
+        "OK": {
+          "OK": 24,
+          "UNSURE": 5,
+          "FALSE": 1
+        },
+        "FALSE": {
+          "FALSE": 29,
+          "UNSURE": 1
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 29,
+          "UNSURE": 1
+        },
+        "WEAK": {
+          "FALSE": 6,
+          "WEAK": 24
+        }
+      },
+      "diagnosed": 82,
+      "exact": 106,
+      "unsure": 7,
+      "new": 72,
+      "lost": 0,
+      "both_pass": 0,
+      "both_hold": 18,
+      "accepted": false
+    },
+    "independent": {
+      "stopped": 82,
+      "false_holds": 6,
+      "confusion": {
+        "OK": {
+          "OK": 24,
+          "AMBIGUOUS": 5,
+          "FALSE": 1
+        },
+        "FALSE": {
+          "OK": 2,
+          "AMBIGUOUS": 5,
+          "FALSE": 23
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 30
+        },
+        "WEAK": {
+          "WEAK": 11,
+          "AMBIGUOUS": 5,
+          "FALSE": 8,
+          "OK": 6
+        }
+      },
+      "diagnosed": 64,
+      "exact": 88,
+      "unsure": 0,
+      "new": 64,
+      "lost": 0,
+      "both_pass": 8,
+      "both_hold": 18,
+      "accepted": false
+    }
+  },
+  "languages": {
+    "uk": {
+      "baseline": {
+        "OK": {
+          "OK": 5,
+          "WEAK": 10
+        },
+        "FALSE": {
+          "OK": 5,
+          "WEAK": 9,
+          "FALSE": 1
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 15
+        },
+        "WEAK": {
+          "WEAK": 14,
+          "OK": 1
+        }
+      },
+      "decision": {
+        "OK": {
+          "OK": 14,
+          "FALSE": 1
+        },
+        "FALSE": {
+          "FALSE": 14,
+          "OK": 1
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 15
+        },
+        "WEAK": {
+          "FALSE": 4,
+          "WEAK": 11
+        }
+      },
+      "panel": {
+        "OK": {
+          "OK": 10,
+          "UNSURE": 4,
+          "FALSE": 1
+        },
+        "FALSE": {
+          "FALSE": 14,
+          "UNSURE": 1
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 15
+        },
+        "WEAK": {
+          "FALSE": 4,
+          "WEAK": 11
+        }
+      },
+      "independent": {
+        "OK": {
+          "OK": 10,
+          "AMBIGUOUS": 4,
+          "FALSE": 1
+        },
+        "FALSE": {
+          "OK": 2,
+          "AMBIGUOUS": 4,
+          "FALSE": 9
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 15
+        },
+        "WEAK": {
+          "WEAK": 5,
+          "AMBIGUOUS": 4,
+          "FALSE": 3,
+          "OK": 3
+        }
+      }
+    },
+    "en": {
+      "baseline": {
+        "OK": {
+          "WEAK": 6,
+          "OK": 9
+        },
+        "FALSE": {
+          "WEAK": 5,
+          "FALSE": 5,
+          "OK": 5
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 14,
+          "WEAK": 1
+        },
+        "WEAK": {
+          "WEAK": 13,
+          "OK": 2
+        }
+      },
+      "decision": {
+        "OK": {
+          "OK": 15
+        },
+        "FALSE": {
+          "FALSE": 15
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 14,
+          "OK": 1
+        },
+        "WEAK": {
+          "WEAK": 13,
+          "FALSE": 2
+        }
+      },
+      "panel": {
+        "OK": {
+          "OK": 14,
+          "UNSURE": 1
+        },
+        "FALSE": {
+          "FALSE": 15
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 14,
+          "UNSURE": 1
+        },
+        "WEAK": {
+          "WEAK": 13,
+          "FALSE": 2
+        }
+      },
+      "independent": {
+        "OK": {
+          "OK": 14,
+          "AMBIGUOUS": 1
+        },
+        "FALSE": {
+          "FALSE": 14,
+          "AMBIGUOUS": 1
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 15
+        },
+        "WEAK": {
+          "WEAK": 6,
+          "FALSE": 5,
+          "OK": 3,
+          "AMBIGUOUS": 1
+        }
+      }
+    }
+  },
+  "paired": {
+    "more": 24,
+    "same": 5,
+    "less": 1,
+    "difference": 35,
+    "low": 26,
+    "high": 44
+  },
+  "repairs": {
+    "routes": {
+      "candidate": 73,
+      "keep": 24,
+      "rollback": 16,
+      "hold": 7
+    },
+    "edited": 89,
+    "written": 134,
+    "controls_edited": 1,
+    "right_field": 88,
+    "controls_advanced": 0,
+    "advanced_right": 73,
+    "advanced_wrong": 0,
+    "missed": 0,
+    "rounds": [
+      {
+        "attempts": 89,
+        "guards": {
+          "ok": 86,
+          "copy": 3
+        },
+        "checked": 89,
+        "independent": 89,
+        "primary_ok": 77,
+        "independent_ok": 69,
+        "passed": 64,
+        "reasons": {
+          "both alternatives acceptable": 10,
+          "copy, conflicts with the rule, both alternatives acceptable": 2,
+          "conflicts with the rule": 9,
+          "conflicts with the rule, both alternatives acceptable": 2,
+          "copy, not grounded in the rule": 1,
+          "conflicts with the rule, not grounded in the rule": 1
+        }
+      },
+      {
+        "attempts": 25,
+        "guards": {
+          "ok": 19,
+          "repeated": 4,
+          "copy": 2
+        },
+        "checked": 25,
+        "independent": 25,
+        "primary_ok": 17,
+        "independent_ok": 8,
+        "passed": 5,
+        "reasons": {
+          "both alternatives acceptable": 7,
+          "repeated, both alternatives acceptable": 3,
+          "copy, conflicts with the rule, both alternatives acceptable": 2,
+          "repeated, conflicts with the rule": 1,
+          "conflicts with the rule": 7
+        }
+      },
+      {
+        "attempts": 20,
+        "guards": {
+          "ok": 12,
+          "repeated": 7,
+          "copy": 1
+        },
+        "checked": 20,
+        "independent": 20,
+        "primary_ok": 15,
+        "independent_ok": 5,
+        "passed": 4,
+        "reasons": {
+          "both alternatives acceptable": 6,
+          "repeated, both alternatives acceptable": 3,
+          "copy, conflicts with the rule, both alternatives acceptable": 1,
+          "conflicts with the rule": 2,
+          "repeated, conflicts with the rule, both alternatives acceptable": 2,
+          "repeated, conflicts with the rule": 2
+        }
+      }
+    ]
+  },
+  "by_truth": {
+    "AMBIGUOUS": {
+      "candidate": 27,
+      "rollback": 2,
+      "hold": 1
+    },
+    "FALSE": {
+      "candidate": 22,
+      "rollback": 7,
+      "hold": 1
+    },
+    "OK": {
+      "keep": 24,
+      "hold": 5,
+      "rollback": 1
+    },
+    "WEAK": {
+      "candidate": 24,
+      "rollback": 6
+    }
+  }
+}
