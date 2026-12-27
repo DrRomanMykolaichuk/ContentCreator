@@ -45,6 +45,7 @@ from .study29.live import (
     overview as overview29,
 )
 from .study30 import live as study30
+from .study31 import live as study31
 from .workflow import compose, design, review, revise_id
 
 WEB = Path(__file__).parent / "web"
@@ -342,6 +343,21 @@ def create_app(home=None, port=PORT):
             media_type="text/html",
             headers={"Content-Disposition": f'attachment; filename="Review-{number}.html"'},
         )
+
+    @app.get("/api/study31")
+    def grounded_overview():
+        return study31.overview()
+
+    @app.post("/api/study31/diagnose")
+    def grounded_card(card: Card29 | Search29):
+        return local_diagnosis(study31.diagnose, card)
+
+    @app.post("/api/study31/replay")
+    def replay_grounded(log: dict):
+        from .study31.kit import page
+        from .study31.report import replay
+
+        return review_download(log, "3.1", replay, page)
 
     @app.get("/api/study30")
     def adaptive_overview():

@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28','pilot29','pilot30'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28','pilot29','pilot30','pilot31'])$(id).hidden=id!==name
   if(name!=='job')active=''
   if(name!=='pilot26'){ $('calibrate26').reset();$('profile26').replaceChildren();$('replay26').reset() }
 }
@@ -485,9 +485,9 @@ function bindReplay(version){
       if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
       const link=make('a','Завантажити панель')
       const url=URL.createObjectURL(await r.blob())
-      link.href=url;link.download=['27','28','29','30'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
+      link.href=url;link.download=['27','28','29','30','31'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
       setTimeout(()=>URL.revokeObjectURL(url),60000)
-      status.textContent=['27','28','29','30'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+      status.textContent=['27','28','29','30','31'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
     }catch(error){status.textContent=error.message}
     finally{submit.disabled=false}
   }
@@ -498,6 +498,7 @@ bindReplay('27')
 bindReplay('28')
 bindReplay('29')
 bindReplay('30')
+bindReplay('31')
 const verdict29={OK:'Без зауважень',FALSE:'Суперечність',WEAK:'Стороннє пояснення',AMBIGUOUS:'Дві правильні відповіді',UNSURE:'Потрібне уточнення'}
 const route29={keep:'Зберегти початковий текст',hold:'Залишити на уточнення',candidate:'Кандидат на заміну',rollback:'Відхилити правку'}
 const names29={options:'Перевірка альтернатив',facts:'Пошук суперечності',focus:'Перевірка теми'}
@@ -556,12 +557,13 @@ function render29(d){
   }
   root.append(grid,make('small',d.usage.calls+' запитів · '+d.usage.seconds+' с · '+(d.usage.input_tokens+d.usage.output_tokens)+' токенів'))
 }
-function headline30(s){
-  const root=$('overview30'),v=s.scores.decision,old=s.scores.baseline
+function reviewHeadline(s,version){
+  const split=version==='31'
+  const root=$('overview'+version),v=s.scores.decision,old=split?s.scores.baseline_panel:s.scores.baseline
   const grid=make('div',null,'summary29')
   for(const [label,key,max] of [['Зупинено дефектних','stopped',90],['Хибні зупинки','false_holds',30],['Точна причина','diagnosed',90],['Точне рішення','exact',120]]){
     const tile=make('div',null,'panel')
-    tile.append(make('small',label),make('b',v[key]+' / '+max),make('small','У 2.9 · '+old[key]+' / '+max))
+    tile.append(make('small',label),make('b',v[key]+' / '+max),make('small',(split?'У 3.0 · ':'У 2.9 · ')+old[key]+' / '+max))
     grid.append(tile)
   }
   const panel=make('details')
@@ -572,6 +574,16 @@ function headline30(s){
   }
   const r=s.repairs
   panel.append(make('p','Спроб редагування — '+r.written+' для '+r.edited+' карток. Із них кандидатів на заміну — '+(r.routes.candidate||0)+'. Кандидатів на контрольних картках — '+r.controls_advanced+'.'))
+  if(split){
+    const d=s.disputes,clean=s.transitions.baseline_panel.OK
+    panel.append(make('p','Знято хибних зупинок порівняно з 3.0 — '+clean.now_clear+'. Нових хибних зупинок — '+clean.now_stopped+'.'),make('p','Розбіжностей — '+d.slots+' на '+d.cards+' картках. Після уточнення Gemma 4 виправлено '+d.won+' рішень і втрачено '+d.lost+' точних рішень.'),
+      make('p','Окрема звірка з правилом заблокувала '+r.extra_veto+' пропозицій після двох схвальних оцінок. Достроково припинено '+r.early+' серій з відкатом.'),
+      make('p','Повторна перевірка N01a поза вибіркою. Хибна правка — '+(s.challenge['N01a-bad'].passed?'пропущена':'заблокована')+', цитата з правила — '+(s.challenge['N01a-source'].passed?'пропущена':'заблокована')+'.'))
+    const status=(v.accepted?'Виконано всі три умови. ':'Дослідницький режим. Виконано не всі умови. ')+
+      'Після арбітражу потрібно зупинити від 86 дефектних карток, точно визначити від 77 причин і хибно зупинити щонайбільше 3 контрольні картки.'
+    root.replaceChildren(grid,make('p',status,v.accepted?'info':'warning'),panel)
+    return
+  }
   const status=(v.accepted?'Виконано три умови первинної перевірки. ':'Виконано не всі умови первинної перевірки. ')+
     'Ціль — від 86 зупинених дефектів і 77 точних причин із 90, до 3 хибних зупинок із 30. '+(s.fit.selected?'Арбітр — '+s.fit.selected+'.':'Немає допущеного арбітра.')
   const joint=s.scores.panel
@@ -579,8 +591,9 @@ function headline30(s){
   root.replaceChildren(grid,make('p',status,v.accepted?'info':'warning'),make('p',outcome,joint.accepted?'info':'warning'),panel)
 }
 
-function render30(d){
-  const root=$('output30')
+function reviewCard(d,version){
+  const split=version==='31'
+  const root=$('output'+version)
   root.replaceChildren(make('h2','Знайдене правило'),make('blockquote',d.evidence.text))
   if(!d.evidence.unique){
     root.append(make('p','Кілька джерел отримали найвищий бал. Уточніть запитання.','warning'))
@@ -594,28 +607,41 @@ function render30(d){
     box.append(make('summary','Як моделі оцінили текст'))
     for(const [model,answers] of Object.entries(item.votes)){
       box.append(make('h3',model))
-      const pieces=item.task.feedback.split(/(?<=[.!?;])\s+|[\r\n]+/u).filter(x=>x.trim())
+      const pieces=item.parts||item.task.feedback.split(/(?<=[.!?;])\s+|[\r\n]+/u).filter(x=>x.trim())
       for(const [key,value] of Object.entries(answers)){
         const text=key.startsWith('option')?item.task.options[+key.slice(6)]:pieces[+key.slice(5)]
         box.append(make('p',text+' — '+word[value]))
+        if(item.checks?.[key]&&model===d.selected)box.append(make('small','Уточнення Gemma 4 · '+word[item.checks[key]]))
       }
     }
     return box
   }
   const grid=make('div',null,'cols29')
-  for(const [version,kind] of [['2.9',d.baseline],['3.0',d.decision]]){
+  const comparison=split?[['3.0',d.baseline_panel],['3.1',d.decision]]:[['2.9',d.baseline],['3.0',d.decision]]
+  for(const [label,kind] of comparison){
     const tile=make('div',null,'panel')
-    tile.append(make('small','Первинне рішення '+version),make('h3',verdict[kind]))
+    tile.append(make('small',(split?'Спільне рішення ':'Первинне рішення ')+label),make('h3',verdict[kind]))
     grid.append(tile)
   }
+  if(split)root.append(make('p','Gemma 4 до уточнення · '+verdict[d.primary]+'. Повторно перевірено спірних частин і відповідей — '+Object.keys(d.checks).length+'.'))
   root.append(grid,make('p',d.selected?'Арбітр · '+d.selected+' — '+verdict[d.independent]:'Арбітр не пройшов калібрування.'),evidence(d))
   for(const [i,a] of d.attempts.entries()){
     const box=make('div',null,'panel')
     box.append(make('small','Спроба '+(i+1)+' · '+(a.field==='feedback'?'Пояснення':'Неключова відповідь')),make('h3',a.text))
     const checks={...guard29,repeated:'Повтор попередньої спроби.',multiple:'Кілька речень замість одного.'}
     box.append(make('p',checks[a.guard]),make('p','Основне рішення · '+(verdict[a.primary]||'—')+' / Арбітр · '+(verdict[a.independent]||'—')))
+    if(split){
+      const source={SUPPORTED:'підтверджено',REFUTED:'спростовано',UNKNOWN:'недостатньо даних'}
+      const stop={candidate:'Усі умови допуску виконано.',protected:'Зауваження до незмінного поля.',exhausted:'Цитати вичерпано.',cycle:'Текст повторився.',limit:'Вичерпано три спроби.'}
+      box.append(make('p','Окрема звірка з правилом · '+(source[a.audit]||'пропущено')+'. '+(a.field==='feedback'?'Потрібне підтвердження цитати.':'Потрібне спростування альтернативи.')),
+        make('p',stop[a.stop]||'Потрібна наступна спроба.',a.passed?'info':'warning'))
+    }
     if(Object.keys(a.votes).length)box.append(evidence(a))
     root.append(box)
+  }
+  if(split&&d.route==='candidate'){
+    const field=d.attempts.at(-1).field
+    root.append(make('p',field==='feedback'?'Перевірте, чи обрана цитата відповідає на запитання і пояснює відповідь.':'Перевірте правдоподібність хибної альтернативи. Якщо її можна відкинути без знання правила, вона слабко перевіряє розуміння.','warning'))
   }
   if(d.route)root.append(make('p',route29[d.route]+'. Початкову картку збережено. Експорт SCORM не змінено.',d.route==='hold'||d.route==='rollback'?'warning':'info'))
   root.append(make('small','Запитів · '+d.usage.calls+' · '+d.usage.seconds.toFixed(1)+' с'))
@@ -675,7 +701,7 @@ function bindReview(version,headline,render){
   })
 }
 bindReview('29',headline29,render29)
-bindReview('30',headline30,render30)
+for(const v of ['30','31'])bindReview(v,s=>reviewHeadline(s,v),d=>reviewCard(d,v))
 const status28={OK:'Без зауважень',FALSE:'Змістова суперечність',AMBIGUOUS:'Дві правильні відповіді',WEAK:'Пояснення про іншу тему',UNSURE:'Недостатньо узгоджених доказів'}
 const advice28={
   OK:'Звірте цитати з поясненням. Модель могла помилитися навіть за однакового вибору в обох порядках.',

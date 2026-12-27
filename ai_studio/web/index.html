@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 3.0</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 3.1</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="special31">Перевірка за джерелом 3.1</button>
   <button id="special30">Перевірка і правки 3.0</button>
   <button id="special29">Рецензія і правка 2.9</button>
   <button id="evidence28">Докази й стійкість 2.8</button>
@@ -65,6 +66,45 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot31" hidden>
+  <div class="overline">AI Studio 3.1 · 48 калібрувальних і 120 нових варіантів</div>
+  <h1>Чи підтверджує джерело кожну частину пояснення?</h1>
+  <p>Порівняйте спільні висновки двох моделей. У 3.1 складні речення ділимо за явними сполучниками. Якщо оцінки різняться, Gemma 4 повторно перевіряє спірні частини. Еталони синтетичної серії визначено під час створення завдань, людського оцінювання немає.</p>
+  <div id="overview31"></div>
+  <details class="panel"><summary>Відтворити приватний звіт без Ollama</summary>
+    <form id="replay31">
+      <label>Журнал evidence.json серії 3.1<input type="file" accept=".json" id="log31" required></label>
+      <button type="submit">Відтворити локально</button>
+      <p id="status31" role="status"></p>
+    </form>
+  </details>
+  <h2>Перевірити завдання</h2>
+  <form class="panel" id="card31">
+    <div class="cols29">
+      <label>Приклад<select id="example31"><option value="">Власне завдання</option></select></label>
+      <label>Мова матеріалу<select id="lang31"><option value="uk">Українська</option><option value="en">English</option></select></label>
+    </div>
+    <label>Правила для пошуку, кожне з нового рядка<textarea id="refs31" rows="5" required></textarea></label>
+    <small>Введіть від 2 до 60 коротких фрагментів. Для пошуку потрібен лише текст запитання.</small>
+    <label>Запитання<textarea id="question31" rows="2" maxlength="460" required></textarea></label>
+    <div class="cols29">
+      <label>Відповідь A<input id="a31" required maxlength="460"></label>
+      <label>Відповідь B<input id="b31" required maxlength="460"></label>
+    </div>
+    <label>Ключ<select id="key31"><option>A</option><option>B</option></select></label>
+    <label>Пояснення · до шести речень, до десяти частин<textarea id="why31" rows="2" required maxlength="460"></textarea></label>
+    <label>Режим<select id="mode31">
+      <option value="find">Знайти правило без Ollama</option>
+      <option value="review">Порівняти 3.0, 3.1 та арбітра</option>
+      <option value="revise">Порівняти й виправити за потреби · до трьох спроб</option>
+    </select></label>
+    <p class="hint29">Редактор вибирає цитату для пояснення або генерує хибну альтернативу. Оригінал і ключ залишаються без змін. Повний цикл може тривати кілька хвилин через завантаження моделей.</p>
+    <div class="actions"><button class="primary" type="submit">Виконати</button><button id="clear31" type="reset">Очистити</button></div>
+    <p id="progress31" role="status"></p>
+  </form>
+  <div id="output31" aria-live="polite"></div>
+  <p>Щоб запустити власну серію, у VS Code виберіть Run and Debug → ContentCreator · AI Studio 3.1 · Порівняння з 3.0 на 120 версіях.</p>
 </section>
 <section id="pilot30" hidden>
   <div class="overline">AI Studio 3.0 · 48 калібрувальних і 120 контрольних версій</div>

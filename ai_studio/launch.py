@@ -35,20 +35,8 @@ def main():
     command = ["ai_studio", *sys.argv[1:]]
     if sys.argv[1:2] == ["--diagnostic"]:
         command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
-    elif sys.argv[1:2] == ["--study30"]:
-        command = ["ai_studio.study30", sys.argv[2], "--open"]
-    elif sys.argv[1:2] == ["--study29"]:
-        command = ["ai_studio.study29", sys.argv[2], "--open"]
-    elif sys.argv[1:2] == ["--study28"]:
-        command = ["ai_studio.study28", sys.argv[2], "--open"]
-    elif sys.argv[1:2] == ["--study27"]:
-        command = ["ai_studio.study27", sys.argv[2], "--open"]
-    elif sys.argv[1:2] == ["--study26"]:
-        command = ["ai_studio.study26", sys.argv[2], "--open"]
-    elif sys.argv[1:2] == ["--study25"]:
-        command = ["ai_studio.study25", sys.argv[2], "--open"]
-    elif sys.argv[1:2] == ["--study24"]:
-        command = ["ai_studio.study24", sys.argv[2], "--open"]
+    elif sys.argv[1:2] and sys.argv[1] in {f"--study{i}" for i in range(24, 32)}:
+        command = ["ai_studio." + sys.argv[1][2:], sys.argv[2], "--open"]
     elif sys.argv[1:2] == ["--study23"]:
         action = sys.argv[2]
         options = {

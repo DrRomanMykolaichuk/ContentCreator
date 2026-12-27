@@ -4,7 +4,7 @@ const {summary:s,rows,challenge}=JSON.parse($('data').textContent)
 /*__ELEMENTS__*/const a=s.scores.baseline_panel,b=s.scores.decision,c=s.paired,r=s.repairs
 $('verdict').textContent=(b.accepted?'Усі три пороги після арбітражу досягнуто.':'Після арбітражу 3.1 виконано не всі умови.')+' Точних рішень серед 120 карток — '+b.exact+' у 3.1 і '+a.exact+' у 3.0.'
 $('verdict').classList.toggle('caution',!b.accepted)
-for(const [k,title,n,limit,ok] of [['stopped','Зупинено дефектних',90,'від 86',b.stopped>=86],['false_holds','Хибні зупинки · менше краще',30,'до 3',b.false_holds<=3],['diagnosed','Точна причина',90,'від 77',b.diagnosed>=77]]){
+for(const [k,title,n,limit,ok] of [['stopped','Зупинено дефектних',90,'від 86',b.stopped>=86],['false_holds','Хибні зупинки · краще менше',30,'до 3',b.false_holds<=3],['diagnosed','Точна причина',90,'від 77',b.diagnosed>=77]]){
   const box=mk('div')
   box.append(mk('strong',title))
   for(const [name,val,colour] of [['3.0',a[k],'old'],['3.1',b[k],'new']]){
@@ -18,15 +18,15 @@ for(const [k,title,n,limit,ok] of [['stopped','Зупинено дефектни
   $('chart').append(box)
 }
 const z=s.disputes,controls=s.transitions.baseline_panel.OK
-$('controls').textContent='Контрольні картки · знято хибних зупинок попередньої версії — '+controls.now_clear+', додалося нових — '+controls.now_stopped+'. Обидві версії зупинили '+(b.false_holds-controls.now_stopped)+' правильних карток.'
+$('controls').textContent='Контрольні картки · знято хибних зупинок попередньої версії — '+controls.now_clear+', додалося нових — '+controls.now_stopped+'. Хибних зупинок, спільних для обох версій, — '+(b.false_holds-controls.now_stopped)+'.'
 $('controls').classList.toggle('caution',b.false_holds>3)
-$('veto').textContent='Моделі розійшлися у '+z.slots+' оцінках на '+z.cards+' картках. До уточнення Gemma 4 дала '+s.scores.primary.exact+' точних рішень зі 120. Після уточнення виправлено '+z.won+' рішень і втрачено '+z.lost+' точних рішень. Повторний запит до Gemma 4 не дає третього незалежного голосу.'
+$('veto').textContent='Карток із розбіжностями — '+z.cards+', спірних оцінок — '+z.slots+'. До уточнення Gemma 4 дала '+s.scores.primary.exact+' точних рішень зі 120. Після уточнення виправлено '+z.won+' рішень і втрачено '+z.lost+' точних рішень. Повторний запит до Gemma 4 не дає третього незалежного голосу.'
 for(const [k,title] of [['baseline_panel','Спільні рішення 3.0 → 3.1'],['primary','3.1 до та після уточнення']]){
   $('tables').append(mk('h3',title))
   table($('tables'),['Еталон','Нові зупинки','Знято зупинок','Стали точними','Втратили точність'],
     Object.entries(s.transitions[k]).map(([name,v])=>[labels[name],v.now_stopped,v.now_clear,v.now_exact,v.lost_exact]))
 }
-$('delta').textContent='Зміна кількості точних рішень — '+sign(c.difference)+'. За групами завдань покращення у '+c.more+', без змін у '+c.same+', погіршення у '+c.less+'. Центральні 95% із 10 000 повторних вибірок цілих груп дають різницю від '+sign(c.low)+' до '+sign(c.high)+'.'
+$('delta').textContent='Зміна кількості точних рішень — '+sign(c.difference)+'. За групами завдань покращення у '+c.more+', без змін у '+c.same+', погіршення у '+c.less+'. Центральні 95% із 10 000 повторних вибірок цілих груп дають різницю від '+sign(c.low)+' до '+sign(c.high)+'.'
 for(const [key,name] of Object.entries({baseline:'3.0 · Gemma 4',baseline_panel:'3.0 · спільне',primary:'3.1 · Gemma 4',decision:'3.1 · спільне'})){
   const score=s.scores[key]
   if(!score)continue
@@ -118,6 +118,10 @@ function render(x){
       mk('p',stops[attempt.stop]||'Повторна спроба',attempt.passed?'good':'bad'))
     if(Object.keys(attempt.votes).length)findings(box,attempt)
     card.append(box)
+  }
+  if(x.route==='candidate'){
+    const tip=x.attempts.at(-1).field==='feedback'?'Чи пояснює цитата саме відповідь, чи тільки повторює інший факт із правила?':'Чи правдоподібна хибна альтернатива для слухача? Зіставте її довжину, граматичну форму й зміст із правильною.'
+    card.append(mk('p',tip,'muted'))
   }
   let note=routes[x.route]
   if(x.truth==='OK'&&x.attempts.length)note+=' · зауваження до контрольної версії'
