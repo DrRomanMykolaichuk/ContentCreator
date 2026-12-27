@@ -27,6 +27,10 @@ from .protocol import (
 
 
 class Session:
+    version = VERSION
+    shared = ("calibrate", "baseline", "initial")
+    configuration = staticmethod(config)
+
     def __init__(self, *, folder=None, records=None):
         if (folder is None) == (records is None):
             raise ValueError("Choose either local inference or replay")
@@ -37,7 +41,7 @@ class Session:
         self.links = []
         if folder is not None:
             folder.mkdir(parents=True, exist_ok=True)
-            self.freeze("config", config())
+            self.freeze("config", self.configuration())
 
     def freeze(self, stem, value):
         if self.folder is not None:
@@ -48,12 +52,8 @@ class Session:
 
     def ask(self, profile, stage, row, slot, query):
         # Only exactly identical initial prompts within a family/model/stage are shared.
-        unit = (
-            row["topic"]
-            if stage in ("calibrate", "baseline", "initial")
-            else row["code"]
-        )
-        job = (VERSION + "/" + stage, unit, slot, query)
+        unit = row["topic"] if stage in self.shared else row["code"]
+        job = (self.version + "/" + stage, unit, slot, query)
         key = token(profile, *job)
         self.links.append((stage, row["code"], profile["model"], slot, key))
         if key not in self.index:
