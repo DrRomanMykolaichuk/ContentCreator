@@ -25,6 +25,11 @@ def published():
     if summary["config"] != config():
         raise ValueError("Змінилися завдання або профіль рецензування 3.1.")
     fit = summary["fit"]
+    validate_fit(fit)
+    return summary
+
+
+def validate_fit(fit):
     eligible = {}
     for p in base.ARBITERS:
         n = p["model"]
@@ -35,8 +40,7 @@ def published():
         ):
             eligible[n] = 3 * (m["unique"] + m["double"]) + m["claims"]
     if fit["selected"] != max(eligible, key=eligible.get, default=None):
-        raise ValueError("Невідповідність калібрування 3.1.")
-    return summary
+        raise ValueError("Невідповідність калібрування.")
 
 
 def overview():

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Studio 3.2 · Рецензії 120 варіантів</title>
+<style>
+__CSS__
+.arow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.headline{margin:18px 0 12px;font-weight:650}.quiet{font-size:14px}.tight{max-width:82ch}
+#examples p{margin:8px 0} .mini{background:#f2f7f8;border-radius:7px;padding:12px 15px}
+#signature{padding-top:14px}
+@media(max-width:640px){.arow{grid-template-columns:1fr}}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:32px 1fr 63px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}</style></head>
+<body>
+<header><div class="wrap"><strong><b>cc</b> ContentCreator · AI Studio 3.2</strong><a href="#cases">Переглянути рецензії ↓</a></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="kicker">Локальна Ollama · Парне порівняння 3.1 і 3.2</div>
+<h1>Як контекст змінює діагноз?</h1>
+<p class="lead">Обидві версії перевірили 120 карток. У кожній із 30 груп є контроль і три варіанти з одним зміненим полем. Еталон визначено під час створення синтетичних завдань. Людського оцінювання не було.</p>
+<div class="note" id="verdict"></div>
+</section>
+<section class="panel">
+<div class="flex"><div><div class="kicker">01 · До редагування</div><h2>Умови приймання</h2></div>
+<div class="legend"><span><i class="dot"></i>3.1</span><span><i class="dot new"></i>3.2</span></div></div>
+<div class="chart" id="chart"></div><p id="delta"></p>
+<p class="muted">Зупинка охоплює всі рішення крім OK. Невизначеність не зараховується як точний діагноз. Вибірки для оцінки розкиду формуються з цілих груп по чотири картки.</p>
+<details><summary>Зведення для трьох версій, підгрупи й матриці рішень</summary><div id="tables"></div></details>
+<h3>Що змінило зіставлення відповідей?</h3>
+<p id="sensitivity"></p><small>Додатковий аналіз після отримання рішень. В обчисленні вимкнено лише пріоритет висновку про еквівалентність. Оцінки кожної відповіді збережено. Редагування не повторювали.</small>
+</section>
+<div class="grid">
+<section class="panel"><div class="kicker">02 · Тема</div><h2>Сторонній текст чи суперечність?</h2><p id="topics"></p>
+<p id="hypothesis" class="note"></p><small>Спершу перевіряємо зв’язок пояснення із запитанням. Помилка в обчисленні може бути цілком доречною за темою.</small></section>
+<section class="panel"><div class="kicker">03 · Внесок правил</div><h2>Що змінила перевірка фактів?</h2><p id="formal"></p><div id="families"></div>
+<small>Точні діагнози суперечностей з 10 у кожній групі. Для оцінки внеску правил рішення перераховано на тих самих відповідях моделей.</small></section>
+</div>
+<section class="panel">
+<div class="kicker">04 · Редагування копій</div><h2>Від першої правки до рішення</h2>
+<div id="stats" class="stats"></div><div class="arow"><div id="attempts"></div><div id="screen"></div></div>
+<p class="muted">Редактор вибирає цілу цитату або генерує хибну альтернативу. Для останньої потрібні спростування за джерелом, зіставна довжина та дві позитивні оцінки правдоподібності. Педагогічна якість кандидатів залишається невідомою. Жодної заміни не внесено до курсу.</p>
+<details><summary>Що сталося з картками кожного типу</summary><div id="outcomes"></div></details></section>
+<section class="panel" id="cases"><div class="kicker">05 · Картки й відповіді моделей</div><h2>Від правила до рішення</h2>
+<div class="filters">
+<label>Тип завдання<select id="truth"></select></label>
+<label>Дія системи<select id="route"></select></label>
+<label>Порівняння<select id="diff">
+<option value="">Усі рішення</option><option value="won">Точніше у 3.2</option><option value="lost">Точніше у 3.1</option>
+<option value="risk">Хибна зупинка</option><option value="miss">Пропущено дефект</option>
+<option value="topic">Зупинка за темою</option><option value="rule">Спрацювало правило</option><option value="changed">Правило змінило висновок</option>
+<option value="override">Еквівалентність змінила висновок</option>
+<option value="screen">Вето правдоподібності</option><option value="early">Дострокова зупинка</option>
+<option value="arithmetic">Арифметична суперечність</option><option value="negation">Зміна заперечення</option>
+<option value="other">Фактична заміна</option></select></label>
+<label>Код або фрагмент<input type="search" id="search" placeholder="Наприклад, Q01"></label>
+</div><div class="flex"><span id="count" role="status"></span><button id="reset">Скинути фільтри</button></div>
+<nav aria-label="Вибір картки"><button id="prev">← Назад</button><select id="pick" aria-label="Картка"></select><button id="next">Далі →</button></nav>
+<article id="card" aria-live="polite"></article></section>
+<section class="panel"><div class="kicker">06 · Додаткові приклади поза вибіркою</div><h2>Чи повторилися відомі помилки?</h2>
+<p class="muted">Шість карток перевірено як вхідні завдання. Для двох альтернатив P23c застосовано лише фільтр правдоподібності. Ці приклади були відомі до початку серії.</p>
+<div id="probes"></div><div id="examples" class="grid"></div></section>
+<section class="panel"><div class="kicker">07 · Відтворення</div><h2>Відбір арбітра і витрати</h2>
+<p id="fit"></p><div id="calibration"></div><p id="cost"></p><div id="models"></div>
+<p class="muted">До редагування ідентичні запити можна використовувати спільно в одній групі та на одній стадії для тієї самої моделі й позиції. Після редагування всі запити нові. Секунди підсумовано за викликами. Дві оцінки Gemma 4 не утворюють двох незалежних голосів.</p>
+<p class="muted">Підгрупи відрізняються тематикою. Цільові приклади арифметики та заперечення відповідають обмеженій формі правил. Перенесення на довільні курси потребує окремого дослідження.</p>
+</section>
+<footer class="muted" id="signature"></footer>
+</main>
+<script type="application/json" id="data">__RESULT__</script>
+<script>__SCRIPT__</script>
+</body></html>

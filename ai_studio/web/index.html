@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 3.1</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136b5b"/><path d="M8 10h18l-6 6H8z" fill="#e8fcad"/><path d="M8 19h18l-6 6H8z" fill="white"/></svg>ContentCreator <span>AI Studio 3.2</span></div>
   <span id="modelState" class="tag">Пошук Ollama…</span>
 </div></header>
 <main>
 <aside>
   <button id="fresh" class="primary">＋ Новий курс</button>
   <button id="compare">Порівняти моделі</button>
+  <button id="special32">Контекст і альтернативи 3.2</button>
   <button id="special31">Перевірка за джерелом 3.1</button>
   <button id="special30">Перевірка і правки 3.0</button>
   <button id="special29">Рецензія і правка 2.9</button>
@@ -66,6 +67,46 @@
     <label class="check"><input type="checkbox" name="manual">Роботу оцінює викладач. LMS фіксує завершення без бала.</label>
     <div class="line bottom"><small>Курс створюється локально</small><button class="primary">Запропонувати задуми →</button></div>
   </form>
+</section>
+<section id="pilot32" hidden>
+  <div class="overline">AI Studio 3.2 · 48 калібрувальних і 120 нових варіантів</div>
+  <h1>Що в поясненні суперечить правилу?</h1>
+  <p>Спочатку перевірте, чи стосується пояснення запитання. Далі зіставте кожну його частину з повним текстом. Для нової хибної відповіді побачите, чи вважають обидві моделі таку помилку правдоподібною.</p>
+  <p class="hint29">Показники нижче отримано на 120 синтетичних картках без людського оцінювання. Зміни курсу не застосовуються.</p>
+  <div id="overview32"></div>
+  <details class="panel"><summary>Відтворити приватний звіт без Ollama</summary>
+    <form id="replay32">
+      <label>Журнал evidence.json серії 3.2<input type="file" accept=".json" id="log32" required></label>
+      <button type="submit">Відтворити локально</button>
+      <p id="status32" role="status"></p>
+    </form>
+  </details>
+  <h2>Перевірити завдання</h2>
+  <form class="panel" id="card32">
+    <div class="cols29">
+      <label>Приклад<select id="example32"><option value="">Власне завдання</option></select></label>
+      <label>Мова матеріалу<select id="lang32"><option value="uk">Українська</option><option value="en">English</option></select></label>
+    </div>
+    <label>Правила для пошуку, кожне з нового рядка<textarea id="refs32" rows="5" required></textarea></label>
+    <small>Введіть від 2 до 60 коротких фрагментів. Для пошуку потрібен лише текст запитання.</small>
+    <label>Запитання<textarea id="question32" rows="2" maxlength="460" required></textarea></label>
+    <div class="cols29">
+      <label>Відповідь A<input id="a32" required maxlength="460"></label>
+      <label>Відповідь B<input id="b32" required maxlength="460"></label>
+    </div>
+    <label>Ключ<select id="key32"><option>A</option><option>B</option></select></label>
+    <label>Пояснення · до шести речень, до десяти частин<textarea id="why32" rows="2" required maxlength="460"></textarea></label>
+    <label>Режим<select id="mode32">
+      <option value="find">Знайти правило без Ollama</option>
+      <option value="review">Порівняти 3.1, 3.2 та арбітра</option>
+      <option value="revise">Порівняти й виправити за потреби · до трьох спроб</option>
+    </select></label>
+    <p class="hint29">Редактор вибирає цитату для пояснення або генерує хибну альтернативу. Оригінал і ключ залишаються без змін. Повний цикл може тривати кілька хвилин через завантаження моделей.</p>
+    <div class="actions"><button class="primary" type="submit">Виконати</button><button id="clear32" type="reset">Очистити</button></div>
+    <p id="progress32" role="status"></p>
+  </form>
+  <div id="output32" aria-live="polite"></div>
+  <p>Щоб запустити власну серію, у VS Code виберіть Run and Debug → ContentCreator · AI Studio 3.2 · Порівняння з 3.1 на 120 версіях.</p>
 </section>
 <section id="pilot31" hidden>
   <div class="overline">AI Studio 3.1 · 48 калібрувальних і 120 нових варіантів</div>

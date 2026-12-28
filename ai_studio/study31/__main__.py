@@ -12,12 +12,16 @@ from .run import Session, execute
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    cli("31", __doc__, Session, execute, pack, replay, write)
+
+
+def cli(number, description, session_type, run, collect, rebuild, export):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
         "action", choices=["calibrate", "run", "status", "report", "replay"]
     )
     home = Path(os.environ.get("CC_HOME", Path.home() / ".contentcreator-ai"))
-    parser.add_argument("--directory", type=Path, default=home / "study31")
+    parser.add_argument("--directory", type=Path, default=home / ("study" + number))
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args()
@@ -30,12 +34,12 @@ def main():
             print(load(folder / "selection.json"))
         return
     if args.action == "calibrate":
-        print(execute(Session(folder=folder), calibration_only=True))
+        print(run(session_type(folder=folder), calibration_only=True))
         return
     if args.action == "run":
-        execute(Session(folder=folder))
+        run(session_type(folder=folder))
     if args.action == "replay":
-        result = replay(
+        result = rebuild(
             load(
                 args.evidence.expanduser()
                 if args.evidence
@@ -43,9 +47,9 @@ def main():
             )
         )
     else:
-        result = pack(folder)
-    write(result, folder)
-    path = (folder / "Review-31.html").resolve()
+        result = collect(folder)
+    export(result, folder)
+    path = (folder / f"Review-{number}.html").resolve()
     print(path)
     if args.open:
         webbrowser.open(path.as_uri())
