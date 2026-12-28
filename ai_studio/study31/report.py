@@ -14,14 +14,14 @@ from .run import Session, execute
 METHODS = ("baseline", "baseline_panel", "primary", "decision")
 
 
-def contrast(rows):
+def contrast(rows, previous="baseline_panel", seed=3101):
     groups = Counter()
     for r in rows:
         groups[r["topic"]] += int(r["decision"] == r["truth"]) - int(
-            r["baseline_panel"] == r["truth"]
+            r[previous] == r["truth"]
         )
     delta = list(groups.values())
-    rng = Random(3101)
+    rng = Random(seed)
     draws = sorted(sum(rng.choices(delta, k=len(delta))) for _ in range(10000))
     return {
         "more": sum(v > 0 for v in delta),
@@ -150,20 +150,24 @@ def summarize(data):
 
 
 def replay(evidence):
+    return reconstruct(evidence, config(), Session, execute, summarize)
+
+
+def reconstruct(evidence, expected, session_type, run, metrics):
     if (
         set(evidence) != {"config", "records"}
-        or evidence["config"] != config()
+        or evidence["config"] != expected
         or not isinstance(evidence["records"], dict)
     ):
-        raise ValueError("Not a complete 3.1 journal")
+        raise ValueError("Incomplete or incompatible study journal")
     raw = evidence["records"]
-    session = Session(records=raw)
-    data = execute(session)
+    session = session_type(records=raw)
+    data = run(session)
     index = session.index
     summary = {
         "config": evidence["config"],
         "journal": fingerprint(evidence),
-        **summarize(data),
+        **metrics(data),
         "usage": budget(index, raw),
         "assignments": len(session.links),
         "stages": {
@@ -178,12 +182,12 @@ def replay(evidence):
     return {**data, "links": session.links, "summary": summary}
 
 
-def pack(folder):
+def pack(folder, rebuild=replay):
     evidence = {
         "config": load(folder / "config.json"),
         "records": {p.stem: load(p) for p in sorted((folder / "calls").glob("*.json"))},
     }
-    data = replay(evidence)
+    data = rebuild(evidence)
     if data["fit"] != load(folder / "selection.json"):
         raise ValueError("Calibration changed")
     save(folder / "evidence.json", evidence)

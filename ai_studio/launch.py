@@ -35,7 +35,7 @@ def main():
     command = ["ai_studio", *sys.argv[1:]]
     if sys.argv[1:2] == ["--diagnostic"]:
         command = ["ai_studio.live_21", *sys.argv[2:], "--summary"]
-    elif sys.argv[1:2] and sys.argv[1] in {f"--study{i}" for i in range(24, 32)}:
+    elif sys.argv[1:2] and sys.argv[1] in {f"--study{i}" for i in range(24, 33)}:
         command = ["ai_studio." + sys.argv[1][2:], sys.argv[2], "--open"]
     elif sys.argv[1:2] == ["--study23"]:
         action = sys.argv[2]
