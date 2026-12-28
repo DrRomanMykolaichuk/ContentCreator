@@ -1,29 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id)
 const {summary:s,rows}=JSON.parse($('data').textContent)
-const labels={OK:'Без дефекту',FALSE:'Суперечність',AMBIGUOUS:'Дві правильні',WEAK:'Інша тема',UNSURE:'Невизначено'}
-const routes={keep:'Збережено',hold:'На уточнення',candidate:'Кандидат на заміну',rollback:'Відкат'}
-const guards={ok:'Пройдено',invalid:'Некоректний текст',multiple:'Кілька речень',repeated:'Повтор попередньої спроби',language:'Мова',copy:'Повтор оригіналу',duplicate:'Однакові альтернативи'}
-const votes={TRUE:'Підтверджено',FALSE:'Суперечність',UNRELATED:'Немає підстав',YES:'Так',NO:'Ні'}
-const mk=(tag,text,cls)=>{
-  const n=document.createElement(tag)
-  if(text!=null)n.textContent=text
-  if(cls)n.className=cls
-  return n
-}
-const pct=(n,d)=>(100*n/d).toLocaleString('uk-UA',{maximumFractionDigits:1})+'%'
-const sign=n=>(n>0?'+':'')+n
-function table(parent,head,body,wide=true){
-  const frame=mk('div',null,wide?'viewport':''),t=mk('table')
-  for(const [i,line] of [head,...body].entries()){
-    const tr=mk('tr')
-    for(const value of line)tr.append(mk(i?'td':'th',value))
-    t.append(tr)
-  }
-  frame.append(t)
-  parent.append(frame)
-}
-const a=s.scores.baseline,b=s.scores.decision,c=s.paired,r=s.repairs
+/*__ELEMENTS__*/const a=s.scores.baseline,b=s.scores.decision,c=s.paired,r=s.repairs
 $('verdict').textContent=(b.accepted?'Усі три пороги первинної перевірки досягнуто.':'Первинна перевірка 3.0 не виконала всіх трьох умов.')+' Точних рішень серед 120 карток — '+b.exact+' у 3.0 і '+a.exact+' у 2.9.'
 $('verdict').classList.toggle('caution',!b.accepted)
 for(const [k,title,n,limit,ok] of [['stopped','Зупинено дефектних',90,'від 86',b.stopped>=86],['false_holds','Хибні зупинки',30,'до 3',b.false_holds<=3],['diagnosed','Точна причина',90,'від 77',b.diagnosed>=77]]){

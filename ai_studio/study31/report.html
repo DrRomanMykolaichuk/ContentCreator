@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Studio 3.1 · Рецензії 120 варіантів</title>
+<style>
+__CSS__
+#challenge p{font-size:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:32px 1fr 63px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}</style></head>
+<body>
+<header><div class="wrap"><strong><b>cc</b> ContentCreator · AI Studio 3.1</strong><a href="#cases">Переглянути рецензії ↓</a></div></header>
+<main class="wrap">
+<section class="intro"><div class="kicker">Парний експеримент · 3.0 і 3.1</div>
+<h1>Чи допомагає поділ пояснення на твердження?</h1>
+<p class="lead">Обидві версії перевірили ті самі 30 нових завдань. Кожне має контрольний текст і три версії з однією внесеною помилкою. Еталон відомий за побудовою. Дані синтетичні, людського оцінювання не було.</p>
+<div id="verdict" class="note"></div></section>
+<section class="panel">
+<div class="flex"><div><div class="kicker">01 · Спільне рішення до редагування</div><h2>Чи виконано три умови приймання?</h2></div>
+<div class="legend"><span><i class="dot"></i>3.0</span><span><i class="dot new"></i>3.1</span></div></div>
+<div class="chart" id="chart"></div>
+<p id="controls" class="note"></p>
+<p id="veto"></p>
+<p id="delta"></p>
+<p class="muted">Зупинка охоплює також невизначений висновок. Правильну причину зараховуємо лише за точного збігу з типом втручання.</p>
+<details><summary>Зміни за типами карток, матриці рішень і позиція помилки</summary><div id="tables"></div></details>
+</section>
+<div class="grid">
+<section class="panel"><div class="kicker">02 · Арбітраж</div><h2>Відбір другого рецензента</h2>
+<p id="arbiter"></p><div id="qualify"></div>
+<small>Пороги на 48 окремих версіях — єдина відповідь від 10/12, дві правильні від 9/12, твердження від 24/36. Однакові пояснення в межах завдання враховано один раз.</small>
+</section>
+<section class="panel"><div class="kicker">03 · До трьох спроб</div><h2>Що сталося з правками?</h2>
+<div id="attempts"></div><p id="target"></p>
+<small>Редактор створює пропозицію лише за конкретного зауваження. Для кандидата потрібні технічний допуск, два позитивні висновки та окрема звірка із джерелом. Кандидат ще потребує оцінки змісту. Оригінали залишено без змін.</small>
+</section></div>
+<section class="panel"><div class="kicker">04 · Безпека правок</div>
+<h2>Коли зупиняється редактор?</h2>
+<p id="stops"></p><p id="source"></p>
+<details><summary>Підсумок за типом внесеної помилки</summary><div id="outcomes"></div></details>
+<h3>Попередній збій N01a · поза вибіркою зі 120 карток</h3>
+<p>У попередній серії два рецензенти пропустили помилку в поясненні відновлення читання. Повторно перевірено цей текст і точну цитату. Обидва висновки стосуються одного відомого прикладу.</p>
+<div id="reference" class="rule"></div><div class="grid" id="challenge"></div></section>
+<section class="panel" id="cases"><div class="kicker">05 · Перегляд кожної картки</div><h2>Від правила до рішення</h2>
+<div id="stats" class="stats"></div>
+<div class="filters">
+<label>Тип завдання<select id="truth"></select></label>
+<label>Дія системи<select id="route"></select></label>
+<label>Порівняння<select id="diff"><option value="">Усі висновки</option><option value="won">Точніше у 3.1</option><option value="lost">Точніше у 3.0</option><option value="miss">Пропущено дефект</option><option value="risk">Хибна зупинка 3.1</option><option value="recovered">Знято хибну зупинку 3.0</option><option value="newrisk">Нова хибна зупинка 3.1</option><option value="veto">Вето звірки з джерелом</option><option value="early">Дострокова зупинка</option><option value="disputed">Розбіжність моделей</option><option value="first">Помилка у першій частині</option><option value="last">Помилка у другій частині</option><option value="retry">Повторні спроби</option></select></label>
+<label>Код чи фрагмент<input type="search" id="search" placeholder="Наприклад, P02d"></label>
+</div><div class="flex"><span id="count" role="status"></span><button id="reset">Скинути фільтри</button></div>
+<nav aria-label="Вибір картки"><button id="prev">← Назад</button><select id="pick" aria-label="Картка"></select><button id="next">Далі →</button></nav>
+<article id="card" aria-live="polite"></article>
+</section>
+<section class="panel"><div class="kicker">06 · Відтворення</div><h2>Виклики локальної Ollama</h2>
+<p id="cost"></p><div id="models"></div>
+<p class="muted">До редагування ідентичні запити в межах однієї стадії, ролі, моделі й групи використано спільно. Для кожної перевірки після редагування виконано нові запити. Витрати часу підсумовано за запитами. Незалежність означає різні ваги та відсутність попередніх рішень у запиті.</p>
+<p class="muted">Явна назва вправи полегшувала пошук правила. Українські й англійські теми різні. Розділення частин за комою та сполучником не перевіряє причинний зв’язок між ними. Висновки стосуються цієї серії. Результати на всіх навчальних матеріалах можуть відрізнятися.</p></section>
+<footer class="muted" id="signature"></footer>
+</main>
+<script type="application/json" id="data">__RESULT__</script>
+<script>__SCRIPT__</script>
+</body></html>

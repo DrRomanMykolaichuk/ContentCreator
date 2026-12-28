@@ -10,9 +10,21 @@ def page(result):
     data = dump({"summary": result["summary"], "rows": result["rows"]}).replace(
         "<", "\\u003c"
     )
-    template = (HERE / "report.html").read_text(encoding="utf8")
-    js = (HERE / "view.js").read_text(encoding="utf8")
-    return template.replace("__SCRIPT__", js).replace("__RESULT__", data)
+    return offline(HERE, data)
+
+
+def offline(folder, data):
+    """Bundle shared styles and DOM helpers while preserving the 3.0 report bytes."""
+    template = (folder / "report.html").read_text(encoding="utf8")
+    css = (HERE / "report.css").read_text(encoding="utf8")
+    helpers = (HERE / "elements.js").read_text(encoding="utf8")
+    script = (folder / "view.js").read_text(encoding="utf8")
+    script = script.replace("/*__ELEMENTS__*/", helpers)
+    return (
+        template.replace("__CSS__", css)
+        .replace("__SCRIPT__", script)
+        .replace("__RESULT__", data)
+    )
 
 
 def write(result, folder):
