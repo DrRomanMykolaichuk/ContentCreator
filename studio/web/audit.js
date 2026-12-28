@@ -16,6 +16,8 @@ function redTeam(project,lang=project.lang){
      const k=b.type,graded=l.mode==='score'&&gradeTypes.includes(k),id=(j+1)+'.'+(i+1)+' '+l.code+' · '
      const r=b.rows?cells(b.rows):[],s=clean(b.body),options=b.options?lines(b.options):[]
      if(k==='reflect'||k==='form')reflections++
+     if(Object.hasOwn(researchTags,k))reflections++
+     if(k==='debugLab')warn('trace',id+t('У таблиці наведено контрольні результати. Фактичний запуск коду оцініть окремо.','This table contains supplied traces. Verify a real code run separately.'))
      if(k==='lab')warn('simulation',id+t('Симуляція не підтверджує виконання Python. Попросіть реальний запуск.','Simulation cannot establish Python execution. Request a live run.'))
      if(k==='order'&&lines(b.rows).length>l.minutes*5)warn('pace',id+t('Перевірте час на картку.','Check time per card.'))
      if(graded){

@@ -23,7 +23,7 @@ def worker(fn):
 
 @mcp.tool()
 def list_formats() -> list[dict]:
-    """Return the 61 Studio format identifiers and bilingual titles."""
+    """Return the 67 Studio format identifiers and bilingual titles."""
     rows = json.loads((ROOT / "studio/web/items.json").read_text(encoding="utf8"))
     return [{"code": x["code"], "names": x["names"]} for x in rows]
 

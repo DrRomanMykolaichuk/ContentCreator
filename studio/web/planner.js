@@ -58,7 +58,7 @@ function sourceCourse(input){
  if(!proj.lessons.length&&caps.read)include('B1',0)
  if(!standalone&&minutes>=30&&/досвідч|expert|advanced|experienced/.test(norm(args.audience))&&caps.read&&pick!=='G2')include('G2')
  if(minutes>=50&&caps.read){include('K3');if(minutes>=70)include('G2')}
- const tier=evidenceType(proj)
+ const tier=Object.hasOwn(researchFormats,pick)?'perform':evidenceType(proj)
  if(policy==='pair'&&['D2','D4'].includes(pick))throw Error(t('D2 і D4 вже показують розв’язки. Для незалежного заліку виберіть D1.','D2 and D4 rehearse the cases. Select D1 for an independent assessment.'))
  const autoPair=policy==='auto'&&tier!=='perform'&&!editorial&&caps.cases&&minutes>=10&&!['D2','D4'].includes(pick)
  const assess=policy==='pair'||autoPair

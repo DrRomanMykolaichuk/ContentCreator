@@ -10,6 +10,19 @@
      for(let a of all('textarea'))a.value='TEST_NOTE'
      q('.check')?.click()
    }
+   if(['promptLab','debugLab','workflowLab','experimentLab','portfolioLab','verifyAI'].includes(k)){
+     const act=name=>q('[data-action="'+name+'"]').click()
+     assert(next.disabled,'no empty research step')
+     for(const field of all('textarea'))field.value='TEST_NOTE'
+     if(k==='verifyAI')all('select').forEach((el,j)=>el.value=r[j][1])
+     if(k==='workflowLab')for(const [name] of r)all('button.option').find(x=>x.textContent===name).click()
+     if(k==='debugLab'){
+       act('reproduce')
+       q('select').value=[3,4].find(j=>r.slice(1).every(row=>row[1]===row[j]))
+     }
+     if(k==='experimentLab')all('[data-action="trial"]').forEach(x=>x.click())
+     act(k==='promptLab'||k==='portfolioLab'?'build':'check')
+   }
    if(k==='lab'){
      const field=q('textarea')
      field.value='from schemas import '+b.schemaName+'\n@mcp.tool(structured_output=True)\ndef '+b.tool+'(group_a: str, group_b: str) -> '+b.schemaName+':\n    """Compare first minus second."""\n    try:\n        return functions.'+b.tool+'(group_a, group_b)\n    except ValueError as error:\n        raise ToolError(str(error)) from None'

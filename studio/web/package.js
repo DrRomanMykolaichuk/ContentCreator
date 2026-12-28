@@ -8,6 +8,7 @@ function renderDoc(config,lang,d,runtime,css,sco){
  const t=(u,e)=>lang==='uk'?u:e
  const lab=d.blocks.some(b=>b.type==='lab')
  if(lab){css+='\n'+labCSS;runtime+='\n'+compareLab.toString()}
+ if(d.blocks.some(b=>Object.hasOwn(researchTags,b.type)))runtime+='\n'+researchPlayer.toString()
  const obj=JSON.stringify(d).replace(/</g,'\\u003c')
  const js='const spec='+obj+';\n'+runtime+'\n'+(sco?scoPlayer.toString():'')+'\n'+
   (sco?'scoPlayer':'runModule')+'(document.getElementById("run"),spec.lang,null,'+(sco?JSON.stringify(config.id):'null,()=>{}')+');'

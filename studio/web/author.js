@@ -40,6 +40,7 @@ function sampleWarning(docToCheck=doc){
  const doc=docToCheck
  const ids=new Set(),langs=['uk','en']
  const primary=langs.some(l=>doc.title.trim()===original('R1',l).title)
+ if(Object.hasOwn(researchFormats,doc.code)&&langs.some(l=>doc.title===original(doc.code,l).title))return ''
  if(doc.code==='T5'&&langs.some(l=>doc.title===original('T5',l).title))return ''
  const sql=langs.some(l=>doc.title.trim()===library.demo[l].title)
  for(const lang of langs){
@@ -100,6 +101,7 @@ const labels={
 function guidance(k,f,language=ui){
  const tr=(uk,en)=>language==='uk'?uk:en,pair=a=>a[+(language==='en')]
  const row=tr('Один елемент на рядок.','One item per line.')
+ if(f==='rows'&&Object.hasOwn(researchHints,k))return pair(researchHints[k])
  if(k==='lab'){
    if(f==='rows')return tr('Два рядки з різними групами та значеннями. Приклад A | 22','Two rows with distinct labels and means. Example A | 22')
    if(f==='tool'||f==='schemaName')return tr('Ідентифікатор Python латиницею.','Use an ASCII Python identifier.')
@@ -299,7 +301,7 @@ function promptPopup(){
 function help(){
  let b=popup(tr('Від теми до навчальної вправи','From topic to lesson'))
  b.append(el('p',tr('«+ До курсу» додає копію матеріалу. На вкладці «Курс» оберіть приклад або додайте формати та JSON. Стрілки змінюють порядок. Щоб змінити завдання, натисніть «Редагувати», а після змін «Застосувати до курсу». Збережіть JSON і завантажте один ZIP для LMS.','Use Add to course to append a copy. In Course, open the example or add formats and JSON. Move elements with the arrows. Edit a lesson and apply it to the course. Save JSON and export one ZIP for the LMS.'),'note'))
- b.append(click(tr('↓ 61 скіл для Studio','↓ 61 Studio skills'),()=>download(archive(studioSkills()),'ContentCreator-Studio-61-skills.zip')))
+ b.append(click(tr('↓ 67 скілів для Studio','↓ 67 Studio skills'),()=>download(archive(studioSkills()),'ContentCreator-Studio-67-skills.zip')))
  const tips=[
  ['Оберіть формат. У шаблонах показано синтетичні дані. Замініть тему, мету та вміст кожного блоку. У незмінених зразках EN відкриває англійський варіант. Власний текст перекладіть окремо.','Pick a format. Examples use synthetic data. Edit the brief and each block. Switch language to load the other version of an untouched sample. Translate your own text separately.'],
  ['Додайте блоки, переміщуйте стрілками і перевірте матеріал з початку. Новий формат зберігає копію блоків і даних у цьому браузері та окремому JSON. Імпорт шаблону додає його до списку.','Add and reorder blocks, then restart the preview. A new format saves the blocks and data as a template in this browser and in JSON. Importing a template registers it.'],

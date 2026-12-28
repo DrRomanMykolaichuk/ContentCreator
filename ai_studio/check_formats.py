@@ -43,7 +43,7 @@ def fixture(template, schema):
 
 def run():
     with engine() as sdk:
-        assert len(DIRECT) == 61
+        assert len(DIRECT) == 67
         for lang in ["uk", "en"]:
             lessons = []
             for code in sorted(DIRECT):

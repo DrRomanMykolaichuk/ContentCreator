@@ -32,6 +32,13 @@ footer{margin-top:20px;border-top:1px solid #d8e3e6;padding-top:12px}
 .unit .cap{font-size:.76rem;margin:10px 0 7px}.unit h3{margin:0 0 6px}
 .unit p{font-size:.95rem}.unit .meta{font-size:.83rem}
 
+.research .trace{padding:14px 16px;background:#132e43;color:#d6f3ee;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 .98rem/1.45 ui-monospace,monospace}
+.research textarea{min-height:72px;resize:vertical}.research textarea[readonly]{background:#f0f7f6}
+.research .trial{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(70px,1fr);align-items:center;gap:10px;font-variant-numeric:tabular-nums;padding:10px 0;border-bottom:1px solid #d6e2e6}
+.research meter{width:100%;height:24px}.research .traces{margin:10px 0}.research .option{text-align:left;white-space:normal}
+.research .labResult:empty{display:none}.research .labResult{margin-top:14px;padding:14px;background:#eff6f9;border-radius:10px}
+.research details{max-height:260px;overflow:auto}.research details p{white-space:pre-wrap;font-size:.91rem}
+.research select{min-width:0;max-width:100%}
 
 /* T5 workshop notebook */
 body.workshop{--pine:#096859;--ink:#152f40;--fog:#e6eeee;background:#ecf1f0;color:var(--ink);padding:1px 0;font-size:16px}
@@ -244,6 +251,17 @@ function runModule(root,lang,fn,saved,commit,api=false,locked=false){
   }
   if(marked&&[0,1].includes(s.hits[s.n])){
     note(t('Відповідь уже збережено. Перейдіть далі.','Your response was recorded. Continue to the next step.'))
+    return
+  }
+  if(typeof researchPlayer==='function'&&['promptLab','debugLab','workflowLab','verifyAI','experimentLab','portfolioLab'].includes(k)){
+    next.disabled=true
+    ready=()=>!!notes[s.n]
+    const previous=Object.entries(notes).filter(([i])=>+i<s.n&&bs[i].type!=='portfolioLab').map(([i,v])=>bs[i].title+'\n'+v)
+    researchPlayer({b,box,t,r,node,p,label,btn,shuffle,group,err,note,previous,record(text){
+      next.disabled=!text
+      if(text)notes[s.n]=text
+      else delete notes[s.n]
+    }})
     return
   }
   if(k==='lab'){

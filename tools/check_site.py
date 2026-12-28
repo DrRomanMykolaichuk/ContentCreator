@@ -162,8 +162,8 @@ def run_test(tmp, browser):
         assert pg.evaluate("ids")==IDS
         wanted = {item["id"] for group in json.loads((ROOT / "catalog/content-types.json").read_text())["classes"] for family in group["families"] for item in family["types"]}
         studio = json.loads((ROOT / 'studio/web/items.json').read_text(encoding='utf-8'))
-        assert len(wanted) == 61 and {row['code'] for row in studio} == wanted
-        assert set(pg.evaluate("codes")) == wanted - {"T5"}
+        assert len(wanted) == 67 and {row['code'] for row in studio} == wanted
+        assert set(pg.evaluate("codes")) == wanted - {row["code"] for row in studio if "profile" in row}
         assert pg.evaluate("codes.length===new Set(codes).size && ids.length===new Set(ids).size")
         assert pg.locator('.card').count()==len(IDS)
         apply(pg,['limit=420'])
@@ -174,9 +174,10 @@ def run_test(tmp, browser):
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
         pg.wait_for_selector('#groups li')
-        assert pg.locator('#groups li').count()==60
+        expected = len(IDS) if BASE.startswith('file:') else len(wanted)
+        assert pg.locator('#groups li').count()==expected
         pg.select_option('#only','demo')
-        assert pg.locator('#groups li').count()==len(IDS)
+        assert pg.locator('#groups li').count()==expected
         pg.goto(base+'#about')
         pg.wait_for_selector('.activity ol')
         assert pg.evaluate("document.body.scrollWidth<=innerWidth")

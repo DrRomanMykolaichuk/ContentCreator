@@ -1,4 +1,4 @@
-"""All 61 routes in both languages. This verifies reachability and execution, not teaching effectiveness."""
+"""All 67 routes in both languages. This verifies reachability and execution, not teaching effectiveness."""
 from verify import *
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None,args=['--disable-gpu'])
@@ -36,7 +36,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
                 print(lang,code,str(e).splitlines()[0][:230],flush=True)
         print(lang,len(tests),'cumulative OK',flush=True)
     assert not errors,errors
-    assert len(tests)==122
+    assert len(tests)==134
     if '--record' in sys.argv:
         (ROOT/'tests/matrix-results.json').write_text(json.dumps(tests,ensure_ascii=False,indent=1)+'\n',encoding='utf8')
     b.close()

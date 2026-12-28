@@ -1,5 +1,6 @@
 // Format codes select editable compositions. The player dispatches on block types only.
 const formats={
+ ...researchFormats,
  B1:'lesson transfer',B2:'terms match',B3:'check single',B4:'steps check',B5:'article steps terms multi',
  V1:'bars article',V2:'flow spot',V3:'table single',V4:'timeline reflect',
  M1:'slides',M2:'audio single',M3:'video multi',M4:'motion single',
@@ -15,6 +16,7 @@ const formats={
  G1:'vote discussion vote2',G2:'review response',G3:'roles agreement',G4:'links revisions'
 }
 const kindNames={
+ ...Object.fromEntries(Object.entries(researchFormats).map(([code,type])=>[type,library.items.find(x=>x.code===code).names])),
  lab:['Редактор і симуляція MCP','Code editor and MCP simulation'],
  text:['Текст','Text'],list:['Картки','Cards'],check:['Контрольний список','Checklist'],terms:['Глосарій','Glossary'],
  table:['Таблиця','Table'],explore:['Пошук і сортування','Search and sort'],bars:['Діаграма','Bar chart'],chart:['Вибір на діаграмі','Chart selection'],
@@ -72,6 +74,7 @@ function starters(lang){
  const branch={...dialogue,title:t('Умови змінюються','Changing conditions'),body:data+'\n'+t('Оберіть контракт. Потім уточніть рішення.','Choose a contract. Then revise the choice.'),rows:t('Швидкий | До 200 мс, якість від 84. | B | B потребує 180 мс.\nЗбалансований | До 300 мс, якість від 90. | D | D має 92 бали.\nТочний | До 450 мс, якість від 95. | E | E має 96 балів.','Fast | At most 200 ms, at least 84. | B | B takes 180 ms.\nBalanced | At most 300 ms, at least 90. | D | D scores 92.\nAccurate | At most 450 ms, at least 95. | E | E scores 96.')}
  const vote=b('survey',t('Вибір до обговорення','Vote before discussion'),data+'\n'+t('Яку модель ви б рекомендували? Запишіть вибір окремо для обговорення.','Which model would you recommend? Record your vote separately for discussion.'),{options:'B\nD\nE'})
  return {
+ ...researchStarters(lang),
  lab:b('lab',t('Зареєструйте третій інструмент','Register the third tool'),
  t('Заповніть пропуски в обгортці для наявної функції. Порівняйте середні прирости синтетичних груп в обох напрямках і перевірте відмову.',
  'Fill the gaps in the wrapper for an existing function. Compare the two synthetic groups in both directions and test a repeated group.'),{
@@ -146,6 +149,11 @@ function original(code,lang){
  audience:lang==='uk'?'Дослідники й викладачі':'Researchers and educators',minutes:4,
  goal:lang==='uk'?'Зареєструйте функцію порівняння й перевірте три виклики у симуляції.':'Register a comparison function and verify three simulated calls.',mode:'practice',pass:100,blocks:[starters(lang).lab]}
  const item=library.items.find(x=>x.code===code),l=+(lang==='en'),sample=starters(lang)
+ if(Object.hasOwn(researchFormats,code)){
+   const b=sample[researchFormats[code]],[titles,goals]=researchOutcomes[code]
+   return {schema:'cc.lesson/1',lang,code,name:item.names[l],title:titles[l],minutes:item.minutes,
+    audience:l?'First-time researchers':'Дослідники-початківці',goal:goals[l],mode:'practice',pass:75,blocks:[b]}
+ }
  return {schema:'cc.lesson/1',lang,code,name:item.names[l],title:l?'Choosing an AI model':'Вибір моделі ШІ',audience:l?'IT master’s students':'Магістри ІТ',minutes:item.minutes,
  goal:l?'Justify a choice using score and response time.':'Обґрунтувати вибір за якістю і часом відповіді.',mode:code==='Q2'?'score':'practice',pass:code==='Q2'?100:80,
  blocks:formats[code].split(' ').map(k=>structuredClone(sample[k]))}

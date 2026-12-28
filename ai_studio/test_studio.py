@@ -233,7 +233,7 @@ class Flow(unittest.TestCase):
         )
         job = self.post(base + "choose", dict(index=0, **CHOICE))
         self.assertEqual(job["state"], "review", job.get("review"))
-        self.assertEqual(len(job["ranking"]), 61)
+        self.assertEqual(len(job["ranking"]), 67)
         self.assertIn("T5", job["plan"]["route"])
         self.assertEqual(sum(job["plan"]["minutes"]), 20)
         release = {"revision": job["review"]["revision"], "confirmed": False}
@@ -412,7 +412,7 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             await client.initialize()
             self.assertEqual(len((await client.list_tools()).tools), 5)
             result = await client.call_tool("list_formats", {})
-            self.assertEqual(len(result.structuredContent["result"]), 61)
+            self.assertEqual(len(result.structuredContent["result"]), 67)
             result = await client.call_tool(
                 "search_knowledge", {"source": "first\nneedle", "query": "needle"}
             )

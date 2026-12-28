@@ -1,18 +1,26 @@
-# ContentCreator
+# ContentCreator · Studio
+
+**[Дослідницький практикум · шість нових форматів](docs/research-labs.md)** · [Відкрити весь маршрут у Studio](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=research)
+
+У поточному каталозі Studio та AI Studio **67 форматів** українською й англійською. До базової бібліотеки додано запити до ШІ, перевірку відповідей, налагодження, обчислювальні експерименти, дослідницький процес і портфоліо.
+
+## AI Studio до розширення каталогу
 
 **[AI Studio 3.1 · Локальне створення курсів](ai_studio/README.md)** підтримує 61 формат двома мовами. У режимі [Перевірка за джерелом 3.1](ai_studio/study31/README.md) зіставте оцінку цілого речення й окремих тверджень. Відкрийте спірні місця та перевірте, чому редактор запропонував заміну або зупинився. Правки виконуються на копії. Викладач погоджує фінальну версію перед експортом SCORM 1.2.
 
 [Парне порівняння 3.0 та 3.1](ai_studio/study31/RESULTS.md) · [План серії](ai_studio/study31/DESIGN.md) · [Перевірка і правки 3.0](ai_studio/study30/README.md) · [Результати 3.0](ai_studio/study30/RESULTS.md) · [Результати 2.9](ai_studio/study29/RESULTS.md) · [Рецензія і правка 2.9](ai_studio/study29/README.md) · [Результати 2.8](ai_studio/study28/RESULTS.md) · [Докази й стійкість 2.8](ai_studio/study28/README.md) · [Педагогічна перевірка 2.7](ai_studio/study27/README.md) · [Результати 2.7](ai_studio/study27/RESULTS.md) · [Результати 2.6](ai_studio/study26/RESULTS.md) · [Арбітраж 2.6 на 120 версіях](ai_studio/study26/README.md) · [Результати 2.5](ai_studio/study25/RESULTS.md) · [Адаптивне рецензування та нові завдання](ai_studio/study25/README.md) · [Порівняння рецензентів на 120 версіях](ai_studio/study24/README.md) · [Результати 2.4](ai_studio/study24/RESULTS.md) · [Базова серія 2.3](ai_studio/study23/RESULTS.md).
 
+## Редактор і каталог
+
 **Studio 1.3 · [Створити курс із джерела](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source) · [Build from a source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source)**
 
-Вставте джерело або відкрийте TXT, MD чи DOCX. Перевірте запропоновану послідовність, завдання й ключі. Збережіть редагований JSON і спільний SCORM. Studio добирає сумісні формати серед 61, генерує практичні ситуації та проводить обов’язкову педагогічну перевірку перед кожним експортом SCORM. Для перевірки виконаної роботи можна вибрати оцінювання викладачем. [Демонстрація MCP](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/MCP-uk.html) · [Пакет для LMS](studio/examples/MCP-uk-SCORM12.zip) · [Перевірки](studio/TESTS.md)
+Вставте джерело або відкрийте TXT, MD чи DOCX. Перевірте запропоновану послідовність, завдання й ключі. Збережіть редагований JSON і спільний SCORM. Studio добирає сумісні формати серед 67, генерує практичні ситуації та проводить обов’язкову педагогічну перевірку перед кожним експортом SCORM. Для перевірки виконаної роботи можна вибрати оцінювання викладачем. [Демонстрація MCP](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/MCP-uk.html) · [Пакет для LMS](studio/examples/MCP-uk-SCORM12.zip) · [Перевірки](studio/TESTS.md)
 
 **[Зібрати курс SCORM](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=demo) · [Редактор елемента](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk) · [Build a course](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=demo) · [Studio 1.3 · Guide](studio/README.md)**
 
 **[T5 · Interactive Code Lab](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&format=T5) · [Day 3 · The Missing Tool](https://drromanmykolaichuk.github.io/ContentCreator/studio/examples/Day3-MCP-EN.html) · [SCORM 1.2](studio/examples/Day3-MCP-EN-SCORM12.zip) · [Editable course](studio/examples/Day3-MCP-EN.json)**
 
-Редагуйте навчальні матеріали та об’єднуйте їх у послідовний курс. Studio підтримує 61 базових форматів, власні шаблони, переносні проєкти JSON, автономний HTML та один SCORM 1.2 зі спільним балом. У довідці Studio можна завантажити 61 скіл для підготовки редагованих елементів. Для імпорту в LMS доступний [приклад курсу українською](studio/examples/Course-uk-SCORM12.zip).
+Редагуйте навчальні матеріали та об’єднуйте їх у послідовний курс. Studio підтримує 67 базових форматів, власні шаблони, переносні проєкти JSON, автономний HTML та один SCORM 1.2 зі спільним балом. У довідці Studio можна завантажити 67 скілів для підготовки редагованих елементів. Для імпорту в LMS доступний [приклад курсу українською](studio/examples/Course-uk-SCORM12.zip).
 
 Create editable lessons and arrange them into a sequential course with a shared score. Export HTML, project JSON or one SCORM 1.2 package. [Sample SCORM course in English](studio/examples/Course-en-SCORM12.zip). [Studio tests and limits](studio/TESTS.md).
 
@@ -32,7 +40,7 @@ A bilingual decision lab with 60 examples, standalone HTML, SCORM 1.2 and reusab
 
 [Каталог із прикладами](docs/catalog.md) · [Правила вибору й SCORM](docs/design.md) · [Наукове обґрунтування](docs/research.md) · [Реєстр JSON](catalog/content-types.json) · [План 60 типів](docs/roadmap-60.md)
 
-> Версія 0.2.0 містить проєктну класифікацію з 5 класів, 14 груп і 61 типу. T5 доступний у Studio. Лабораторія 1.0.0 демонструє 60 типів. Для кожного типу наведено приклад на умовних даних.
+> Версія 0.3.0 містить проєктну класифікацію з 5 класів, 14 груп і 67 типів. T5 та шість дослідницьких форматів доступні у Studio. Лабораторія 1.0.0 демонструє 60 типів. Для кожного типу наведено приклад на умовних даних.
 
 ## Дерево типів
 
@@ -64,7 +72,7 @@ A bilingual decision lab with 60 examples, standalone HTML, SCORM 1.2 and reusab
 | Група | Типи матеріалів |
 |---|---|
 | **R · Окремі тестові запитання** | [R1 · Одиничний вибір](docs/catalog.md#type-r1)<br>[R2 · Числова відповідь](docs/catalog.md#type-r2)<br>[R3 · Множинний вибір](docs/catalog.md#type-r3)<br>[R4 · Коротка текстова відповідь](docs/catalog.md#type-r4) |
-| **W · Вправи з елементами** | [W1 · Впорядкування фрагментів](docs/catalog.md#type-w1)<br>[W2 · Встановлення відповідностей](docs/catalog.md#type-w2)<br>[W3 · Заповнення пропусків](docs/catalog.md#type-w3)<br>[W4 · Виявлення помилки](docs/catalog.md#type-w4) |
+| **W · Вправи з елементами** | [W1 · Впорядкування фрагментів](docs/catalog.md#type-w1)<br>[W2 · Встановлення відповідностей](docs/catalog.md#type-w2)<br>[W3 · Заповнення пропусків](docs/catalog.md#type-w3)<br>[W4 · Виявлення помилки](docs/catalog.md#type-w4)<br>[W5 · Перевірка відповіді ШІ](docs/catalog.md#type-w5) |
 | **Q · Тести та анкети** | [Q1 · Тест для самоперевірки](docs/catalog.md#type-q1)<br>[Q2 · Підсумковий тест](docs/catalog.md#type-q2)<br>[Q3 · Анкета](docs/catalog.md#type-q3)<br>[Q4 · Тест із розгалуженням](docs/catalog.md#type-q4) |
 
 ### 4. Тренажери, кейси, симуляції та ігри
@@ -73,9 +81,9 @@ A bilingual decision lab with 60 examples, standalone HTML, SCORM 1.2 and reusab
 
 | Група | Типи матеріалів |
 |---|---|
-| **T · Процедурні тренажери** | [T1 · Тренажер із підказками](docs/catalog.md#type-t1)<br>[T2 · Тренажер обчислення](docs/catalog.md#type-t2)<br>[T3 · Імітатор інтерфейсу](docs/catalog.md#type-t3)<br>[T4 · Конструктор коду](docs/catalog.md#type-t4)<br>[T5 · Інтерактивна лабораторія коду](docs/catalog.md#type-t5) |
+| **T · Процедурні тренажери** | [T1 · Тренажер із підказками](docs/catalog.md#type-t1)<br>[T2 · Тренажер обчислення](docs/catalog.md#type-t2)<br>[T3 · Імітатор інтерфейсу](docs/catalog.md#type-t3)<br>[T4 · Конструктор коду](docs/catalog.md#type-t4)<br>[T5 · Інтерактивна лабораторія коду](docs/catalog.md#type-t5)<br>[T6 · Лабораторія запитів до ШІ](docs/catalog.md#type-t6)<br>[T7 · Лабораторія налагодження](docs/catalog.md#type-t7)<br>[T8 · Лабораторія дослідницького процесу](docs/catalog.md#type-t8) |
 | **D · Ситуаційні завдання й кейси** | [D1 · Ситуаційна задача](docs/catalog.md#type-d1)<br>[D2 · Розгалужений кейс](docs/catalog.md#type-d2)<br>[D3 · Кейс із розподілу ресурсів](docs/catalog.md#type-d3)<br>[D4 · Діалоговий сценарій](docs/catalog.md#type-d4) |
-| **E · Моделі та віртуальні лабораторії** | [E1 · Параметрична модель](docs/catalog.md#type-e1)<br>[E2 · Віртуальна лабораторія](docs/catalog.md#type-e2)<br>[E3 · Симулятор динамічної системи](docs/catalog.md#type-e3)<br>[E4 · Стохастична симуляція](docs/catalog.md#type-e4) |
+| **E · Моделі та віртуальні лабораторії** | [E1 · Параметрична модель](docs/catalog.md#type-e1)<br>[E2 · Віртуальна лабораторія](docs/catalog.md#type-e2)<br>[E3 · Симулятор динамічної системи](docs/catalog.md#type-e3)<br>[E4 · Стохастична симуляція](docs/catalog.md#type-e4)<br>[E5 · Лабораторія обчислювального експерименту](docs/catalog.md#type-e5) |
 | **F · Навчальні ігри** | [F1 · Гра на пошук пар](docs/catalog.md#type-f1)<br>[F2 · Навчальний квест](docs/catalog.md#type-f2)<br>[F3 · Логічна головоломка](docs/catalog.md#type-f3)<br>[F4 · Стратегічна гра за раундами](docs/catalog.md#type-f4) |
 
 ### 5. Творчі та спільні роботи
@@ -84,7 +92,7 @@ A bilingual decision lab with 60 examples, standalone HTML, SCORM 1.2 and reusab
 
 | Група | Типи матеріалів |
 |---|---|
-| **K · Індивідуальні роботи** | [K1 · Робочий аркуш із самопоясненням](docs/catalog.md#type-k1)<br>[K2 · Конструктор карти понять](docs/catalog.md#type-k2)<br>[K3 · Шаблон проєктної роботи](docs/catalog.md#type-k3)<br>[K4 · Журнал рефлексії](docs/catalog.md#type-k4) |
+| **K · Індивідуальні роботи** | [K1 · Робочий аркуш із самопоясненням](docs/catalog.md#type-k1)<br>[K2 · Конструктор карти понять](docs/catalog.md#type-k2)<br>[K3 · Шаблон проєктної роботи](docs/catalog.md#type-k3)<br>[K4 · Журнал рефлексії](docs/catalog.md#type-k4)<br>[K5 · Дослідницьке портфоліо](docs/catalog.md#type-k5) |
 | **G · Спільні роботи** | [G1 · Дискусія з голосуванням](docs/catalog.md#type-g1)<br>[G2 · Форма взаємного рецензування](docs/catalog.md#type-g2)<br>[G3 · Командний кейс](docs/catalog.md#type-g3)<br>[G4 · Колективна карта знань](docs/catalog.md#type-g4) |
 
 ## Як змінюється тип на одному прикладі

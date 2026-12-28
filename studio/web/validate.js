@@ -36,6 +36,18 @@ function inspect(d,ui='uk'){
   const head=rows.map(r=>r[0])
   const exact=(n,min=2)=>rows.length>=min&&rows.every(r=>r.length===n&&r.every(Boolean))
   const idlist=(v,n)=>v.split(',').every(x=>/^\d+$/.test(x.trim())&&bounds(x.trim(),1,n))&&new Set(keys(v)).size===keys(v).length
+  if(['promptLab','workflowLab','portfolioLab'].includes(k)&&(!exact(2,k==='workflowLab'?3:2)||!unique(head)))
+    warn('Потрібні різні назви й підказки через |. Для маршруту додайте від трьох кроків.','Enter distinct labels with hints separated by |. A workflow needs at least three steps.')
+  if(k==='verifyAI'&&(!exact(3)||!unique(head)||!rows.every(x=>['YES','NO','UNKNOWN'].includes(x[1]))||new Set(rows.map(x=>x[1])).size<2))
+    warn('Додайте різні твердження, принаймні два різні статуси YES, NO або UNKNOWN та пояснення.','Provide distinct claims, at least two different YES, NO or UNKNOWN verdicts, and reasons.')
+  if(k==='debugLab'){
+    const tests=rows.slice(1)
+    if(!exact(5,3)||!unique(head.slice(1))||!unique(rows[0].slice(2))||!tests.some(x=>x[1]!==x[2])||
+       [3,4].filter(i=>tests.every(x=>x[1]===x[i])).length!==1)
+      warn('Додайте заголовок і від двох тестів по п’ять полів. Потрібен початковий збій та одна правка, що проходить усі тести.','Supply a header and at least two distinct cases in five columns. The original must fail and exactly one patch must pass every case.')
+  }
+  if(k==='experimentLab'&&(!exact(3,3)||!rows.flat().every(x=>/^(0|[1-9]\d{0,5})$/.test(x)&&+x<=100000)||!unique(rows.map(x=>x.join(',')))))
+    warn('Потрібні щонайменше три різні трійки цілих чисел від 0 до 100 000.','Use at least three distinct triples of whole numbers from 0 to 100,000.')
   if(k==='lab'){
     const valid=x=>/^[A-Za-z_][A-Za-z_0-9]{0,47}$/.test(x)&&!('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield').split(' ').includes(x)
     const cat=lines(b.catalog)

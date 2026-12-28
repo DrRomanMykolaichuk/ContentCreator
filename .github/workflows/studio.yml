@@ -44,4 +44,5 @@ jobs:
           python -m ai_studio.check_formats
           python studio/tests/safety.py
           python studio/tests/day3.py
+          python studio/tests/research.py
           python studio/tests/matrix.py

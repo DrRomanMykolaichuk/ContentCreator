@@ -2,6 +2,8 @@
 ([lang,code,pack])=>{
  const t=(en,uk)=>lang==='en'?en:uk
  const cues={
+ T6:['ai prompt','запит до ШІ'],W5:['verify AI','перевірити відповідь ШІ'],E5:['computational experiment','обчислювальний експеримент'],
+ T7:['debugging','налагодження'],T8:['research workflow','дослідницький процес'],K5:['portfolio','портфоліо'],
  B1:['overview','огляд'],B2:['vocabulary','словник'],B3:['checklist','пам’ятка'],B4:['walkthrough','інструкція'],B5:['manual','підручник'],
  V1:['infographic','інфографіка'],V2:['flow','схема'],V3:['compare values','порівняти значення'],V4:['chronology','хронологія'],
  M1:['slides','слайди'],M2:['listen','слухати'],M3:['watch','переглянути'],M4:['motion','анімація'],
@@ -25,7 +27,13 @@
  const coords='Point | 20 | 35 | A | Alpha\nPoint | 35 | 78 | B | Beta\nPoint | 70 | 90 | C | Gamma'
  const cuesMedia='Cue | 0 | Alpha\nCue | 0.1 | Beta\nCue | 0.2 | Gamma'
  const params='Option | Standard | 2 | 44\nOption | Plus | 4 | 56\nLimit | 6 | 40 | credits'
- const content={steps:seq,longSteps:seq,read:prose,slides:prose,deck:prose,data,chart:data,terms,memory:terms,blanks:prose,quiz:terms,exam:data,cases:seq,
+ const content={
+   prompt:'Prompt | Goal | Count visits\nPrompt | Evidence | Check total',workflow:'Workflow | Record | List\nWorkflow | Count | Number\nWorkflow | Review | Log',
+   debug:'Debug | Test | Reference | x + 1 | x | x - 1\nDebug | one | 1 | 2 | 1 | 0\nDebug | zero | 0 | 1 | 0 | -1',
+   trial:'Trial | 30 | 2 | 5\nTrial | 30 | 6 | 5\nTrial | 30 | 7 | 5',
+   claim:'Claim | This is synthetic | YES | See title\nClaim | It is Monday | UNKNOWN | No date given',
+   portfolio:'Portfolio | Evidence | Output file\nPortfolio | Limits | Counterexample',
+   steps:seq,longSteps:seq,read:prose,slides:prose,deck:prose,data,chart:data,terms,memory:terms,blanks:prose,quiz:terms,exam:data,cases:seq,
    audio:cuesMedia,video:cuesMedia,pause:cuesMedia,points:coords,map:coords.split('\n').map((s,i)=>s.replace('Point','Layer')+' | '+(i?'West':'North')).join('\n'),
    tour:'View | 0 | A | Alpha\nView | 120 | B | Beta\nView | 240 | C | Gamma',budget:params,slider:params,events:'Event | 2022 | Alpha\nEvent | 2023 | Beta',
    queue:'Queue | 4 | 6 | 9',chance:'Chance | 40 | 75',code:'Code | value = 5\nCode | amount = value + 1\nCode | print(amount)',lab:'Lab | compare_data | DataGap | find_groups | L | 8 | M | 19 | points',
@@ -35,7 +43,7 @@
  const r=sourceCourse({raw:topic+'\n'+content[need],goal,lang,attachment,minutes:25})
  const inspect=redTeam(r.course)
  const result={code,lang,goal,primary:r.primary,used:r.course.lessons.map(l=>l.code),blocks:inspect.blocks,scored:inspect.count}
- if(r.ranking.length!==61||!r.map.every(v=>v.lines.length&&v.skill==='cc-studio-'+v.code.toLowerCase()))throw Error('trace')
+ if(r.ranking.length!==67||!r.map.every(v=>v.lines.length&&v.skill==='cc-studio-'+v.code.toLowerCase()))throw Error('trace')
  if(!pack)return result
  const files=courseOutput(r.course,'scorm')
  return archive(files).arrayBuffer().then(ab=>{

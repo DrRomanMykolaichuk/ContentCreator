@@ -21,7 +21,7 @@ function sourceWizard(sample=false){
  focus.id='src-focus'
  const evidence=list([['auto',t('Авто · за результатом навчання','Auto · based on outcome')],['pair',t('Два обов’язкові рішення D1','Two required D1 decisions')],['standard',t('Відтворення · за маршрутом','Recall · use route defaults')],['external',t('Практика з оцінкою викладача','Practice with instructor review')]],previous.policy||'auto',invalidate)
  evidence.id='src-evidence'
- const preference=list([['auto',t('Автоматично з 61 формату','Automatically from 61 formats')],...library.items.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(x=>[x.code,x.code+' · '+x.names[+(language==='en')]])],previous.preference||'auto',invalidate)
+ const preference=list([['auto',t('Автоматично із 67 форматів','Automatically from 67 formats')],...library.items.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(x=>[x.code,x.code+' · '+x.names[+(language==='en')]])],previous.preference||'auto',invalidate)
  preference.id='src-preference'
  const tip=el('p',t('Для практичних рішень додайте правило з межею або дві ситуації. Якщо джерело містить достатньо даних, Studio побудує пару самостійно.','For decisions, add a boundary rule or two cases. Studio builds a pair when the source allows.'),'muted')
  const attach=el('input');attach.type='file';attach.id='src-media';attach.accept='audio/*,video/*,image/png,image/jpeg,image/webp'
@@ -39,17 +39,23 @@ function sourceWizard(sample=false){
  const model=input('model',previous.model||'gemma3:1b')
  const file=el('input');file.type='file';file.accept='.md,.markdown,.txt,.docx';file.id='src-file';file.hidden=true
  const grid=el('div',null,'draftGrid'),left=el('section'),right=el('section',null,'draftPreview')
- const intro=el('p',t('Studio перевірить 61 формат, запропонує маршрут і побудує ситуації. Перед експортом SCORM ви побачите звіт про ризики оцінювання.','Studio checks 61 formats, plans a sequence and builds cases. Review assessment risks before SCORM export.'),'muted')
+ const intro=el('p',t('Studio перевірить 67 форматів, запропонує маршрут і побудує ситуації. Перед експортом SCORM ви побачите звіт про ризики оцінювання.','Studio checks 67 formats, plans a sequence and builds cases. Review assessment risks before SCORM export.'),'muted')
  const toolbar=el('div',null,'strip'),load=click(t('Відкрити файл','Open file'),()=>file.click()),trySample=click(t('Приклад MCP','MCP example'),()=>{text.value=workshopText(language);name.value='';goal.value='';focus.value=preference.value=evidence.value='auto';invalidate()}),clear=click(t('Очистити','Clear'),()=>{text.value='';name.value='';goal.value='';invalidate();text.focus()},'link')
  const dataset=click(t('Приклад із правилом','Rule example'),()=>{
   text.value=t('# Майстерня · синтетичні дані\nУ класі є дванадцять робочих місць.\nГрупу в межах місткості реєструють на першу зміну.\nЯкщо місць бракує, групу розподіляють між змінами.\nПравило | Учасники | 12 | Одна зміна | Дві зміни | Скасувати заняття','# Workshop · synthetic data\nThe room has twelve workstations.\nA group that fits is booked in one session.\nIf seats run out, split the group across sessions.\nRule | Participants | 12 | One session | Two sessions | Cancel the workshop')
   name.value='';goal.value=t('Обрати розклад за кількістю учасників.','Choose a schedule based on group size.');focus.value=preference.value=evidence.value='auto';invalidate()
  })
- toolbar.append(load,trySample,dataset,clear,file)
+ const trial=click(t('Серія проб','Trial series'),()=>{
+  text.value=t('# Запас у літрах, витрата в л/год, час у годинах','# Stock in litres, rate in L/h, time in hours')+'\nTrial | 120 | 8 | 20\nTrial | 120 | 5 | 20\nTrial | 120 | 0 | 20'
+  name.value='';goal.value=t('Обчислювальний експеримент із запасом води','Computational experiment with water stock')
+  focus.value=preference.value=evidence.value='auto';invalidate()
+ })
+ toolbar.append(load,trySample,dataset,trial,clear,file)
  const summary=el('small'),sourceField=field(t('Навчальний матеріал','Source material'),text)
  sourceField.append(summary)
  const details=el('details')
  details.append(el('summary',t('Як підготувати джерело','Source tips')),
+  ...Object.entries(researchTags).map(([k,v])=>el('p',v+' | … · '+researchHints[k][+(language==='en')])),
   el('p',t('Підійде звичайний текст із трьома або більше повними реченнями. Заголовок можна почати з #. Для розпізнавання структури використовуйте окремі рядки.','Use prose with at least three full sentences. An optional heading starts with #. Use separate lines for structured content.')),
   el('p',t('• Термін — визначення. Щонайменше три пари.\n• 1. Дія, 2. Дія, 3. Дія. Один крок на рядок.\n• Назва | одиниця. Далі щонайменше три рядки виду Варіант | 15.\n• Ситуація | питання | правильна дія | хибна дія | інша хибна дія | пояснення.','• Term — definition. At least three pairs.\n• 1. Action, 2. Action, 3. Action. One step per line.\n• Name | unit. Follow with three or more rows such as Item | 15.\n• Case | question | correct action | wrong action | other wrong action | explanation.')),
   el('p',t('Після DOCX перевірте списки й таблиці. Ілюстрації та формули замініть текстовими поясненнями.','Check lists and tables after importing DOCX. Describe figures and equations in words.')))
@@ -107,7 +113,7 @@ function sourceWizard(sample=false){
    flow.append(pathway,el('small',t('Темним позначено елементи з балами.','Dark labels indicate scored lessons.')))
    if(note)flow.append(el('p',note,'note'))
    const choices=el('details',null,'rankList'),available=r.ranking.filter(x=>x.allowed).length
-   choices.append(el('summary',t('Добір із 61 формату · доступно ','61 formats considered · eligible ')+available))
+   choices.append(el('summary',t('Добір із 67 форматів · доступно ','67 formats considered · eligible ')+available))
    r.ranking.forEach(item=>choices.append(el('p',item.code+' · '+item.name+' — '+item.reason+(item.allowed?'':' ('+item.need+')'))))
    flow.append(el('div',r.primary+' · '+r.ranking.find(v=>v.code===r.primary)?.name,'routeLead'),choices)
    r.notes.forEach(s=>flow.append(el('p',s,'muted')))
