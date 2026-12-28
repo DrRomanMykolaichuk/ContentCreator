@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import models as ollama
+from . import models as ollama, research
 from .bridge import engine
 from .formats import ITEMS, compatible
 from .guide import guide
@@ -646,6 +646,12 @@ def create_app(home=None, port=PORT):
 
     formats = [{"code": item["code"], "names": item["names"]} for item in ITEMS]
 
+    @app.get("/api/research-example/{lang}")
+    def research_example(lang: str):
+        if lang not in ("uk", "en"):
+            raise HTTPException(400, "Мова має бути uk або en.")
+        return research.example(lang)
+
     @app.get("/api/status")
     def status():
         try:
@@ -699,6 +705,9 @@ def create_app(home=None, port=PORT):
             raise HTTPException(400, "Потрібні різні моделі.")
         brief = b.model_dump()
         try:
+            if research.enabled(brief):
+                research.inputs(brief)
+                brief["manual"] = True
             allowed = compatible(brief)
             if b.focus != "auto" and b.focus not in allowed:
                 raise ValueError("Перевірте формат, медіа або рядок Lab.")
@@ -765,7 +774,18 @@ def create_app(home=None, port=PORT):
                 raise HTTPException(409, "Версія змінилася.")
             if not valid_edit(job, d.course):
                 raise HTTPException(400, "Змініть лише непорожні текстові поля блоків.")
-            if d.refs is not None:
+            if research.enabled(job["brief"]):
+                try:
+                    research.verify(
+                        {
+                            **job,
+                            "course": d.course,
+                            "refs": d.refs if d.refs is not None else job["refs"],
+                        }
+                    )
+                except ValueError as exc:
+                    raise HTTPException(400, str(exc)) from exc
+            elif d.refs is not None:
                 passages = chunks(job["brief"]["source"])
                 if len(d.refs) != len(d.course["lessons"]) or any(
                     not 1 <= len(refs) <= 10 or any(r not in passages for r in refs)

@@ -3,6 +3,7 @@
 import re
 from decimal import Decimal
 
+from . import research
 from .knowledge import chunks
 from .study26.calibration import POLICY
 from .models import ask, choice, dump, obj, string
@@ -69,6 +70,10 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES), current=True):
                 if role == "alignment":
                     omit.update(("key", "feedback"))
                 block = {k: v for k, v in b.items() if k not in omit}
+                if research.enabled(job["brief"]):
+                    block = research.reviewer_view(
+                        block, hide_answers=role == "alignment"
+                    )
                 blocks.append(submitted(block) if current else block)
             lessons.append(
                 dict(
@@ -84,6 +89,8 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES), current=True):
             proof=job["selected"]["proof"],
             lessons=lessons,
         )
+        if research.enabled(job["brief"]):
+            research.review_context(data, job["brief"], blind=role == "alignment")
         if "panel" in job and role != "alignment":
             data["computed_answers"] = computed_answers(job)
         if len(dump(data).encode()) > 22000:
@@ -93,6 +100,12 @@ def specialists(job, evidence, publish, *, roles=tuple(ROLES), current=True):
             if current
             else "Keys are one-based. Give one concise, specific observation and corrective action. "
         )
+        if research.enabled(job["brief"]):
+            instruction = research.REVIEW_NOTE + {
+                "facts": "Compare demands, shortfalls and remaining stock with reference_trials. Check the verdict on each claim. ",
+                "alignment": "Check whether the learner must predict, test, explain and submit evidence for the selected outcome. ",
+                "feedback": "Check explanations against reference_trials and the meaning of each exercise. ",
+            }[role]
         if role == "feedback" and POLICY["double_conclusion"]:
             instruction += (
                 "Check intermediate arithmetic and the last action separately. "

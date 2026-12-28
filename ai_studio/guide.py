@@ -59,6 +59,23 @@ def guide(browser, job, tests):
             + "</p>"
             + cases
         )
+    if job.get("plan", {}).get("track") == "research":
+        from .research import inputs
+
+        _, trials = inputs(job["brief"])
+        cases += "<h3>" + tr("Контрольні результати", "Reference results") + "</h3>"
+        cases += "<table><tr><th>S</th><th>r</th><th>t</th><th>S − rt</th><th>max(0, S − rt)</th></tr>"
+        for stock, rate, duration in trials:
+            raw = stock - rate * duration
+            cases += f"<tr><td>{stock}</td><td>{rate}</td><td>{duration}</td><td>{raw}</td><td>{max(0,raw)}</td></tr>"
+        cases += (
+            "</table><p>"
+            + tr(
+                "Попросіть показати пробу, на якій модуль різниці дає хибний запас. Зіставте її з CSV та MyResearchLab.md. Розрізняйте симуляцію та зовнішній запуск.",
+                "Ask which trial turns an absolute difference into phantom stock. Check the CSV and MyResearchLab.md. Distinguish simulation from external execution.",
+            )
+            + "</p>"
+        )
     top = "ContentCreator　 /　" + tr("Матеріали викладача", "Instructor notes")
     audit = " · ".join(
         x["status"] + (" " + x["score"] + "%" if x["score"] else "")

@@ -91,6 +91,20 @@ def run():
                 )
                 p.get_by_text("notes.md", exact=False).wait_for()
                 assert "Import local file" in p.input_value("[name=source]")
+                p.fill("[name=model]", "my-author:7b")
+                p.select_option("[name=lang]", "en")
+                p.click("#researchExample")
+                p.locator("#researchHelp").wait_for()
+                assert p.input_value("#track") == "research"
+                assert p.input_value("[name=model]") == "my-author:7b"
+                assert "Trial | 120 | 8 | 20" in p.input_value("[name=source]")
+                assert p.is_disabled("#focus") and p.is_checked("[name=manual]")
+                p.select_option("#track", "standard")
+                assert p.is_enabled("#focus") and not p.is_checked("[name=manual]")
+                p.select_option("#track", "auto")
+                assert p.is_visible("#researchHelp")
+                p.select_option("#focus", "T6")
+                assert not p.is_visible("#researchHelp")
                 p.click("#example")
                 assert p.input_value("[name=model]") == "gemma4:latest"
                 assert "compare_groups" in p.input_value("[name=source]")

@@ -33,6 +33,7 @@ class Brief(BaseModel):
     routing: Literal["manual", "limit", "budget", "expression"] = "manual"
     reviewer: ModelName = "llama3.2:3b"
     retrieval: Literal["tfidf", "embeddinggemma:latest"] = "tfidf"
+    track: Literal["auto", "standard", "research"] = "auto"
     focus: str = Field(default="auto", max_length=5)
     asset: str = Field(default="", max_length=6800000)
     use_memory: bool = True

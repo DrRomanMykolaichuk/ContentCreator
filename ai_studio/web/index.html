@@ -34,7 +34,7 @@
   <h1>Чого навчиться слухач?</h1>
   <p>Опишіть практичну дію та додайте джерело. Ви зможете вибрати один із трьох задумів і відредагувати його перед створенням вправ.</p>
   <form id="create" class="panel">
-    <div class="line"><strong>Педагогічний задум</strong><button type="button" class="link" id="example">Взяти приклад MCP ↗</button></div>
+    <div class="line"><strong>Педагогічний задум</strong><button type="button" class="link" id="researchExample">Приклад практикуму · 45 хв ↗</button><button type="button" class="link" id="example">Взяти приклад MCP ↗</button></div>
     <label>Завдання<textarea name="idea" rows="3" required minlength="6" maxlength="1200" placeholder="Навчити знаходити перше місце збою в журналі викликів MCP…"></textarea></label>
     <label>Аудиторія та попередній досвід<input name="audience" required maxlength="230" placeholder="Магістри ІТ, які знають Python"></label>
     <div class="grid"><label>Мова курсу<select name="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
@@ -57,6 +57,17 @@
     <div class="line"><strong>Джерело</strong><label class="upload">Додати документи або ZIP<input id="file" type="file" multiple accept=".txt,.md,.pdf,.docx,.zip,.py,.sql,.js,.ts,.ipynb,.java,.cpp,.rst,.c,.h" hidden></label></div>
     <small id="importLog">PDF з текстом, DOCX, TXT, MD, код або ZIP репозиторію. До 12 МБ на файл. Перевірте текст і видаліть конфіденційні дані.</small>
     <textarea name="source" aria-label="Джерело" rows="6" minlength="50" maxlength="120000" required placeholder="Вставте текст або відкрийте локальний файл. Мінімум 50 знаків."></textarea>
+    <label>Маршрут курсу<select name="track" id="track">
+      <option value="auto">Автоматично за задумом і джерелом</option>
+      <option value="research">Дослідницький практикум · модель запасу</option>
+      <option value="standard">Звичайний курс</option>
+    </select></label>
+    <section class="info" id="researchHelp" hidden aria-live="polite">
+      <strong>Від запиту до портфоліо · 6 вправ</strong>
+      <p>Запит до ШІ → перевірка тверджень → налагодження → експеримент → повторення досліду → портфоліо.</p>
+      <p>Опишіть модель без поповнення й одиниці виміру. Додайте 3–12 різних рядків <code>Проба | запас | витрата | час</code>. Принаймні в одному витрата за весь час має перевищити запас.</p>
+      <small>SCORM фіксує завершення без бала. Портфоліо та CSV слухач зберігає перед виходом.</small>
+    </section>
     <label>Основна вправа<select name="focus" id="focus"><option value="auto">Автоматичний добір</option></select></label>
     <details id="mediaPanel"><summary>Медіафайл і спеціальні формати</summary>
       <p>Для A1, A5 та A6 додайте зображення, для M2 аудіо, для M3 і P4 відео. Опишіть об’єкти, координати чи часові позначки в джерелі. Перевірте їх вручну. T5 вимагає рядка Lab з двома групами.</p>

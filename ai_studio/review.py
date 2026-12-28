@@ -3,6 +3,7 @@
 import copy
 import re
 
+from . import research
 from .knowledge import chunks
 from .decisions import classify, resolved
 from .models import (
@@ -66,6 +67,11 @@ def revision(job, rubric=RUBRIC):
         {k: job[k] for k in ("course", "refs", "selected", "identity", "reviewer")}
         | {"source": job["brief"]["source"], "rubric": rubric}
         | ({"panel": job["panel"]} if "panel" in job else {})
+        | (
+            {"research": job.get("plan"), "track": job["brief"]["track"]}
+            if research.enabled(job["brief"])
+            else {}
+        )
     )
 
 
@@ -78,6 +84,7 @@ def release_ok(job):
     if not _decision(job, RUBRIC):
         return False
     try:
+        research.verify(job)
         return (
             job["review"].get("calculations") == calculations(job)
             and job["review"].get("explanations") == list(explanation_audit(job))
@@ -167,6 +174,13 @@ def profile(job, course, docs, profile_id, publish):
             {"title": b["title"], "body": b["body"]}
             for b in course["lessons"][-1]["blocks"]
         ]
+        if research.enabled(job["brief"]):
+            # Give profiles the investigation and the public claims, never the verdicts or traces.
+            prompts["stages"] = [l["blocks"][0]["title"] for l in course["lessons"]]
+            prompts["claims"] = [
+                line.split("|")[0].strip()
+                for line in course["lessons"][1]["blocks"][0]["rows"].splitlines()
+            ]
         fields["approach"] = string(190)
     if graded and profile_id == "expert" and "panel" in job:
         # Each blind problem gets a new context and only its own cited passages.
@@ -248,7 +262,12 @@ def critique(job, course, docs, publish, *, current=True):
             "code": l["code"],
             "mode": l["mode"],
             "blocks": [
-                submitted(visible(b)) if current else visible(b) for b in l["blocks"]
+                (
+                    research.reviewer_view(b)
+                    if research.enabled(job["brief"])
+                    else submitted(visible(b)) if current else visible(b)
+                )
+                for b in l["blocks"]
             ],
         }
         for i, l in enumerate(course["lessons"])
@@ -259,6 +278,8 @@ def critique(job, course, docs, publish, *, current=True):
         "evidence": docs,
         "lessons": items,
     }
+    if research.enabled(job["brief"]):
+        research.review_context(data, job["brief"])
     if "panel" in job:
         data["computed_answers"] = computed_answers(job)
     if len(dump(data).encode()) > 22000:
@@ -272,6 +293,8 @@ def critique(job, course, docs, publish, *, current=True):
         lesson=choice([str(x["number"]) for x in items] + ["all"]),
         advice=string(320),
     )
+    if research.enabled(job["brief"]):
+        instruction = "Check the evidence, correctness of answers and fairness." + research.REVIEW_NOTE
     verdict = ask(
         job,
         "Independent reviewer",
@@ -320,6 +343,11 @@ def findings(job, studio, publish, rubric=RUBRIC, panel=None):
     publish("Studio · аудит")
     audit = studio.audit(course)
     report["studio"] = audit
+    try:
+        research.verify(job)
+    except ValueError as exc:
+        issue(str(exc))
+        return report
     docs = chunks(job["brief"]["source"])
     ids = {k for refs in job["refs"] for k in refs}
     if (
@@ -575,6 +603,12 @@ def patch(job, report, publish, feedback):
                 ):
                     continue
                 if lesson["mode"] == "score" and k in ("key", "options"):
+                    continue
+                if (
+                    research.enabled(job["brief"])
+                    and lesson["code"] in ("W5", "T7", "E5")
+                    and k == "rows"
+                ):
                     continue
                 if k in block and not (block["type"] == "lab" and k == "rows"):
                     fields[f"{j + 1}.{k}"] = block[k]
