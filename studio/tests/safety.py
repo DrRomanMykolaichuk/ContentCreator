@@ -58,14 +58,14 @@ def ui(b,folder,base):
         p.wait_for_selector('#generate')
         if base==APP:fail_closed(p)
         p.click('#generate')
-        assert p.locator('.rankList p').count()==61
+        assert p.locator('.rankList p').count()==67
         assert p.locator('.pathway .scored').count()==2
         assert 'D1' in p.inner_text('.pathway')
         for width in [375,1280]:
             p.set_viewport_size({'width':width,'height':850})
             assert p.evaluate("document.getElementById('popup').scrollWidth<=document.getElementById('popup').clientWidth+1")
         plan=download('#savePlan')
-        assert len(json.loads(plan)['ranking'])==61
+        assert len(json.loads(plan)['ranking'])==67
         p.click('#acceptCourse')
         course=download('#save')
         obj=json.loads(course)

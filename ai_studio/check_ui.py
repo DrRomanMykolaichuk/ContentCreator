@@ -12,6 +12,7 @@ import uvicorn
 from playwright.sync_api import sync_playwright
 
 from .bridge import engine
+from .formats import DIRECT
 from .server import create_app
 from .storage import Store
 from .test_24 import fixture
@@ -50,7 +51,10 @@ def run():
                 p.on("pageerror", lambda e: errors.append(str(e)))
                 p.goto(f"http://127.0.0.1:{port}/")
                 p.get_by_text("1 лок.", exact=False).wait_for()
-                assert p.locator("#focus option").count() == 62
+                options = p.locator("#focus option").evaluate_all(
+                    "xs => xs.map(x => x.value)"
+                )
+                assert sorted(options) == sorted(["auto", *DIRECT])
                 assert p.input_value("[name=reviewer]") == "llama3.2:3b"
                 p.select_option("#routing", "budget")
                 assert p.locator("[name=reviewer]").is_disabled()

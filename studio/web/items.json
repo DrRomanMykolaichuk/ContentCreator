@@ -553,5 +553,95 @@
       "Collective knowledge map"
     ],
     "minutes": 8
+  },
+  {
+    "id": "promptlab",
+    "code": "T6",
+    "names": [
+      "Лабораторія запитів до ШІ",
+      "AI Prompt Lab"
+    ],
+    "minutes": 6,
+    "profile": [
+      "Контекст, мета, обмеження і спосіб перевірки відповіді. Зіставте вхідні дані з очікуваним форматом відповіді та вкажіть контрольний випадок.",
+      "Provide context, constraints, expected output and an independent check. Never send the prompt automatically.",
+      "body",
+      "rows"
+    ]
+  },
+  {
+    "id": "debuglab",
+    "code": "T7",
+    "names": [
+      "Лабораторія налагодження",
+      "Debugging Lab"
+    ],
+    "minutes": 8,
+    "profile": [
+      "Початковий рядок, два варіанти виправлення та контрольні результати для кожного. Покажіть розбіжності для кожного тесту. Звірте симуляцію з окремим запуском коду.",
+      "Use supplied traces for the faulty line and two patches. Exactly one patch passes every case. Require a separate real run.",
+      "body",
+      "rows"
+    ]
+  },
+  {
+    "id": "workflowlab",
+    "code": "T8",
+    "names": [
+      "Лабораторія дослідницького процесу",
+      "Research Workflow Lab"
+    ],
+    "minutes": 7,
+    "profile": [
+      "Послідовні етапи й матеріальне свідчення кожного етапу. Укажіть перший порушений крок і поясніть, який результат потрібен далі.",
+      "Use dependent steps in order. Name a concrete output of each step and explain what depends on it.",
+      "body",
+      "rows"
+    ]
+  },
+  {
+    "id": "experimentlab",
+    "code": "E5",
+    "names": [
+      "Лабораторія обчислювального експерименту",
+      "Computational Experiment Lab"
+    ],
+    "minutes": 10,
+    "profile": [
+      "Набір трійок для моделі невід’ємного залишку. Початковий запас, витрата за одиницю часу, тривалість. Порівняйте прогноз із розрахунком. Відокремте дефіцит від фізичного залишку.",
+      "Compare three or more trials of max(0, stock − rate × time). State units. Vary one input and explain the boundary.",
+      "body",
+      "rows"
+    ]
+  },
+  {
+    "id": "verifyai",
+    "code": "W5",
+    "names": [
+      "Перевірка відповіді ШІ",
+      "AI Output Verification"
+    ],
+    "minutes": 7,
+    "profile": [
+      "Джерело, твердження, статуси підтвердження й підстави для кожного висновку. Розберіть кожне твердження окремо. Брак даних відрізняється від спростування.",
+      "Distinguish supported, contradicted and insufficient evidence. Explain each verdict with the source.",
+      "body",
+      "rows"
+    ]
+  },
+  {
+    "id": "portfoliolab",
+    "code": "K5",
+    "names": [
+      "Дослідницьке портфоліо",
+      "Research Portfolio"
+    ],
+    "minutes": 7,
+    "profile": [
+      "Критерії, підказки щодо свідчень і спосіб відтворення результату. Зіставте кожен висновок із доказом. Якість портфоліо потребує окремого оцінювання.",
+      "Request evidence, a reproducible run, changes, limits and reflection. Distinguish rehearsal from external work.",
+      "body",
+      "rows"
+    ]
   }
 ]

@@ -23,6 +23,12 @@ MEDIA = {
     "A6": "image",
 }
 ROWS = {
+    "promptLab": "section | hint, include task, context, constraints and independent check",
+    "debugLab": "header: case | reference | original code | patch A | patch B. Then at least two rows of input | expected | original output | A output | B output. Original fails, exactly one patch passes every row. Code is displayed only.",
+    "workflowLab": "ordered step | concrete output, three or more dependent steps",
+    "experimentLab": "stock | rate | time, three or more distinct nonnegative integer triples up to 100000. Remaining stock = max(0, stock - rate * time). Include units in body.",
+    "verifyAI": "claim | YES or NO or UNKNOWN | rationale, use at least two different verdicts and include source evidence in body",
+    "portfolioLab": "criterion | required evidence, include reproducibility and limitations",
     "flow": "ordered stage labels",
     "form": "worksheet prompts",
     "list": "facts or steps",
@@ -137,7 +143,7 @@ def block_schema(b, code):
                 2
                 if kind == "lab"
                 else 3
-                if kind in ("table", "explore")
+                if kind in ("table", "explore", "workflowLab", "experimentLab", "debugLab")
                 else 1
                 if kind == "short"
                 else 2,

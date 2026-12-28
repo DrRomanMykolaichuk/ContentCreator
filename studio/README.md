@@ -1,16 +1,18 @@
 # ContentCreator Studio 1.3 · Курс із джерела
 
+[Дослідницький практикум для MyResearchLab](../docs/research-labs.md) · [Відкрити шість вправ](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=research) · [Research labs](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=research)
+
 ## Studio 1.3 · Як створити курс
 
 1. Відкрийте [генератор](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=uk&course=source). Натисніть **Приклад із правилом** або вставте власний матеріал. Зазначте, яке рішення чи дію має продемонструвати слухач. Виберіть аудиторію, тривалість і поріг.
-2. Залиште **Автоматично з 61 формату**. Для проби введіть ціль «Упорядкувати дії» для інструкції та «Знайти помилку» для тієї ж інструкції. Перегляньте відмінності. За потреби задайте конкретний формат. Для нової теми замініть джерело.
+2. Залиште **Автоматично із 67 форматів**. Для проби введіть ціль «Упорядкувати дії» для інструкції та «Знайти помилку» для тієї ж інструкції. Перегляньте відмінності. За потреби задайте конкретний формат. Для нової теми замініть джерело.
 3. Натисніть **Сформувати курс**. Розгорніть добір форматів і картки вправ. Звірте рядки джерела, згенеровані умови й відповіді. Темні мітки позначають елементи з балами. Збережіть план JSON для пояснення початкового вибору.
 4. Натисніть **Відкрити в редакторі**. Уточніть вправи й порядок. Перегляньте маршрут, потім збережіть проєкт JSON. Це редагована версія курсу. План початкового добору після ручних змін не оновлюється.
 5. Натисніть **SCORM 1.2 →**. Перевірка читає поточну версію. За критичних зауважень виправте курс і повторіть спробу. Перегляньте ключі, підтвердьте зміст і завантажте ZIP. Звіт доступний у JSON. Перевірку можна запустити окремо кнопкою **Ред-тім**.
 
 ### Як добираються вправи
 
-Кожна позиція каталогу має вимоги до вхідних даних. Вони перевіряються перед ранжуванням. Далі враховуються назва та мовні ознаки дії, спеціальні поля, заголовок, рівень аудиторії й час. Великі ваги мають явні назви та ознаки цілі. Опорний формат доповнюється сумісним маршрутом із вправами на матеріалі джерела. Тому всі 61 формат доступні для добору, а перелік для конкретного джерела коротший. Інтерфейс показує сумісність, основну причину та опорні рядки, експортований план містить ваги. Це евристичні правила. Вони потребують змістової перевірки за неоднозначних цілей.
+Кожна позиція каталогу має вимоги до вхідних даних. Вони перевіряються перед ранжуванням. Далі враховуються назва та мовні ознаки дії, спеціальні поля, заголовок, рівень аудиторії й час. Великі ваги мають явні назви та ознаки цілі. Опорний формат доповнюється сумісним маршрутом із вправами на матеріалі джерела. Тому всі 67 форматів доступні для добору, а перелік для конкретного джерела коротший. Інтерфейс показує сумісність, основну причину та опорні рядки, експортований план містить ваги. Це евристичні правила. Вони потребують змістової перевірки за неоднозначних цілей.
 
 Для процедур Studio створює пошкоджені журнали, для понять — картки з помилковими підписами, для чисел — нові синтетичні порогові задачі. Для матеріалу з tools/list, tools/call і декоратором MCP є окремий сценарій діагностики. Для довільної прози доступне тренування з перевірки тверджень. Якщо потрібне конкретне фахове рішення, задайте правило або дві ситуації вручну. Нові числові приклади синтетичні. Автор підтверджує їхню предметну доцільність. Базова генерація працює локально, без моделі.
 
@@ -57,7 +59,7 @@ Lab | compare_sets | Result | list_sets | X | 17 | Y | 9 | points
 
 ## Studio 1.3 · English
 
-Choose [From source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source), try **Rule example** or paste a source, specify the learner action and choose **Generate course**. Studio filters 61 skill templates by available evidence, ranks them using outcome cues, audience and time, then builds a course with source references. For specialised simulations and media, use the English row names above. Files stay in the browser unless you explicitly enable the optional local model.
+Choose [From source](https://drromanmykolaichuk.github.io/ContentCreator/studio.html?lang=en&course=source), try **Rule example** or paste a source, specify the learner action and choose **Generate course**. Studio filters 67 skill templates by available evidence, ranks them using outcome cues, audience and time, then builds a course with source references. For specialised simulations and media, use the English row names above. Files stay in the browser unless you explicitly enable the optional local model.
 
 A Rule row has the measurement label, inclusive cap, action at or below the cap, action above it and a distractor. For two scored decisions set the threshold above 50%. For real performance choose instructor review. The LMS receives completion only in this mode. **Open in editor** lets you revise the draft. Save your project, then click **SCORM 1.2 →** to run a fresh pedagogical review. Resolve blocking findings and verify the content before downloading. Keep the review JSON private because it contains keys. The rule-based review cannot certify subject accuracy or learner competence.
 
@@ -125,7 +127,7 @@ Build from the Studio directory with `python build.py`. With the test dependenci
 
 Open **From source**. Paste at least three substantial sentences or import UTF-8 TXT, Markdown or simple DOCX. Add an outcome, audience, duration and pass mark. Choose an action or use automatic selection. Click **Generate course**, check each item and its cited source lines, then **Open in editor**. Save the project JSON before exporting a single SCORM 1.2 ZIP. Plan JSON records the initial route. Keep the original source separately.
 
-Automatic selection considers all 61 editable formats with input constraints. The local rules use excerpts, definitions, consecutive numbered steps or a two-column numeric table. A row in the form “Case | prompt | correct action | distractor | other distractor | rationale” adds a decision exercise. Optional local Ollama generates extra practice context and reflection. Keys stay grounded in the source. Start open_local.py if the browser restricts access from Pages. Review meaning, coverage and accessibility before use. See [test coverage](TESTS.md).
+Automatic selection considers all 67 editable formats with input constraints. The local rules use excerpts, definitions, consecutive numbered steps or a two-column numeric table. A row in the form “Case | prompt | correct action | distractor | other distractor | rationale” adds a decision exercise. Optional local Ollama generates extra practice context and reflection. Keys stay grounded in the source. Start open_local.py if the browser restricts access from Pages. Review meaning, coverage and accessibility before use. See [test coverage](TESTS.md).
 
 ## Редактор і комбіновані курси
 
@@ -153,11 +155,11 @@ Automatic selection considers all 61 editable formats with input constraints. Th
 
 ## Скіли Studio
 
-У довідці **?** є ZIP із 61 скілом. Через **Запит для ШІ** доступний скіл конкретної базової композиції. Кожна папка містить SKILL.md, два редаговані зразки та перевірку структури. Відкрийте потрібну папку, створіть lesson.json за зразком і виконайте `node scripts/check.cjs lesson.json`. Коректний файл відкрийте в редакторі. Не сплутайте з попередніми скілами Decision Lab, які розраховані на окремі програмні приклади. Валідатор Studio перевіряє формат даних. Факти й ключі перевіряйте окремо.
+У довідці **?** є ZIP із 67 скілами. Через **Запит для ШІ** доступний скіл конкретної базової композиції. Кожна папка містить SKILL.md, два редаговані зразки та перевірку структури. Відкрийте потрібну папку, створіть lesson.json за зразком і виконайте `node scripts/check.cjs lesson.json`. Коректний файл відкрийте в редакторі. Не сплутайте з попередніми скілами Decision Lab, які розраховані на окремі програмні приклади. Валідатор Studio перевіряє формат даних. Факти й ключі перевіряйте окремо.
 
 ## Course builder in English
 
-Open **Course**, select **Example** or start a new course. Add formats or editable Studio JSON files. **Add to course** copies a lesson. Reorder the copies, edit each one and click **Apply to course**. Mark the lessons to count towards the grade. Questions in scored lessons have equal weights. The common pass mark replaces individual thresholds. Save the project JSON, then download HTML or one SCORM 1.2 ZIP. One SCO handles navigation, resume and the shared score. An all-practice course reports completion without a score. No third-party ZIP import. The **?** dialog offers 61 bilingual Studio skills.
+Open **Course**, select **Example** or start a new course. Add formats or editable Studio JSON files. **Add to course** copies a lesson. Reorder the copies, edit each one and click **Apply to course**. Mark the lessons to count towards the grade. Questions in scored lessons have equal weights. The common pass mark replaces individual thresholds. Save the project JSON, then download HTML or one SCORM 1.2 ZIP. One SCO handles navigation, resume and the shared score. An all-practice course reports completion without a score. No third-party ZIP import. The **?** dialog offers 67 bilingual Studio skills.
 
 ## Збірка й тести
 
@@ -170,13 +172,13 @@ Open **Course**, select **Example** or start a new course. Add formats or editab
 
 ## Спробуйте за кілька хвилин
 
-1. Натисніть **Спробувати X61 · SQL**. Це окремий приклад до каталогу з 61 стартового формату. Матеріал розрахований на студентів ІТ, які вже знають JOIN та SUM. За шість хвилин вони мають пояснити множення рядків і перенести спосіб підрахунку на рахунки.
+1. Натисніть **Спробувати X61 · SQL**. Це окремий приклад до каталогу з 67 стартових форматів. Матеріал розрахований на студентів ІТ, які вже знають JOIN та SUM. За шість хвилин вони мають пояснити множення рядків і перенести спосіб підрахунку на рахунки.
 2. У правій панелі запишіть прогноз. Перевірте, як зміниться пояснення після фіксації відповіді. Прогноз слугує для самоперевірки. Два наступні завдання дають по 50 балів. Поріг заліку становить 100.
 3. Натисніть **Зберегти як новий формат**. Укажіть назву, наприклад «Прогноз, контрприклад і перенесення». Збережіть завантажений JSON. У новій бібліотеці це буде X61.
 4. Виберіть останній блок у лівій панелі. Додайте після нього «Власна відповідь». Замініть приклад запитанням «Чому два різні рахунки по 80 гривень не можна об’єднати за сумою?» Додайте критерій самоперевірки «Відповідь розрізняє ідентифікатор рахунку і його суму». Збережіть композицію як X62.
 5. Натисніть **Спочатку** й пройдіть весь матеріал. Завантажте HTML для слухача або ZIP SCORM 1.2 для LMS. Для подальшого редагування залиште собі JSON проєкту.
 
-У каталозі є T5 для MCP та 60 початкових композицій на тему вибору моделі ШІ. Їх зібрано із 40 типів блоків. У деяких форматах є спільні механіки. Це редаговані версії, які можуть відрізнятися деталями взаємодії від демонстрацій на GitHub Pages. X61 використовує три наявні типи блоків. Його можна зберегти під іншим кодом. Усі навчальні дані в прикладах умовні.
+У каталозі є шість дослідницьких форматів, T5 для MCP та 60 початкових композицій на тему вибору моделі ШІ. Загалом доступні 47 типів блоків. У деяких форматах є спільні механіки. Це редаговані версії, які можуть відрізнятися деталями взаємодії від демонстрацій на GitHub Pages. X61 використовує три наявні типи блоків. Його можна зберегти під іншим кодом. Усі навчальні дані в прикладах умовні.
 
 ## Власна тема
 

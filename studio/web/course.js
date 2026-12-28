@@ -168,6 +168,7 @@ function openCourse(data){
 function languageCourse(v){
  if(v===ui)return
  if(!courseDirty&&JSON.stringify(course)===JSON.stringify(exampleCourse(course.lang)))return openCourse(exampleCourse(v))
+ if(!courseDirty&&JSON.stringify(course)===JSON.stringify(researchCourse(course.lang)))return openCourse(researchCourse(v))
  if(!course.lessons.length&&!courseDirty)course=emptyCourse(v)
  ui=v;switchView(true)
  if(course.lang!==ui)courseNotice(tr('Мова інтерфейсу змінилася. Власний курс зберіг мову матеріалів.','The interface language changed. Course content keeps its language.'))
@@ -217,6 +218,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('coursePreview').c
 const viewParam=new URLSearchParams(location.search).get('course')
 $('openLab').onclick=()=>{if(discard())swap(original('T5',ui))}
 $('day3').onclick=()=>{if(discard())openCourse(structuredClone(library.day3))}
-if(viewParam==='day3')openCourse(structuredClone(library.day3))
+$('research').onclick=()=>{if(discard())openCourse(researchCourse(ui))}
+if(viewParam==='research')openCourse(researchCourse(ui))
+else if(viewParam==='day3')openCourse(structuredClone(library.day3))
 else if(viewParam==='demo')openCourse(exampleCourse(ui))
 else if(viewParam==='1')switchView(true)

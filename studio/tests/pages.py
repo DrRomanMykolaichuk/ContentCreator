@@ -9,6 +9,19 @@ with sync_playwright() as pw:
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     for lang in ['uk','en']:
+        p.goto(url+'?lang='+lang+'#catalog')
+        p.wait_for_selector('#groups li')
+        assert p.locator('#groups li').count()==67
+        p.fill('#query','Debugging Lab')
+        assert p.locator('#groups li').count()==1
+        p.locator('#groups a[href*="format=T7"]').click()
+        p.wait_for_selector('#b-rows')
+        assert p.locator('#choose').inner_text().startswith('T7')
+        p.goto(url+'?lang='+lang)
+        p.locator('.hero a[href*="course=research"]').click()
+        p.wait_for_selector('.lessonCard')
+        assert p.locator('.lessonCard').count()==6
+        p.frame_locator('#courseFrame').locator('.research textarea').first.wait_for(timeout=5000)
         p.goto(url+'?lang='+lang)
         p.locator('.hero a[href*="course=source"]').click()
         p.click('#generate')

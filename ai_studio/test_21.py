@@ -74,7 +74,8 @@ class Controls(unittest.TestCase):
 
     def test_media(self):
         allowed = compatible(PILOT.model_dump())
-        self.assertEqual(len(allowed), 55)
+        self.assertEqual(len(allowed), 61)
+        self.assertTrue({"T6", "T7", "T8", "E5", "W5", "K5"} <= allowed)
         self.assertEqual(lab(PILOT.source)["L5.1"]["rows"], "A | 22.5\nB | 8.3")
         self.assertNotIn("T5", compatible(dict(source="sample")))
         with self.assertRaises(ValueError):

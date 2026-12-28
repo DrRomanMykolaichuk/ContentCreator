@@ -1,5 +1,11 @@
 // Planner signals are bilingual. Each candidate must also satisfy its evidence requirements.
 const studioRoutes={
+ T6:['prompt',/промпт|запит (?:до|для) ші|ai prompt|prompt lab/],
+ T7:['debug',/налагод|зневадж|debugging|debug code/],
+ T8:['workflow',/дослідницького процесу|дослідницький процес|маршрут дослідження|research workflow/],
+ E5:['trial',/обчислювальн[а-яіїє]+ експеримент|серія проб|computational experiment|trial series/],
+ W5:['claim',/перевір(?:ити|ка) (?:відповідь|відповіді) ші|ai output verification|verify ai/],
+ K5:['portfolio',/портфоліо|portfolio/],
  B1:['read',/огляд|статт|article|overview/],B2:['terms',/словник|глосар|glossary|vocabulary/],B3:['read',/пам’ят|пам'ят|довідк|reference|checklist/],B4:['steps',/інструкц|покроков|walkthrough|guide/],B5:['terms',/довідник|підручник|handbook|manual/],
  V1:['data',/інфограф|infographic/],V2:['steps',/схем|залежн|diagram|flow/],V3:['data',/порівняльн|порівняти знач|comparison table|compare values/],V4:['events',/хронолог|поді[йї]|timeline|chronolog/],
  M1:['slides',/слайд|slides|slide deck/],M2:['audio',/аудіо|слухати|audio|listen/],M3:['video',/відеолек|переглянути|video lecture|watch/],M4:['slides',/анімац|рух|motion|animat/],
@@ -16,6 +22,7 @@ const studioRoutes={
  G1:['read',/дискус|голосув|discussion|poll/],G2:['read',/взаємо|реценз|peer review|peer.review/],G3:['read',/команд|рольов|team case|role play/],G4:['terms',/спільн.+карт|колективн.+карт|collective|collaborative map/]
 }
 const assetLabels={
+ prompt:'запит',claim:'теза',workflow:'етап',trial:'проба',debug:'тесткоду',portfolio:'портфоліо',
  event:'подія',point:'точка',layer:'шар',view:'огляд',cue:'репліка',code:'код',queue:'черга',chance:'шанс',option:'варіант',limit:'ліміт',lab:'лабораторія',setting:'налаштування',rule:'правило'
 }
 function readBrief(args){
@@ -46,7 +53,10 @@ function readBrief(args){
  src.rows=rows
  if(standalone)Object.assign(src,{steps:[],core:[],blanks:[],total:0,heading:raw.match(/^\s*#+\s*([^\n]+)/m)?.[1]||t('Практикум','Practical exercise')})
  const file=args.attachment||'',asset=tag=>isMedia(file,tag)
- const caps={read:src.core.length>=3||!!src.numbers.length,steps:src.steps.length>=3,longSteps:src.steps.length>=4,terms:src.terms.length>=3,
+ const caps={
+ prompt:has('prompt',2,2),claim:has('claim',3,2),debug:has('debug',5,3),
+ workflow:has('workflow',2,3),trial:has('trial',3,3),portfolio:has('portfolio',2,2),
+ read:src.core.length>=3||!!src.numbers.length,steps:src.steps.length>=3,longSteps:src.steps.length>=4,terms:src.terms.length>=3,
  data:src.numbers.length>=3,chart:src.numbers.some(x=>src.numbers.filter(y=>x.value===y.value).length===1),
  memory:src.terms.length>=4&&ccUnique(src.terms.slice(0,4).flatMap(x=>[x.left,x.right])).length===8,
  events:has('event',2,2),audio:asset('audio')&&has('cue',2,3),video:asset('video')&&has('cue',2,3),
@@ -59,7 +69,7 @@ function readBrief(args){
  caps.quiz=caps.terms||caps.steps||caps.blanks||caps.data
  caps.exam=src.numbers.length>=3
  for(const k of Object.keys(extras)){
-   if(!has(k,({event:2,point:4,layer:5,view:3,cue:2,code:1,queue:3,chance:2,option:3,limit:3,lab:8,setting:3,rule:5})[k]))
+   if(!has(k,({prompt:2,claim:3,debug:5,workflow:2,trial:3,portfolio:2,event:2,point:4,layer:5,view:3,cue:2,code:1,queue:3,chance:2,option:3,limit:3,lab:8,setting:3,rule:5})[k]))
      throw Error(t('Перевірте поля у рядку ','Check fields on line ')+extras[k][0].n)
    if(['limit','rule','lab','queue','chance'].includes(k)&&parts(k).length>1)throw Error(t('Повтор параметра ','Repeated parameter ')+k)
  }
@@ -67,7 +77,7 @@ function readBrief(args){
 }
 function rankFormats(ctx,args){
  const t=draftText(args.lang),target=norm(args.goal),heading=norm(ctx.src.heading),aud=norm(args.audience)
- const special=['lab','code','interface','queue','chance','events','points','map','tour','video','audio','budget']
+ const special=[...Object.values(researchTags),'lab','code','interface','queue','chance','events','points','map','tour','video','audio','budget']
  const starter=/початк|новач|beginner|novice/.test(aud),advanced=/досвідч|експерт|advanced|expert|experienced/.test(aud)
  const catalog=library.items.map(item=>{
   const {code,names}=item,[need,re]=studioRoutes[code]

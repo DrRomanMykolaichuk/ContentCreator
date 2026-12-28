@@ -16,6 +16,21 @@ function draftFormat(ctx,args,code){
  const explain=(title,body,feedback,type='reflect')=>b(type,title,body,{feedback})
  const txt=(title,body)=>b('text',title,body)
  const need=studioRoutes[code][0],theme=(args.title||src.heading).slice(0,110)
+ if(Object.hasOwn(researchFormats,code)){
+   const type=researchFormats[code],tag=researchTags[type],title=library.items.find(x=>x.code===code).names[+(args.lang==='en')]
+   const lead=ctx.raw.split('\n').map((s,i)=>({s:s.trim(),n:i+1})).filter(x=>x.s)
+   const text=lead.map(x=>x.s.replace(/^#+\s*/, '')).join('\n')||theme
+   const advice={
+    promptLab:t('Звірте результат із власним контрольним прикладом.','Check the response against an independent example.'),
+    debugLab:t('Поясніть першу розбіжність. Підтвердьте результат окремим запуском коду.','Explain the first discrepancy. Verify with a separate code run.'),
+    workflowLab:t('Який результат кожного кроку потрібен для наступного?','Which output does each following step need?'),
+    experimentLab:t('Порівняйте проби. Розрізняйте залишок і дефіцит.','Compare trials. Distinguish remaining stock from a shortfall.'),
+    verifyAI:t('Яких даних бракує для остаточного висновку?','What evidence is still missing?'),
+    portfolioLab:t('Звірте висновки з доказами. Перегляньте файл перед передаванням.','Check evidence for each conclusion. Review before sharing.')
+   }
+   const task={...rows(type,title,text,parts(tag)),feedback:advice[type]}
+   return assemble(ctx,args,code,[task],args.goal.trim()||title,[...ctx.extras[tag],...lead])
+ }
  const facts=core.length?core.map(x=>x.s):numbers.map(x=>x.label+' = '+x.value+' '+unit)
  const base=core.length?core:numbers
  const reading=facts.join('\n'),lead=t('Що випливає з матеріалу?','What follows from the source?')

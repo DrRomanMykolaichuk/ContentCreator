@@ -21,7 +21,7 @@ def exercise(p,tmp,root):
     assert p.input_value('#m-title')=='Choosing an AI model'
     p.click('#uk')
     p.click('#choose')
-    assert p.locator('.grid button').count()==61
+    assert p.locator('.grid button').count()==67
     p.fill('#filter','R1')
     p.click('[data-code="R1"]')
     title='Дві доби <&> </script><script>window.LEAK=1</script>'
@@ -55,7 +55,7 @@ def exercise(p,tmp,root):
     p.click('#down')
     p.click('#remove')
     p.click('#add')
-    assert p.locator('.grid button').count()==41
+    assert p.locator('.grid button').count()==47
     p.click('[data-code="reflect"]')
     assert p.locator('#steps button').count()==2
     openfile(file)
@@ -82,7 +82,7 @@ def exercise(p,tmp,root):
     assert json.loads(template.read_text(encoding='utf8'))['schema']=='cc.template/1'
     p.reload()
     p.click('#choose')
-    assert p.locator('.grid button').count()==62
+    assert p.locator('.grid button').count()==68
     p.click('[data-code="X61"]')
     p.locator('#steps button').last.click()
     p.click('#add')
@@ -96,7 +96,7 @@ def exercise(p,tmp,root):
     assert len(json.loads(next_template.read_text(encoding='utf8'))['blocks'])==4
     p.reload()
     p.click('#choose')
-    assert p.locator('.grid button').count()==63
+    assert p.locator('.grid button').count()==69
     p.click('[data-code="X62"]')
     assert p.evaluate('doc.blocks[3].title')=='Післямова'
     p.click('#help')

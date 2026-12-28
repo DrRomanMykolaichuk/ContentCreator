@@ -154,6 +154,17 @@ function runModule(root,lang,fn,saved,commit,api=false,locked=false){
     note(t('Відповідь уже збережено. Перейдіть далі.','Your response was recorded. Continue to the next step.'))
     return
   }
+  if(typeof researchPlayer==='function'&&['promptLab','debugLab','workflowLab','verifyAI','experimentLab','portfolioLab'].includes(k)){
+    next.disabled=true
+    ready=()=>!!notes[s.n]
+    const previous=Object.entries(notes).filter(([i])=>+i<s.n&&bs[i].type!=='portfolioLab').map(([i,v])=>bs[i].title+'\n'+v)
+    researchPlayer({b,box,t,r,node,p,label,btn,shuffle,group,err,note,previous,record(text){
+      next.disabled=!text
+      if(text)notes[s.n]=text
+      else delete notes[s.n]
+    }})
+    return
+  }
   if(k==='lab'){
     next.disabled=true
     compareLab(box,b,lang,(ok,code)=>{next.disabled=!ok;ready=()=>ok

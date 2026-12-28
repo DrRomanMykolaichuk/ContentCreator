@@ -31,6 +31,13 @@ def build():
             families.append({'code': key, 'names': [f['name'], titles[0]], 'items': items})
     schemas = {f.name:read(f) for f in sorted((src/'schemas').glob('*.xsd'))}
     script = 'const schemas=' + js(schemas) + '\nconst families=' + js(families) + '\n'
+    native = {t['id']: t['name'] for c in registry['classes'] for f in c['families']
+              for t in f['types'] if t.get('player') == 'studio'}
+    extra = [{'id': row['code'], 'names': row['names']} for row in
+             json.loads(read(root/'studio/web/items.json')) if row['code'] in native]
+    if {row['id']: row['names'][0] for row in extra} != native:
+        raise ValueError('Studio titles do not match the catalogue')
+    script += 'const studioNative=' + js(extra) + '\n'
     media = {
         kind: [f'data:{mime};base64,' + b64encode((src / 'media' / (lang + suffix)).read_bytes()).decode('ascii')
                for lang in ('uk', 'en')]

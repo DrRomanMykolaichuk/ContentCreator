@@ -1,5 +1,71 @@
 [
  {
+  "code": "T6",
+  "lang": "uk",
+  "goal": "запит до ШІ",
+  "primary": "T6",
+  "used": [
+   "T6"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "W5",
+  "lang": "uk",
+  "goal": "перевірити відповідь ШІ",
+  "primary": "W5",
+  "used": [
+   "W5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T7",
+  "lang": "uk",
+  "goal": "налагодження",
+  "primary": "T7",
+  "used": [
+   "T7"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E5",
+  "lang": "uk",
+  "goal": "обчислювальний експеримент",
+  "primary": "E5",
+  "used": [
+   "E5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T8",
+  "lang": "uk",
+  "goal": "дослідницький процес",
+  "primary": "T8",
+  "used": [
+   "T8"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "K5",
+  "lang": "uk",
+  "goal": "портфоліо",
+  "primary": "K5",
+  "used": [
+   "K5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
   "code": "B1",
   "lang": "uk",
   "goal": "огляд",
@@ -936,6 +1002,72 @@
   ],
   "blocks": [],
   "scored": 2
+ },
+ {
+  "code": "T6",
+  "lang": "en",
+  "goal": "ai prompt",
+  "primary": "T6",
+  "used": [
+   "T6"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "W5",
+  "lang": "en",
+  "goal": "verify AI",
+  "primary": "W5",
+  "used": [
+   "W5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T7",
+  "lang": "en",
+  "goal": "debugging",
+  "primary": "T7",
+  "used": [
+   "T7"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "E5",
+  "lang": "en",
+  "goal": "computational experiment",
+  "primary": "E5",
+  "used": [
+   "E5"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "T8",
+  "lang": "en",
+  "goal": "research workflow",
+  "primary": "T8",
+  "used": [
+   "T8"
+  ],
+  "blocks": [],
+  "scored": 0
+ },
+ {
+  "code": "K5",
+  "lang": "en",
+  "goal": "portfolio",
+  "primary": "K5",
+  "used": [
+   "K5"
+  ],
+  "blocks": [],
+  "scored": 0
  },
  {
   "code": "B1",
