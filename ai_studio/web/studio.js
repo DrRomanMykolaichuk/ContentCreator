@@ -58,6 +58,40 @@ $('compare').onclick=()=>{show('benchmark');recent().catch(fail)}
 $('example').onclick=()=>{
   if(pilot)loadBrief(pilot)
 }
+$('researchExample').onclick=async()=>{
+  const fields=$('create').elements
+  try{
+    const example=await api('research-example/'+fields.lang.value)
+    for(const [key,value] of Object.entries(example)){
+      const field=fields[key]
+      if(field.name==='manual')continue
+      if(field.type==='checkbox')field.checked=value
+      else field.value=value
+    }
+    $('asset').value=''
+    $('mediaPanel').open=false
+    $('importLog').textContent='Синтетичний приклад. Замініть умову або числа, зберігаючи структуру рядків.'
+    $('alert').hidden=true
+    syncTrack()
+  }catch(e){fail(e)}
+}
+function syncTrack(){
+  const f=$('create').elements
+  const explicit=f.track.value==='research'
+  const linked=explicit||(f.track.value==='auto'&&f.focus.value==='auto'&&
+    /myresearchlab|дослідницьк[а-яіїєґ]* практикум|research (?:labs?\b|practicum)/i.test(f.idea.value)&&
+    /^\s*(?:trial|проба)\s*\|/im.test(f.source.value))
+  $('researchHelp').hidden=!linked
+  if(explicit)f.focus.value='auto'
+  f.focus.disabled=explicit
+  $('mediaPanel').hidden=linked
+  if(!f.manual.disabled)f.manual.dataset.original=String(f.manual.checked)
+  if(linked)f.manual.checked=true
+  else if(f.manual.disabled)f.manual.checked=f.manual.dataset.original==='true'
+  f.manual.disabled=linked
+}
+$('track').onchange=syncTrack
+for(const k of ['idea','source'])$('create').elements[k].addEventListener('input',syncTrack)
 function syncRouting(){
   const automatic=$('routing').value!=='manual'
   $('create').elements.reviewer.disabled=automatic
@@ -66,6 +100,7 @@ function syncRouting(){
 $('routing').onchange=syncRouting
 function loadBrief(brief){
   $('create').reset()
+  $('create').elements.manual.disabled=false
   $('mediaPanel').open=false
   $('alert').hidden=true
   $('importLog').textContent='Перевірте текст джерела. Для медіаформатів виберіть файл із комп’ютера.'
@@ -76,6 +111,7 @@ function loadBrief(brief){
     else f.value=v
   }
   syncRouting()
+  syncTrack()
 }
 $('file').onchange=async ev=>{
   const src=$('create').elements.source
@@ -91,6 +127,7 @@ $('file').onchange=async ev=>{
       const text=[src.value,result.text].filter(Boolean).join('\n')
       if(Array.from(text).length>120000)throw Error('Виберіть менший обсяг джерел.')
       src.value=text
+      syncTrack()
       logs.push(file.name+' · додано '+result.included+' · пропущено '+result.skipped)
       $('importLog').textContent=logs.join(' / ')
     }
@@ -122,16 +159,16 @@ function memoryEditor(job){
   }))
   return panel
 }
-$('focus').onchange=()=>{$('mediaPanel').open=['A1','A5','A6','M2','M3','P4','T5'].includes($('focus').value)}
+$('focus').onchange=()=>{syncTrack();$('mediaPanel').open=['A1','A5','A6','M2','M3','P4','T5'].includes($('focus').value)}
 $('cloud').onchange=()=>{$('remoteRow').hidden=!$('cloud').checked}
 form('create',async()=>{
   const data=Object.fromEntries(new FormData($('create')))
   data.minutes=Number(data.minutes)
-  data.manual=!!data.manual
+  data.manual=$('create').elements.manual.checked
   data.use_memory=!!data.use_memory
   data.repairs=Number(data.repairs)
   const media=$('asset').files[0]
-  if(media){
+  if(media&&!$('mediaPanel').hidden){
     if(media.size>5000000)throw Error('Медіафайл перевищує 5 МБ.')
     data.asset=await new Promise((resolve,reject)=>{
       const r=new FileReader()
@@ -207,6 +244,11 @@ function lessonEditor(job,parent){
   const sensitive=[]
   const mark=()=>{changed=true;for(const el of sensitive)el.disabled=true;compareReview.disabled=true;repair.disabled=true;approve.checked=false;approve.disabled=true;steps.checked=false;steps.disabled=true;submitReview.disabled=true;save.className='primary'}
   panel.append(make('h2','Зміст і ключі'),make('p',job.plan.reason))
+  const research=job.plan.track==='research'
+  if(research){
+    panel.append(make('p','Модель запасу · '+job.plan.route.join(' → ')+
+      '\nКлючі W5, результати T7 та проби E5 звірено зі спільним джерелом. Щоб змінити вхідні дані, створіть новий курс із цього завдання.','info'))
+  }
   if(editable){
     const preview=make('a','Завантажити HTML для перегляду')
     preview.href='/api/projects/'+job.id+'/preview'
@@ -229,12 +271,13 @@ function lessonEditor(job,parent){
       for(const [k,v] of Object.entries(block)){
         if(k==='type')continue
         if(['media','image'].includes(k)){d.append(make('small','Медіафайл · '+v.split(',')[0]));continue}
-        if(editable&&k!=='starter'&&(block.type!=='lab'||['title','body','feedback'].includes(k)))d.append(field(labels[k]||k,v,s=>{block[k]=s;mark()}))
+        const derived=research&&k==='rows'&&['W5','T7','E5'].includes(l.code)
+        if(editable&&!derived&&k!=='starter'&&(block.type!=='lab'||['title','body','feedback'].includes(k)))d.append(field(labels[k]||k,v,s=>{block[k]=s;mark()}))
         else d.append(make('small',labels[k]||k),make('pre',v))
       }
     }
     d.append(disclosure('Опорні рядки',job.refs[i].map(ref=>ref+' · '+refs[Number(ref.split('.')[0].slice(1))-1]).join('\n')))
-    if(editable)d.append(field('Уривки джерела через кому',job.refs[i].join(', '),v=>{job.refs[i]=v.split(',').map(r=>r.trim());mark()}))
+    if(editable&&!research)d.append(field('Уривки джерела через кому',job.refs[i].join(', '),v=>{job.refs[i]=v.split(',').map(r=>r.trim());mark()}))
     panel.append(d)
   })
   if(editable)panel.append(save)

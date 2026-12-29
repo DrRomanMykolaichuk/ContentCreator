@@ -1,6 +1,6 @@
 """Small role-specific contexts, shared source IDs and explicit instructor checkpoints."""
 
-from . import formats, models
+from . import formats, models, research, research_design
 from .knowledge import index, project_search, retrieve
 from .models import (
     array,
@@ -34,6 +34,8 @@ def brief_context(b):
 
 def design(job, publish, store=None):
     b = job["brief"]
+    if research.enabled(b):
+        research.inputs(b)
     publish("Ollama")
     job["identity"] = models.identify(b["model"])
     if b.get("routing", "manual") != "manual":
@@ -54,6 +56,14 @@ def design(job, publish, store=None):
         "evidence": job["sources"],
         "instructor_preferences": preferences(job),
     }
+    if research.enabled(b):
+        context["workshop"] = (
+            "The route is prompt, verify AI claims, debug simulated traces, run nonnegative stock trials, "
+            "reproduce the workflow and submit a Markdown portfolio plus CSV. No automatic grade."
+        )
+        job["concepts"] = research_design.concepts(job, context, publish)
+        job["state"] = "choice"
+        return
     schema = obj(
         concepts=array(
             obj(
@@ -90,6 +100,9 @@ def plan(job, studio, publish):
     table = studio.plan(b, goal)
     job["ranking"] = table["ranks"]
     job["source_note"] = table["problem"]
+    if research.enabled(b):
+        research.plan(job, publish)
+        return
     extra = table["extra"]
     if extra and extra["lesson"]["code"] in {"P2", "B1", "K1", "B3", "R1"}:
         extra = None
@@ -156,10 +169,12 @@ def lesson_shell(job, studio, i):
     lesson.update(
         audience=b["audience"],
         minutes=plan["minutes"][i],
-        goal=c["outcome"],
-        mode="score"
-        if code == "D1" and not plan["manual"] and i >= len(plan["route"]) - 2
-        else "practice",
+        goal=lesson["goal"] if plan.get("track") == "research" else c["outcome"],
+        mode=(
+            "score"
+            if code == "D1" and not plan["manual"] and i >= len(plan["route"]) - 2
+            else "practice"
+        ),
         **{"pass": 75},
     )
     return lesson, skill["instructions"]
@@ -171,6 +186,8 @@ def author(job, studio, i, publish, correction=""):
     lesson, instructions = lesson_shell(job, studio, i)
     code = lesson["code"]
     plan = job["plan"]
+    if plan.get("track") == "research":
+        return research.author(job, studio, lesson, publish, preferences(job, code))
     docs = job["retrieved"]["practice"]
     if code == "T5":
         docs = {k: v for k, v in formats.lab(b["source"]).items()}
