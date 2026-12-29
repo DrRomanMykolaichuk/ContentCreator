@@ -132,14 +132,17 @@ function mediaRuntime(data){
 }
 const runtimeFor=i=>commonRules()+'\n'+mediaRuntime(embeddedMedia(i))+moduleCode(i)
 function exported(i,lang,sco=false){
+ if(studioCards.has(i))return labs.produce(labs.original(codes[i],lang),'html')
  validate(spec)
  return renderDoc(definition(i),lang,spec,runtimeFor(i),theme(),sco)
 }
 function pack(i,lang){
+ if(studioCards.has(i))return labs.produce(labs.original(codes[i],lang),'scorm')
  validate(spec)
  return makePackage(definition(i),lang,spec,runtimeFor(i),theme(),schemas)
 }
 function skillFiles(i){
+ if(studioCards.has(i))return labs.studioSkills(codes[i])
  validate(spec)
  const folder='create-'+ids[i],prefix=folder+'/',files={}
  const add=(n,data)=>files[prefix+n]=data

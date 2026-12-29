@@ -24,13 +24,13 @@
 
 Create editable lessons and arrange them into a sequential course with a shared score. Export HTML, project JSON or one SCORM 1.2 package. [Sample SCORM course in English](studio/examples/Course-en-SCORM12.zip). [Studio tests and limits](studio/TESTS.md).
 
-**[Спробувати 60 форматів](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [Try 60 learning formats](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [Документація / Guide](docs/site.md)**
+**[Спробувати 67 форматів](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#formats) · [7 лабораторій Studio](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#labs) · [Try 67 learning formats](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en#formats) · [Документація / Guide](docs/site.md)**
 
-Двомовна лабораторія багатокритеріального вибору використовує одну тему для 60 навчальних матеріалів. Кожен має автономну версію, експорт SCORM 1.2 і скіл із шаблоном. Для запуску без мережі збережіть [index.html](index.html) і відкрийте у браузері.
+На головній сторінці можна пройти 60 вправ із багатокритеріального вибору, лабораторію коду T5 та шість дослідницьких вправ. Кожна картка має автономний HTML, експорт SCORM 1.2 і двомовний скіл. Для запуску без мережі збережіть [index.html](index.html) і відкрийте у браузері.
 
-A bilingual decision lab with 60 examples, standalone HTML, SCORM 1.2 and reusable authoring skills. Download [index.html](index.html) for offline use.
+The bilingual gallery includes 60 decision activities, a code lab and six research activities. Each offers standalone HTML, SCORM 1.2 and a reusable authoring skill. Download [index.html](index.html) for offline use.
 
-**[Комплект із 60 двомовних скілів / Authoring bundle](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Самостійна перевірка / Assessment](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#transfer) · [Перевірки / Tests](docs/site.md#development)**
+**[Комплект із 67 двомовних скілів / Authoring bundle](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Самостійна перевірка / Assessment](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#transfer) · [Перевірки / Tests](docs/site.md#development)**
 
 Короткий маршрут для магістрів ІТ займає орієнтовно 21 хвилину. Лекція → тренажер → симуляція → самостійна перевірка. Q1 і Q2 мають окремі критерії заліку. Завершення інших вправ означає участь. Для перевірки результатів дивіться [протокол](docs/retest.md).
 
@@ -40,7 +40,7 @@ A bilingual decision lab with 60 examples, standalone HTML, SCORM 1.2 and reusab
 
 [Каталог із прикладами](docs/catalog.md) · [Правила вибору й SCORM](docs/design.md) · [Наукове обґрунтування](docs/research.md) · [Реєстр JSON](catalog/content-types.json) · [План 60 типів](docs/roadmap-60.md)
 
-> Версія 0.3.0 містить проєктну класифікацію з 5 класів, 14 груп і 67 типів. T5 та шість дослідницьких форматів доступні у Studio. Лабораторія 1.0.0 демонструє 60 типів. Для кожного типу наведено приклад на умовних даних.
+> Версія 0.3.0 містить проєктну класифікацію з 5 класів, 14 груп і 67 типів. Усі 67 прикладів доступні на головній сторінці та у Studio. Для кожного типу наведено приклад на умовних даних.
 
 ## Дерево типів
 

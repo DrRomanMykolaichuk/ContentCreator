@@ -15,6 +15,29 @@ def js(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
+def studio_labs():
+    """Bundle the Studio player without its editor UI or a second copy of media."""
+    web = root / 'studio/web'
+
+    def source(name):
+        return read(web / (name + '.js'))
+
+    # Only the field descriptions are shared with the editor's UI.
+    author = source('author')
+    guidance = author[author.index('function guidance('):author.index('function mediaField(')]
+    shared = [
+        'const readerCSS=' + js(read(web / 'reader.css')),
+        'const labCSS=' + js(read(web / 'lab.css')),
+        guidance,
+        *(source(name) for name in (
+            'base', 'research', 'presets', 'validate', 'lab', 'research-player',
+            'package', 'skills', 'catalog', 'situations', 'audit')),
+    ]
+    return (read(src / 'studio-labs.js')
+            .replace('/* STUDIO_SHARED */', '\n'.join(shared))
+            .replace('/* STUDIO_RUNTIME */', source('runtime')))
+
+
 def build():
     registry = json.loads(read(root / 'catalog/content-types.json'))
     en = json.loads(read(src / 'catalog-en.json'))
@@ -33,10 +56,13 @@ def build():
     script = 'const schemas=' + js(schemas) + '\nconst families=' + js(families) + '\n'
     native = {t['id']: t['name'] for c in registry['classes'] for f in c['families']
               for t in f['types'] if t.get('player') == 'studio'}
-    extra = [{'id': row['code'], 'names': row['names']} for row in
-             json.loads(read(root/'studio/web/items.json')) if row['code'] in native]
-    if {row['id']: row['names'][0] for row in extra} != native:
-        raise ValueError('Studio titles do not match the catalogue')
+    family = {t['id']: f['id'] for c in registry['classes'] for f in c['families']
+              for t in f['types']}
+    items = json.loads(read(root/'studio/web/items.json'))
+    extra = [dict(row, family=family[row['code']]) for row in items if row['code'] in native]
+    if ({row['code']: row['names'][0] for row in extra} != native
+            or len(set(row['id'] for row in items)) != len(family) or len(items) != len(family)):
+        raise ValueError('Studio entries do not match the catalogue')
     script += 'const studioNative=' + js(extra) + '\n'
     media = {
         kind: [f'data:{mime};base64,' + b64encode((src / 'media' / (lang + suffix)).read_bytes()).decode('ascii')
@@ -53,13 +79,14 @@ def build():
     script += 'const authorCheck=' + js(read(src/'author.py')) + '\n'
     script += 'const verifySource=' + js(read(src / 'verify.py')) + '\n'
     script += 'const buildSource=' + js(read(src / 'rebuild.cjs')) + '\n'
-    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'starter', 'content-batch2', 'content-batch2-meta', 'content-batch3-media', 'content-batch3-reading', 'content-batch3-meta', 'content-final-visual', 'content-final-response', 'content-final-sim', 'content-final-project', 'content-final-group', 'content-final-meta', 'metadata', 'export', 'shell'])
+    script += '\n'.join(read(src / (name+'.js')) for name in ['model', 'engine', 'activities', 'practice', 'advanced', 'studio', 'starter', 'content-batch2', 'content-batch2-meta', 'content-batch3-media', 'content-batch3-reading', 'content-batch3-meta', 'content-final-visual', 'content-final-response', 'content-final-sim', 'content-final-project', 'content-final-group', 'content-final-meta', 'metadata', 'export'])
+    script += '\n' + studio_labs() + '\n' + read(src / 'shell.js')
     if '</script' in script.lower():
         raise ValueError('Unescaped script end tag')
     return """<!doctype html>
 <html lang="uk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ContentCreator — інтерактивні навчальні формати багатокритеріального вибору. Interactive learning formats for multi-criteria decisions.">
+<meta name="description" content="ContentCreator — інтерактивні вправи з вибору моделей, програмування та досліджень. Interactive activities for decision making, coding and research.">
 <title>ContentCreator · Decision Lab</title>
 <style id="theme">""" + read(src/'style.css') + """</style>
 </head><body>
