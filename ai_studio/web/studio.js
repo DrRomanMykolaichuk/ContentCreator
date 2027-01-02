@@ -20,7 +20,7 @@ let active='',timer,pilot
 function fail(e){$('alert').hidden=false;$('alert').textContent=e.message;$('alert').scrollIntoView()}
 function show(name){
   clearTimeout(timer)
-  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28','pilot29','pilot30','pilot31','pilot32'])$(id).hidden=id!==name
+  for(const id of ['brief','benchmark','job','alert','trial','calibration','pilot25','pilot26','pilot27','pilot28','pilot29','pilot30','pilot31','pilot32','pilot33'])$(id).hidden=id!==name
   if(name!=='job')active=''
   if(name!=='pilot26'){ $('calibrate26').reset();$('profile26').replaceChildren();$('replay26').reset() }
 }
@@ -528,9 +528,9 @@ function bindReplay(version){
       if(!r.ok)throw Error('Перевірте, чи це повний незмінений журнал серії '+version[0]+'.'+version[1]+'.')
       const link=make('a','Завантажити панель')
       const url=URL.createObjectURL(await r.blob())
-      link.href=url;link.download=['27','28','29','30','31','32'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
+      link.href=url;link.download=['27','28','29','30','31','32','33'].includes(version)?'Review-'+version+'.html':'Readers-'+version+'.zip';link.click()
       setTimeout(()=>URL.revokeObjectURL(url),60000)
-      status.textContent=['27','28','29','30','31','32'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
+      status.textContent=['27','28','29','30','31','32','33'].includes(version)?'Відтворено. Відкрийте Review-'+version+'.html у браузері.':'Готово. Розпакуйте архів і відкрийте Coordinator.html.'
     }catch(error){status.textContent=error.message}
     finally{submit.disabled=false}
   }
@@ -543,6 +543,7 @@ bindReplay('29')
 bindReplay('30')
 bindReplay('31')
 bindReplay('32')
+bindReplay('33')
 const verdict29={OK:'Без зауважень',FALSE:'Суперечність',WEAK:'Стороннє пояснення',AMBIGUOUS:'Дві правильні відповіді',UNSURE:'Потрібне уточнення'}
 const route29={keep:'Зберегти початковий текст',hold:'Залишити на уточнення',candidate:'Кандидат на заміну',rollback:'Відхилити правку'}
 const names29={options:'Перевірка альтернатив',facts:'Пошук суперечності',focus:'Перевірка теми'}
@@ -643,8 +644,44 @@ function reviewHeadline(s,version){
   root.replaceChildren(grid,make('p',status,v.accepted?'info':'warning'),make('p',outcome,joint.accepted?'info':'warning'),panel)
 }
 
+function summary33(s){
+  const root=$('overview33'),grid=make('div',null,'summary29')
+  for(const [name,method] of [['3.0','baseline_panel'],['3.1','panel31'],['3.2','panel32'],['3.3','decision']]){
+    const result=s.scores[method],tile=make('div',null,'panel')
+    tile.append(make('small','Точні рішення · '+name),make('b',result.exact+' / 120'),
+      make('small','Зупинено дефектних '+result.stopped+'/90 · хибних зупинок '+result.false_holds+'/30'))
+    grid.append(tile)
+  }
+  const passed=s.scores.decision.accepted,more=make('details')
+  more.append(make('summary','Як призначено арбітрів і перевірено правки'))
+  for(const [role,label,total] of [['answers','Відповіді',24],['explanation','Пояснення',36]]){
+    const fit=s.fit.specialists[role],scores=Object.entries(fit.scores).map(([m,c])=>m+' · '+Object.values(c).reduce((x,y)=>x+y,0)+'/'+total)
+    more.append(make('h3',label+' → '+fit.model),make('p',scores.join(' / ')),make('p','Карток із запитом до арбітра — '+s.arbitration.tasks[role]))
+  }
+  const r=s.repairs
+  more.append(make('p','Спроб правки — '+r.written+'. Повторних перевірок цілої картки — '+r.full_checked+'. Додатково відхилено — '+r.full_veto+'. Кандидатів — '+(r.routes.candidate||0)+'. Автоматичних замін немає.'))
+  root.replaceChildren(grid,make('p',(passed?'Усі три умови 3.3 виконано. ':'Версія 3.3 експериментальна. ')+
+    'Пороги — від 108 точних рішень, від 88 зупинених дефектів і до двох хибних зупинок.',passed?'info':'warning'),more)
+  for(const [name,v] of Object.entries(r.full_votes)){
+    if(r.full_checked&&!v.FIRST&&!v.SECOND)root.append(make('p',
+      'У серії з '+r.full_checked+' правок '+name+' жодного разу не вибрала єдиної відповіді під час повної перевірки. Усі пропозиції відхилено.','warning'))
+  }
+}
+
+const choices33={FIRST:'лише A',SECOND:'лише B',BOTH:'обидві',NEITHER:'жодна',BAD_EXPLANATION:'помилка пояснення',TRUE:'підтверджено',FALSE:'суперечність',UNRELATED:'інша тема'}
+function audit33(root,d){
+  const x=d.audit33
+  const quantity={equal:'збіг',distinct:'числа різні, одиниці однакові',unknown:'простого числового порівняння немає'}
+  root.append(make('h3','Арбітраж 3.3'),make('p','Перевірка відповідей · '+quantity[x.relation]+'. Самого сигналу про схожість недостатньо.'))
+  for(const [role,label] of [['answers','Відповіді'],['explanation','Пояснення']]){
+    const vote=x.referees[role]
+    root.append(make('p',label+' · '+(vote?vote.model+' → '+choices33[vote.value]:'додатковий голос не потрібен')))
+  }
+  if(x.conflicts.some(Boolean))root.append(make('p','Виявлено формальну суперечність у поясненні.','warning'))
+}
+
 function reviewCard(d,version){
-  const current=version==='32',split=current||version==='31'
+  const adaptive=version==='33',current=adaptive||version==='32',split=current||version==='31'
   const root=$('output'+version)
   root.replaceChildren(make('h2','Знайдене правило'),make('blockquote',d.evidence.text))
   if(!d.evidence.unique){
@@ -670,7 +707,7 @@ function reviewCard(d,version){
     return box
   }
   const grid=make('div',null,'cols29')
-  const comparison=current?[['3.1',d.panel31],['3.2',d.decision]]:split?[['3.0',d.baseline_panel],['3.1',d.decision]]:[['2.9',d.baseline],['3.0',d.decision]]
+  const comparison=adaptive?[['3.0',d.baseline_panel],['3.1',d.panel31],['3.2',d.panel32],['3.3',d.decision]]:current?[['3.1',d.panel31],['3.2',d.decision]]:split?[['3.0',d.baseline_panel],['3.1',d.decision]]:[['2.9',d.baseline],['3.0',d.decision]]
   for(const [label,kind] of comparison){
     const tile=make('div',null,'panel')
     tile.append(make('small',(split?'Спільне рішення ':'Первинне рішення ')+label),make('h3',verdict[kind]))
@@ -679,18 +716,20 @@ function reviewCard(d,version){
   if(split&&!current)root.append(make('p','Gemma 4 до уточнення · '+verdict[d.primary]+'. Повторно перевірено спірних частин і відповідей — '+Object.keys(d.checks).length+'.'))
   if(current){
     const x=d.review,flags={negation:'змінено заперечення',order:'інший порядок операндів',operator:'інша дія',value:'неправильне значення',undefined:'невизначена дія'}
-    root.append(grid,make('p','Порівняння відповідей · '+(x.pair==='SAME'?'зміст однаковий':'зміст різний')+'. Тема пояснення · '+(x.off_topic?'стороння':'відповідає запитанню')+'.'),
+    root.append(grid,make('p',(adaptive?'Сигнали 3.2 · ':'')+'Порівняння відповідей · '+(x.pair==='SAME'?'зміст однаковий':'зміст різний')+'. Тема пояснення · '+(x.off_topic?'стороння':'відповідає запитанню')+'.'),
       make('h3','Пояснення в контексті'),make('blockquote',d.task.feedback))
-    if(d.decision!==d.without_pair)root.append(make('p','Модель визнала відповіді рівнозначними. Перевірте їх окремо перед заміною. Без пріоритету цієї оцінки висновок був би «'+verdict[d.without_pair]+'».','warning'))
+    if(adaptive)audit33(root,d)
+    if(!adaptive&&d.decision!==d.without_pair)root.append(make('p','Модель визнала відповіді рівнозначними. Перевірте їх окремо перед заміною. Без пріоритету цієї оцінки висновок був би «'+verdict[d.without_pair]+'».','warning'))
     if(x.off_topic)root.append(make('p','Поділ для 3.2 пропущено через невідповідність темі.'))
     else d.parts.forEach((part,i)=>root.append(make('p',part+' — '+word[x.context['claim'+i]]+(x.conflicts[i]?' · перевірка за правилом — '+flags[x.conflicts[i]]:''),x.conflicts[i]?'warning':'')))
-    root.append(make('p','Без формальних правил · '+verdict[d.without_rules]+'. Арбітр · '+(d.selected||'немає допуску')+'.'),evidence(d))
+    if(adaptive)root.append(evidence(d))
+    else root.append(make('p','Без формальних правил · '+verdict[d.without_rules]+'. Арбітр · '+(d.selected||'немає допуску')+'.'),evidence(d))
   }else root.append(grid,make('p',d.selected?'Арбітр · '+d.selected+' — '+verdict[d.independent]:'Арбітр не пройшов калібрування.'),evidence(d))
   for(const [i,a] of d.attempts.entries()){
     const box=make('div',null,'panel')
     box.append(make('small','Спроба '+(i+1)+' · '+(a.field==='feedback'?'Пояснення':'Неключова відповідь')),make('h3',a.text))
     const checks={...guard29,repeated:'Повтор попередньої спроби.',multiple:'Кілька речень замість одного.'}
-    box.append(make('p',checks[a.guard]),make('p','Основне рішення · '+(verdict[a.primary]||'—')+' / Арбітр · '+(verdict[a.independent]||'—')))
+    box.append(make('p',checks[a.guard]),make('p','Основне рішення · '+(verdict[a.primary]||'—')+(adaptive?' / Другий рецензент · ':' / Арбітр · ')+(verdict[a.independent]||'—')))
     if(split){
       const source={SUPPORTED:'підтверджено',REFUTED:'спростовано',UNKNOWN:'недостатньо даних'}
       const stop={fact:'Виявлено змістову суперечність.',candidate:'Усі умови допуску виконано.',protected:'Зауваження до незмінного поля.',exhausted:'Цитати вичерпано.',cycle:'Текст повторився.',limit:'Вичерпано три спроби.'}
@@ -700,6 +739,11 @@ function reviewCard(d,version){
     if(current&&a.field==='distractor'){
       const votes=Object.entries(a.screen).map(([m,v])=>m+' — '+(v==='PLAUSIBLE'?'правдоподібно':'відхилено'))
       box.append(make('p','Довжина · '+(a.shape?'зіставна':'неприйнятна')+'. '+(votes.join('. ')||'Оцінювання пропущено.'),a.credible?'info':'warning'))
+    }
+    if(adaptive&&a.full_pass!==null){
+      const readings=Object.entries(a.full).map(([model,answer])=>model+' → '+choices33[answer])
+      box.append(make('p','Ціла картка · '+readings.join(' / '),a.full_pass?'info':'warning'))
+      if(!a.full_pass)box.append(make('p','Для повної картки бракує двох підтверджень. Заміну відхилено.'))
     }
     if(Object.keys(a.votes).length)box.append(evidence(a))
     root.append(box)
@@ -766,6 +810,7 @@ function bindReview(version,headline,render){
   })
 }
 bindReview('29',headline29,render29)
+bindReview('33',summary33,d=>reviewCard(d,'33'))
 for(const v of ['30','31','32'])bindReview(v,s=>reviewHeadline(s,v),d=>reviewCard(d,v))
 const status28={OK:'Без зауважень',FALSE:'Змістова суперечність',AMBIGUOUS:'Дві правильні відповіді',WEAK:'Пояснення про іншу тему',UNSURE:'Недостатньо узгоджених доказів'}
 const advice28={

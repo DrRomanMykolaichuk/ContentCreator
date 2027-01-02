@@ -47,6 +47,7 @@ from .study29.live import (
 from .study30 import live as study30
 from .study31 import live as study31
 from .study32 import live as study32
+from .study33 import live as study33
 from .workflow import compose, design, review, revise_id
 
 WEB = Path(__file__).parent / "web"
@@ -344,6 +345,21 @@ def create_app(home=None, port=PORT):
             media_type="text/html",
             headers={"Content-Disposition": f'attachment; filename="Review-{number}.html"'},
         )
+
+    @app.get("/api/study33")
+    def arbitrated_overview():
+        return study33.overview()
+
+    @app.post("/api/study33/diagnose")
+    def arbitrated_card(card: Card29 | Search29):
+        return local_diagnosis(study33.diagnose, card)
+
+    @app.post("/api/study33/replay")
+    def replay_arbitrated(log: dict):
+        from .study33.kit import page
+        from .study33.report import replay
+
+        return review_download(log, "3.3", replay, page)
 
     @app.get("/api/study32")
     def contextual_overview():

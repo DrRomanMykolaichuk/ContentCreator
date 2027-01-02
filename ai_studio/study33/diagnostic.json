@@ -1,0 +1,59 @@
+{
+  "judges": {
+    "gemma4:latest": {
+      "exact": 26,
+      "controls": 6,
+      "confusion": {
+        "FIRST": {
+          "FIRST": 1,
+          "BAD_EXPLANATION": 4,
+          "NEITHER": 1
+        },
+        "SECOND": {
+          "SECOND": 5,
+          "BAD_EXPLANATION": 1
+        },
+        "BOTH": {
+          "FIRST": 6,
+          "BAD_EXPLANATION": 2,
+          "SECOND": 1,
+          "NEITHER": 2,
+          "BOTH": 1
+        },
+        "BAD_EXPLANATION": {
+          "SECOND": 4,
+          "BAD_EXPLANATION": 19,
+          "FIRST": 1
+        }
+      }
+    },
+    "mistral:7b": {
+      "exact": 12,
+      "controls": 0,
+      "confusion": {
+        "FIRST": {
+          "BOTH": 6
+        },
+        "SECOND": {
+          "BOTH": 4,
+          "NEITHER": 2
+        },
+        "BOTH": {
+          "BOTH": 12
+        },
+        "BAD_EXPLANATION": {
+          "BOTH": 19,
+          "NEITHER": 5
+        }
+      }
+    }
+  },
+  "usage": {
+    "calls": 96,
+    "retries": 0,
+    "seconds": 737.183,
+    "input_tokens": 13931,
+    "output_tokens": 588
+  },
+  "journal": "ae316097bdf9093e4fd45f690b651a314613957fcdf421941012f76ca9ac492c"
+}
