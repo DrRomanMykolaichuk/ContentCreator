@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Studio 3.3 · Незалежний арбітраж</title>
+<style>
+__CSS__
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#methods .bar{grid-template-columns:42px 1fr 107px}
+#methods .bar b{text-align:right}
+#methods .track{height:14px;border-radius:4px;overflow:hidden}
+#methods .track div{height:100%}
+.panel h2:first-child{margin-top:0}
+#reportState{margin:14px 0}
+#case{min-width:0}
+#record{word-break:break-word}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{padding:7px 11px;border-radius:7px;background:#edf3f7;font-size:14px}
+@media(max-width:700px){.grid,.options{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 12px}.panel{padding:16px}nav{flex-wrap:wrap}nav select{flex-basis:100%}}
+</style></head>
+<body>
+<header><div class="wrap"><div><b>3.3</b> ContentCreator · AI Studio</div><a href="#card">Перейти до карток ↓</a></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="kicker">Локальна Ollama · парне порівняння</div>
+<h1>Як змінилися рішення рецензентів?</h1>
+<p class="lead">Ті самі 120 карток пройшли чотири процедури до редагування. У кожній із 30 груп є контроль, суперечність, дві правильні відповіді та стороннє пояснення. Еталони задано синтетично, без людської експертизи.</p>
+</section>
+<section class="panel">
+<div class="grid">
+<div><h2>Точні рішення</h2><div id="methods"></div><p class="muted">Збіг з еталоном, включно з видом дефекту. Невизначеність зупиняє картку й не зараховується як точний висновок.</p></div>
+<div><h2>Приймання 3.3</h2><div id="criteria"></div><div id="reportState"></div></div>
+</div>
+<details open><summary>Порівняння чотирьох процедур</summary><div id="scores"></div></details>
+<details><summary>Діагнози, мови та невизначеність</summary>
+<div id="strata"></div><p>Для різниці кількості точних рішень повторно вибирали цілі групи з поверненням 10 000 разів. Подано центральні 95% різниць. У мовних частинах різні теми, тому ці результати не ізолюють вплив мови.</p><div id="pairs"></div>
+</details>
+</section>
+<section class="panel"><h2>Кому передано спірні випадки?</h2><div id="roles"></div>
+<p class="muted">Склад основної панелі визначено на окремих 48 прикладах. Додаткову модель для кожної ролі обрано за кількістю точних відповідей. Рецензенти змін не бачать попереднього рішення.</p></section>
+<section id="card" class="panel">
+<div class="kicker">Перевірка окремих рішень</div>
+<h2>Від правила до правки</h2>
+<div class="filters">
+<label>Мова<select id="language"><option value="">Обидві</option><option value="uk">Українська</option><option value="en">Англійська</option></select></label>
+<label>Еталон<select id="truth"><option value="">Усі класи</option></select></label>
+<label>Завершення<select id="route"><option value="">Усі рішення</option></select></label>
+<label>Зріз<select id="subset"><option value="">Усі картки</option><option value="wrong">Неточний висновок</option><option value="miss">Пропущений дефект</option><option value="blocked">Хибна зупинка</option><option value="changed">Зміна проти 3.2</option><option value="arb">Спір передано арбітру</option><option value="veto">Додаткове вето</option></select></label>
+</div>
+<div class="flex"><span id="matched" role="status"></span><button type="button" id="reset">Скинути фільтри</button></div>
+<nav><button id="prev">← Назад</button><select id="case" aria-label="Картка"></select><button id="next">Далі →</button></nav>
+<div id="record" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>Що сталося з правками?</h2><div id="rounds"></div>
+<p class="muted">Заміни запропоновано тільки на копіях. Навіть два позитивні висновки не доводять педагогічної ефективності. Курс і SCORM залишились без змін.</p></section>
+<footer><div id="usage"></div><small id="journal"></small></footer>
+</main>
+<script type="application/json" id="data">__RESULT__</script>
+<script>__SCRIPT__</script>
+</body></html>
