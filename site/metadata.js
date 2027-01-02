@@ -168,6 +168,7 @@ const evidence=[
 const sourceLinks=column(9).map(i=>evidence[i])
 const research=rules.map((v,i)=>v.map((x,l)=>x+' '+pitfalls[i][l]))
 function studentPlan(i,j){
+ if(studioCards.has(i))return studioCards.get(i).item.profile[j]
  const profile=authorProfiles[ids[i]]
  return [j?'Use data tools to solve and independently verify both answers first. Keep lesson minutes separate from limits and units.':'Спершу перевір інструментами обидва рішення. Відділи час заняття від обмежень задачі та їхніх одиниць.',
  profile[j],

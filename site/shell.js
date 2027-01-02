@@ -61,6 +61,20 @@ function art(i){
    ][topicCard]
  }
  const medium=codes[i]
+ if(studioCards.has(i)){
+   const paper=rect(113,20,145,111,'white',12)
+   const tick=(x,y)=>circle(x,y,19,lime)+line('M'+(x-9)+' '+y+'l7 7 12-15',ink,4)
+   const arrows=line('M112 77h54m28 0h56 M154 67l12 10-12 10m84-20 12 10-12 10',ink,3)
+   s=({
+     T5:paper+rect(113,20,145,24,blue,8)+circle(127,32,4,lime)+line('M155 69l-17 16 17 16 M214 69l17 16-17 16 M192 60l-15 50',ink,5),
+     T6:rect(105,25,139,76,'white',16)+line('M126 49h92 M126 65h51 M126 81h37')+rect(181,70,93,51,blue,14)+[208,227,246].map(x=>circle(x,95,5,lime)).join(''),
+     W5:paper+line('M134 45h94 M134 66h48 M134 87h52 M134 108h39')+circle(223,82,32,lime)+line('M245 107l22 22 M207 81l12 12 21-25',ink,5),
+     T7:paper+line('M132 48h42 M132 69h20 M132 90h31 M132 111h78')+rect(180,35,60,48,blue,8)+line('M210 44v17 M210 70v1','white',5)+tick(237,105),
+     E5:line('M106 28v97h161',ink,3)+[47,80,29].map((h,j)=>rect(126+j*45,125-h,24,h,j===1?blue:'white',4)).join('')+line('M137 63l46-35 45 51',ink,3)+circle(137,63,7,lime)+circle(183,28,7,lime)+circle(228,79,7,lime),
+     T8:arrows+rect(81,59,36,36,'white')+rect(168,59,36,36,blue)+tick(268,77)+line('M99 47v-19h87v19 M186 107v19h82v-19'),
+     K5:rect(101,36,87,71,blue,10)+rect(118,21,125,90,'white')+line('M139 42h84 M139 54h56')+rect(101,68,164,66,lime,12)+tick(233,101)
+   })[medium]
+ }
  if(['M1','M2','M3','M4','P3','P4','P5'].includes(medium)){
    const bars=[18,43,69,27,56,40,20].map((h,j)=>rect(109+22*j,76-h/2,12,h,j%2?blue:lime,5)).join('')
    const screen=rect(107,20,155,108,'white')+line('M122 111H246',ink,3)
@@ -94,10 +108,10 @@ function art(i){
  return '<svg viewBox="0 0 370 152" aria-hidden="true"><g stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round">'+s+'</g></svg>'
 }
 function navigation(){
- by('nav').innerHTML=[['formats',t('Формати','Formats')],['catalog',t('Каталог','Catalogue')],['create',t('Створити','Create')],['about',t('Про проєкт','About')]].map(([id,title])=>'<a href="#'+id+'" '+(route()===id||id==='formats'&&ids.includes(route())?'aria-current="page"':'')+'>'+title+'</a>').join('')
+ by('nav').innerHTML=[['formats',t('Формати','Formats')],['catalog',t('Каталог','Catalogue')],['create',t('Створити','Create')],['about',t('Про проєкт','About')]].map(([id,title])=>'<a href="#'+id+'" '+(route()===id||id==='formats'&&(ids.includes(route())||route()==='labs')?'aria-current="page"':'')+'>'+title+'</a>').join('')
  document.documentElement.lang=lang;by('skip').textContent=t('До змісту','Skip to content')
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
- by('footer').innerHTML='<span>ContentCreator · '+t('Багатокритеріальний вибір','Multi-criteria decision making')+'</span><a href="'+repo+'" target="_blank" rel="noopener">'+t('Вихідний код на GitHub','Source on GitHub')+' →</a>'
+ by('footer').innerHTML='<span>ContentCreator · '+t('Інтерактивна лабораторія','Interactive lab')+'</span><a href="'+repo+'" target="_blank" rel="noopener">'+t('Вихідний код на GitHub','Source on GitHub')+' →</a>'
 }
 function dataPreview({plot,range,input,root,best,rows,quality,unit}){
  const ms=session.limit||spec.practiceCap
@@ -114,7 +128,8 @@ const finalTracks=[
  ['A1','A4','A5','A6'],['R4','T3','T4','F1','F3'],['E3'],['Q3','K3','G1','G2','G3','G4']
 ]
 finalTracks.forEach((group,i)=>paths[i].push(...group.map(code=>codes.indexOf(code)).filter(n=>n>=0)))
-const tracks=()=>[t('Розібратися','Explore'),t('Практикувати','Practise'),t('Експериментувати','Experiment'),t('Обґрунтувати','Justify')]
+paths.push([...studioCards.keys()])
+const tracks=()=>[t('Розібратися','Explore'),t('Практикувати','Practise'),t('Експериментувати','Experiment'),t('Обґрунтувати','Justify'),t('Лабораторії Studio','Studio labs')]
 const showScore=k=>session[k]?.done?session[k].score+'/100 · '+(session[k].passed?t('залік','passed'):t('повторити','retry')):'—'
 function cards(){
  const count=ids.filter(id=>session[id]?.done).length
@@ -123,27 +138,40 @@ function cards(){
  const filters='<div id="tracks" class="picks">'+[t('Усі','All'),...tracks()].map((v,k)=>'<button data-track="'+k+'" class="chip">'+v+' · '+(k?paths[k-1].length:ids.length)+'</button>').join('')+'</div>'
  return '<section class="section" id="show"><div class="row"><h2>'+t('Оберіть формат','Choose a format')+'</h2>'+progress+'</div>'+filters+'<div class="cards">'+ids.map((id,i)=>{
  const done=session[id]?.done,passed=session[id]?.passed
- return '<a class="card" href="#'+id+'"><div class="visual" style="--tone:'+colors[i%colors.length]+'"><span class="num">'+serial(i)+'</span>'+art(i)+'</div><div class="cardbody"><h3>'+tr(names[i])+'</h3><p>'+tr(desc[i])+'</p><div class="cardfoot"><span class="'+(done?(passed===false?'done retry':'done'):'')+'">'+(done?(passed==null?'✓ '+t('Виконано','Done'):showScore(id)):minutes[i]+t(' хв',' min'))+'</span><span>'+t('Відкрити','Open')+' →</span></div></div></a>'
+ return '<a class="card'+(studioCards.has(i)?' studio-card':'')+'" data-code="'+codes[i]+'" href="#'+id+'"><div class="visual" style="--tone:'+colors[i%colors.length]+'"><span class="num">'+serial(i)+(studioCards.has(i)?' · '+codes[i]:'')+'</span>'+art(i)+'</div><div class="cardbody"><h3>'+tr(names[i])+'</h3><p>'+tr(desc[i])+'</p><div class="cardfoot"><span class="'+(done?(passed===false?'done retry':'done'):'')+'">'+(done?(passed==null?'✓ '+t('Виконано','Done'):showScore(id)):minutes[i]+t(' хв',' min'))+'</span><span>'+t('Відкрити','Open')+' →</span></div></div></a>'
  }).join('')+'</div></section>'
 }
 function changeTrack(n){
- session.track=n
  document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.track===n)))
  document.querySelectorAll('#show .card').forEach((a,i)=>a.hidden=!!n&&!paths[n-1].includes(i))
 }
 function home(){
- main.innerHTML='<section class="hero"><div><div class="eyebrow">'+t('Багатокритеріальний вибір','Multi-criteria decision making')+'</div><h1>'+t('Одна тема.','One topic.')+' <br><span>'+t('Форматів: ','Formats: ')+ids.length+'.'+'</span></h1><p class="intro">'+t('Яку ШІ-модель обрати для перевірки робіт, якщо важливі і якість, і швидкість? Спробуйте різні способи вибору й перевірте себе на нових даних.','Which AI model should grade assignments when both quality and speed matter? Explore the trade-offs and test yourself on fresh data.')+'</p><div class="picks"><a class="primary" href="#lecture">'+t('Почати з лекції','Start the lecture')+' →</a><a href="#formats" class="secondary">'+t('Усі формати','All formats')+'</a></div></div><div class="showcase" id="preview"></div></section>'+cards()+'<div class="panel spread"><div><h2>'+t('Хочете створити власний матеріал?','Ready to create your own activity?')+'</h2><p>'+t('Оберіть формат, налаштуйте завдання та завантажте готовий приклад і скіл для адаптації.','Choose a format, customise the brief and download a working example and a skill for adaptation.')+'</p></div><a href="#create" class="primary">'+t('Для викладача','For educators')+' →</a></div><small>'+dataLabel()+' · '+t('Прогрес зберігається у відкритій вкладці до перезавантаження.','Progress lasts until you reload this tab.')+'</small>'
+ const labsOnly=route()==='labs'
+ main.innerHTML='<section class="hero"><div><div class="eyebrow">'+t('Інтерактивна лабораторія','Interactive lab')+'</div><h1>'+t('Навчання','Learning')+' <br><span>'+t('у '+ids.length+' форматах','in '+ids.length+' formats')+'</span></h1><p class="intro">'+t('Оберіть ШІ-модель за якістю та швидкістю, перевірте код або проведіть власний експеримент. Кожна картка відкриває вправу.','Compare AI models by quality and speed, test code or run an experiment. Each card opens a hands-on activity.')+'</p><div class="picks"><a class="primary" href="#lecture">'+t('Почати з лекції','Start the lecture')+' →</a><a href="#formats" class="secondary">'+t('Усі формати','All formats')+'</a><a class="secondary" href="#labs">'+t('Лабораторії Studio','Studio labs')+' · '+studioCards.size+'</a></div></div><div class="showcase" id="preview"></div></section>'+cards()+'<div class="panel spread"><div><h2>'+t('Хочете створити власний матеріал?','Ready to create your own activity?')+'</h2><p>'+t('Оберіть формат, налаштуйте завдання та завантажте готовий приклад і скіл для адаптації.','Choose a format, customise the brief and download a working example and a skill for adaptation.')+'</p></div><a href="#create" class="primary">'+t('Для викладача','For educators')+' →</a></div><small>'+dataLabel()+' · '+t('Прогрес зберігається у відкритій вкладці до перезавантаження.','Progress lasts until you reload this tab.')+'</small>'
  if(location.protocol!=='file:')main.querySelector('.hero .picks').insertAdjacentHTML('beforeend','<a class="secondary" href="studio.html?lang='+lang+'&amp;course=demo">'+t('Зібрати курс','Build a course')+' →</a><a class="secondary" href="studio.html?lang='+lang+'&amp;course=source">'+t('Studio 1.3 · Курс із джерела','Studio 1.3 · Course from source')+' →</a>')
  if(location.protocol!=='file:')main.querySelector('.hero .picks').insertAdjacentHTML('beforeend','<a class="secondary" href="studio.html?lang='+lang+'&amp;course=research">'+t('Дослідницький практикум','Research labs')+' →</a>')
- changeTrack(session.track||0)
- by('tracks').onclick=e=>{if(e.target.dataset.track)changeTrack(+e.target.dataset.track)}
+ changeTrack(labsOnly?paths.length:history.state?.track||0)
+ by('tracks').onclick=e=>{
+   if(!e.target.dataset.track)return
+   const n=+e.target.dataset.track
+   changeTrack(n)
+   // Keep the selected filter on Back. Only the labs have a dedicated link.
+   const url=new URL(location.href)
+   if(n===paths.length)url.hash='labs'
+   else if(route()==='labs')url.hash='formats'
+   history.replaceState({track:n},'',url)
+ }
  runModule(by('preview'),lang,dataPreview,null,()=>{})
 }
 function resources(i,extra=true){
- return '<aside class="sheet"><h2>'+t('Для викладача','For educators')+'</h2><p>'+tr(outcomes[i])+'</p><hr><div class="label">'+t('Завантажити приклад','Download example')+' · '+lang.toUpperCase()+'</div>'+[['html',t('Автономний HTML','Offline HTML'),'.html'],['scorm','SCORM 1.2','.zip'],['skill',t('Скіл UK + EN','Skill UK + EN'),'.zip']].map(([key,title,ext])=>'<button class="asset" data-file="'+key+'">'+title+'<span>↓ '+ext+'</span></button>').join('')+'<details><summary>'+t('Як використовувати','How to use')+'</summary><p>'+t('HTML працює у браузері. Завантажте ZIP SCORM у LMS без розпакування. Скіл містить обидві мови, вихідні файли, перевірку й команду складання. Розпакуйте його та відкрийте папку в середовищі з підтримкою Agent Skills.','Open HTML in a browser. Import the SCORM ZIP into your LMS as is. Each bilingual skill contains source files, examples, a build script and an independent check. Extract it and use the folder in an Agent Skills environment.')+'</p></details>'+(extra?'<a href="#create/'+ids[i]+'" class="primary">'+t('Змінити тему','Change topic')+' →</a><button class="link" id="quick">'+t('Скопіювати промпт','Copy prompt')+'</button><div id="feedback" role="status"></div>':'')+'<a class="link" href="'+repo+'/tree/main/site" target="_blank" rel="noopener">'+t('Вихідний код','Source files')+' →</a></aside>'
+ const how=studioCards.has(i)
+  ?t('HTML відкривається у браузері. Імпортуйте ZIP SCORM у LMS без розпакування. Для адаптації розпакуйте скіл і відкрийте у Studio копію references/uk.json або references/en.json.','Open the HTML in a browser. Import the SCORM ZIP into your LMS as is. To adapt the exercise, extract the skill and open a copy of references/en.json or references/uk.json in Studio.')
+  :t('HTML працює у браузері. Завантажте ZIP SCORM у LMS без розпакування. Скіл містить обидві мови, вихідні файли, перевірку й команду складання. Розпакуйте його та відкрийте папку в середовищі з підтримкою Agent Skills.','Open HTML in a browser. Import the SCORM ZIP into your LMS as is. Each bilingual skill contains source files, examples, a build script and an independent check. Extract it and use the folder in an Agent Skills environment.')
+ return '<aside class="sheet"><h2>'+t('Для викладача','For educators')+'</h2><p>'+tr(outcomes[i])+'</p><hr><div class="label">'+t('Завантажити приклад','Download example')+' · '+lang.toUpperCase()+'</div>'+[['html',t('Автономний HTML','Offline HTML'),'.html'],['scorm','SCORM 1.2','.zip'],['skill',t('Скіл UK + EN','Skill UK + EN'),'.zip']].map(([key,title,ext])=>'<button class="asset" data-file="'+key+'">'+title+'<span>↓ '+ext+'</span></button>').join('')+'<details><summary>'+t('Як використовувати','How to use')+'</summary><p>'+how+'</p></details>'+(extra?'<a href="#create/'+ids[i]+'" class="primary">'+t('Змінити тему','Change topic')+' →</a><button class="link" id="quick">'+t('Скопіювати промпт','Copy prompt')+'</button><div id="feedback" role="status"></div>':'')+'<a class="link" href="'+repo+'/tree/main/'+(studioCards.has(i)?'studio/web':'site')+'" target="_blank" rel="noopener">'+t('Вихідний код','Source files')+' →</a></aside>'
 }
 function brief(i){
- return promptFor(i,lang,tr(titlePair),tr(audiencePair),minutes[i],tr(outcomes[i]).split('. ')[0])
+ const sample=labsExample(i)
+ return promptFor(i,lang,sample?.title||tr(titlePair),sample?.audience||tr(audiencePair),minutes[i],tr(outcomes[i]).split('. ')[0])
 }
 async function copyText(text){
  try{await navigator.clipboard.writeText(text);by('feedback').textContent=t('Промпт скопійовано.','Prompt copied.')}
@@ -156,11 +184,22 @@ function bindFiles(i){
  })
  if(by('quick'))by('quick').onclick=()=>copyText(brief(i))
 }
+function labsExample(i){
+ return studioCards.has(i)?tr(studioCards.get(i).examples):null
+}
 function modulePage(i){
- const id=ids[i],link=ids[i+1]||'formats'
- main.innerHTML='<div class="pagehead"><a class="back" href="#formats">← '+t('Усі формати','All formats')+'</a><div class="eyebrow">'+serial(i)+' / '+ids.length+' · '+codes[i]+' · '+minutes[i]+t(' хв',' min')+'</div><h1>'+tr(names[i])+'</h1><p>'+tr(titlePair)+' · '+dataLabel()+'</p></div><div class="lab"><div><div id="run"></div><div class="under"><details><summary>'+t('Педагогічний задум і джерело','Instructional rationale and source')+'</summary><p>'+tr(research[i])+' <a class="link" target="_blank" rel="noopener" href="'+sourceLinks[i][1]+'">'+sourceLinks[i][0]+' →</a></p></details><div class="row"><a class="link" href="#'+(ids[i-1]||'home')+'">← '+(i?tr(names[i-1]):t('Головна','Home'))+'</a><a class="link" href="#'+link+'">'+(i===ids.length-1?t('Усі формати','All formats'):tr(names[i+1]))+' →</a></div></div></div>'+resources(i)+'</div>'
+ const id=ids[i],link=ids[i+1]||'formats',example=labsExample(i)
+ const context=example?example.title:tr(titlePair)
+ const details=example?'':'<details><summary>'+t('Педагогічний задум і джерело','Instructional rationale and source')+'</summary><p>'+tr(research[i])+' <a class="link" target="_blank" rel="noopener" href="'+sourceLinks[i][1]+'">'+sourceLinks[i][0]+' →</a></p></details>'
+ main.innerHTML='<div class="pagehead"><a class="back" href="#formats">← '+t('Усі формати','All formats')+'</a><div class="eyebrow">'+serial(i)+' / '+ids.length+' · '+codes[i]+' · '+minutes[i]+t(' хв',' min')+'</div><h1>'+tr(names[i])+'</h1><p>'+context+' · '+dataLabel()+'</p></div><div class="lab"><div><div id="run"></div><div class="under">'+details+'<div class="row"><a class="link" href="#'+(ids[i-1]||'home')+'">← '+(i?tr(names[i-1]):t('Головна','Home'))+'</a><a class="link" href="#'+link+'">'+(i===ids.length-1?t('Усі формати','All formats'):tr(names[i+1]))+' →</a></div></div></div>'+resources(i)+'</div>'
  if(location.protocol!=='file:')main.querySelector('.sheet')?.insertAdjacentHTML('afterbegin','<a class="primary" href="studio.html?lang='+lang+'&amp;course=source">'+t('Studio 1.3 · Курс із джерела','Studio 1.3 · Course from source')+'</a><a class="secondary" href="studio.html?lang='+lang+'&amp;format='+codes[i]+'">'+t('Редагувати у Studio','Edit in Studio')+' →</a>')
  bindFiles(i)
+ if(example){
+   const host=by('run')
+   host.className='activity studio-demo'
+   labs.mount(host,example,s=>{session[id]=s})
+   return
+ }
  runModule(by('run'),lang,modules[i],session[id],s=>{session[id]=s
    if(id!=='transfer'&&s.done&&!by('toExam'))by('run').insertAdjacentHTML('afterend','<a class="examlink" id="toExam" href="#transfer">'+t('Перевірити себе на нових даних','Test yourself on fresh data')+' →</a>')
    if(!s.done)by('toExam')?.remove()
@@ -168,18 +207,17 @@ function modulePage(i){
 }
 function catalog(){
  const linked=location.protocol!=='file:'
- const groups=families.map(f=>({...f,items:linked?[...f.items,...studioNative.filter(x=>x.id.startsWith(f.code))]:f.items}))
+ const groups=families
  const total=groups.reduce((n,f)=>n+f.items.length,0)
- main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator · 0.3.0</div><h1>'+t('Каталог типів контенту','Content type catalogue')+'</h1><p>'+t('60 типів у 14 групах. Робочих прикладів: '+ids.length+'.','60 types in 14 groups. '+ids.length+' have working examples.')+'</p></div><div class="filterbar"><input id="query" type="search" aria-label="'+t('Пошук','Search')+'" placeholder="'+t('Пошук за назвою або кодом','Search by title or code')+'"><select id="only" aria-label="'+t('Доступність','Availability')+'"><option value="all">'+t('Усі типи','All types')+'</option><option value="demo">'+t('Із демонстрацією','With examples')+'</option></select></div><div id="matches" role="status"></div><div id="groups" class="cards under"></div>'
- main.querySelector('.pagehead p').textContent=total+t(' типів у 14 групах',' types in 14 groups')+(linked?' · '+studioNative.length+t(' у редакторі Studio',' in the Studio editor'):'')
+ main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator · 0.3.0</div><h1>'+t('Каталог типів контенту','Content type catalogue')+'</h1><p>'+total+t(' форматів у ',' formats in ')+groups.length+t(' групах',' groups')+'</p></div><div class="filterbar"><input id="query" type="search" aria-label="'+t('Пошук','Search')+'" placeholder="'+t('Пошук за назвою або кодом','Search by title or code')+'"><select id="only" aria-label="'+t('Доступність','Availability')+'"><option value="all">'+t('Усі типи','All types')+'</option><option value="demo">'+t('Із демонстрацією','With examples')+'</option></select></div><div id="matches" role="status"></div><div id="groups" class="cards under"></div>'
  if(linked)main.querySelector('.pagehead').insertAdjacentHTML('beforeend','<a class="secondary" href="studio.html?lang='+lang+'&amp;course=research">'+t('Дослідницький практикум · 6 етапів','Research labs · 6 activities')+' →</a>')
  function filter(){
   const term=by('query').value.toLocaleLowerCase().trim()
   let n=0
   by('groups').innerHTML=groups.map(f=>{
-    const list=f.items.filter(item=>(by('only').value==='all'||codes.includes(item.id)||linked)&&[f.code,...f.names,item.id,...item.names].join(' ').toLocaleLowerCase().includes(term))
+    const list=f.items.filter(item=>(by('only').value==='all'||codes.includes(item.id))&&[f.code,...f.names,item.id,...item.names].join(' ').toLocaleLowerCase().includes(term))
     n+=list.length
-    return !list.length?'':'<article class="catalogitem"><span class="tag">'+f.code+'</span><h3>'+tr(f.names)+'</h3><ul>'+list.map(a=>{const i=codes.indexOf(a.id);return '<li>'+a.id+' · '+tr(a.names)+(i<0?'<br><a class="link" href="studio.html?lang='+lang+'&amp;format='+a.id+'">'+t('Відкрити у Studio','Open in Studio')+' →</a>':'<br><a class="link" href="#'+ids[i]+'">'+t('Відкрити приклад','Open example')+' →</a>')+'</li>'}).join('')+'</ul></article>'
+    return !list.length?'':'<article class="catalogitem"><span class="tag">'+f.code+'</span><h3>'+tr(f.names)+'</h3><ul>'+list.map(a=>{const i=codes.indexOf(a.id);return '<li>'+a.id+' · '+tr(a.names)+'<br><a class="link" href="#'+ids[i]+'">'+t('Відкрити приклад','Open example')+' →</a>'+(linked&&studioCards.has(i)?'<br><a class="link" href="studio.html?lang='+lang+'&amp;format='+a.id+'">'+t('Редагувати у Studio','Edit in Studio')+' →</a>':'')+'</li>'}).join('')+'</ul></article>'
   }).join('')
   by('matches').textContent=t('Знайдено типів — ','Matching types — ')+n
  }
@@ -189,23 +227,25 @@ function catalog(){
 function createPage(){
  const i=Math.max(0,ids.indexOf(location.hash.split('/')[1]))
  main.innerHTML='<div class="pagehead"><div class="eyebrow">'+t('Для викладача','For educators')+'</div><h1>'+t('Створіть власне завдання','Design your own activity')+'</h1><p>'+t('Заповніть поля, скопіюйте промпт і передайте його ШІ разом зі скілом. Конструктор змінює текст запиту. Файли прикладу зберігають початкову тему.','Fill in the fields, then give your AI assistant the prompt and the skill. The form updates the prompt. Downloads retain the original topic.')+'</p></div><div class="lab"><div class="activity"><div class="formrow"><label>'+t('Формат','Format')+'<select id="format">'+names.map((x,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+tr(x)+'</option>').join('')+'</select></label><label>'+t('Тема','Topic')+'<input type="text" id="topic"></label><label>'+t('Аудиторія','Audience')+'<input type="text" id="who"></label><label>'+t('Тривалість, хв','Duration, minutes')+'<input type="number" min="1" max="240" step="1" id="time"></label></div><div class="formrow"><label>'+t('Обмеження задачі','Case constraints')+'<input type="text" id="domainLimits"></label><label>'+t('Одиниці вимірювання','Units')+'<input type="text" id="units"></label></div><label>'+t('Очікуваний результат','Learning outcome')+'<textarea id="goal" rows="2"></textarea></label><h3>'+t('Ваш промпт','Your prompt')+'</h3><textarea id="prompt" aria-label="'+t('Промпт','Prompt')+'" rows="10"></textarea><div class="picks"><button id="copy" class="primary">'+t('Скопіювати промпт','Copy prompt')+'</button><a class="secondary" href="#'+ids[i]+'">'+t('Переглянути приклад','View example')+'</a></div><div id="feedback" role="status"></div></div>'+resources(i,false)+'</div>'
- const draft=session['draft'+lang]??={}
+ const sample=labsExample(i)
+ const draft=session['draft'+lang+(sample?codes[i]:'')]??={}
  const update=()=>{
   const msg=promptFor(i,lang,by('topic').value,by('who').value,by('time').value,by('goal').value,by('domainLimits').value,by('units').value)
   by('prompt').value=msg
   by('prompt').disabled=by('copy').disabled=!msg
   by('feedback').textContent=msg?'':t('Заповніть усі поля. Тривалість — від 1 до 240 цілих хвилин.','Fill in every field. Enter 1 to 240 whole minutes.')
  }
- Object.entries({topic:tr(titlePair),who:tr(audiencePair),domainLimits:'',units:'',time:minutes[i],goal:tr(outcomes[i]).split('. ')[0]}).forEach(([k,v])=>{const key=k==='goal'||k==='time'?k+i:k;by(k).value=draft[key]??v;by(k).oninput=()=>{draft[key]=by(k).value;update()}})
+ Object.entries({topic:sample?.title||tr(titlePair),who:sample?.audience||tr(audiencePair),domainLimits:'',units:'',time:minutes[i],goal:tr(outcomes[i]).split('. ')[0]}).forEach(([k,v])=>{const key=k==='goal'||k==='time'?k+i:k;by(k).value=draft[key]??v;by(k).oninput=()=>{draft[key]=by(k).value;update()}})
  by('format').onchange=()=>{location.hash='create/'+ids[+by('format').value]}
  by('copy').onclick=()=>copyText(by('prompt').value)
  by('prompt').oninput=()=>by('feedback').textContent=''
- main.insertAdjacentHTML('beforeend','<section class="panel spread"><div><h2>'+t('Комплект скілів · ','Skill bundle · ')+ids.length+'</h2><p>'+t('Двомовні інструкції, приклади, спільна модель і незалежна перевірка. Для повторного складання потрібні Node.js 18+ та Python 3.9+.','Bilingual authoring instructions, examples, shared rules and independent verification. Rebuild with Node.js 18+ and Python 3.9+.')+'</p></div><button data-file="all" class="primary">'+t('Завантажити комплект','Download bundle')+' ↓</button></section>')
+ main.insertAdjacentHTML('beforeend','<section class="panel spread"><div><h2>'+t('Комплект скілів · ','Skill bundle · ')+ids.length+'</h2><p>'+t('Двомовні інструкції та приклади. Для лабораторій Studio відкрийте JSON у редакторі. Для повторного складання інших прикладів потрібні Node.js 18+ та Python 3.9+.','Bilingual instructions and examples. Open the lab JSON files in Studio. Rebuild other examples with Node.js 18+ and Python 3.9+.')+'</p></div><button data-file="all" class="primary">'+t('Завантажити комплект','Download bundle')+' ↓</button></section>')
  if(location.protocol!=='file:')main.querySelector('.pagehead').insertAdjacentHTML('afterend','<section class="panel spread"><div><h2>ContentCreator Studio 1.3</h2><p>'+t('Створіть курс із джерела. Studio добирає серед 67 форматів, генерує ситуації та перевіряє залік перед експортом SCORM.','Build from one source. Studio selects from 67 formats, creates decision cases and reviews the assessment before SCORM export.')+'</p></div><div class="picks"><a class="primary" href="studio.html?lang='+lang+'&amp;course=source">'+t('Studio 1.3 · Курс із джерела','Studio 1.3 · Course from source')+'</a><a class="secondary" href="studio.html?lang='+lang+'&amp;format='+codes[i]+'">'+t('Редактор','Edit lesson')+'</a><a class="secondary" href="studio.html?lang='+lang+'&amp;course=demo">'+t('Курс SCORM','SCORM course')+'</a></div></section>')
  bindFiles(i);update()
 }
 function about(){
  main.innerHTML='<div class="pagehead"><div class="eyebrow">ContentCreator</div><h1>'+t('Як працює ця лабораторія','How this lab works')+'</h1></div><div class="activity">'+
+ '<p>'+t('Серед '+ids.length+' форматів є '+(ids.length-studioCards.size)+' вправ із вибору моделі, лабораторія коду й шість дослідницьких вправ.','The '+ids.length+' formats include '+(ids.length-studioCards.size)+' decision activities, a code lab and six research activities.')+' <a class="link" href="#labs">'+t('Відкрити лабораторії Studio','Open Studio labs')+' →</a></p>'+
  '<h2>'+tr(titlePair)+'</h2><p>'+t('Аудиторія — магістри ІТ та викладачі. Оберіть формат із каталогу або пройдіть короткий маршрут за 21 хвилину. Мета — обґрунтувати вибір за двома критеріями й перевірити його за змінених умов.','Designed for IT master’s students and educators. Pick one of '+ids.length+' formats or try the 21-minute route. The aim is to justify a choice using two criteria and test it under changed conditions.')+'</p><p>'+t('Усі моделі та вимірювання синтетичні. Обираємо найбільшу якість серед моделей, що задовольняють ліміт затримки. У грі додається бюджет. Якість у балах не є виміряною точністю реальної системи.','All models and measurements are synthetic. Maximise quality among models meeting the latency cap. The game adds a budget. The quality score is not measured accuracy for any real system.')+'</p><h3>'+t('Як працювати з результатами','Using the results')+'</h3><p>'+t('На сайті дані спроби містяться лише в пам’яті поточної вкладки до перезавантаження. Для обліку імпортуйте SCORM 1.2 у LMS. Кожен пакет містить один формат однією мовою. Q1 вимагає 80 % і правильної першої відповіді на останнє питання. Q2 вимагає 4/4. Решта фіксує завершення. Оцінки тренування та перенесення відображаються окремо.','The website keeps attempts only in memory until you reload the tab. For tracking, import SCORM 1.2 into an LMS. Each package covers one format in one language. Q1 requires 80% and a correct first answer on the last item. Q2 requires 4/4. Other formats track completion.')+'</p><h3>'+t('Короткий маршрут','Short path')+'</h3><div class="picks">'+[0,3,4,12].map(i=>'<a class="chip" href="#'+ids[i]+'">'+tr(names[i])+' →</a>').join('')+'</div><h3>'+t('Педагогічні орієнтири','Research informing the design')+'</h3><p>'+t('Джерела обґрунтовують окремі рішення. Навчальний ефект цих демонстрацій потребує апробації.','These sources inform individual design decisions. The demonstrations still need classroom evaluation.')+'</p><ol>'+sourceLinks.map(([name,url],i)=>'<li>'+tr(names[i])+' · <a class="link" target="_blank" rel="noopener" href="'+url+'">'+name+' →</a></li>').join('')+'</ol><div class="picks"><a class="primary" href="#formats">'+t('Відкрити формати','Explore formats')+'</a><a class="secondary" href="'+repo+'/blob/main/docs/research.md">'+t('Огляд джерел','Literature review (UK)')+' →</a></div></div>'
 }
 function routeRender(){
@@ -217,15 +257,23 @@ function routeRender(){
  else if(id==='about')about()
  else home()
  document.title=(i>=0?tr(names[i]):t('Типи навчального контенту','Learning formats'))+' · ContentCreator'
- if(id==='formats')by('show').scrollIntoView()
+ const gallery=id==='formats'||id==='labs'
+ if(gallery)by('show').scrollIntoView()
  else window.scrollTo(0,0)
- const h=main.querySelector(id==='formats'?'#show h2':'h1')
+ const h=main.querySelector(gallery?'#show h2':'h1')
  if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
  lang=b.dataset.lang
- try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+ try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url)}catch{}
  routeRender()
+})
+document.addEventListener('click',e=>{
+ if(e.target.closest('a[href="#formats"]')&&route()==='formats'){
+   history.replaceState(null,'')
+   changeTrack(0)
+   by('show').scrollIntoView()
+ }
 })
 by('skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
 window.addEventListener('hashchange',routeRender)

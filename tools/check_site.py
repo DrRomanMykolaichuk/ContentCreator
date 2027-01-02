@@ -159,22 +159,22 @@ def run_test(tmp, browser):
         pg=page(320 if lang=='uk' else 1280)
         base=BASE+('?lang=' if '?' not in BASE else '&lang=')+lang
         pg.goto(base)
-        assert pg.evaluate("ids")==IDS
         wanted = {item["id"] for group in json.loads((ROOT / "catalog/content-types.json").read_text())["classes"] for family in group["families"] for item in family["types"]}
         studio = json.loads((ROOT / 'studio/web/items.json').read_text(encoding='utf-8'))
         assert len(wanted) == 67 and {row['code'] for row in studio} == wanted
-        assert set(pg.evaluate("codes")) == wanted - {row["code"] for row in studio if "profile" in row}
+        assert pg.evaluate("ids") == IDS + [row['id'] for row in studio if 'profile' in row]
+        assert set(pg.evaluate("codes")) == wanted
         assert pg.evaluate("codes.length===new Set(codes).size && ids.length===new Set(ids).size")
-        assert pg.locator('.card').count()==len(IDS)
+        assert pg.locator('.card').count()==len(wanted)
         apply(pg,['limit=420'])
         assert pg.inner_text('.livebadge').startswith('E')
         assert pg.evaluate("paths.flat().length===ids.length && new Set(paths.flat()).size===ids.length && !paths.flat().includes(-1)")
-        for n,count in [(1,21),(2,18),(3,9),(4,12),(0,len(IDS))]:
+        for n,count in [(1,21),(2,18),(3,9),(4,12),(5,7),(0,len(wanted))]:
             pg.locator(f'[data-track="{n}"]').click()
             assert pg.locator('.card:visible').count()==count
         pg.goto(base+'#catalog')
         pg.wait_for_selector('#groups li')
-        expected = len(IDS) if BASE.startswith('file:') else len(wanted)
+        expected = len(wanted)
         assert pg.locator('#groups li').count()==expected
         pg.select_option('#only','demo')
         assert pg.locator('#groups li').count()==expected
@@ -193,7 +193,7 @@ def run_test(tmp, browser):
             skills=tmp/'skills'
             with ZipFile(get_file(pg,'all')) as z:
                 assert not z.testzip()
-                assert len([k for k in z.namelist() if k.endswith('/SKILL.md')])==len(IDS)
+                assert len([k for k in z.namelist() if k.endswith('/SKILL.md')])==len(wanted)
                 z.extractall(skills)
         for key in IDS:
             go(pg,base,key)

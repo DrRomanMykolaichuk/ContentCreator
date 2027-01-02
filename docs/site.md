@@ -1,6 +1,20 @@
 # ContentCreator · Decision Lab 1.0.0
 
-[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [60 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+[Українська](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk) · [English](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en) · [67 скілів / Skills](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#create) · [Попередній аудит / Previous audit](retest.md)
+
+## Галерея із 67 форматів
+
+Фільтр [Усі](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#formats) відкриває 60 вправ із вибору моделі й сім лабораторій. Щоб одразу перейти до карток 61–67, виберіть [Лабораторії Studio](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#labs). Вправи працюють і в завантаженому файлі `index.html`. На сайті додатково доступний перехід у редактор Studio.
+
+| Картка | Формат | Умова завершення |
+| --- | --- | --- |
+| 61 | [T5 · Лабораторія коду](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#interactivelab) | Перевірити реєстрацію функції та три виклики в симуляції. |
+| 62 | [T6 · Запити до ШІ](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#promptlab) | Заповнити складові запиту й зібрати його. |
+| 63 | [T7 · Налагодження](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#debuglab) | Відтворити збій, вибрати виправлення й обґрунтувати його. |
+| 64 | [T8 · Дослідницький процес](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#workflowlab) | Упорядкувати кроки й указати результат кожного. |
+| 65 | [E5 · Обчислювальний експеримент](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#experimentlab) | Записати прогноз, провести три проби й сформулювати висновок. |
+| 66 | [W5 · Перевірка відповіді ШІ](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#verifyai) | Зіставити твердження з умовою й обґрунтувати рішення. |
+| 67 | [K5 · Портфоліо](https://drromanmykolaichuk.github.io/ContentCreator/?lang=uk#portfoliolab) | Зібрати опис задачі, докази, кроки відтворення та обмеження. |
 
 ## Як провести заняття
 
@@ -56,7 +70,7 @@
 ## Як створити власну вправу
 
 1. Відкрийте «Створити». Виберіть формат, тему, аудиторію, тривалість від 1 до 240 хв та мету. Окремо вкажіть обмеження предметної задачі та одиниці вимірювання. Конструктор формує текст завдання. Експорти містять вихідні приклади.
-2. Завантажте один двомовний скіл або комплект усіх 60. Розпакуйте й відкрийте відповідну папку create-* у сумісному середовищі. Передайте промпт і матеріали, дозволені для використання.
+2. Завантажте один двомовний скіл або комплект усіх 67. Для лабораторій відкрийте у Studio копію `references/uk.json` або `references/en.json` з папки `cc-studio-*`. Перевірте змінений файл командою `node scripts/check.cjs lesson.json` і виконайте експорт зі Studio. Наступні кроки стосуються папок `create-*` для 60 вправ із вибору моделі. Передайте промпт і матеріали, дозволені для використання.
 3. У копії заповніть `draft.json`. Поля `learningMinutes`, `domainLimits` та `units` мають різні призначення. Додайте запитання, два ключі, пояснення, дію для виправлення помилки, нову задачу з відповіддю та два поля механіки з `references/content.json`.
 4. Окремо обчисліть правильні відповіді. Створіть файл `key.json` з полями `key1`, `key2` і `newKey`. Виконайте `python scripts/check_content.py draft.json key.json`. Перевірка виявляє незаповнені поля, розбіжності ключів, копіювання задачі та деякі службові й небезпечні фрази. Перевірте вручну правильність пояснення та самостійність нової вправи. Якщо дисципліна стосується HTML чи SCORM, перегляньте правила попереджень у скрипті.
 5. Після змістової перевірки вручну реалізуйте чернетку в шаблоні за `references/build.md`. Зміна `draft.json` не оновлює приклад автоматично. В окремій копії змініть дані, обидві мови й очікувані результати. У файлі assets/format.json задайте унікальний id латиницею. Починайте з малої літери. Перевірте сценарії, підказки та межі в assets/module.js. Вказівки для нової предметної логіки є у references/contract.md.
@@ -69,9 +83,11 @@ node scripts/build.cjs
 
 ## English
 
-Choose any of 60 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. Other activities record completion unless the example expressly provides a score. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
+Choose any of 67 bilingual activities or try a 21-minute path through the lecture, trainer, simulation and independent assessment. Activity completion, Q1 self-check and Q2 transfer are separate. Q1 requires at least 80/100 and a correct first response on the last item. Q2 uses a fresh instance and requires 4/4. Other activities record completion unless the example expressly provides a score. The self-explanation worksheet and reflection journal are self-reviewed. In an LMS the draft is part of saved progress. Use synthetic data only.
 
-Fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
+For the [seven Studio labs](https://drromanmykolaichuk.github.io/ContentCreator/?lang=en#labs), open a copy of `references/en.json` in Studio and validate your edited lesson with `node scripts/check.cjs lesson.json`. Export from Studio.
+
+For the 60 decision activities, fill draft.json first, including the two fields listed in references/content.json. Keep lesson duration separate from case limits and units. Independently compute key1, key2 and newKey in key.json. Run `python scripts/check_content.py draft.json key.json`. Review the meaning, then implement the draft manually in the assets following references/build.md. The compiler builds from assets. It does not convert a draft automatically.
 
 Use Create to prepare a prompt and download a bilingual skill or the bundle. The form edits the prompt. The example files retain the original topic. Work in a copy. Review the skill’s contract and verification checklist. Set a new activity ID, edit the JSON, decision rules, feedback and independent oracle as appropriate. Run the build command above from the skill’s root with Node 18+ and Python 3.9+ available as python or via PYTHON. The output includes two standalone pages and separate UK/EN SCORM packages.
 
@@ -84,9 +100,9 @@ Edit [the specification](../site/spec.json), [rules](../site/model.js), [shared 
 ```sh
 python tools/build_site.py
 python tools/catalog.py
-python -m unittest discover -s tools
 python -m pip install playwright lxml PyYAML
 python -m playwright install chromium
+python -m unittest discover -s tools
 python tools/check_site.py
 python tools/redteam.py
 python tools/check_extension.py
@@ -94,6 +110,8 @@ python tools/check_studio.py
 python tools/check_starter.py
 python tools/check_batch2.py
 ```
+
+The gallery test exercises seven Studio lessons in both languages, checks the direct links, preserves an unfinished answer across navigation, and verifies downloads. The remaining 60 activities run in `tools/check_site.py`. Rebuild the gallery after changing the Studio player, presets or exports.
 
 The authoring and browser suites require Node.js 18+ and Python 3.9+. Set CHROMIUM_PATH to use an existing Chromium. To retest an exact public copy, set CC_URL to a trusted local file URI matching the commit. The packaged schemas originate from [SCORM-Files](https://github.com/danielpoley/SCORM-Files) with a legacy default XML namespace declaration removed in ims_xml.xsd for parser compatibility.
 
